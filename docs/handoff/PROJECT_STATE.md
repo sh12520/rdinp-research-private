@@ -12,7 +12,8 @@
 A本地受限实现验收已完成；当前停在论文终审后的Owner决策门禁，研究评价YELLOW。
 本轮只持久化交接、静态文件/安全审计和提交准备。
 追加备份授权已生效：允许安全本地提交、个人Private远端创建/推送；执行状态见
-[BACKUP_EXECUTION](BACKUP_EXECUTION.md)。GitHub账号认证与独立灾备位置尚阻塞，不涉及研究授权。
+[BACKUP_EXECUTION](BACKUP_EXECUTION.md)。CLI账号sh12520已认证，GitHub Private/main备份完成；
+仅独立灾备位置仍待指定，不涉及研究授权。
 源：[验收记录](../../outputs/rdinp-a-local-acceptance-and-paper-review-20261009/A-OWNER-ACCEPTANCE.md)、
 [最新研究决策包](../../outputs/rdinp-paper-final-audit-20261009/OWNER-NEXT-DECISION.md)。
 
@@ -64,6 +65,7 @@ A本地受限实现验收已完成；当前停在论文终审后的Owner决策�
 
 ## 5. 恢复与备份限制
 
-本组文档+AGENTS保存有效上下文；详证据索引避免复制报告。建议Git备份第一方安全文本，原始数据库/不可变对象/敏感结果/第三方资料分层保留。**未上传、未承诺全量灾备完成**。跨机器若缺原始路径，只能恢复设计/决定，不能宣称已独立复算全部历史。
+本组文档+AGENTS保存有效上下文；详证据索引避免复制报告。第一方审查文本及核心源码已备份到GitHub Private；原始数据库/不可变对象/敏感结果/第三方资料仍分层留本机。**GitHub代码备份完成不等于全量灾备完成**。跨机器若缺原始路径，只能恢复设计/决定，不能宣称已独立复算全部历史。
 先读GITHUB_BACKUP_AUDIT及BACKUP_EXECUTION。Owner已批准main/根初始化和审计后备份；
-远端仍需认证并确认个人账号，原始证据需明确安全独立目标。Git新commit不回填旧运行HEAD。
+远端已通过CLI确认为sh12520，后续仅复核已有Private仓库；原始证据需明确安全独立目标。
+Git新commit不回填旧运行HEAD。

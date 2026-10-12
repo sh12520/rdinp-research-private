@@ -2,7 +2,7 @@
   "checks": {
     "snapshotDate": "2026-10-12",
     "historicalRunGitHead": null,
-    "backupGitHeadAtCheck": "5d8060f09972b7cf407791667cc48b6697b49d7a",
+    "backupGitHeadAtCheck": "42357ba7a4779434cfd9538d959eb5581ddf97ad",
     "sourceFilesVerified": 27,
     "sourceMismatches": [],
     "savedOriginalTests": 39,
@@ -39,8 +39,8 @@
     },
     {
       "path": "docs/handoff/BACKUP_EXECUTION.md",
-      "bytes": 5605,
-      "sha256": "f9bd13e43be93a96535f9e30383968ea6919ae2474f664d2730ed538b2a66a00"
+      "bytes": 8160,
+      "sha256": "6cef7e108e4019b7f40162955cdec812915ea9b878fa1ebf46eaffa5dd40c441"
     },
     {
       "path": "docs/handoff/backup_scope_review.py",
@@ -64,8 +64,8 @@
     },
     {
       "path": "docs/handoff/NEW_SESSION_START.md",
-      "bytes": 3130,
-      "sha256": "d2f802848fa96607f15bea916d3794ee16724c7646c1b0f029165679479188a2"
+      "bytes": 3478,
+      "sha256": "0d9bcf7f9f7217a769158fae3e9404beeefc3ba7b770c74908954b0370626785"
     },
     {
       "path": "docs/handoff/NEXT_STEPS.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "docs/handoff/PROJECT_STATE.md",
-      "bytes": 6050,
-      "sha256": "a9d1249f903445bf59bead6139409774cdc3b802e55f34280fa2bedf83945dcf"
+      "bytes": 6175,
+      "sha256": "9aa243122a1fa891eb49c971de24a1b43ef58d409528a963b8f1c1c18bbfff42"
     },
     {
       "path": "docs/handoff/PROTOCOL_DESIGN.md",

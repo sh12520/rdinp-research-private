@@ -6,6 +6,10 @@ Owner已追加批准根Git初始化、main、审计后本地提交及个人Priva
 当前执行结果和后续阻塞以 [BACKUP_EXECUTION.md](BACKUP_EXECUTION.md) 为准，
 不能再把下述历史审计的“待批准初始化”当作当前状态。
 
+最新备份状态：GitHub CLI已通过浏览器认证为Owner明确指定的sh12520；
+[GitHub仓库](https://github.com/sh12520/rdinp-research-private)已创建为Private并完成main推送。
+原始证据独立灾备仍等待安全目标位置，不因GitHub成功标为完成。
+
 ## 先读（按顺序）
 
 1. 根目录 [AGENTS.md](../../AGENTS.md)。
@@ -29,15 +33,15 @@ Owner已追加批准根Git初始化、main、审计后本地提交及个人Priva
 - 冻结源码/协议/G1–G6、新协议测试/仿真/实验、B、多方和物理控制；不按旧heartbeat自动恢复。
 - 根目录已获批并初始化独立main仓库；当前HEAD用 `git rev-parse HEAD` 现场读取，
   提交状态见BACKUP_EXECUTION。嵌套 `work/acp_repo` 是ACP第三方仓库，不能冒用。
-- 远端操作BLOCKED：本机无gh；新会话Owner已明确确认连接器账号WzH1learner不正确。
-  不猜邮箱前缀，不创建仓库、不push。原始证据独立目标位置也尚未指定。
+- CLI账号sh12520已认证，GitHub Private/main备份已完成；不得使用连接器WzH1learner操作此仓库。
+  后续恢复只核对已有远端/HEAD，不重复创建仓库。原始证据独立目标位置尚未指定。
 
 ## 新会话第一条工作指令（可直接粘贴）
 
 > 请先只读上述交接文件，核对固定源码27文件的hash和Owner记录，报告恢复状态。
-> 根Git/main及安全备份已经批准，不重复请求同一授权；先核对BACKUP_EXECUTION，
-> 恢复GitHub CLI认证并确认个人账号，目标rdinp-research-private必须Private。
-> 未确认账号/既有远端冲突时停止远端操作；不得执行实现、测试或B。
+> 根Git/main及GitHub Private备份已经完成；先核对BACKUP_EXECUTION与当前git HEAD，
+> 再核对sh12520/rdinp-research-private可见性及远端main，不重复创建、强推或重写历史。
+> 若认证过期，仅通过CLI浏览器恢复sh12520，不用其他连接器账号；不得执行实现、测试或B。
 > D4/D5仍WAITING_OWNER_DECISION；若只带Git克隆而没有本地原始证据，
 > 明确报告无法重算的路径，不能重跑原实验补造历史。确认备份后再由我决定研究路线。
 

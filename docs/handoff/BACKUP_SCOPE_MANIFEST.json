@@ -19,8 +19,8 @@
     },
     {
       "path": "docs/handoff/BACKUP_EXECUTION.md",
-      "bytes": 5605,
-      "sha256": "f9bd13e43be93a96535f9e30383968ea6919ae2474f664d2730ed538b2a66a00"
+      "bytes": 8160,
+      "sha256": "6cef7e108e4019b7f40162955cdec812915ea9b878fa1ebf46eaffa5dd40c441"
     },
     {
       "path": "docs/handoff/EVIDENCE_INDEX.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "docs/handoff/NEW_SESSION_START.md",
-      "bytes": 3130,
-      "sha256": "d2f802848fa96607f15bea916d3794ee16724c7646c1b0f029165679479188a2"
+      "bytes": 3478,
+      "sha256": "0d9bcf7f9f7217a769158fae3e9404beeefc3ba7b770c74908954b0370626785"
     },
     {
       "path": "docs/handoff/NEXT_STEPS.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "docs/handoff/PROJECT_STATE.md",
-      "bytes": 6050,
-      "sha256": "a9d1249f903445bf59bead6139409774cdc3b802e55f34280fa2bedf83945dcf"
+      "bytes": 6175,
+      "sha256": "9aa243122a1fa891eb49c971de24a1b43ef58d409528a963b8f1c1c18bbfff42"
     },
     {
       "path": "docs/handoff/PROTOCOL_DESIGN.md",
@@ -70,7 +70,7 @@
     {
       "path": "docs/handoff/SNAPSHOT_MANIFEST.json",
       "bytes": 5039,
-      "sha256": "e409619a20cc2b90ae752d1f1da435e13c11ebabfae5d59fb59c4957a98af1be"
+      "sha256": "410119c40e5bae10f2935f471aec2fed0d31f40ff624b18c274be498b149b1ea"
     },
     {
       "path": "docs/handoff/audit_backup.py",
@@ -13814,8 +13814,8 @@
     }
   ],
   "countExcludingSelf": 2762,
-  "bytesExcludingSelf": 28588617,
-  "remoteStatus": "BLOCKED_WRONG_AUTHENTICATED_ACCOUNT",
+  "bytesExcludingSelf": 28591645,
+  "remoteStatus": "VERIFIED_PRIVATE_CODE_BACKUP",
   "rawBackupStatus": "WAITING_OWNER_STORAGE_DECISION",
   "D4": "WAITING_OWNER_DECISION",
   "D5": "WAITING_OWNER_DECISION"

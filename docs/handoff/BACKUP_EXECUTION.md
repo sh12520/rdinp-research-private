@@ -2,6 +2,39 @@
 
 2026-10-12；仅备份/迁移，不是协议、论文或运行域资格更新。
 
+## 最新补充：GitHub代码备份DONE，独立原始证据灾备仍待目标
+
+以下旧门禁/失败段落保留历史。当前事实以此补充和现场git HEAD/远端main为准。
+Owner明确指定个人账号sh12520；未使用错误连接器账号WzH1learner创建或上传。
+官方WinGet安装GitHub CLI 2.102.0，安装程序hash验证通过；浏览器OAuth后
+`gh api user --jq .login`严格等于sh12520，auth status显示Windows keyring存储。
+
+仓库：https://github.com/sh12520/rdinp-research-private 。创建前API确认404，显式Private创建；
+未邀请协作者、未改为Public。首次main推送及完整GitHub tree复核已经通过：
+本地/远端commit均为42357ba7a4779434cfd9538d959eb5581ddf97ad，2,763文件，
+29,180,309 bytes，非截断远端树的path/blob SHA/mode/size与本地全部相同。
+这是数据/原有交接快照；本成功状态补充由后续普通metadata commit记录，
+当前最终HEAD用git rev-parse HEAD核对，不能要求文件内嵌自身commit SHA。
+
+当前提交与Owner给定5d8060f…之间的追加42357ba7…只改7份备份元数据；
+保留首次commit和所有历史，没有reinit/rebase/amend/force push。
+完整性不是按文件数量判断：逐个核对固定captured source清单27文件及SHA-256，
+包含authority/initiator/endpoint、crypto/contracts/events、Schema/OpenAPI、
+test_candidate/test_minimal_fixes、requirements、RUNBOOK、静态审核/保存复核工具；
+必要本地模块依赖边及六份交接/Owner验收/索引/目标入口均已提交，无必需核心源码遗漏。
+原始DB/trace/不可变objects未完整上传，因此不声称全历史可复现或完整证据灾备。
+
+TLS直连Git失败记录保留；成功连接仅对单次Git命令采用Windows既有loopback系统代理，
+TLS校验未关闭，未修改全局代理。凭据经CLI helper从keyring提供，未写入remote URL、
+研究目录或Git对象；最终提交范围不含真实auth/私钥、第三方ACP仓库或其Git历史。
+未为GitHub修改冻结研究代码、证明或实验结果，未执行研究测试。
+
+本地私有复核：private-audit/github-core-coverage.json、github-push-verification.json。
+原始清单raw-evidence-inventory-v2.json保持原SHA-256
+cedcbfc3404a233d607489ae377b8258e9005eae793824416971820f6aa3972c，
+9,839文件/883,676,549 bytes；未复制。请Owner指定根目录以外的保密独立绝对路径，
+建议至少2GB可用空间；同盘目录不能宣称可抗磁盘损坏。D4/D5及所有研究冻结状态不变。
+
 ## Owner授权与现场门禁
 
 - 已批准：个人账号、rdinp-research-private、Private、main、根Git初始化、安全commit/create/push。
