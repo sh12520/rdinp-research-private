@@ -19,8 +19,8 @@
     },
     {
       "path": "docs/handoff/BACKUP_EXECUTION.md",
-      "bytes": 3084,
-      "sha256": "fdac2ec73666ed0cb697d29d31d51b7346733658548f8149f289d9e04dfbaafa"
+      "bytes": 4737,
+      "sha256": "c0138b85f571f6758adf846721a0600650e400c9b3935b080db6e88c5980d892"
     },
     {
       "path": "docs/handoff/EVIDENCE_INDEX.md",
@@ -64,13 +64,13 @@
     },
     {
       "path": "docs/handoff/RAW-EVIDENCE-BACKUP-PLAN.md",
-      "bytes": 2460,
-      "sha256": "85f12eb4a05c8ce1a2cb577d9eeca10890b938cfddd6300950569abde964fb70"
+      "bytes": 3021,
+      "sha256": "e0f126ac104078750426e5867b7627e5067404452bb325074f3fad00dafdd4e0"
     },
     {
       "path": "docs/handoff/SNAPSHOT_MANIFEST.json",
-      "bytes": 5001,
-      "sha256": "37fdf44ab3677ff1558b54e3bca498420a1f0b16dc2d8bf638428fd38aefea52"
+      "bytes": 5039,
+      "sha256": "7b4a344d95f47378806fc7df6ddd7c96aea3656765cc0de099dda31c54803bc5"
     },
     {
       "path": "docs/handoff/audit_backup.py",
@@ -13814,7 +13814,7 @@
     }
   ],
   "countExcludingSelf": 2762,
-  "bytesExcludingSelf": 28585490,
+  "bytesExcludingSelf": 28587742,
   "remoteStatus": "BLOCKED_AUTHENTICATION_AND_PERSONAL_ACCOUNT_CONFIRMATION",
   "rawBackupStatus": "BLOCKED_DESTINATION_UNSPECIFIED",
   "D4": "WAITING_OWNER_DECISION",

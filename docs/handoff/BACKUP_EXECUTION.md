@@ -23,7 +23,7 @@ SSH/非loopback主机元数据、auth、raw数据库/对象、work/tmp/依赖、
 完整逐文件清单和风险元数据只留docs/handoff/private-audit。
 
 原全局Git作者为不同Gitee身份，未沿用、未修改全局配置。
-本地备份提交拟采用中性作者标签RDINP Research Backup及Owner本轮提供的邮箱，
+本地备份提交采用中性作者标签RDINP Research Backup及Owner本轮提供的邮箱，
 仅标识自动化备份操作，不代表协议Owner签署或GitHub账号已认证。
 所有历史运行gitHead=null保留；备份commit不回填历史身份。
 
@@ -36,7 +36,25 @@ SSH/非loopback主机元数据、auth、raw数据库/对象、work/tmp/依赖、
 4. 新建时明确Private；push main后验证Private、本地/远端SHA一致及核心文件；成功前仍BLOCKED。
 5. Owner指定安全独立灾备目标，按[灾备计划](RAW-EVIDENCE-BACKUP-PLAN.md)复制和校验。
 
-当前HEAD/文件数/提交大小将在完成本地暂存审计与提交后追加。
+## 本地提交DONE / GitHub与灾备BLOCKED
+
+首次数据快照commit：`ea41acb3cfeadbe7967a6465fe8a8b54b52266f7`，main，
+2,763文件/29,177,204 bytes（文件内容总量，不是网络传输或Git压缩大小），
+主要outputs/（2,744文件）、docs/handoff/（16文件）、根三文件。
+Git对象逐字节SHA-256复核0差异，只有100644，无gitlink/symlink；首次提交后工作区干净。
+现有不可变研究文件未修改，27捕获源文件及保存39+13/exit0记录仍一致；没有重跑测试。
+补充JSON对象扫描未发现私有JWK参数（kty+d/p/q/k），实际auth配置仍排除。
+新增生成范围清单自排除，交接manifest排除范围清单以避免互相hash循环。
+
+这份状态记录由后续元数据checkpoint提交纳入；其自身不能内嵌自己的Git SHA。
+**当前精确HEAD必须运行git rev-parse HEAD**，不可把上面的首次数据commit当成最后元数据commit。
+BACKUP_SCOPE_MANIFEST.json记录当前备份范围（自排除）；私有staged-verification.json记录实际Git对象审计。
+后续checkpoint不改变协议/证据字节，不修改原首次commit。
+
+原始证据最终本机清单：private-audit/raw-evidence-inventory-v2.json，9,839文件/
+883,676,549 bytes，相对真实Git index排除，源hash重算0差异；与目标副本校验严格不同。
+完整复制、目标hash和恢复可读性均未执行，目标位置仍需Owner提供。
+GitHub没有URL、origin或远端SHA；Private未验证，不能声称备份成功。
 
 ## 失败记录
 
@@ -44,3 +62,5 @@ SSH/非loopback主机元数据、auth、raw数据库/对象、work/tmp/依赖、
 仅停止本轮新增该审计Python进程；未停止原研究运行，未修改研究文件。
 改为有界模式后独立备份扫描完成。无界扫描没有被计作PASS。
 gh不可用属于认证门禁，不尝试使用连接器登录绕过Owner个人身份确认。
+首次git diff --cached --check产生历史CRLF/空白/Markdown双空格等格式告警；
+它不是安全扫描PASS，也未作为拒绝备份原始字节的理由，未为消除格式告警改写历史文件。

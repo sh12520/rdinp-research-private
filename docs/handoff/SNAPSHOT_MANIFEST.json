@@ -2,7 +2,7 @@
   "checks": {
     "snapshotDate": "2026-10-12",
     "historicalRunGitHead": null,
-    "backupGitHeadAtCheck": null,
+    "backupGitHeadAtCheck": "ea41acb3cfeadbe7967a6465fe8a8b54b52266f7",
     "sourceFilesVerified": 27,
     "sourceMismatches": [],
     "savedOriginalTests": 39,
@@ -39,8 +39,8 @@
     },
     {
       "path": "docs/handoff/BACKUP_EXECUTION.md",
-      "bytes": 3084,
-      "sha256": "fdac2ec73666ed0cb697d29d31d51b7346733658548f8149f289d9e04dfbaafa"
+      "bytes": 4737,
+      "sha256": "c0138b85f571f6758adf846721a0600650e400c9b3935b080db6e88c5980d892"
     },
     {
       "path": "docs/handoff/backup_scope_review.py",
@@ -89,8 +89,8 @@
     },
     {
       "path": "docs/handoff/RAW-EVIDENCE-BACKUP-PLAN.md",
-      "bytes": 2460,
-      "sha256": "85f12eb4a05c8ce1a2cb577d9eeca10890b938cfddd6300950569abde964fb70"
+      "bytes": 3021,
+      "sha256": "e0f126ac104078750426e5867b7627e5067404452bb325074f3fad00dafdd4e0"
     },
     {
       "path": "docs/handoff/stage_reviewed_backup.py",
