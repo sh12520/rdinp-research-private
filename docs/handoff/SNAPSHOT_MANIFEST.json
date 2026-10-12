@@ -2,7 +2,7 @@
   "checks": {
     "snapshotDate": "2026-10-12",
     "historicalRunGitHead": null,
-    "backupGitHeadAtCheck": "ea41acb3cfeadbe7967a6465fe8a8b54b52266f7",
+    "backupGitHeadAtCheck": "5d8060f09972b7cf407791667cc48b6697b49d7a",
     "sourceFilesVerified": 27,
     "sourceMismatches": [],
     "savedOriginalTests": 39,
@@ -39,8 +39,8 @@
     },
     {
       "path": "docs/handoff/BACKUP_EXECUTION.md",
-      "bytes": 4737,
-      "sha256": "c0138b85f571f6758adf846721a0600650e400c9b3935b080db6e88c5980d892"
+      "bytes": 5605,
+      "sha256": "f9bd13e43be93a96535f9e30383968ea6919ae2474f664d2730ed538b2a66a00"
     },
     {
       "path": "docs/handoff/backup_scope_review.py",
@@ -64,8 +64,8 @@
     },
     {
       "path": "docs/handoff/NEW_SESSION_START.md",
-      "bytes": 3136,
-      "sha256": "a6b2ec4b1b3b79c793bd3e6ffdfd7fae6efcf5447ccd95d290b1db668bdf8cd4"
+      "bytes": 3130,
+      "sha256": "d2f802848fa96607f15bea916d3794ee16724c7646c1b0f029165679479188a2"
     },
     {
       "path": "docs/handoff/NEXT_STEPS.md",
@@ -74,8 +74,8 @@
     },
     {
       "path": "docs/handoff/OWNER_DECISIONS.md",
-      "bytes": 6514,
-      "sha256": "74d77f85faa1bd92841e1aba5bbcf22df4838d863855ae451a7b49bdbc78d445"
+      "bytes": 6532,
+      "sha256": "e922c4f65c5ff48973cacae5a268de9b2ddcc9822ddb2bba91d9a5a107b08af4"
     },
     {
       "path": "docs/handoff/PROJECT_STATE.md",
@@ -89,13 +89,13 @@
     },
     {
       "path": "docs/handoff/RAW-EVIDENCE-BACKUP-PLAN.md",
-      "bytes": 3021,
-      "sha256": "e0f126ac104078750426e5867b7627e5067404452bb325074f3fad00dafdd4e0"
+      "bytes": 3038,
+      "sha256": "cc3a11c16fe077ea410a18fa1ea100a8b3d8d6373cecd676ef75b168df6d3a41"
     },
     {
       "path": "docs/handoff/stage_reviewed_backup.py",
-      "bytes": 5115,
-      "sha256": "684abd88194d111f0711194fdaf11c463167f1df8df9b5845171dbd74b743c39"
+      "bytes": 5093,
+      "sha256": "5e04027a881c0b74a4d7daa4d76a9d5008e2d3343d8c4a3b859bade335772937"
     },
     {
       "path": "docs/handoff/verify_handoff.py",

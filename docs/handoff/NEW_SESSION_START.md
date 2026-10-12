@@ -29,7 +29,7 @@ Owner已追加批准根Git初始化、main、审计后本地提交及个人Priva
 - 冻结源码/协议/G1–G6、新协议测试/仿真/实验、B、多方和物理控制；不按旧heartbeat自动恢复。
 - 根目录已获批并初始化独立main仓库；当前HEAD用 `git rev-parse HEAD` 现场读取，
   提交状态见BACKUP_EXECUTION。嵌套 `work/acp_repo` 是ACP第三方仓库，不能冒用。
-- 远端操作BLOCKED：本机无gh，连接器账号WzH1learner与Owner个人账号的对应关系未确认。
+- 远端操作BLOCKED：本机无gh；新会话Owner已明确确认连接器账号WzH1learner不正确。
   不猜邮箱前缀，不创建仓库、不push。原始证据独立目标位置也尚未指定。
 
 ## 新会话第一条工作指令（可直接粘贴）

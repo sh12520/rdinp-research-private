@@ -7,7 +7,7 @@
 - 已批准：个人账号、rdinp-research-private、Private、main、根Git初始化、安全commit/create/push。
 - 已执行：根独立Git/main初始化；未复用work/acp_repo，后者main/e5265ca9…/clean不变。
 - 远端BLOCKED：本机gh未安装/不在PATH，gh auth status无法执行。
-  连接器GitHub API get_profile返回WzH1learner；无法确认它与Owner所指定个人账号相符。
+  连接器GitHub API get_profile返回WzH1learner；新会话Owner已明确确认该账号不正确。
   邮箱不是用户名；未创建/查询目标仓库、未配置origin、未push、未验证Private。
 - 独立灾备BLOCKED：没有已明确安全独立目标；只生成清单，未外传/复制原始证据。
 - D4/D5=WAITING_OWNER_DECISION；Release/B/finalGoal保持false，A受限接受不变。
@@ -57,6 +57,15 @@ BACKUP_SCOPE_MANIFEST.json记录当前备份范围（自排除）；私有staged
 GitHub没有URL、origin或远端SHA；Private未验证，不能声称备份成功。
 
 ## 失败记录
+
+新会话接续确认：沿用现有main及已生成的首次数据提交和checkpoint，不重复初始化，
+不删除或重建Git元数据。发现旧会话同时写入后，本会话暂停仓库写入，待旧会话结束后
+才接续审计和备份元数据记录，未覆盖其提交或暂存内容。
+Owner确认WzH1learner不是目标个人账号后，远端状态为BLOCKED_WRONG_AUTHENTICATED_ACCOUNT；
+停止相关远端操作，不创建或连接仓库、不push。不得再用“账号尚待确认”代替此次否定结果。
+正确个人账号的认证恢复后方可继续已批准的Private备份，不需重复申请备份本身的许可。
+原始证据状态为WAITING_OWNER_STORAGE_DECISION，未指定独立位置，未复制或验收恢复可读性。
+本轮仅补充备份状态，不更改研究决策或冻结协议、理论、原始证据。
 
 补充个人信息扫描首个临时内联程序因长编码文本上的无界邮箱正则耗时异常，
 仅停止本轮新增该审计Python进程；未停止原研究运行，未修改研究文件。

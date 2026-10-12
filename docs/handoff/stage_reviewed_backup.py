@@ -44,8 +44,8 @@ def main():
         'scope': 'REVIEWED_GIT_BACKUP_NOT_RAW_DISASTER_RECOVERY_OR_PROTOCOL_VALIDATION',
         'selfExcluded': True, 'files': rows,
         'countExcludingSelf': len(rows), 'bytesExcludingSelf': sum(x['bytes'] for x in rows),
-        'remoteStatus': 'BLOCKED_AUTHENTICATION_AND_PERSONAL_ACCOUNT_CONFIRMATION',
-        'rawBackupStatus': 'BLOCKED_DESTINATION_UNSPECIFIED',
+        'remoteStatus': 'BLOCKED_WRONG_AUTHENTICATED_ACCOUNT',
+        'rawBackupStatus': 'WAITING_OWNER_STORAGE_DECISION',
         'D4': 'WAITING_OWNER_DECISION', 'D5': 'WAITING_OWNER_DECISION'},
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     rows.append({'path': manifest_path.relative_to(ROOT).as_posix(), 'bytes': manifest_path.stat().st_size,
