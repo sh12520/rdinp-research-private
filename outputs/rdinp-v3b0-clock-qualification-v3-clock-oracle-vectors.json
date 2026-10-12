@@ -1,0 +1,203 @@
+{
+  "format": "RDINP-V3B0-CLOCK-ORACLE-V1",
+  "status": "DRAFT_GOLDEN_VECTORS_NOT_EXECUTED_NOT_FROZEN",
+  "profile": {
+    "maximumOneWayDelayNs": 100000000,
+    "maximumTimestampErrorNs": 2000000,
+    "maximumRelativeDriftPpb": 100000,
+    "maximumWallMonotonicDivergenceNs": 2000000,
+    "certificateValidityNs": 10000000000,
+    "profileMaximumAbsoluteOffsetNs": 100000000,
+    "minimumRemainingValidityNsAtV3BStart": 8000000000
+  },
+  "cases": [
+    {
+      "caseId": "valid-two-sample-intersection",
+      "purpose": "checks per-sample offset intervals, local drift expansion, aggregation and expiry bound",
+      "input": {
+        "issuedClientMonotonicNs": "12010000000",
+        "issuedServerMonotonicNs": "22006500000",
+        "samples": [
+          {
+            "sequence": 1,
+            "clientSendWallNs": "1000000000",
+            "serverReceiveWallNs": "1005000000",
+            "serverSendWallNs": "1006000000",
+            "clientReceiveWallNs": "1010000000",
+            "clientSendMonotonicNs": "10000000000",
+            "clientReceiveMonotonicNs": "10010000000",
+            "serverReceiveMonotonicNs": "20005000000",
+            "serverSendMonotonicNs": "20006000000"
+          },
+          {
+            "sequence": 2,
+            "clientSendWallNs": "2000000000",
+            "serverReceiveWallNs": "2006000000",
+            "serverSendWallNs": "2006500000",
+            "clientReceiveWallNs": "2010000000",
+            "clientSendMonotonicNs": "11000000000",
+            "clientReceiveMonotonicNs": "11010000000",
+            "serverReceiveMonotonicNs": "21006000000",
+            "serverSendMonotonicNs": "21006500000"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "samples": [
+          {
+            "sequence": 1,
+            "clientWallMonotonicResidualNs": 0,
+            "serverWallMonotonicResidualNs": 0,
+            "ageClientNs": 2000000000,
+            "ageServerNs": 2000500000,
+            "driftPadNs": 200050,
+            "requestIntervalNs": [-97000000, 7000000],
+            "responseIntervalNs": [-6000000, 98000000],
+            "sampleIntervalNs": [-6000000, 7000000],
+            "sampleAtIssueIntervalNs": [-6200050, 7200050]
+          },
+          {
+            "sequence": 2,
+            "clientWallMonotonicResidualNs": 0,
+            "serverWallMonotonicResidualNs": 0,
+            "ageClientNs": 1000000000,
+            "ageServerNs": 1000000000,
+            "driftPadNs": 100000,
+            "requestIntervalNs": [-96000000, 8000000],
+            "responseIntervalNs": [-5500000, 98500000],
+            "sampleIntervalNs": [-5500000, 8000000],
+            "sampleAtIssueIntervalNs": [-5600000, 8100000]
+          }
+        ],
+        "aggregateAtIssueIntervalNs": [-5600000, 7200050],
+        "certifiedAbsoluteOffsetAtIssueNs": 7200050,
+        "driftAllowanceAtExpiryNs": 1000000,
+        "certifiedAbsoluteOffsetAtExpiryNs": 8200050,
+        "expiryWithinProfile": true,
+        "v3bAdmissionAtFreshIssuance": true
+      }
+    },
+    {
+      "caseId": "reject-empty-single-sample-interval",
+      "purpose": "rejects mutually inconsistent request and response offset bounds",
+      "input": {
+        "issuedClientMonotonicNs": "12000000000",
+        "issuedServerMonotonicNs": "21500000000",
+        "samples": [
+          {
+            "sequence": 1,
+            "clientSendWallNs": "1000000000",
+            "serverReceiveWallNs": "1500000000",
+            "serverSendWallNs": "1500000000",
+            "clientReceiveWallNs": "2000000000",
+            "clientSendMonotonicNs": "10000000000",
+            "clientReceiveMonotonicNs": "11000000000",
+            "serverReceiveMonotonicNs": "20500000000",
+            "serverSendMonotonicNs": "20500000000"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "reason": "SAMPLE_OFFSET_INTERVAL_EMPTY",
+        "requestIntervalNs": [398000000, 502000000],
+        "responseIntervalNs": [-502000000, -398000000]
+      }
+    },
+    {
+      "caseId": "reject-negative-issue-age",
+      "purpose": "rejects an issuance anchor earlier than the sample receive timestamp",
+      "input": {
+        "issuedClientMonotonicNs": "10009999999",
+        "issuedServerMonotonicNs": "21006000000",
+        "samples": [
+          {
+            "sequence": 1,
+            "clientSendWallNs": "1000000000",
+            "serverReceiveWallNs": "1005000000",
+            "serverSendWallNs": "1006000000",
+            "clientReceiveWallNs": "1010000000",
+            "clientSendMonotonicNs": "10000000000",
+            "clientReceiveMonotonicNs": "10010000000",
+            "serverReceiveMonotonicNs": "20005000000",
+            "serverSendMonotonicNs": "20006000000"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "reason": "NEGATIVE_ISSUE_AGE",
+        "ageClientNs": -1
+      }
+    },
+    {
+      "caseId": "reject-wall-monotonic-divergence",
+      "purpose": "rejects a local wall-clock delta that exceeds the frozen divergence limit",
+      "input": {
+        "issuedClientMonotonicNs": "11010000000",
+        "issuedServerMonotonicNs": "21006000000",
+        "samples": [
+          {
+            "sequence": 1,
+            "clientSendWallNs": "1000000000",
+            "serverReceiveWallNs": "1005000000",
+            "serverSendWallNs": "1006000000",
+            "clientReceiveWallNs": "1013000000",
+            "clientSendMonotonicNs": "10000000000",
+            "clientReceiveMonotonicNs": "10010000000",
+            "serverReceiveMonotonicNs": "20005000000",
+            "serverSendMonotonicNs": "20006000000"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "reason": "WALL_MONOTONIC_DIVERGENCE_EXCEEDED",
+        "clientWallMonotonicResidualNs": 3000000,
+        "maximumWallMonotonicDivergenceNs": 2000000
+      }
+    },
+    {
+      "caseId": "reject-empty-aggregate-intersection",
+      "purpose": "accepts individually feasible samples only if drift-expanded intervals share a common offset",
+      "input": {
+        "issuedClientMonotonicNs": "31010000000",
+        "issuedServerMonotonicNs": "41200000000",
+        "samples": [
+          {
+            "sequence": 1,
+            "clientSendWallNs": "1000000000",
+            "serverReceiveWallNs": "1005000000",
+            "serverSendWallNs": "1006000000",
+            "clientReceiveWallNs": "1010000000",
+            "clientSendMonotonicNs": "10000000000",
+            "clientReceiveMonotonicNs": "10010000000",
+            "serverReceiveMonotonicNs": "20005000000",
+            "serverSendMonotonicNs": "20006000000"
+          },
+          {
+            "sequence": 2,
+            "clientSendWallNs": "2000000000",
+            "serverReceiveWallNs": "2200000000",
+            "serverSendWallNs": "2200000000",
+            "clientReceiveWallNs": "2010000000",
+            "clientSendMonotonicNs": "30000000000",
+            "clientReceiveMonotonicNs": "30010000000",
+            "serverReceiveMonotonicNs": "40200000000",
+            "serverSendMonotonicNs": "40200000000"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "sampleAtIssueIntervalNs": [
+          [-8119400, 9119400],
+          [187900000, 202100000]
+        ],
+        "aggregateAtIssueIntervalNs": [187900000, 9119400]
+      }
+    }
+  ]
+}

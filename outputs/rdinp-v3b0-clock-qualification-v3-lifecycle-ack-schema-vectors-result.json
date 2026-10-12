@@ -1,0 +1,25 @@
+{
+  "date": "2026-09-23",
+  "status": "PASS_LOCAL_SCHEMA_VECTOR_CHECK",
+  "validator": {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "draft": "2020-12",
+    "installedIntoProject": false
+  },
+  "schema": {
+    "file": "rdinp-v3b0-clock-qualification-v3-lifecycle-messages.schema.json",
+    "sha256": "2cd8284ffb5ef4515dff5a7e5aa48647e2ac594c6457d53192ca8780f05451d7"
+  },
+  "checks": {
+    "lifecycleAckDecisionCodesAccepted": 5,
+    "inconsistentDecisionCodeFlagVectorsRejected": 2,
+    "validRejectedAckBranchAccepted": true,
+    "draft202012CheckSchemaPassed": true
+  },
+  "limitations": [
+    "Schema references were resolved from local documents with in-memory identifiers; no schema source was changed.",
+    "This is structural message validation, not an execution of the V3 client/server protocol.",
+    "It does not validate full clock-oracle recomputation, retry/idempotency state, or remote network behavior."
+  ]
+}

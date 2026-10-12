@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:negotiation-message:0.5-candidate",
+  "$comment": "CANDIDATE ONLY. This schema checks message shape; cryptographic signatures, canonical byte equivalence, semantic digest construction and wire-size qualification require independent verification.",
+  "title": "RDINP V0.5 candidate signed negotiation message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "messageId", "negotiationId", "intentId", "requestId", "operationId", "phaseId", "sender", "recipient", "createdAt", "compositionProfileDigest", "phasePlanSha256", "body", "signature"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-candidate"},
+    "messageType": {"enum": ["INTENT_REQUEST", "INTENT_DECISION", "COMMIT_REQUEST", "COMMIT_RECEIPT"]},
+    "messageId": {"type": "string", "format": "uuid"},
+    "negotiationId": {"$ref": "#/$defs/id"},
+    "intentId": {"$ref": "#/$defs/id"},
+    "requestId": {"$ref": "#/$defs/id"},
+    "operationId": {"$ref": "#/$defs/id"},
+    "phaseId": {"enum": ["INTENT_INITIAL", "INTENT_REPLAY", "COMMIT_INITIAL", "COMMIT_REPLAY"]},
+    "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 289},
+    "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 289},
+    "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+    "sender": {"$ref": "#/$defs/participant"},
+    "recipient": {"$ref": "#/$defs/participant"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "compositionProfileDigest": {"$ref": "#/$defs/sha256"},
+    "phasePlanSha256": {"$ref": "#/$defs/sha256"},
+    "body": {"type": "object"},
+    "signature": {"$ref": "#/$defs/signature"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"messageType": {"const": "INTENT_REQUEST"}}, "required": ["messageType"]},
+      "then": {"required": ["messageAttempt"], "not": {"anyOf": [{"required": ["responseToAttempt"]}, {"required": ["requestPayloadSha256"]}]}, "properties": {"phaseId": {"enum": ["INTENT_INITIAL", "INTENT_REPLAY"]}, "sender": {"$ref": "#/$defs/initiator"}, "recipient": {"$ref": "#/$defs/responder"}, "body": {"$ref": "#/$defs/intentRequestBody"}}}
+    },
+    {
+      "if": {"properties": {"messageType": {"const": "INTENT_DECISION"}}, "required": ["messageType"]},
+      "then": {"required": ["responseToAttempt", "requestPayloadSha256"], "not": {"required": ["messageAttempt"]}, "properties": {"phaseId": {"enum": ["INTENT_INITIAL", "INTENT_REPLAY"]}, "sender": {"$ref": "#/$defs/responder"}, "recipient": {"$ref": "#/$defs/initiator"}, "body": {"$ref": "#/$defs/intentDecisionBody"}}}
+    },
+    {
+      "if": {"properties": {"messageType": {"const": "COMMIT_REQUEST"}}, "required": ["messageType"]},
+      "then": {"required": ["messageAttempt"], "not": {"anyOf": [{"required": ["responseToAttempt"]}, {"required": ["requestPayloadSha256"]}]}, "properties": {"phaseId": {"enum": ["COMMIT_INITIAL", "COMMIT_REPLAY"]}, "sender": {"$ref": "#/$defs/initiator"}, "recipient": {"$ref": "#/$defs/responder"}, "body": {"$ref": "#/$defs/commitRequestBody"}}}
+    },
+    {
+      "if": {"properties": {"messageType": {"const": "COMMIT_RECEIPT"}}, "required": ["messageType"]},
+      "then": {"required": ["responseToAttempt", "requestPayloadSha256"], "not": {"required": ["messageAttempt"]}, "properties": {"phaseId": {"enum": ["COMMIT_INITIAL", "COMMIT_REPLAY"]}, "sender": {"$ref": "#/$defs/responder"}, "recipient": {"$ref": "#/$defs/initiator"}, "body": {"$ref": "#/$defs/commitReceiptBody"}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "participant": {"type": "object", "additionalProperties": false, "required": ["agentId", "role"], "properties": {"agentId": {"$ref": "#/$defs/id"}, "role": {"enum": ["INITIATOR", "RESPONDER"]}}},
+    "initiator": {"type": "object", "additionalProperties": false, "required": ["agentId", "role"], "properties": {"agentId": {"$ref": "#/$defs/id"}, "role": {"const": "INITIATOR"}}},
+    "responder": {"type": "object", "additionalProperties": false, "required": ["agentId", "role"], "properties": {"agentId": {"$ref": "#/$defs/id"}, "role": {"const": "RESPONDER"}}},
+    "signature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alg", "canonicalization", "format", "kid", "nonce", "scope", "value"],
+      "properties": {
+        "alg": {"const": "ES256"},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "kid": {"$ref": "#/$defs/id"},
+        "nonce": {"$ref": "#/$defs/id"},
+        "scope": {"const": "RDINP-COMPOSITION-V0.5-CANDIDATE"},
+        "value": {"type": "string", "minLength": 16}
+      },
+      "allOf": [
+        {"if": {"properties": {"format": {"const": "JWS-COMPACT-DETACHED"}}, "required": ["format"]}, "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}}}},
+        {"if": {"properties": {"format": {"const": "COSE-SIGN1-DETACHED"}}, "required": ["format"]}, "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+$"}}}}
+      ]
+    },
+    "resourceVector": {"type": "object", "additionalProperties": false, "required": ["cpuMilli", "bandwidthKbps"], "properties": {"cpuMilli": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "bandwidthKbps": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}}},
+    "intentRequestBody": {"type": "object", "additionalProperties": false, "required": ["requestedResources", "observedResourceEpoch", "timingContractDigest"], "properties": {"requestedResources": {"$ref": "#/$defs/resourceVector"}, "observedResourceEpoch": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "timingContractDigest": {"$ref": "#/$defs/sha256"}}},
+    "offerBody": {"type": "object", "additionalProperties": false, "required": ["status", "reason", "resourceEpoch", "decisionDigest", "reservationId", "fencingToken", "reservationExpiresAt"], "properties": {"status": {"const": "RESOURCE_OFFER"}, "reason": {"const": "RESOURCE_RESERVED"}, "resourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "decisionDigest": {"$ref": "#/$defs/sha256"}, "reservationId": {"$ref": "#/$defs/id"}, "fencingToken": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "reservationExpiresAt": {"type": "string", "format": "date-time"}}},
+    "rejectBody": {"type": "object", "additionalProperties": false, "required": ["status", "reason", "resourceEpoch", "decisionDigest"], "properties": {"status": {"const": "RESOURCE_REJECTED"}, "reason": {"enum": ["RESOURCE_EPOCH_CHANGED", "RESOURCE_EPOCH_CHANGED_INFEASIBLE", "RESOURCE_INFEASIBLE"]}, "resourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "decisionDigest": {"$ref": "#/$defs/sha256"}}},
+    "intentDecisionBody": {"oneOf": [{"$ref": "#/$defs/offerBody"}, {"$ref": "#/$defs/rejectBody"}]},
+    "commitRequestBody": {"type": "object", "additionalProperties": false, "required": ["reservationId", "resourceEpoch", "fencingToken", "decisionDigest"], "properties": {"reservationId": {"$ref": "#/$defs/id"}, "resourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "fencingToken": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "decisionDigest": {"$ref": "#/$defs/sha256"}}},
+    "commitReceiptBody": {"oneOf": [{"$ref": "#/$defs/commitAppliedBody"}, {"$ref": "#/$defs/commitNotAppliedBody"}]},
+    "commitAppliedBody": {"type": "object", "additionalProperties": false, "required": ["status", "reason", "reservationId", "acceptedResourceEpoch", "currentResourceEpoch", "fencingToken", "decisionDigest", "receiptDigest"], "properties": {"status": {"const": "RESOURCE_COMMITTED"}, "reason": {"const": "COMMIT_APPLIED"}, "reservationId": {"$ref": "#/$defs/id"}, "acceptedResourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "currentResourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "fencingToken": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "decisionDigest": {"$ref": "#/$defs/sha256"}, "receiptDigest": {"$ref": "#/$defs/sha256"}}},
+    "commitNotAppliedBody": {"type": "object", "additionalProperties": false, "required": ["status", "reason", "reservationId", "resourceEpoch", "fencingToken", "decisionDigest", "commitApplied", "receiptDigest"], "properties": {"status": {"const": "COMMIT_NOT_APPLIED"}, "reason": {"const": "RESERVATION_EXPIRED"}, "reservationId": {"$ref": "#/$defs/id"}, "resourceEpoch": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "fencingToken": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "decisionDigest": {"$ref": "#/$defs/sha256"}, "commitApplied": {"const": false}, "receiptDigest": {"$ref": "#/$defs/sha256"}}}
+  }
+}

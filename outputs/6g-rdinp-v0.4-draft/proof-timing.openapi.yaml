@@ -1,0 +1,27 @@
+openapi: 3.1.1
+info:
+  title: RDINP replica-proof deterministic timing admission
+  version: 0.4-draft
+  description: Reference admission binding for sequential stop-and-wait fragment transport.
+paths:
+  /proof-timing/admit:
+    post:
+      operationId: admitReplicaProofTiming
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './replica-proof-timing.schema.json'}
+      responses:
+        '200':
+          description: Proof timing is feasible under the pinned contract
+          content:
+            application/json:
+              schema: {$ref: './replica-proof-timing-result.schema.json'}
+        '400':
+          description: Formula inputs or declared fragment count are inconsistent
+        '422':
+          description: Remaining deadline is smaller than the calculated recovery bound
+          content:
+            application/json:
+              schema: {$ref: './replica-proof-timing-result.schema.json'}

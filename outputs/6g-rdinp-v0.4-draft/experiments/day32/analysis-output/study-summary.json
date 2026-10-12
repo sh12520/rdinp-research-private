@@ -1,0 +1,24 @@
+{
+  "study": "RDINP Day32 executable refinement obligations",
+  "testCount": 8,
+  "passCount": 8,
+  "failureCount": 0,
+  "errorCount": 0,
+  "skippedCount": 0,
+  "allPassed": true,
+  "passedTests": [
+    "test_refinement_contract.DecisionAndParticipantRefinementTests.test_R01_commit_validity_rejects_commit_when_any_participant_votes_no",
+    "test_refinement_contract.DecisionAndParticipantRefinementTests.test_R02_prepared_participant_cannot_unilaterally_abort_at_terminal_guard",
+    "test_refinement_contract.DecisionAndParticipantRefinementTests.test_R03_recovery_carries_forward_a_partial_accepted_value",
+    "test_refinement_contract.RpcRefinementTests.test_R04_higher_promise_quorum_fences_old_ballot_accept",
+    "test_refinement_contract.RpcRefinementTests.test_R05_forged_or_unmatched_accept_evidence_cannot_create_learned_value",
+    "test_refinement_contract.RpcRefinementTests.test_R06_verified_accept_quorum_and_evidence_survive_learner_restart",
+    "test_refinement_contract.RpcRefinementTests.test_R07_tampered_certificate_is_rejected_before_accept_persistence",
+    "test_refinement_contract.RpcRefinementTests.test_R08_no_quorum_fails_closed_before_new_epoch"
+  ],
+  "failedTests": [],
+  "errorTests": [],
+  "skippedTests": [],
+  "elapsedMs": 4014.0104,
+  "claimBoundary": "Executable refinement-obligation tests for the reference implementation; not a formal code refinement proof or WCET measurement."
+}

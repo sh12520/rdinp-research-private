@@ -1,0 +1,126 @@
+{
+  "caseCount": 10,
+  "cases": [
+    {
+      "case": "synthetic-success-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "synthetic-failure-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "counter-mismatch-schema-valid-semantically-rejected",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "HOST_SUCCESS receivedByFilter disagrees with CAPTURE_EXITED"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "structured-local_scheduler_overrun-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "structured-observation_window_missed-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "client-invalid-timing-cannot-be-host-success",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "client matrix did not complete successfully"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "unknown-top-level-property-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "additionalProperties",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "malformed-decimal-nanoseconds-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "pattern",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unknown-event-type-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unregistered-host-failure-code-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    }
+  ],
+  "checkerSha256": "9fab17e82ce985ff85abc42786ecefd11ccf8753089939a3c9a3b770d0d24aaf",
+  "draft202012SchemaValid": true,
+  "failures": [],
+  "inputSha256": {
+    "schema": "13d3eee6205362eb584f75b39c9d24e4b91e1bd3ff8a1edc116497eb93770e27",
+    "semanticChecker": "de8f7a914a46355ed5f4e6df6a635000a40b82e7939e196bc234359fbf018685"
+  },
+  "limitations": [
+    "Fixtures are synthetic; they do not demonstrate real PID liveness, tcpdump behavior, cleanup, or fragment capture.",
+    "A schema-valid but semantically inconsistent counter record is rejected, but no production runner record is checked.",
+    "The Draft validator is supplied from the workspace-local schema_validation runtime and is not installed into the project."
+  ],
+  "passed": 10,
+  "schemaNegativeCount": 4,
+  "schemaPositiveCount": 6,
+  "scope": "synthetic host-run evidence only; no process, namespace, socket, PCAP or remote runner",
+  "status": "PASS_SCHEMA_SEMANTIC_CROSSCHECK"
+}

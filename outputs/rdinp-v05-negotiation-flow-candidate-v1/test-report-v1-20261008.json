@@ -1,0 +1,50 @@
+{
+  "recordVersion": "RDINP-V05-NEGOTIATION-FLOW-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRun": {
+    "path": "outputs/rdinp-v05-negotiation-flow-candidate-v1/local-run-v1-20261008.json",
+    "sha256": "6f17c50df120a5ff120d3ddecc78c08a2c3f41ae39243c827998c7b1017f042b",
+    "testsRun": 7, "failures": 0, "errors": 0, "skipped": 0, "exitCode": 0,
+    "durationSeconds": 1.272621, "sourcePins": 202,
+    "suppliedByteRecords": 48, "acceptedRecords": 8, "rejectedRecords": 40,
+    "controlledDependencyReadRecords": 7,
+    "actualSinglePhaseAuditorCalls": 59, "actualCompleteTranscriptAuditorCalls": 14,
+    "independentNodeComparison": false
+  },
+  "sha256": {
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/local-run-v1-20261008.json": "6f17c50df120a5ff120d3ddecc78c08a2c3f41ae39243c827998c7b1017f042b",
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/negotiation_flow_v1.py": "2abeb43b3e5bb5a7f3b20843aa515b8873a2e6c47606b01f133ceab71785c789",
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/negotiation-flow.schema.json": "2e0a77632b72d27934637b880c3fe6ed06d6c13a71884f6c2c74ce4d432b9214",
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/test_negotiation_flow_v1.py": "9af5e6f393bfe21ff75d55b44ad4766cc49870094994afb43a77597808078a9d",
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/run_local_negotiation_flow_v1.py": "db10da3e29680669c3be96a7e30c07d47ebe2721a63a220f7e28b4be9c3293c7",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/phase_flow_link_v1.py": "0978f7b882547c0d7b113e653bb38057be455be13ecea985c8d8521b2a5c25c4",
+    "outputs/rdinp-v05-phase-flow-node-candidate-v1/validation-v1-20261008.json": "eb6291f2330c563563b5cd17c895d015f4885d287402d91e6399dea11c09f64e"
+  },
+  "scope": {
+    "closedSchemaIsCandidateEvidenceInputNotProductionMessages": true,
+    "joinedBranchShapes": ["two INTENT phases with RESOURCE_REJECTED", "two INTENT and two COMMIT phases with RESOURCE_COMMITTED"],
+    "selectedPairs": "indices name a supplied arrival whose request and response wire bytes are joined to the phase's two egress streams",
+    "businessConsistency": "every supplied arrival response body in each phase equals its selected response body; original complete transcript checks replay, offer/commit/receipt and participant identities",
+    "operationIdentity": "one INTENT operation and a distinct COMMIT operation, not a four-phase operationId alias",
+    "datagramCounts": "actual supplied egress entries, not distinct attempt count or scientific sample count",
+    "timingNumbers": "copied fixed candidate plan values only; no actual timestamp, clock, C/D/Rmax or lease qualification",
+    "allMessagesFreshness": "not proven for every unselected response; no new online nonce acceptance policy is frozen",
+    "notSupportedByThisApi": ["pending COMMIT", "RECOVERY_REQUIRED", "loss observations", "terminal-latch semantics", "durable resource state", "real capture or cryptography"]
+  },
+  "qualification": {
+    "captureProvenanceVerified": false, "captureCompletenessVerified": false,
+    "requestIngressVerified": false, "requestEgressVerified": false, "responseEgressVerified": false,
+    "signatureVerified": false, "deadlineVerified": false, "resourceEffectsVerified": false,
+    "executionAuthenticated": false, "hostTimingQualified": false, "fullProtocolQualified": false,
+    "parametersFrozen": false, "formalHostRunAllowed": false,
+    "terminalKnowledgeVerified": false, "resourceLedgerJoined": false,
+    "networkLossBoundQualified": false, "responseFreshnessAcrossAllMessagesVerified": false
+  },
+  "productionSchemaOrEnumModified": false,
+  "ownerDecisionTaken": false,
+  "D7NewDomainBridgeImplemented": false,
+  "oldSnapshotOverwritten": false,
+  "historicalUnitSuitesRerun": false,
+  "remoteOrEndpointOrFormalRun": false,
+  "completeGoalAchieved": false
+}

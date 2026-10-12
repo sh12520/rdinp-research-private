@@ -1,0 +1,82 @@
+{
+  "study": "RDINP Day47 event-level audit of replicated-resource deadline composition",
+  "generatedOn": "2026-09-13",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "0d11c687520a29111bd66aab1a95a2dea1c7b780c7fae3aa079ac069c22cdb5d"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "605ef60561cd042c956d4bddf7ee648a0f0ed99676583db9a6d6b3b6a5eb891f"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-certified-utilization-by-scenario.svg",
+      "sha256": "e5463cbedcef140adcecc676f8b1655165a2268727760209a9799f1a930176f9"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-event-count-by-scenario.svg",
+      "sha256": "ccc0f4b53799e5396cf9a9168f7a5a84c95de0e84e9fe96b5d72c5fe7643b0f6"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-resource-recovery-components.svg",
+      "sha256": "47a904bd724194748daac86c5299fab4a8dbeff5e26ee032b6ab0443324f3e42"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "a9f527365c1b3a8287b17577f47833dc3aab363e3b56bf3596a000b2c18b8575"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "333eacde1beea484ce0bef0d3888d7fb5249c0f4fd6ed81485dda94020626d3f"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "4bd4dc380e66dde1d5c9e01679fd9dd8e98ef84a1762e77e8e6b9fec316712aa"
+    },
+    {
+      "path": "analyze_replicated_resource_event_study.py",
+      "sha256": "91fa73912eaa5b9813a82d48738b4840c3582d8b1732cc0987560379abaef184"
+    },
+    {
+      "path": "data/component-ledger.json",
+      "sha256": "f21590c360aee45ac98ab9f41b7b6dfd5c0c6f9393c9115101d64bd03dde76db"
+    },
+    {
+      "path": "data/event-accounting.csv",
+      "sha256": "26498dfba2baf9f93ab185222aa544290bc50b375e369827c3dad26d1b13ddad"
+    },
+    {
+      "path": "data/representative-event-trace.json",
+      "sha256": "bd43d6e5f7cdc68ce85fd032e5e73a8e91c06ba8aa31f79125f4e02cbe1de147"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "6249fef7ab1ce232456d4e541bcb1b86f73f3b94bce9e157b63e56b14f9274f5"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "cf4f47286212d7e8c5dcbca54d479df60eb5e6c270d5dd458aac1524803580da"
+    },
+    {
+      "path": "generate_replicated_resource_event_study.py",
+      "sha256": "539cbb090679034a917bbc306e3f29af783fbd866c5ec70209b14599fbf8b34e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ab1d60e3f2145c1b6c3f1fe4f9c2dc716905c5d01826280d6f38188a87566c8a"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "f700f5ea624724e0059d315ed2cf3795ae4a255a84ca51f63fb594290260bdd3"
+    },
+    {
+      "path": "Test-ReplicatedResourceEventStudy.ps1",
+      "sha256": "0cb89283d0f616ef0adabe821edcab18cbbc6182898dca9d2dab3af47cee0b6b"
+    },
+    {
+      "path": "test_replicated_resource_event_study.py",
+      "sha256": "ae21bb3f76d35d4afd4503123d1813f0e9abad160270d479aac17e06a04b65d9"
+    }
+  ]
+}

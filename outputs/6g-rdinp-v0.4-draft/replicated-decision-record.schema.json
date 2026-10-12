@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-decision-record:0.4-draft",
+  "title": "RDINP replicated decision-log record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "transactionId", "replicaSetDigest", "ballot", "status", "decision", "decisionId", "certificateDigest", "acceptedBy", "quorumSize"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_DECISION_RECORD"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "replicaSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ballot": {"type": "integer", "minimum": 1},
+    "status": {"const": "CHOSEN"},
+    "decision": {"enum": ["COMMIT", "ABORT"]},
+    "decisionId": {"type": "string", "format": "uuid"},
+    "certificateDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "acceptedBy": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "quorumSize": {"const": 2}
+  }
+}

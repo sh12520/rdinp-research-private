@@ -1,0 +1,62 @@
+{
+  "recordVersion": "RDINP-V05-COMMIT-TAIL-TEST-REPORT-V1-20261008",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "finalRun": {
+    "path": "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json",
+    "sha256": "b9be4f01341556d78b36a8e9c220c27636becbd168e5aecb282797ebeacfeab0",
+    "testsRun": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationSeconds": 0.754314,
+    "sourcePins": 192,
+    "observations": 8,
+    "counterexamples": 4,
+    "fullSerializedSqliteSnapshotsSaved": true
+  },
+  "coverage": {
+    "actualTemporarySqliteNotEmulated": true,
+    "injectedClockNotMeasuredWcet": true,
+    "distinctTimingWitnesses": 5,
+    "stateWriteEqualExpiry": 1,
+    "stateWritePastExpiry": 1,
+    "durableOnlyEqualExpiry": 1,
+    "durableOnlyPastExpiry": 1,
+    "readBeforeFinalCheckJumpRejectedControl": true,
+    "finiteVectorsNotExhaustiveProof": true,
+    "countsNotCombined": true,
+    "noNodeOrCrossRuntimeClaimThisSuite": true
+  },
+  "preservedCheckpoint": {
+    "path": "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v1-20261008.json",
+    "changedTestSourcePath": "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test_commit_tail_v1.py",
+    "originalTestSnapshotPath": "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/source-snapshots/test_commit_tail_v1-before-db-capture.py",
+    "originalTestSha256": "fc9c506a6d522c9b264dad012118b2a9f62c0c04c80264d92a743c1884794ebe"
+  },
+  "qualification": {
+    "fullGoalComplete": false,
+    "resourceLeaseProven": false,
+    "hostTimingQualified": false,
+    "qualifiedCommitTailBoundAvailable": false,
+    "fullProtocolQualified": false,
+    "productionSchemaOrEnumChanged": false,
+    "originalProtocolSourceModified": false,
+    "parametersFrozen": false,
+    "formalHostRunAllowed": false,
+    "observationsAreScientificSamples": false,
+    "remoteOrEndpointRun": false
+  },
+  "requiredUnprovenObligation": "Trusted same-server-local final check plus complete authority/persistence tail bound must finish strictly before expiry; finite measured or synthetic tails are not hard bounds.",
+  "operationDomainDecision": "Previous B0/V0.5 separate candidate domain selection remains pending; no positive bridge implemented.",
+  "sha256": {
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/run_local_tail_audit_v1.py": "1412822a852ad45edd8d30973a3efe6596fbec18e4f89c735d5596b06e73085b",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/README.md": "159185b7d05b8c2324c6c663a5ad9e30d97056f3bc44336dd8ac49e9f93f13d6",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v1-20261008.json": "9e26a15793cac2bd282341c63fb853dcb7836c06bf512b24a2f20539d04bfdcd",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json": "b9be4f01341556d78b36a8e9c220c27636becbd168e5aecb282797ebeacfeab0",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/commit_tail_audit_v1.py": "b6e6f95ee93a8a5feea3b5f6f8e742f844d21a9b156b3502f61432a37c70585d",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/source-snapshots/test_commit_tail_v1-before-db-capture.py": "fc9c506a6d522c9b264dad012118b2a9f62c0c04c80264d92a743c1884794ebe",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v23-20261008.md": "dc3c58354841a8aa7c2e48471f16a8124115334a9b89ce86cd67d613b69e0066",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test_commit_tail_v1.py": "7ecd9da7cd5476dc72fa267d9295db25af4c4d34fbb97520885138984e860f4e"
+  }
+}

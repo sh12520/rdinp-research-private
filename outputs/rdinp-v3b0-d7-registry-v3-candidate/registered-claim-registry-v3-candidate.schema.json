@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:v3b0:d7:registered-claim-registry:v3-candidate",
+  "$comment": "LOCAL SYNTHETIC REVIEW CANDIDATE ONLY. Preserves source stratumId; never authorizes a host run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "registryVersion", "registryStatus", "protocolVersion", "sourcePreregistrationSha256", "sourceD7ScheduleSha256", "claims", "approved", "formalHostRunAllowed"],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "registryVersion": {"const": "rdinp-v3b0-registered-claim-registry-v3-candidate"},
+    "registryStatus": {"const": "CANDIDATE"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "sourcePreregistrationSha256": {"$ref": "#/$defs/sha256"},
+    "sourceD7ScheduleSha256": {"$ref": "#/$defs/sha256"},
+    "claims": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}},
+    "approved": {"const": false},
+    "formalHostRunAllowed": {"const": false}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "decimalNs": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claimId", "operationClassId", "stratumId", "runtimeStratumId", "faultStratumId", "claimMetric", "initiator", "rtoNs", "maxRetryDispatchLagNs", "maxSuccessfulResponseLatencyNs", "strictA9MarginNs", "minimumRetryTransitions", "allowedTerminalSemantics", "independentBlockIds"],
+      "properties": {
+        "claimId": {"$ref": "#/$defs/id"},
+        "operationClassId": {"enum": ["certificate_start", "probe", "lifecycle_observe", "trial_finish", "matrix_finish", "finalize_begin", "finalize_sample", "finalize_commit", "candidate_get", "transfer_chunk", "candidate_received", "candidate_activate"]},
+        "stratumId": {"$ref": "#/$defs/id"},
+        "runtimeStratumId": {"$ref": "#/$defs/id"},
+        "faultStratumId": {"$ref": "#/$defs/id"},
+        "claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG", "SUCCESSFUL_RESPONSE_LATENCY"]},
+        "initiator": {"enum": ["CLIENT", "SERVER"]},
+        "rtoNs": {"$ref": "#/$defs/decimalNs"},
+        "maxRetryDispatchLagNs": {"$ref": "#/$defs/decimalNs"},
+        "maxSuccessfulResponseLatencyNs": {"$ref": "#/$defs/decimalNs"},
+        "strictA9MarginNs": {"$ref": "#/$defs/decimalNs"},
+        "minimumRetryTransitions": {"type": "integer", "minimum": 0, "maximum": 8},
+        "allowedTerminalSemantics": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "independentBlockIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      },
+      "allOf": [{"if": {"properties": {"claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG"]}}, "required": ["claimMetric"]}, "then": {"properties": {"minimumRetryTransitions": {"type": "integer", "minimum": 1, "maximum": 8}}}}]
+    }
+  }
+}

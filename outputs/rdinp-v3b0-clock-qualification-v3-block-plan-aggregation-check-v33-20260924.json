@@ -1,0 +1,50 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 13,
+  "inputs": {
+    "exhaustiveTimingOracleTestSha256": "3ea7054fa5bb48818fb816f178b805e7738bc68e474d339e97ef98232cc99ce4",
+    "interfaceDraftSha256": "1c613d363252d4b0fc650c50fe1bd89cd40a8f961cd7d399e27acc4b191a707a",
+    "operationTimingProfileRegistrySchemaSha256": "d18005954e0e0ba7ae79e05902f3c453c64eb03b6f8618cc9bea388fd79e4dd5",
+    "operationTimingProfileRegistrySha256": "f74d486b0593ac5d0dcd3929dea8319f268e2666111bf35eeb7a7a0e3d77a9db",
+    "parentSnapshotV32Sha256": "be63a6548482072a2fcedca32a2e3d2334438244935096d3e285092bb8abee9a",
+    "preregistrationDraftSha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "snapshotGeneratorV32Sha256": "406977dacc98b9981446c2ddeb2203e7b588e6df513ec6bd29aa2af2363d095f",
+    "snapshotGeneratorV33Sha256": "44c94befada7c4c07e7bbe4a1d8b76493b14c16434b6d3edcdcb427681273d8e",
+    "terminalEndpointAuditSha256": "b3a16f77efdb71dbddbe26f4099d0f48062c2cf28be3e495c5230c6b51da954e",
+    "timingEnvelopeCalculatorSha256": "7a240527778771c485efa87dc147e570f46668486f0a1e70d776c589ada27d92",
+    "timingEnvelopeDesignNoteSha256": "514b99becb8bfea739f17527946f27051429ec8ce2c095cc094139b25f0fe421",
+    "timingEnvelopeOutputSha256": "096d88749c2c769102c5e6ddb5af58616088823677f0356ae3d26b2bbff3b634",
+    "timingEnvelopeTestsSha256": "e705710abdb3c4e0a179707da30df40ecab6e6590a0da901699aeafc7d7eb5f1"
+  },
+  "parentSnapshot": {
+    "historicalSnapshotPreserved": true,
+    "inputCount": 12,
+    "parentInputHashesRevalidated": true,
+    "sha256": "be63a6548482072a2fcedca32a2e3d2334438244935096d3e285092bb8abee9a",
+    "testsRun": 95,
+    "version": "operation-block-plan-aggregation-check-v32"
+  },
+  "protocolDecisionFrozen": false,
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v32 parent preserves the exact 12-family conditional timing envelope. This v33 delta adds an independent direct-deadline oracle over small integer RTO, retry, dispatch, and completion domains; it validates arithmetic only. D/R host bounds and D11 remain unresolved; no formal experiment or qualification is authorized.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 A=9 deadline envelope with independent exhaustive integer oracle",
+  "testsRun": 96,
+  "timingEnvelope": {
+    "allHostBoundsUnproven": true,
+    "candidateRtoProfiles": 2,
+    "operationFamilies": 12,
+    "protocolDecisionFrozen": false,
+    "qualificationEligible": false,
+    "status": "SYNTHETIC_CONDITIONAL_ARITHMETIC_ONLY"
+  },
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v33"
+}

@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: RDINP proof transport runtime evidence
+  version: 0.4-draft
+paths:
+  /proof-transport/execute:
+    post:
+      operationId: executeProofTransportProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './proof-transport-execution-profile.schema.json'
+      responses:
+        '200':
+          description: Terminal execution trace
+          content:
+            application/json:
+              schema:
+                $ref: './proof-transport-execution-trace.schema.json'

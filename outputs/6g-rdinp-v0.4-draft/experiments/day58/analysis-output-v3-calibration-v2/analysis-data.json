@@ -1,0 +1,25 @@
+{
+  "archive": {
+    "bytes": 17964,
+    "path": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-day58-v3-calibration-20260917-v2-result.tar.gz",
+    "sha256": "cc733a1b87b8ad0714c8ac8dc3ff10f5e31d26e8f1eaf2b9299d882fead0431b"
+  },
+  "decision": "CALIBRATION_PASS_PROTOCOL_MATRIX_AUTHORIZED",
+  "exactPcapTrials": 24,
+  "pcapPacketTotal": 312,
+  "tcpdump": {
+    "accountingDeltaTrials": [
+      "V3CAL2-N0-REQUEST-R1"
+    ],
+    "captured": 312,
+    "dropped": 0,
+    "received": 313
+  },
+  "trialCount": 24,
+  "validTrials": 24,
+  "validation": {
+    "path": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\day58-v3-calibration-v2-result-extracted\\data\\calibration-validation.json",
+    "sha256": "46785076baa3fc15ac125bb1fc8a092160c5ede2cfb2f6008fe15271a18758e8",
+    "valid": true
+  }
+}

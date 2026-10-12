@@ -1,0 +1,27 @@
+{
+  "$id": "https://rdinp.example/schemas/clock-implementation-qualification-v3b0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "analysisSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "claimBoundarySha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "evidenceArchiveSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "errors": {"maxItems": 0, "type": "array"},
+    "formalNetworkQualification": {"const": true},
+    "issuerBuildSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "maximumFreshRunAttempts": {"maximum": 3, "minimum": 1, "type": "integer"},
+    "planSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "profileId": {"const": "RDINP-V3B-CLOCK-100MS-10S-8S"},
+    "protocol": {"const": "6G-RDINP"},
+    "qualificationBoundary": {"const": "CONDITIONAL_ON_DECLARED_DELAY_TIMESTAMP_AND_DRIFT_ASSUMPTIONS"},
+    "qualificationReportId": {"minLength": 1, "type": "string"},
+    "qualifiedCases": {"items": {"minLength": 1, "type": "string"}, "minItems": 1, "type": "array", "uniqueItems": true},
+    "schemaSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "selectedAttemptOrdinal": {"maximum": 3, "minimum": 1, "type": "integer"},
+    "studyRunId": {"minLength": 1, "type": "string"},
+    "verifierBuildSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "version": {"const": "clock-implementation-qualification-v3b0"}
+  },
+  "required": ["protocol", "version", "qualificationReportId", "profileId", "studyRunId", "planSha256", "issuerBuildSha256", "verifierBuildSha256", "evidenceArchiveSha256", "analysisSha256", "schemaSha256", "claimBoundarySha256", "qualifiedCases", "errors", "formalNetworkQualification", "qualificationBoundary", "maximumFreshRunAttempts", "selectedAttemptOrdinal"],
+  "type": "object"
+}

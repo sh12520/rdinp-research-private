@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:decision-certificate:0.4-draft",
+  "title": "RDINP durable distributed decision certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "transactionId", "decisionId", "bundleDigest", "participantSetDigest", "decision", "coordinatorEpoch", "decidedAt", "decisionBy", "terminalGuard", "reasonCode", "prepareCertificateDigests", "certificateDigest", "signature"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "DECISION_CERTIFICATE"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "decisionId": {"type": "string", "format": "uuid"},
+    "bundleDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "participantSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decision": {"enum": ["COMMIT", "ABORT"]},
+    "coordinatorEpoch": {"type": "integer", "minimum": 1},
+    "decidedAt": {"type": "string", "format": "date-time"},
+    "decisionBy": {"type": "string", "format": "date-time"},
+    "terminalGuard": {"type": "string", "format": "date-time"},
+    "reasonCode": {"enum": ["ALL_PARTICIPANTS_PREPARED", "PARTICIPANT_REJECTED", "DECISION_CUTOFF_REACHED", "PRESUMED_ABORT_AFTER_CUTOFF"]},
+    "prepareCertificateDigests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "certificateDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "scope": {"const": "RDINP-DISTRIBUTED-DECISION-V0.4-DRAFT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    }
+  }
+}

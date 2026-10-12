@@ -1,0 +1,35 @@
+{
+  "recordVersion": "rdinp-v06-group-correlated-service-local-test-v2",
+  "recordedAtLocal": "2026-09-27T23:45:00+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_group_correlated_service.py -q",
+  "focusedTests": 7,
+  "fullTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 101,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Adds a three-member local composition test: independent SQLite member outboxes generate candidate VOTE/ACK bytes that pass coordinator outbound-registration and correlated ingress gates, including coordinator/member process-level reopen and a fresh retry attempt. The v1 negatives remain covered.",
+  "environmentNote": "Both documented discovery commands passed after the final test edit. All execution was local; tests supply authenticated_principal and signature_verified assertions and do not perform cryptographic verification or any network transmission.",
+  "artifactsSha256": {
+    "group_correlated_service.py": "a001fc673ca4ec767f13ac162becd6d1484259fab63b3b12a0e366e1c8039f33",
+    "tests/test_group_correlated_service.py": "1bf44136b822b0f21e2af649b83bc60c46a1340718e777dccb44547709ed0ff4",
+    "GROUP-CORRELATED-SERVICE-CANDIDATE.md": "7c3c4899c9977306f74df8534a04ef83bd360bb338f38eb4e642d2455658b133",
+    "README.md": "693a65dddf139c18cfe41133de7f280cdf93f169cae7819702f4f759a19f7956",
+    "member_reply_journal.py": "e59edec5590a981fd8226a45bca08373241546bd3e0e3ae6150eeb0f126a2375",
+    "group_journal.py": "197669e31cadd348c15403f3ef13ebb8b03b190f1583cf2bc8f278373dad1929",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a"
+  },
+  "qualification": {
+    "sourceTransmissionVerified": false,
+    "sourceReceptionVerified": false,
+    "externalAuthenticationVerified": false,
+    "memberDurabilityVerified": false,
+    "independentCrossImplementationVerified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

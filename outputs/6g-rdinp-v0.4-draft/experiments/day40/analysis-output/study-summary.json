@@ -1,0 +1,100 @@
+{
+  "study": "RDINP Day40 feedback-aware reselection audit",
+  "profiles": 7776,
+  "classificationCounts": {
+    "SAME_SAFE": 7309,
+    "MODE_SWITCH": 317,
+    "HARD_MISADMISSION": 102,
+    "OLD_REJECTED": 48
+  },
+  "unsafeOldAdmissions": {
+    "count": 419,
+    "finiteGridPercent": 5.3883744855967075
+  },
+  "modeSwitches": {
+    "count": 317,
+    "transitionCounts": {
+      "WHOLE_MESSAGE_ARQ->BLOCK_FEC": 145,
+      "WHOLE_MESSAGE_ARQ->HYBRID_FEC_ARQ": 143,
+      "HYBRID_FEC_ARQ->BLOCK_FEC": 23,
+      "SEQUENTIAL_FRAGMENT_ARQ->HYBRID_FEC_ARQ": 6
+    },
+    "nominalWireDeltaBytes": {
+      "min": 256,
+      "median": 512,
+      "max": 1658,
+      "positive": 317,
+      "zero": 0
+    }
+  },
+  "hardMisadmissions": {
+    "count": 102
+  },
+  "correctedSelection": {
+    "selected": 7626,
+    "rejected": 150,
+    "allSelectedFeasible": 7776
+  },
+  "byFeedbackContract": {
+    "0x4": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 0,
+      "ratePercent": 0.0
+    },
+    "0x8": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 0,
+      "ratePercent": 0.0
+    },
+    "1x4": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 32,
+      "ratePercent": 2.4691358024691357
+    },
+    "1x8": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 96,
+      "ratePercent": 7.407407407407407
+    },
+    "2x4": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 96,
+      "ratePercent": 7.407407407407407
+    },
+    "2x8": {
+      "profiles": 1296,
+      "unsafeOldAdmissions": 195,
+      "ratePercent": 15.046296296296296
+    }
+  },
+  "byDeadline": {
+    "50": {
+      "profiles": 2592,
+      "unsafeOldAdmissions": 370,
+      "modeSwitches": 268,
+      "hardMisadmissions": 102,
+      "correctedRejected": 150
+    },
+    "100": {
+      "profiles": 2592,
+      "unsafeOldAdmissions": 49,
+      "modeSwitches": 49,
+      "hardMisadmissions": 0,
+      "correctedRejected": 0
+    },
+    "200": {
+      "profiles": 2592,
+      "unsafeOldAdmissions": 0,
+      "modeSwitches": 0,
+      "hardMisadmissions": 0,
+      "correctedRejected": 0
+    }
+  },
+  "guards": {
+    "zeroFeedbackMatchesLegacy": 2592,
+    "zeroFeedbackProfiles": 2592,
+    "oldRejectedNeverBecomesSelected": 48,
+    "oldRejected": 48
+  },
+  "claimBoundary": "Complete paired finite-grid audit under declared feedback bounds; percentages are domain proportions, not field probabilities."
+}

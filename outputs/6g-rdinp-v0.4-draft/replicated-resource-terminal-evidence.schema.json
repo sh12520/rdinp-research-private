@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-resource-terminal-evidence:0.4-draft",
+  "title": "RDINP replicated-decision to multi-resource terminal evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "transactionId", "bundleDigest",
+    "participantSetDigest", "decision", "certificate", "quorumProof",
+    "sourceScenario", "participants", "invariants"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_RESOURCE_TERMINAL_EVIDENCE"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "bundleDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "participantSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decision": {"enum": ["COMMIT", "ABORT"]},
+    "certificate": {"$ref": "#/$defs/bundleDecisionCertificate"},
+    "quorumProof": {"$ref": "#/$defs/quorumProof"},
+    "sourceScenario": {"type": "string", "minLength": 1},
+    "participants": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["participantId", "state", "amount", "capacity", "decisionDigest", "quorumProofDigest"],
+        "properties": {
+          "participantId": {"enum": ["radio.tx", "agent.buffer"]},
+          "state": {"enum": ["COMMITTED", "ABORTED"]},
+          "amount": {"type": "number", "minimum": 0},
+          "capacity": {"type": "number", "minimum": 0},
+          "decisionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "quorumProofDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "invariants": {
+      "type": "object", "additionalProperties": false,
+      "required": ["terminalAtomic", "resourceSafe", "bindingSafe", "quorumProofSafe", "singleDecision"],
+      "properties": {
+        "terminalAtomic": {"const": true}, "resourceSafe": {"const": true},
+        "bindingSafe": {"const": true}, "quorumProofSafe": {"const": true},
+        "singleDecision": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "bundleDecisionCertificate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "protocol", "version", "messageType", "transactionId", "decisionId",
+        "bundleDigest", "participantSetDigest", "decision", "reasonCode",
+        "decisionByMs", "certificateDigest"
+      ],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+        "messageType": {"const": "BUNDLE_DECISION_CERTIFICATE"},
+        "transactionId": {"type": "string", "minLength": 1},
+        "decisionId": {"type": "string", "format": "uuid"},
+        "bundleDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "participantSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "decision": {"enum": ["COMMIT", "ABORT"]},
+        "reasonCode": {"type": "string", "minLength": 1},
+        "decisionByMs": {"type": "integer", "minimum": 1},
+        "certificateDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "quorumProof": {
+      "type": "object", "additionalProperties": false,
+      "required": ["messageType", "replicaSetDigest", "ballot", "quorumSize", "acceptedBy", "acceptReceipts"],
+      "properties": {
+        "messageType": {"const": "REPLICA_QUORUM_PROOF"},
+        "replicaSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "ballot": {"type": "integer", "minimum": 1},
+        "quorumSize": {"const": 2},
+        "acceptedBy": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": {"enum": ["r1", "r2", "r3"]}
+        },
+        "acceptReceipts": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"$ref": "#/$defs/acceptReceipt"}
+        }
+      }
+    },
+    "acceptReceipt": {"$ref": "./accept-receipt.schema.json"}
+  }
+}

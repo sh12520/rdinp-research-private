@@ -1,0 +1,29 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "DECISION_CERTIFICATE",
+  "transactionId": "distributed-bundle-01",
+  "decisionId": "5eb207aa-99bd-48c7-ac96-85b0b1037cf5",
+  "bundleDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "participantSetDigest": "f29162a5c8f8df5d001b3d6905c5686d7700a71077a1083c2d4fea03d6e14eb5",
+  "decision": "COMMIT",
+  "coordinatorEpoch": 1,
+  "decidedAt": "2026-09-09T08:00:00.100Z",
+  "decisionBy": "2026-09-09T08:00:01.000Z",
+  "terminalGuard": "2026-09-09T08:00:02.000Z",
+  "reasonCode": "ALL_PARTICIPANTS_PREPARED",
+  "prepareCertificateDigests": [
+    "0000000000000000000000000000000000000000000000000000000000000001",
+    "0000000000000000000000000000000000000000000000000000000000000002"
+  ],
+  "certificateDigest": "7f02c0cd6a6ba056d9fd77b2d3ab857835832dcca264c522d184efc247be54c5",
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:decision-authority#test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-DISTRIBUTED-DECISION-V0.4-DRAFT",
+    "nonce": "decision-5eb207aa-99bd-48c7-ac96-85b0b1037cf5",
+    "value": "2ee3063ece92cb9cfa62cd6e2814687e3cd3f95681bdccb27d914e46b01617f4a41144f959a856e2139fcd14fe549a6e1c85a4dc94bcbd6698c794d62fd671da"
+  }
+}

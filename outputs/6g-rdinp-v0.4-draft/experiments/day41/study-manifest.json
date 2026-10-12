@@ -1,0 +1,82 @@
+{
+  "study": "RDINP Day41 selection-reservation atomic binding",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "8008603d2df152d058afe5459a5637ab33de9163940a58444ea2929c6c4826c6"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "5ac0dd627ccd04c29a34be6cd37d7be6e79b2f26580a1ef042cf186c316adb3c"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-final-state.svg",
+      "sha256": "6a561b43299d791a27991606a4f6b3ab2ce8fea6cd328772ef440e3ef53d54dc"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-old-release.svg",
+      "sha256": "e2e754fc71edd258fb452f5b8cb0914279c2395c9b29a6d50c4d1b9c12f1a199"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-allocation-ratio.svg",
+      "sha256": "7e15107b25ea6daee494f6e2bf355e7212b2e18be11561a9075ff834e75f5458"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "f35adf19d18e6764f8466b31c63be7a4f14e2a9760796aed424624f7f24050a4"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "8444fc6f0a772ec30b93cea77fbdc26ef84d1da489a0b542d1446390a16da5b3"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "587d142b760b7bec5510d8f90e361086aef712c097d2f1bef59f2df29fa699cf"
+    },
+    {
+      "path": "analyze_reservation_scenarios.py",
+      "sha256": "d772475e64f1ecd09f2f82900864f9217907f945e8ba1596ee230e128220a784"
+    },
+    {
+      "path": "data/representative-commit-request.json",
+      "sha256": "ba09082d0389692814e9688e7e71cc8d46d8b6b33746edf475354a09bce032d6"
+    },
+    {
+      "path": "data/representative-reselection-request.json",
+      "sha256": "c33bd72955ee942099cc94f3d88991e96323945d653c6fc15fec459ec88a0fbd"
+    },
+    {
+      "path": "data/representative-reservation-receipt.json",
+      "sha256": "5600acf08f6b82aa141e3a22c5dff6d508dfd0b4d25a4199657c7de151937600"
+    },
+    {
+      "path": "data/reservation-scenarios.csv",
+      "sha256": "682ef98f6e25323ba2780edeef863826686cf91e1ede85288bb17069c0a5d1f9"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "7f9874a297e46c402db908ea9be3ea17ea34746fcee07aa5f82e8fea053ce15d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1eba7f9e9b0a48e0f759024c64edd7905e25a63a30daac3eece9cea139746753"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "b20eba03546ea19889b31ffc8de237194cdf7824bff1b4057f31b411155e1d7b"
+    },
+    {
+      "path": "run_reservation_scenarios.py",
+      "sha256": "fc6cae6a2c1e1489847edd4753662fe82352f15cfcfa8598b2053f530a59f5a3"
+    },
+    {
+      "path": "test_reservation_scenarios.py",
+      "sha256": "e9036eefcf043346a8fdc6dd825a9496cdc9c3001ba3e4439606e6f71d4cf991"
+    },
+    {
+      "path": "Test-SelectionReservationStudy.ps1",
+      "sha256": "c903a791095b0ec64646cd1f3210d4b95039419c38449adc606d6b8b1c19e57e"
+    }
+  ]
+}

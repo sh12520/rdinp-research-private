@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replica-proof-budget:0.4-draft",
+  "title": "RDINP replica proof wire and fragmentation budget",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "securityProfileId",
+    "receiptMediaType", "maxAcceptReceiptWireBytes",
+    "maxLearnProofWireBytes", "fragmentPayloadBytes",
+    "maxFragmentsPerProof", "boundedConsecutiveFragmentLoss",
+    "maxTransactionIdUtf8Bytes", "maxKidUtf8Bytes",
+    "maxReplicaIdUtf8Bytes", "maxQuorumReceipts"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICA_PROOF_BUDGET"},
+    "securityProfileId": {
+      "enum": [
+        "RDINP-JWS-ES256-JCS-2026A",
+        "RDINP-COSE-ES256-JCS-2026A",
+        "RDINP-COSE-ES256-COMPACT-CBOR-2026A"
+      ]
+    },
+    "receiptMediaType": {
+      "enum": ["application/json", "application/rdinp-accept-receipt+cbor"]
+    },
+    "maxAcceptReceiptWireBytes": {"type": "integer", "minimum": 1},
+    "maxLearnProofWireBytes": {"type": "integer", "minimum": 1},
+    "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "maxFragmentsPerProof": {"type": "integer", "minimum": 1},
+    "boundedConsecutiveFragmentLoss": {"type": "integer", "minimum": 0},
+    "maxTransactionIdUtf8Bytes": {"type": "integer", "minimum": 1},
+    "maxKidUtf8Bytes": {"type": "integer", "minimum": 1},
+    "maxReplicaIdUtf8Bytes": {"type": "integer", "minimum": 1},
+    "maxQuorumReceipts": {"type": "integer", "minimum": 2},
+    "certifiedSignProcessingMs": {"type": "integer", "minimum": 0},
+    "certifiedVerifyProcessingMs": {"type": "integer", "minimum": 0}
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY, schema v2. Local host-runner evidence; this is not a UDP message and is outside the 1000-byte datagram limit. It records the distinction between the sudo launcher PID and the actual tcpdump PID, a candidate exact BPF filter/profile intended to include noninitial IPv4 UDP fragments, the expected argv read from Linux /proc/<pid>/cmdline, bounded capture-drain and process-exit evidence, namespace cleanup, and a hash-chained event sequence. The filter expression has not been compiled or exercised on the target tcpdump/libpcap runtime; synthetic argv fields do not authenticate a live process observation. Proposed chain rule: recordSha256 is SHA-256 of the RDINP-CJSON-1 UTF-8 canonical event object excluding recordSha256 but including previousRecordSha256; the first previousRecordSha256 is 64 zeroes and the top-level eventChainHead equals the final event's recordSha256. Cross-event order, PID liveness, hash calculation, and the conditions for HOST_SUCCESS require a semantic verifier.",
+  "title": "RDINP V3-B0 Host Run Evidence (Draft v2)",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {"const": "rdinp-v3b0-host-run-evidence-v2"},
+    "studyRunId": {"$ref": "#/$defs/token64"},
+    "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 3},
+    "hostId": {"$ref": "#/$defs/token64"},
+    "hostBootId": {"$ref": "#/$defs/sha256"},
+    "packageManifestSha256": {"$ref": "#/$defs/sha256"},
+    "qualificationPlanSha256": {"$ref": "#/$defs/sha256"},
+    "startedMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+    "finishedMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+    "terminalState": {"type": "string", "enum": ["HOST_SUCCESS", "HOST_FAILURE"]},
+    "eventChainHead": {"$ref": "#/$defs/sha256"},
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {"$ref": "#/$defs/hostEvent"}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 256},
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schemaVersion", "studyRunId", "attemptOrdinal", "hostId", "hostBootId",
+    "packageManifestSha256", "qualificationPlanSha256", "startedMonotonicNs",
+    "finishedMonotonicNs", "terminalState", "eventChainHead", "events", "errors"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"terminalState": {"const": "HOST_SUCCESS"}}, "required": ["terminalState"]},
+      "then": {"properties": {"errors": {"maxItems": 0}}},
+      "else": {"properties": {"errors": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "token64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "pid": {"type": "integer", "minimum": 1, "maximum": 4194304},
+    "exitCode": {"type": "integer", "minimum": -255, "maximum": 255},
+    "namespaceNames": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/token64"},
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "eventBase": {
+      "type": "object",
+      "properties": {
+        "sequence": {"type": "integer", "minimum": 0, "maximum": 127},
+        "atMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+        "previousRecordSha256": {"$ref": "#/$defs/sha256"},
+        "recordSha256": {"$ref": "#/$defs/sha256"},
+        "eventType": {"type": "string", "maxLength": 48}
+      },
+      "required": ["sequence", "atMonotonicNs", "previousRecordSha256", "recordSha256", "eventType"]
+    },
+    "portGateEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "PORT_GATE_PASSED"},
+            "udpPorts": {
+              "type": "array",
+              "prefixItems": [{"const": 46071}, {"const": 46072}],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": ["eventType", "udpPorts"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "namespaceReadyEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "NAMESPACES_READY"},
+            "namespaceNames": {"$ref": "#/$defs/namespaceNames"}
+          },
+          "required": ["eventType", "namespaceNames"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "captureStartedEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "CAPTURE_STARTED"},
+            "launcherPid": {"$ref": "#/$defs/pid"},
+            "tcpdumpPid": {"$ref": "#/$defs/pid"},
+            "tcpdumpPidVerified": {"const": true},
+            "tcpdumpArgvPid": {"$ref": "#/$defs/pid"},
+            "tcpdumpArgvSource": {"const": "LINUX_PROC_PID_CMDLINE"},
+            "tcpdumpArgvObservedMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+            "observedTcpdumpArgv": {
+              "type": "array", "minItems": 11, "maxItems": 32,
+              "items": {"type": "string", "minLength": 1, "maxLength": 256}
+            },
+            "interface": {"type": "string", "minLength": 1, "maxLength": 32},
+            "captureFilterProfile": {"const": "IPV4_UDP_PORTS_PLUS_NONINITIAL_FRAGMENTS_V1"},
+            "captureFilter": {"const": "ip proto 17 and (udp port 46071 or udp port 46072 or (ip[6:2] & 0x1fff != 0))"},
+            "pcapFragmentPolicy": {"const": "CAPTURE_NONINITIAL_IPV4_UDP_FRAGMENTS_AND_REJECT_FRAGMENTED_TRIAL"},
+            "snaplen": {"type": "integer", "minimum": 1, "maximum": 262144},
+            "immediateMode": {"const": true},
+            "pcapPath": {"type": "string", "minLength": 1, "maxLength": 256}
+          },
+          "required": [
+            "eventType", "launcherPid", "tcpdumpPid", "tcpdumpPidVerified", "tcpdumpArgvPid",
+            "tcpdumpArgvSource", "tcpdumpArgvObservedMonotonicNs", "observedTcpdumpArgv", "interface",
+            "captureFilterProfile", "captureFilter", "pcapFragmentPolicy",
+            "snaplen", "immediateMode", "pcapPath"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "processReadyEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "PROCESS_READY"},
+            "role": {"type": "string", "enum": ["SERVER", "RELAY"]},
+            "pid": {"$ref": "#/$defs/pid"},
+            "bindHost": {"type": "string", "minLength": 1, "maxLength": 64},
+            "udpPort": {"type": "integer", "enum": [46071, 46072]}
+          },
+          "required": ["eventType", "role", "pid", "bindHost", "udpPort"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "clientMatrixCompleteEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "CLIENT_MATRIX_COMPLETE"},
+            "clientRunId": {"$ref": "#/$defs/token64"},
+            "clientSummarySha256": {"$ref": "#/$defs/sha256"},
+            "clientExitCode": {"$ref": "#/$defs/exitCode"},
+            "expectedTrials": {"type": "integer", "minimum": 1, "maximum": 3},
+            "observedTrials": {"type": "integer", "minimum": 0, "maximum": 3},
+            "clientValid": {"type": "boolean"}
+          },
+          "required": [
+            "eventType", "clientRunId", "clientSummarySha256", "clientExitCode",
+            "expectedTrials", "observedTrials", "clientValid"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "processExitedEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "PROCESS_EXITED"},
+            "role": {"type": "string", "enum": ["SERVER", "RELAY"]},
+            "pid": {"$ref": "#/$defs/pid"},
+            "exitCode": {"$ref": "#/$defs/exitCode"}
+          },
+          "required": ["eventType", "role", "pid", "exitCode"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "captureDrainedEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "CAPTURE_DRAINED"},
+            "pcapBytes": {"type": "integer", "minimum": 24},
+            "stablePositiveSamples": {"const": 3},
+            "sampleIntervalNs": {"$ref": "#/$defs/decimalNs"},
+            "drainDeadlineNs": {"$ref": "#/$defs/decimalNs"}
+          },
+          "required": ["eventType", "pcapBytes", "stablePositiveSamples", "sampleIntervalNs", "drainDeadlineNs"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "captureExitedEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "CAPTURE_EXITED"},
+            "launcherPid": {"$ref": "#/$defs/pid"},
+            "launcherExitCode": {"$ref": "#/$defs/exitCode"},
+            "tcpdumpPid": {"$ref": "#/$defs/pid"},
+            "tcpdumpSignal": {"const": "SIGINT"},
+            "tcpdumpExitCode": {"$ref": "#/$defs/exitCode"},
+            "tcpdumpProcessAbsentAfterExit": {"const": true},
+            "launcherProcessAbsentAfterExit": {"const": true},
+            "pcapBytes": {"type": "integer", "minimum": 24},
+            "capturedPackets": {"type": "integer", "minimum": 0, "maximum": 10000000},
+            "receivedByFilter": {"type": "integer", "minimum": 0, "maximum": 10000000},
+            "droppedByKernel": {"type": "integer", "minimum": 0, "maximum": 10000000}
+          },
+          "required": [
+            "eventType", "launcherPid", "launcherExitCode", "tcpdumpPid", "tcpdumpSignal",
+            "tcpdumpExitCode", "tcpdumpProcessAbsentAfterExit", "launcherProcessAbsentAfterExit",
+            "pcapBytes", "capturedPackets", "receivedByFilter", "droppedByKernel"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "namespacesRemovedEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "NAMESPACES_REMOVED"},
+            "namespaceNames": {"$ref": "#/$defs/namespaceNames"},
+            "allAbsentAfterCleanup": {"const": true}
+          },
+          "required": ["eventType", "namespaceNames", "allAbsentAfterCleanup"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "hostSuccessEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "HOST_SUCCESS"},
+            "serverExitCode": {"const": 0},
+            "relayExitCode": {"const": 0},
+            "clientExitCode": {"const": 0},
+            "tcpdumpExitCode": {"const": 0},
+            "pcapRecordCount": {"type": "integer", "minimum": 1, "maximum": 10000000},
+            "pcapFragmentRecordCount": {"const": 0},
+            "capturedPackets": {"type": "integer", "minimum": 1, "maximum": 10000000},
+            "receivedByFilter": {"type": "integer", "minimum": 1, "maximum": 10000000},
+            "droppedByKernel": {"const": 0},
+            "matrixSummarySha256": {"$ref": "#/$defs/sha256"},
+            "captureSummarySha256": {"$ref": "#/$defs/sha256"},
+            "namespaceCleanupComplete": {"const": true}
+          },
+          "required": [
+            "eventType", "serverExitCode", "relayExitCode", "clientExitCode", "tcpdumpExitCode",
+            "pcapRecordCount", "pcapFragmentRecordCount", "capturedPackets", "receivedByFilter", "droppedByKernel",
+            "matrixSummarySha256", "captureSummarySha256", "namespaceCleanupComplete"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "hostFailureEvent": {
+      "allOf": [
+        {"$ref": "#/$defs/eventBase"},
+        {
+          "type": "object",
+          "properties": {
+            "eventType": {"const": "HOST_FAILURE"},
+            "failureCode": {
+              "type": "string",
+              "enum": [
+                "PORT_GATE_FAILED", "NAMESPACE_SETUP_FAILED", "CAPTURE_READINESS_TIMEOUT",
+                "SERVER_READINESS_TIMEOUT", "RELAY_READINESS_TIMEOUT", "CLIENT_TIMEOUT",
+                "SERVER_EXIT_NONZERO", "RELAY_EXIT_NONZERO", "CAPTURE_DRAIN_TIMEOUT",
+                "CAPTURE_PROCESS_REMAINS", "CAPTURE_COUNTER_MISMATCH", "PCAP_EMPTY",
+                "PCAP_FRAGMENT_PRESENT", "NAMESPACE_CLEANUP_FAILED", "DEADLINE_EXCEEDED",
+                "OBSERVATION_WINDOW_MISSED", "LOCAL_SCHEDULER_OVERRUN",
+                "CLIENT_VALIDATION_FAILED", "EVIDENCE_INCOMPLETE", "INTERNAL_ERROR"
+              ]
+            },
+            "reason": {"type": "string", "minLength": 1, "maxLength": 256}
+          },
+          "required": ["eventType", "failureCode", "reason"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "hostEvent": {
+      "oneOf": [
+        {"$ref": "#/$defs/portGateEvent"},
+        {"$ref": "#/$defs/namespaceReadyEvent"},
+        {"$ref": "#/$defs/captureStartedEvent"},
+        {"$ref": "#/$defs/processReadyEvent"},
+        {"$ref": "#/$defs/clientMatrixCompleteEvent"},
+        {"$ref": "#/$defs/processExitedEvent"},
+        {"$ref": "#/$defs/captureDrainedEvent"},
+        {"$ref": "#/$defs/captureExitedEvent"},
+        {"$ref": "#/$defs/namespacesRemovedEvent"},
+        {"$ref": "#/$defs/hostSuccessEvent"},
+        {"$ref": "#/$defs/hostFailureEvent"}
+      ]
+    }
+  }
+}

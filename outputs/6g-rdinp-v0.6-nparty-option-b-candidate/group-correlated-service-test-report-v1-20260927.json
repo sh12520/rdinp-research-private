@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v06-group-correlated-service-local-test-v1",
+  "recordedAtLocal": "2026-09-27T23:41:10+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_group_correlated_service.py -q",
+  "focusedTests": 6,
+  "fullTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 100,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Local coordinator outbound registration precedes candidate ingress correlation for three-member PREPARE/VOTE and DECISION/ACK. Negatives include unregistered response, changed same-attempt bytes, per-member budget exhaustion, noncontiguous ordinal, wrong externally supplied principal and decision registration before durable decision. Process-level SQLite reopen tested.",
+  "environmentNote": "The first focused invocation found a test fixture error: snapshot() has no voteCount field. The assertion was corrected to read the journal votes table; the repeated focused suite passed 6/6 and the full suite passed 100/100. No network or remote host was used.",
+  "artifactsSha256": {
+    "group_correlated_service.py": "a001fc673ca4ec767f13ac162becd6d1484259fab63b3b12a0e366e1c8039f33",
+    "tests/test_group_correlated_service.py": "1c0783a70619b488308cf3c171ab2f71bedaef23063f90e488ea9c49695ea1d5",
+    "GROUP-CORRELATED-SERVICE-CANDIDATE.md": "86dc857684c34e5fdeb15ea759b25b007728de9ddf71656d05450f03e6c66809",
+    "README.md": "7799bfa2828e5de80e2760f5370aa7b713d74639d8973e462546aa0590ef1dbe",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a"
+  },
+  "qualification": {
+    "sourceTransmissionVerified": false,
+    "sourceReceptionVerified": false,
+    "externalAuthenticationVerified": false,
+    "memberDurabilityVerified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

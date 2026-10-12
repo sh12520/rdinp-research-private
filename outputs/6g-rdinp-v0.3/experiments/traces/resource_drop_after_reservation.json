@@ -1,0 +1,105 @@
+{
+  "metrics": {
+    "scenario": "resource_drop_after_reservation",
+    "expectedOutcome": "RECOVERY_REQUIRED",
+    "actualOutcome": "RECOVERY_REQUIRED",
+    "passed": true,
+    "deadlineMet": false,
+    "elapsedMs": 1000,
+    "iState": "RECOVERY_REQUIRED",
+    "rState": "RECOVERY_REQUIRED",
+    "ledgerState": "TENTATIVE",
+    "logicalMessages": 2,
+    "physicalTxIR": 1,
+    "physicalTxRI": 1,
+    "physicalTxTotal": 2,
+    "wireBytesIR": 2123,
+    "wireBytesRI": 2181,
+    "wireBytesTotal": 4304,
+    "lostPackets": 0,
+    "duplicateDeliveries": 0,
+    "authenticationDrops": 0,
+    "staleReplays": 0,
+    "assumptionViolated": true,
+    "oversold": false,
+    "errorCode": "RESOURCE_GUARANTEE_BREACH"
+  },
+  "trace": [
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "ff590bed-65fe-4d89-9fbb-aef7e618b6d8",
+      "payloadDigest": "8ZJEG780w1qO8gLumTpyYljR-7GntjaVdbhJLhFu7zE",
+      "logicalDigest": "g6gnGt6CCp86luzcJ5hrQxgY--K8z9F8G2HUHU1kXJM",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "ff590bed-65fe-4d89-9fbb-aef7e618b6d8"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "fd66589b-6165-4ded-b5c1-71176c1a5175",
+      "payloadDigest": "Y9aFwNhtOiMPBA-DoMc-CJIIfWrfLhNwn53fhU9cmxE",
+      "logicalDigest": "kMTPns7YWuhHN_sZqFkUZsGi_4wqPOTXlWZu6yhlXG8",
+      "attempt": 1,
+      "bytes": 2181,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.071Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "fd66589b-6165-4ded-b5c1-71176c1a5175"
+    },
+    {
+      "event": "CAPACITY_UPDATE_ATTEMPT",
+      "time": "2026-01-01T00:00:00.071Z",
+      "resourceId": "edge-gpu-01",
+      "capacity": 5.0,
+      "phase": "AFTER_OFFER",
+      "accepted": false
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 100.0,
+        "tentative": 10.0,
+        "committed": 0.0
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "d950d4b4-66fc-4f51-98b0-05ac1e4606a2",
+        "r_state": "RECOVERY_REQUIRED",
+        "ledger_state": "TENTATIVE",
+        "terminal_kind": null
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": "cd02811f-8136-40c8-824b-7b6aedba8c7d",
+        "negotiation_id": "d950d4b4-66fc-4f51-98b0-05ac1e4606a2",
+        "resource_id": "edge-gpu-01",
+        "amount": 10.0,
+        "status": "TENTATIVE"
+      }
+    ]
+  }
+}

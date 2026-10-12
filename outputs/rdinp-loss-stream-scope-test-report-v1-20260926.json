@@ -1,0 +1,45 @@
+{
+  "recordVersion": "rdinp-loss-stream-scope-candidate-test-report-v1",
+  "recordedAtUtc": "2026-09-26T15:26:54Z",
+  "status": "PASS_LOCAL_SYNTHETIC_COUNTEREXAMPLE_ONLY",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest -v tests.test_loss_stream_scope",
+  "focusedTests": 4,
+  "v05FullCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "v05FullTests": 162,
+  "v06FullCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "v06FullTests": 89,
+  "nodeCommand": "node --test security/test_digest_and_signature.js security/test_compact_cbor_binding.js",
+  "nodeTests": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "counterexamples": {
+    "requestDirection": "Bq=1, Br=0, A=2; target-drop, other-deliver, target-drop: global max loss run 1, target max loss run 2, no target request arrival",
+    "responseDirection": "Bq=0, Br=1, A=2; target-drop, other-deliver, target-drop: global max loss run 1, target max loss run 2, no target response delivery",
+    "extraNetworkCopies": "A=1; one request send duplicated into two valid arrivals and two replies yields three logical sends, exceeding 2A=2 unless copies are excluded or bounded"
+  },
+  "qualification": {
+    "hostQualified": false,
+    "realHardBoundsEstablished": false,
+    "streamScopeFrozenInSchema": false,
+    "networkDuplicationPolicyFrozen": false,
+    "productionSchemaModified": false,
+    "productionEnumModified": false
+  },
+  "artifacts": {
+    "rdinp-v05-loss-stream-scope-erratum-v1-20260926.md": "a248c451bfa8a6ddc05c6126427197bcd779380c59ea96d6faac9528cc3408ee",
+    "6g-rdinp-v0.5-reliability-candidate/loss_stream_scope.py": "2e93aed7daea427f71e6dd11ee52334304c4c35aa4f26094716f8dba74893714",
+    "6g-rdinp-v0.5-reliability-candidate/tests/test_loss_stream_scope.py": "f01057f813c3c0b938edb6df6ce0c986fa41229c1a85d7e69cb91b2972fd343a",
+    "6g-rdinp-v0.5-reliability-candidate/RDINP-PROTOCOL-SPEC-V0.5-CANDIDATE.md": "510a45e1aba3e654691fe750525fbda3e7e629ac8ec9719999c4ef447f98367a",
+    "6g-rdinp-v0.5-reliability-candidate/README.md": "0c0d2ba78c6e9e2507f5fbadf446e50f86648a9b3215e6b13950197c28e18201",
+    "6g-rdinp-v0.6-nparty-option-b-candidate/README.md": "6a8a9bd2470e01efed3b48ab4b041346cd6a6f5ab3b3ca775b7fb75b6de3724b",
+    "6g-rdinp-v0.6-nparty-option-b-candidate/GROUP-REQUEST-EGRESS-ACCOUNTING-CANDIDATE.md": "db57844c48c3a464467dadd9bebdc56f89e2bc18da0dbb0a46df608ab4620b3c"
+  },
+  "historicalProofV1Sha256": "064b4a7d5ec3d37a634aba6951a5b0505f776fbdddcb93983ffb97d303870259",
+  "nonClaims": [
+    "the synthetic event list is not authenticated real network evidence",
+    "a finite observed loss run is not a future hard bound",
+    "the existing V0.5/V0.6 Schema and plans do not machine-freeze stream eligibility or network duplication policy",
+    "the corrected conditional theorem does not qualify deadlines, storage, signatures, resource effects or cross-host operation"
+  ]
+}

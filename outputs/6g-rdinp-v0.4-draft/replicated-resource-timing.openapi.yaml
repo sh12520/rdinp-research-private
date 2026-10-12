@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: RDINP Replicated Resource Timing API
+  version: 0.4-draft
+paths:
+  /replicated-resource-timing/admit:
+    post:
+      operationId: admitReplicatedResourceTiming
+      summary: Validate a timing profile and certify the worst single-fault deadline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [profile, deadlineMs]
+              properties:
+                profile:
+                  $ref: './replicated-resource-timing-profile.schema.json'
+                deadlineMs:
+                  type: integer
+                  minimum: 0
+      responses:
+        '200':
+          description: Closed-boundary admission decision; rejection forbids PREPARE
+          content:
+            application/json:
+              schema:
+                $ref: './replicated-resource-timing-admission.schema.json'
+        '422':
+          description: Invalid Profile or proof-fragment declaration
+          content:
+            application/json:
+              schema:
+                $ref: './profile-control-error.schema.json'
+  /resource-transactions/{transactionId}/timing-result:
+    get:
+      operationId: getReplicatedResourceTimingResult
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: Persisted analytical timing evidence
+          content:
+            application/json:
+              schema:
+                $ref: './replicated-resource-timing-result.schema.json'
+  /resource-transactions/{transactionId}/event-trace:
+    get:
+      operationId: getReplicatedResourceEventTrace
+      summary: Read the primitive event refinement of a certified timing result
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: Ordered event ledger with component accounting invariants
+          content:
+            application/json:
+              schema:
+                $ref: './replicated-resource-event-trace.schema.json'

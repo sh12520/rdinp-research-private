@@ -1,0 +1,12 @@
+{
+  "methodRuns": 57600,
+  "pairedSeedsPerCondition": 300,
+  "conditions": 48,
+  "fullCapacityViolationCount": 0,
+  "fullLowerBoundViolationCount": 0,
+  "fullInFlightRaces": 3827,
+  "fullInFlightPreservationRate": 1.0,
+  "noPendingInFlightRaces": 3827,
+  "noPendingInFlightPreservationRate": 0.0,
+  "figures": 4
+}

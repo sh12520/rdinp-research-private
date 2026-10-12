@@ -1,0 +1,207 @@
+{
+  "acceptedServerTrials": 9,
+  "ambientClientToRelayMissing": [
+    [
+      "v3a-260d096c71454c0a85b51d9235bd1386",
+      "V3A-RESPONSE_DROP_1-R2",
+      "v3a-260d096c71454c0a85b51d9235bd1386:V3A-RESPONSE_DROP_1-R2",
+      13,
+      1
+    ]
+  ],
+  "archiveChecks": {
+    "client": {
+      "actual": "608cd301d2018e4164b1ed636b4ba2e7fcf4e1584febdbe14478b06d2ea18911",
+      "expected": "608cd301d2018e4164b1ed636b4ba2e7fcf4e1584febdbe14478b06d2ea18911"
+    },
+    "host": {
+      "actual": "a175724f355b293289bb77c28a4cdd6eb77d5dd075bc142e05091341bc6015f5",
+      "expected": "a175724f355b293289bb77c28a4cdd6eb77d5dd075bc142e05091341bc6015f5"
+    }
+  },
+  "clientConformingTrials": 9,
+  "clientProbeSendsBeforeStop": 265,
+  "clientTrial": {
+    "clientProbeSends": 26,
+    "clientTimeouts": 1,
+    "completedSequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "finishAccepted": false,
+    "successfulTargetAttempt": 2,
+    "terminal": "ROUND_TRIP_BOUND_SATISFIED",
+    "trialElapsedNs": 497533800
+  },
+  "descriptiveAmbientLossFraction": 0.0037735849056603774,
+  "diagnosis": "AMBIENT_CLIENT_TO_RELAY_REQUEST_LOSS",
+  "diagnosisValid": true,
+  "durationStatistics": {
+    "maximumMs": 2459.8697,
+    "meanMs": 1280.69465,
+    "medianMs": 752.2601,
+    "minimumMs": 240.9739,
+    "n": 10,
+    "sampleStdMs": 967.4320717396605
+  },
+  "expectedTrials": 24,
+  "failureTrialId": "V3A-RESPONSE_DROP_1-R2",
+  "failureTrialLayerDiffs": {
+    "clientResponse": {
+      "duplicates": 0,
+      "expected": 25,
+      "extra": [],
+      "missing": [],
+      "observedRows": 25,
+      "observedUnique": 25
+    },
+    "clientSend": {
+      "duplicates": 0,
+      "expected": 26,
+      "extra": [],
+      "missing": [],
+      "observedRows": 26,
+      "observedUnique": 26
+    },
+    "relayRequest": {
+      "duplicates": 0,
+      "expected": 26,
+      "extra": [],
+      "missing": [
+        [
+          "v3a-260d096c71454c0a85b51d9235bd1386",
+          "V3A-RESPONSE_DROP_1-R2",
+          "v3a-260d096c71454c0a85b51d9235bd1386:V3A-RESPONSE_DROP_1-R2",
+          13,
+          1
+        ]
+      ],
+      "observedRows": 25,
+      "observedUnique": 25
+    },
+    "relayResponse": {
+      "duplicates": 0,
+      "expected": 26,
+      "extra": [],
+      "missing": [
+        [
+          "v3a-260d096c71454c0a85b51d9235bd1386",
+          "V3A-RESPONSE_DROP_1-R2",
+          "v3a-260d096c71454c0a85b51d9235bd1386:V3A-RESPONSE_DROP_1-R2",
+          13,
+          1
+        ]
+      ],
+      "observedRows": 25,
+      "observedUnique": 25
+    },
+    "serverReceive": {
+      "duplicates": 0,
+      "expected": 26,
+      "extra": [],
+      "missing": [
+        [
+          "v3a-260d096c71454c0a85b51d9235bd1386",
+          "V3A-RESPONSE_DROP_1-R2",
+          "v3a-260d096c71454c0a85b51d9235bd1386:V3A-RESPONSE_DROP_1-R2",
+          13,
+          1
+        ]
+      ],
+      "observedRows": 25,
+      "observedUnique": 25
+    },
+    "serverResponse": {
+      "duplicates": 0,
+      "expected": 26,
+      "extra": [],
+      "missing": [
+        [
+          "v3a-260d096c71454c0a85b51d9235bd1386",
+          "V3A-RESPONSE_DROP_1-R2",
+          "v3a-260d096c71454c0a85b51d9235bd1386:V3A-RESPONSE_DROP_1-R2",
+          13,
+          1
+        ]
+      ],
+      "observedRows": 25,
+      "observedUnique": 25
+    }
+  },
+  "finishPayloadIdentityMatched": true,
+  "formalQualification": false,
+  "inference": {
+    "performed": false,
+    "reason": "One preregistered run stopped early at trial 10; no independent comparator or repeated full run exists."
+  },
+  "ledgerChecks": {
+    "clientEvents": {
+      "chainHead": "b7e6d61e65c3899a388dc7b514f39a4b55226f6954be01fbd006484c840de222",
+      "errors": [],
+      "records": 572,
+      "valid": true
+    },
+    "clientTrials": {
+      "chainHead": "1752828f27a484a3d67fdadfb612efbe385bc2b40ec730586ac8d11d0de3f618",
+      "errors": [],
+      "records": 10,
+      "valid": true
+    },
+    "relay": {
+      "chainHead": "c4f144e1c4b7abf09fae038e83a578f3f425502504df84c87b246b7078361b54",
+      "errors": [],
+      "records": 545,
+      "valid": true
+    },
+    "serverEvents": {
+      "chainHead": "468442a0685709439f33e7902a1725767d28d1b442528117465f365b4709f71b",
+      "errors": [],
+      "records": 531,
+      "valid": true
+    },
+    "serverTrials": {
+      "chainHead": "07174450ae97d2991d1ec9f754c33b27206407a158313337482b7a7b3b2cd6f4",
+      "errors": [],
+      "records": 9,
+      "valid": true
+    }
+  },
+  "observedClientTrials": 10,
+  "planSha256": "6b8d9958b35553ce78512fb0ea931639daff45a01ccc8c05f15287b37c8bfdeb",
+  "relayErrors": [
+    "session-timeout"
+  ],
+  "relayRequestExtras": [],
+  "relayRequestIngressBeforeStop": 264,
+  "runClassification": "INVALID_CONFIRMATORY_RUN_ENVIRONMENTAL_DEVIATION",
+  "serverErrors": [
+    "trial-finish-rejected:V3A-RESPONSE_DROP_1-R2",
+    "session-timeout"
+  ],
+  "study": "RDINP cross-host bounded-retry qualification",
+  "studyRunId": "v3a-260d096c71454c0a85b51d9235bd1386",
+  "version": "retry-qualification-v3a"
+}

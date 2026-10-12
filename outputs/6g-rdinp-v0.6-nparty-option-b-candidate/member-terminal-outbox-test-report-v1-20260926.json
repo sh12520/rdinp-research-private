@@ -1,0 +1,48 @@
+{
+  "recordVersion": "rdinp-v06-member-terminal-outbox-test-report-v1",
+  "recordedAtUtc": "2026-09-26T14:59:49Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_member_reply_journal.py -q",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedMemberReplyJournalTests": 15,
+    "focusedFailures": 0,
+    "fullCandidateTests": 80,
+    "fullCandidateFailures": 0,
+    "fullCandidateErrors": 0,
+    "fullCandidateSkipped": 0
+  },
+  "propertiesExercised": [
+    "a first decision observed before the member's frozen local deadline persists TIMELY_COMMIT or TIMELY_ABORT across reopen",
+    "a decision first observed exactly at or after the deadline is durable RECOVERY_REQUIRED evidence rather than retroactive timely success",
+    "an explicit local deadline expiry without a decision persists RECOVERY_REQUIRED and does not infer an authority ABORT",
+    "a late identical decision retry replays the original ACK bytes without reclassifying its first observation",
+    "new PREPARE attempts at or after the local deadline cannot create a vote; a previously cached PREPARE reply remains replayable",
+    "backward local observation time and changed frozen deadline are rejected",
+    "a conflicting decision persists INTEGRITY_FAILURE across reopen",
+    "a prior outbox schema is rejected before initialization writes; the test compares its original database file bytes after refusal",
+    "synthetic timely ABORT and late COMMIT classifications agree with the existing member reference view"
+  ],
+  "limitations": {
+    "candidateOnly": true,
+    "productionSchemaModified": false,
+    "wireEnumChanged": false,
+    "externalClockSuppliesObservationTimes": true,
+    "clockMonotonicityAcrossHostRebootQualified": false,
+    "crossHostDeadlineTranslationQualified": false,
+    "externalAuthenticationMockedByCallerAssertions": true,
+    "transportOrCrossHostTested": false,
+    "targetFilesystemPowerLossPersistenceProved": false,
+    "realBidirectionalLossAndLatencyHardBoundsProved": false
+  },
+  "artifacts": {
+    "member_reply_journal.py": "e59edec5590a981fd8226a45bca08373241546bd3e0e3ae6150eeb0f126a2375",
+    "tests/test_member_reply_journal.py": "df52a9776918b971d7aef40f06cca178cbdb9c161a37500d5edc6857657a845a",
+    "tests/test_member_authority_roundtrip.py": "6dd9ee00215ce07df25363635a9312fcf2a99518e5e110cbf1a98ecf549ab506",
+    "member_model.py": "4c4e6a2116b5d9912db29823ee4ad694822c322280f35a1d4367db986bd92f39",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "README.md": "f27049d1861f26b90462efcfbeb31906c97345952c3baea93310401fa95c8e93"
+  }
+}

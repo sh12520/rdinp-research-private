@@ -1,0 +1,52 @@
+{
+  "design": "finite combinatorial boundary scan; no random sampling",
+  "profileCount": 2916,
+  "caseCount": 51759,
+  "componentScanCaseCount": 22599,
+  "boundaryCaseCount": 29160,
+  "verificationFailureCount": 0,
+  "deadlineViolationCount": 0,
+  "falseSuccessOutsideAssumptionsCount": 0,
+  "legacyFalseAdmissionCount": 1944,
+  "legacyFalseAdmissionProfilesExpected": 1944,
+  "secureBoundAgreementFailureCount": 0,
+  "factorLevels": {
+    "B": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Rms": [
+      5,
+      20,
+      50
+    ],
+    "Dms": [
+      5,
+      25,
+      100
+    ],
+    "Pms": [
+      0,
+      10,
+      40
+    ],
+    "epsilonMs": [
+      0,
+      1,
+      5
+    ],
+    "Sms": [
+      0,
+      2,
+      10
+    ],
+    "Mbytes": [
+      1024,
+      4096,
+      16384
+    ]
+  },
+  "claimBoundary": "Finite model verification only; measured P99 is not treated as deterministic WCET evidence."
+}

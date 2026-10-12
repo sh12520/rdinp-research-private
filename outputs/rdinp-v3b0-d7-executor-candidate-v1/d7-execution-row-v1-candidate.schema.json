@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:d7:execution-row:v1-candidate",
+  "$comment": "Closed local pass-through envelope only. Encoded legacy builder diagnostics are exact raw bytes, not execution, sampling, fault or statistical attestation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordVersion",
+    "qualificationStatus",
+    "plannedKey",
+    "claimInputSha256",
+    "sourceScheduleSha256",
+    "sourceRegistrySha256",
+    "sourcePlanSha256",
+    "sourceBuilderSha256",
+    "builderResultSha256",
+    "builderResultBase64",
+    "result",
+    "hostEvidenceQualified",
+    "faultStratumSemanticsVerified",
+    "sourceStratumExecutionVerified",
+    "blockIndependenceVerified",
+    "statisticalClaimQualified",
+    "approvalVerified",
+    "productionMigrationComplete",
+    "d11LatchPolicyQualified"
+  ],
+  "properties": {
+    "recordVersion": {
+      "const": "RDINP-D7-EXECUTION-ROW-V1-CANDIDATE"
+    },
+    "qualificationStatus": {
+      "const": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+    },
+    "plannedKey": {
+      "$ref": "#/$defs/identity"
+    },
+    "claimInputSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sourceScheduleSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sourceRegistrySha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sourcePlanSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sourceBuilderSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "builderResultSha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "builderResultBase64": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 22369624,
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "result": {
+      "enum": [
+        "SYNTHETIC_PASS",
+        "SYNTHETIC_FAIL"
+      ]
+    },
+    "hostEvidenceQualified": {
+      "const": false
+    },
+    "faultStratumSemanticsVerified": {
+      "const": false
+    },
+    "sourceStratumExecutionVerified": {
+      "const": false
+    },
+    "blockIndependenceVerified": {
+      "const": false
+    },
+    "statisticalClaimQualified": {
+      "const": false
+    },
+    "approvalVerified": {
+      "const": false
+    },
+    "productionMigrationComplete": {
+      "const": false
+    },
+    "d11LatchPolicyQualified": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "operationClassId",
+        "stratumId",
+        "runtimeStratumId",
+        "faultStratumId",
+        "claimMetric",
+        "independentBlockId"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "operationClassId": {
+          "$ref": "#/$defs/id"
+        },
+        "stratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "runtimeStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "faultStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "claimMetric": {
+          "enum": [
+            "JOINT_D_AND_RMAX",
+            "RETRY_DISPATCH_LAG",
+            "SUCCESSFUL_RESPONSE_LATENCY"
+          ]
+        },
+        "independentBlockId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "allClientTrialsConform": true,
+    "allClientTrialsWithinDeadline": true,
+    "analysisValid": true,
+    "clientTrialIdsUnique": true,
+    "confirmatoryAttemptOne": true,
+    "expectedObservedClientTrials": true,
+    "expectedObservedServerTrials": true,
+    "firstEligibleRunRulePreserved": true,
+    "formalClaimBoundariesPreserved": true,
+    "identitySetsEqual": true,
+    "noAnalysisErrors": true,
+    "planTrialIdsUnique": true,
+    "relayValid": true,
+    "requestRelayAccounting": true,
+    "responseRelayAccounting": true,
+    "resultArchiveHashMatchesSidecar": true,
+    "serverTrialIdsUnique": true
+  },
+  "errors": [],
+  "packagingSelfContained": false,
+  "scientificResultValid": true,
+  "valid": true,
+  "warnings": [
+    "result archive omits manifest-listed files: V3A-RUN1-DISPOSITION.md, build_plan.py",
+    "result archive contains untracked compiled caches: common/__pycache__/hash_ledger.cpython-314.pyc, common/__pycache__/loss_relay.cpython-314.pyc, common/__pycache__/plan.cpython-314.pyc, common/__pycache__/qualification_client.cpython-314.pyc, common/__pycache__/qualification_server.cpython-314.pyc, tests/__pycache__/test_v3a.cpython-314.pyc, tests/__pycache__/test_v3a2_diagnostics.cpython-314.pyc"
+  ]
+}

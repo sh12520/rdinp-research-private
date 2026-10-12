@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-CAPTURE-RECOVERY-RUNBOOK-SUPPLEMENT-V1-20260924",
+  "status": "REVIEW_ONLY_NOT_TARGET_TESTED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-supplement-capture-v3-20260924.json",
+    "sha256": "015f1a94df9eb3263a1048901763c64bb7068fbe50f38d1a59f173e16526b258"
+  },
+  "scope": "Additive review-only operational recovery note for the known no-global-cleanup-bound limitation of capture supervisor v3. It does not change or replace the already-hashed v3 package and does not authorize a remote run.",
+  "sourcePins": [
+    {
+      "role": "failure_recovery_runbook_not_target_tested",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-v3-failure-recovery-runbook-20260924.md",
+      "sha256": "8eec9513dee6dcab57238863953f97e895cffa1b55dd623c733c9a85a8ddd730"
+    },
+    {
+      "role": "capture_supervisor_v3_candidate_archive_unchanged",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v3-20260924.tar.gz",
+      "sha256": "943e91c814cb91bf846513756b3d3b1c04953c3257658f1ff845780f3925aaeb"
+    },
+    {
+      "role": "capture_supervisor_v3_source_note",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v3-note-20260924.md",
+      "sha256": "d190a8b3e119dab68d121223cc3605018e37df8044e767a01e0af1c8e8feb576"
+    },
+    {
+      "role": "capture_supervisor_v3_target_preflight_instructions",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v3-target-linux-preflight-20260924.md",
+      "sha256": "c1b5c47dea0a960f1a8b832cbe5f9c9586b78f19ccc2ed67c2d81f6bfdcdaddf"
+    },
+    {
+      "role": "capture_supervisor_v3_implementation",
+      "path": "outputs/rdinp_v3b0_capture_supervisor_v3.py",
+      "sha256": "2dfa858bf1070aa408970c13fb4adcca634da5be0ee081f1f20e2aca25ae6b86"
+    }
+  ],
+  "limitations": [
+    "The runbook's privileged control sequence has not been exercised on the target host and must not be used with the historical V2 runner.",
+    "A Linux uninterruptible task may survive the supervisor's bounded signal stages; this is explicitly a host-attempt failure with cleanup unconfirmed, not a clean stop.",
+    "No server command, sudo, process signal, capture, namespace, or formal experiment was run to create this supplement."
+  ]
+}

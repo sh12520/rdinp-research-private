@@ -1,0 +1,10 @@
+{
+  "extensionUri": "urn:6g-rdinp:composition:0.4-draft",
+  "a2aTaskId": "a2a-task-example-002",
+  "negotiationId": "neg-example-002",
+  "payloadKind": "RDINP_TERMINAL_RECORD",
+  "mappedA2aState": "FAILED",
+  "rdinpTerminalState": "ASSUMPTION_BOUND_EXCEEDED",
+  "rdinpPayloadDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+}
+

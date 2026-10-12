@@ -1,0 +1,94 @@
+{
+  "study": "RDINP Day51 HTTP process-boundary fault interoperability",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "bfc0a727da12a6d4d15d9abfcadb7aef6234fc42a43fbf760c908fbc88423433"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "0caff08a0744494e64dcadf52a23e3c515469c2bb5cf7a2e17565c8335723f86"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-scenario-pass.svg",
+      "sha256": "2fe26c40abd30168de25bae75d461d8cbb0a1d81031a0288f8441f3b47b0b2fa"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-localhost-latency.svg",
+      "sha256": "ed6b437c278d1060ea76909821ecfe6d0ea179587246aca4146e04178263f8df"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-fault-checkpoints.svg",
+      "sha256": "c33b8bf6719ea9ff3069f5d10a576e691a47575cfadc86737346238abc03195c"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "6ce10de00092316dce8495d0a9d09530c43d1ee41b81230d401e5d2d1c1c1c2f"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "acd6356f287894b361841382f609c5e38f56eb8561151776cfb9f09f56c87c69"
+    },
+    {
+      "path": "analyze_http_fault_study.py",
+      "sha256": "29b231461084f4f8c78c8dc4cbe5bdc88a0b19a9e0ebd0282200ef1d24bac5a1"
+    },
+    {
+      "path": "data/http-run-summary.json",
+      "sha256": "db1b72362a694a50ff4c9c020dbd6147f4bca0d369e387fc0819d7895c796387"
+    },
+    {
+      "path": "data/http-study-results.jsonl",
+      "sha256": "f24406d01996a128e42f4f40ab80f1973e96f8cdd99bd4fba1c9d18c98df0e12"
+    },
+    {
+      "path": "data/http-study.sqlite",
+      "sha256": "e48614953bb841b8732b7d47d53c29026c886da6a421c51beaa3e41de876a379"
+    },
+    {
+      "path": "data/integration-remediation.json",
+      "sha256": "1bc4ec6828ed2fd820cd0d65a5f3b39ba29b1b66ff54305317ca1e968fc2d622"
+    },
+    {
+      "path": "data/scenario-latency-summary.csv",
+      "sha256": "e5f0fcaf306ecf41030f51acc221f58ff06cb4b423df17767aa35ef260ffdba3"
+    },
+    {
+      "path": "data/server-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/test.sqlite",
+      "sha256": "2fd28804cc33e00eb70f9b36e84d6c36acf7a0e098cc5106b9d61e80f306ee85"
+    },
+    {
+      "path": "http_server.py",
+      "sha256": "169b794a3622545718abc0598fc8f9659d6da0f534c005c6c0ee6d819b886686"
+    },
+    {
+      "path": "partial_body_client.py",
+      "sha256": "556c3cfa8b38b8f5ebc69f5e969a6d7ae1d71fc338a1ad98895d56d302de3f60"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b22fa1e02a1956e024158397bfc4c1f24c657319467d002493efbe2789353700"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "68177c4d619fac674cac886df84721b91ba50899446508145a82359c2da629c3"
+    },
+    {
+      "path": "run_http_study.mjs",
+      "sha256": "97cc065b0922b91d34b92210e56bb66d7d69567f7077b483be43583c7362cbd6"
+    },
+    {
+      "path": "Test-HttpFaultInterop.ps1",
+      "sha256": "6cdefe5ff5ea3649b4052dfb69c2ca85de69a78f95b63a016f484646f61244c0"
+    },
+    {
+      "path": "test_http_fault_study.py",
+      "sha256": "a461719e52d47bbed9f8cff18b37389658d2e52e244e54e7318aeac52aff20f3"
+    }
+  ]
+}

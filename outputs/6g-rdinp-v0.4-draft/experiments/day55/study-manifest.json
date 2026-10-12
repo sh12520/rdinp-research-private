@@ -1,0 +1,94 @@
+{
+  "study": "RDINP Day55 absolute retry scheduler implementation",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "absolute_retry_client.mjs",
+      "sha256": "a702e8042dbcd6ebcf2543e660ebeeb7c99d2e3dc6b3387228d9c5ca16f9f9f4"
+    },
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "75c1d69386f0d78bc6993a2f99cb6958a07e11a529e23ae7215cc2449c8572f1"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "779b35fde0b22a4d730ee0f52a1c0bf2abf78c716d38a306091cf40ff8b0bb8b"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-outcome-compliance.svg",
+      "sha256": "9871fa7997ebea92a0d5dd6a4a50410e8aaaf543f6f7d9a92a9aed83d0934faa"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-dispatch-jitter.svg",
+      "sha256": "0bb7458e995fc1ead3cb854212af66998d8e2e367399129865d30d3670be3c6f"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-terminal-outcomes.svg",
+      "sha256": "442272fc8f54e639a2d9ffcc3e4ca5c2412886c341898ce0f31bea9481acaea1"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "cf52769c235bbba0d113e1661c8ed1b7ac40e3fce7232293a7cad8c1306e2f6f"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "b44bbc9282bcd56df10946ba1eae45a519f2823973b40675b710c64e174ca997"
+    },
+    {
+      "path": "analyze_absolute_scheduler.py",
+      "sha256": "664443611d5132224b3aaf5aa7af56ddd033686022223875e513ba8b53b9415d"
+    },
+    {
+      "path": "data/absolute-scheduler-cohort-summary.csv",
+      "sha256": "3f77b5e8ec10ffb8d42bc86126eb74d5273cf475e331e1acf71063d2a085f69f"
+    },
+    {
+      "path": "data/absolute-scheduler-results.jsonl",
+      "sha256": "35b744c7d15b7fa1c519b254e0cbf23db1252b9dd6ecf4cba9f2d7c98094f11d"
+    },
+    {
+      "path": "data/absolute-scheduler-run-summary.json",
+      "sha256": "f86f43330b10d3c2206e943bfe7dd34a20a06231ab93c0f55c7245db75aad0f0"
+    },
+    {
+      "path": "data/absolute-scheduler.sqlite",
+      "sha256": "c1237c4fd233a92f1d119725394168722b8a507831501cba1e5c2fd5e7418221"
+    },
+    {
+      "path": "data/backend-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/gateway-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/initial-run-remediation.json",
+      "sha256": "a8c188ae0b4e174c01f58adc6fe5b3f759d34298bea208172767972e4c9eb104"
+    },
+    {
+      "path": "data/proxy-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c8ad64597d7560daf4a11b2d262ddc7fff77f09264c42979a3e51eccafb454a"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "d20d9a3f6fa665c7631a82d2ce55743b2e8573c55d38780b218b6d7996e0f142"
+    },
+    {
+      "path": "run_absolute_scheduler_study.mjs",
+      "sha256": "b778a1c36e72de30a0083131ee063a50329285389f7782d47c4c5cfa3655b012"
+    },
+    {
+      "path": "Test-AbsoluteScheduler.ps1",
+      "sha256": "ac45de29b6cbaf497cdeb764a72f63e54445d795c19c42c76c79f637b8e74121"
+    },
+    {
+      "path": "test_absolute_scheduler.py",
+      "sha256": "aeff6b43259c50ba52313bec46fb9ae98748e41856df773a60ecc081dfbaa3ea"
+    }
+  ]
+}

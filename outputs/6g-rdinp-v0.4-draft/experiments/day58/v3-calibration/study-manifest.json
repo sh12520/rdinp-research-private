@@ -1,0 +1,98 @@
+{
+  "artifactVersion": "v3-calibration-v2",
+  "expectedTrials": 24,
+  "files": [
+    {
+      "bytes": 991,
+      "path": "build_manifest.py",
+      "sha256": "17539d7cb03a6559fc9bb4abe8257588aae24fd1de80ce53a0a9299b64878ba9"
+    },
+    {
+      "bytes": 1195,
+      "path": "linux/apply-token-bucket-loss.sh",
+      "sha256": "8882254e4ec24229d9d7e5f34ef3821744cd51fbeb3ae2f2dce59d48d585e53b"
+    },
+    {
+      "bytes": 283,
+      "path": "linux/cleanup-netns.sh",
+      "sha256": "261cc05f244065146c300ea5cf4f3b46c83ecb72cf7824c4a0f0b3a27da69d3a"
+    },
+    {
+      "bytes": 1196,
+      "path": "linux/preflight.sh",
+      "sha256": "1ae8ce8fbc5e8ba2b9d3d1acf27a464b0a04f4564bb4fbd128e59229e62e4ee4"
+    },
+    {
+      "bytes": 1362,
+      "path": "linux/run-calibration-matrix.sh",
+      "sha256": "004377b29c47f2e3bc1b539099e1c2edd1cb2c36e7404677dafc181a13fc01cf"
+    },
+    {
+      "bytes": 1544,
+      "path": "linux/run-calibration-once.sh",
+      "sha256": "83e8a67369fef2028c31fd320c19b2ce819f7f7501e893448509176fbcb543d1"
+    },
+    {
+      "bytes": 2683,
+      "path": "linux/run-one-calibration.sh",
+      "sha256": "d0cbe0e175e3456b5f3055bde0205d56d45e20f49d2fea7db43aa26e023cb9ca"
+    },
+    {
+      "bytes": 2609,
+      "path": "linux/setup-netns.sh",
+      "sha256": "524e6bfb875295ac2c482f94e889c59e51b4671637ca366e36cb00c8ad889608"
+    },
+    {
+      "bytes": 1032,
+      "path": "linux/start-capture.sh",
+      "sha256": "558ae0160e9b551e7b5d538084c371b44f9ab1f073925e52fd87ac331f7a50ae"
+    },
+    {
+      "bytes": 1314,
+      "path": "linux/stop-capture.sh",
+      "sha256": "bb4f596745f1891c2370b75a91e4e086a3f952f69e7714ff4f890000cb91c18c"
+    },
+    {
+      "bytes": 1961,
+      "path": "linux/udp_calibration_client.py",
+      "sha256": "081ccfeb3ddd5a9f4588f294012b93f2ba2dd99d288b41447577cc5056ceaf22"
+    },
+    {
+      "bytes": 1587,
+      "path": "linux/udp_calibration_server.py",
+      "sha256": "5942846f17d1eb0533d29e40588920163103e240244cabb5f885cf68f57a9e52"
+    },
+    {
+      "bytes": 998,
+      "path": "linux/validate-and-package.sh",
+      "sha256": "fec4286c20b59086d541a14d5fa62f9015c3994038f7293bf8dee16ca92c6160"
+    },
+    {
+      "bytes": 1305,
+      "path": "README.md",
+      "sha256": "b500f47f26499eb09bf082688852dc14fe71e9bed4b546418e2ac8ef165f4c3e"
+    },
+    {
+      "bytes": 1327,
+      "path": "Test-Package.ps1",
+      "sha256": "f269381eb3fe29e4a8f8e38107e88a02d9dee3f42e491d2edbfd3db984c059bd"
+    },
+    {
+      "bytes": 5575,
+      "path": "test_package.py",
+      "sha256": "745f62c98df4cbf738a011685a9e7f67a7ac39404e802b8b5868426d7a37e008"
+    },
+    {
+      "bytes": 9581,
+      "path": "validate_calibration.py",
+      "sha256": "b404cb5004fcb69ffc388b6fd522e38e66f187284c2f1da766f3edea24934183"
+    },
+    {
+      "bytes": 1003,
+      "path": "verify_manifest.py",
+      "sha256": "d20b1b22528818adac463fc14f44f4784c8bc8eb930896f18fe601ff0d42651a"
+    }
+  ],
+  "runtimeProject": "/home/apple/rdinp-day58-v3-calibration-v2",
+  "study": "RDINP v3 initial-burst injector calibration v2"
+}

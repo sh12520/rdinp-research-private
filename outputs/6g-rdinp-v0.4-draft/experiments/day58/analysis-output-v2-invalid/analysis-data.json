@@ -1,0 +1,191 @@
+{
+  "artifactIntegrity": {
+    "archiveBytes": 46998,
+    "archiveSha256": "b9c37f96979167820f771f6cbe6c93ee86942c5548502cf5ae93497892fa835c",
+    "rawEvidenceCanonicalDigest": "bfb480fd37b7f5c837ddc665f0a04e63bf1a7e768bf077d90c1dee8462acc476",
+    "rawEvidenceFiles": 289
+  },
+  "correctedGates": {
+    "crossLayerAndCapture": 36,
+    "exactAttemptCount": 36,
+    "exactFaultActivation": 30,
+    "localTimingDiagnostics": 36,
+    "preregisteredMatrixPlan": 1,
+    "semanticOracle": 30,
+    "trialsValid": 30
+  },
+  "design": {
+    "expectedTrials": 36,
+    "observedTrials": 36,
+    "randomized": false,
+    "replicatesPerCell": 3
+  },
+  "groups": [
+    {
+      "B": 0,
+      "contractCase": "IN_BOUND",
+      "direction": "REQUEST",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 0,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "REQUEST",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 0,
+      "contractCase": "IN_BOUND",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 0,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 1,
+      "contractCase": "IN_BOUND",
+      "direction": "REQUEST",
+      "meanDropExcess": 1,
+      "n": 3,
+      "semanticMatches": 0,
+      "validAfterParserCorrection": 0
+    },
+    {
+      "B": 1,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "REQUEST",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 1,
+      "contractCase": "IN_BOUND",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 1,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 2,
+      "contractCase": "IN_BOUND",
+      "direction": "REQUEST",
+      "meanDropExcess": 1,
+      "n": 3,
+      "semanticMatches": 0,
+      "validAfterParserCorrection": 0
+    },
+    {
+      "B": 2,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "REQUEST",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 2,
+      "contractCase": "IN_BOUND",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    },
+    {
+      "B": 2,
+      "contractCase": "B_PLUS_ONE",
+      "direction": "RESPONSE",
+      "meanDropExcess": 0,
+      "n": 3,
+      "semanticMatches": 3,
+      "validAfterParserCorrection": 3
+    }
+  ],
+  "injectorInvalidTrials": [
+    "D58-B1-REQUEST-IN_BOUND-R1",
+    "D58-B1-REQUEST-IN_BOUND-R2",
+    "D58-B1-REQUEST-IN_BOUND-R3",
+    "D58-B2-REQUEST-IN_BOUND-R1",
+    "D58-B2-REQUEST-IN_BOUND-R2",
+    "D58-B2-REQUEST-IN_BOUND-R3"
+  ],
+  "jitterMs": {
+    "candidateBound": 20.0,
+    "guard": {
+      "max": 0.170066,
+      "mean": 0.12340554166666666,
+      "median": 0.11089399999999999,
+      "min": 0.077751,
+      "n": 24,
+      "q1": 0.100721,
+      "q3": 0.1466275,
+      "sampleStd": 0.02890980920632328
+    },
+    "send": {
+      "max": 0.157764,
+      "mean": 0.09422872222222223,
+      "median": 0.085523,
+      "min": 0.043506,
+      "n": 36,
+      "q1": 0.050874,
+      "q3": 0.1283805,
+      "sampleStd": 0.03761019202793011
+    }
+  },
+  "observedOutcomes": {
+    "ASSUMPTION_BOUND_EXCEEDED": 24,
+    "RESPONSE_ACCEPTED": 12
+  },
+  "originalGates": {
+    "crossLayerAndCapture": 36,
+    "exactAttemptCount": 36,
+    "exactFaultActivation": 30,
+    "localTimingDiagnostics": 36,
+    "preregisteredMatrixPlan": 1,
+    "semanticOracle": 30,
+    "trialsValid": 27
+  },
+  "pcapPacketTotal": 162,
+  "protocolSemanticFailureTrials": [],
+  "tcpdumpTotalsCompatibleParser": {
+    "captured": 162,
+    "dropped": 0,
+    "received": 162
+  },
+  "tcpdumpUnparsed": [],
+  "usableIntendedConditionTrials": 30,
+  "validatorFalseNegatives": [
+    "D58-B0-REQUEST-B_PLUS_ONE-R1",
+    "D58-B0-REQUEST-B_PLUS_ONE-R2",
+    "D58-B0-REQUEST-B_PLUS_ONE-R3"
+  ]
+}

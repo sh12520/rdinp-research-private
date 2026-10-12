@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "recordVersion": "rdinp-v3b0-owner-decision-intake-v2",
+  "recordId": "RDINP-V3-B0-OWNER-DECISION-INTAKE-V2-20260924",
+  "recordStatus": "OPEN_FOR_REVIEW",
+  "protocolDecisionFrozen": false,
+  "approved": false,
+  "formalHostRunAllowed": false,
+  "notAReleaseManifest": true,
+  "notAnApproval": true,
+  "sourceDecisionRegister": {
+    "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+    "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+  },
+  "useLimit": "This form captures owner selections for later review only. Filling it does not authenticate the owner, approve the protocol, freeze a plan, or authorize any host run. Option meanings and constraints remain in the pinned source decision register.",
+  "decisions": {
+    "D1": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D2": {"options": ["UNIFIED_RTO_PROFILE", "PER_OPERATION_CLASS_PROFILES"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": [], "operationProfiles": []},
+    "D3": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": [], "runtimeDomain": null, "dispatchLagBoundNs": null, "successfulCompletionBoundNs": null, "semanticToLatchReserveBoundNs": null},
+    "D4": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D5": {"options": ["A", "B", "C", "D"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D6": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D7": {"applicability": "PENDING_D1", "rationale": null, "recordedBy": null, "recordedAtUtc": null, "targetSuccessProbability": null, "familyWiseConfidence": null, "claimCountM": null, "independentUnitDefinition": null, "retryTransitionsPerBlock": null, "plannedBlocksPerClaim": null, "evidenceRefs": []},
+    "D8": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D9": {"options": ["A", "B", "C"], "selectedOption": null, "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": []},
+    "D10": {"options": ["A", "B", "C"], "selectedOptions": [], "rationale": null, "recordedBy": null, "recordedAtUtc": null, "evidenceRefs": [], "trustRootAndAuthority": null, "revocationAndRotationPolicy": null, "implementationProvenancePolicy": null},
+    "D11": {
+      "recordedBy": null,
+      "recordedAtUtc": null,
+      "attemptRetirement": {"options": ["A", "B"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "receiveProcessingAdmission": {"options": ["NO_ADDITIONAL_RESERVE", "C_RECEIVE_PLUS_EXECUTION_RESERVE"], "selectedOption": null, "rationale": null, "executionReserveNs": null, "reserveEvidenceRef": null, "evidenceRefs": []},
+      "terminalLinearization": {"options": ["L1_SEMANTIC_DECISION", "L2_ATOMIC_TERMINAL_LATCH"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "rtoRetirementEndpoint": {"options": ["SEMANTIC_DECISION", "TERMINAL_LATCH", "DUAL_ENDPOINTS"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "operationDeadlineEndpoint": {"options": ["SEMANTIC_DECISION", "TERMINAL_LATCH", "DUAL_ENDPOINTS"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "rmaxEndpoint": {"options": ["SEMANTIC_DECISION", "TERMINAL_LATCH", "DUAL_ENDPOINTS"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "serverStateConsistency": {"options": ["S1_SINGLE_LINEARIZABLE_STORE", "S2_COMMIT_WATERMARK"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "finishReadLatchRelation": {"options": ["IMMUTABLE_READ_SNAPSHOT_THEN_LATCH", "SERIALIZABLE_READ_AND_LATCH"], "selectedOption": null, "rationale": null, "evidenceRefs": []},
+      "equalCutoffPolicy": "FAIL_CLOSED_AT_OR_AFTER",
+      "sameTimeWinnerRule": "UNIQUE_OPERATION_LOCAL_ORDINAL"
+    }
+  },
+  "approvalProvenance": {
+    "status": "UNVERIFIED",
+    "approverIdentity": null,
+    "approvalMethod": null,
+    "approvalRecordSha256": null
+  }
+}

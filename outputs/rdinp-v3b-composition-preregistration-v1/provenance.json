@@ -1,0 +1,34 @@
+{
+  "inputs": [
+    {
+      "claimUse": "negative clock fixture and interval-algorithm provenance only",
+      "formalQualification": false,
+      "path": "outputs/rdinp-clock-crosshost-v2-run1-combined/client/client-certificate.json",
+      "sha256": "e856489c091e27d5c562d5eceb52d7514fafb8c70854b81aaf31e9842d952b69"
+    },
+    {
+      "claimUse": "clock calibration analysis provenance only",
+      "formalQualification": false,
+      "path": "outputs/rdinp-clock-crosshost-v2-run1-combined/calibration-analysis.json",
+      "sha256": "3da2d11e77851a07282f00d0d23cc1353fe4a75e16dcf3ef972b83d159dc1772"
+    },
+    {
+      "claimUse": "cross-host application-relay bounded-retry implementation conformance",
+      "path": "outputs/rdinp-clock-crosshost-retry-qualification-v3a2/rdinp-clock-crosshost-retry-qualification-v3a2-result.tar.gz",
+      "sha256": "080aa3f77fb10348b238d8cf20cd58cab23d751f2f99643dea9cf842a9dfb013"
+    },
+    {
+      "claimUse": "same-host Linux kernel-loss and resource-state composition provenance",
+      "path": "outputs/rdinp-day60-kernel-composition-result.tar.gz",
+      "sha256": "b488d1bc7f675b5c4f9a688da90c7208d84553c147c0d1715f71604258604726"
+    },
+    {
+      "claimUse": "resource semantic state-machine provenance",
+      "path": "outputs/rdinp-day59-resource-semantics-v2-result.tar.gz",
+      "sha256": "ed274d391d26950e17f8ce44c619dc2c77eb9e2525010230f469ca8267710b4f"
+    }
+  ],
+  "rule": "Prior results are separate evidence classes and must not be statistically pooled or relabelled as a V3-B combined qualification.",
+  "version": "composition-preregistration-v1"
+}
+

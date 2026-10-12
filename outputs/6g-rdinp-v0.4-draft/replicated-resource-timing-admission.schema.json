@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-resource-timing-admission:0.4-draft",
+  "title": "RDINP replicated-resource deterministic timing admission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "profileId", "profileDigest",
+    "admitted", "decision", "deadlineMs", "requiredDeadlineMs", "slackMs",
+    "prepareAllowed"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_RESOURCE_TIMING_ADMISSION"},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "admitted": {"type": "boolean"},
+    "decision": {"enum": ["ADMITTED", "REJECTED_TIME_BUDGET"]},
+    "deadlineMs": {"type": "integer", "minimum": 0},
+    "requiredDeadlineMs": {"type": "integer", "minimum": 0},
+    "slackMs": {"type": "integer"},
+    "prepareAllowed": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"admitted": {"const": true}}},
+      "then": {"properties": {"decision": {"const": "ADMITTED"}, "prepareAllowed": {"const": true}}}
+    },
+    {
+      "if": {"properties": {"admitted": {"const": false}}},
+      "then": {"properties": {"decision": {"const": "REJECTED_TIME_BUDGET"}, "prepareAllowed": {"const": false}}}
+    }
+  ]
+}

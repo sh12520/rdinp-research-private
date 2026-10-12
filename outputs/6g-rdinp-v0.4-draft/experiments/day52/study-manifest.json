@@ -1,0 +1,90 @@
+{
+  "study": "RDINP Day52 logical-loss reverse-proxy boundary study",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "31b8affa4bcb90780c113c50b2fe8d96b22e3dfc020eeab8cf9dbf8db3c31b1f"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "e803a38a5ab52346a74a56cf4b6e867cea1428474f2e51c00cc14850a7d019af"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-contract-outcomes.svg",
+      "sha256": "20395c80c5c7255ca130bd7470e66b1e981591a3936c776fb13fe778628d4466"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-attempts-vs-bound.svg",
+      "sha256": "87b3dbca016a60968a4ed70cda1a37ee3aae2d5ad26004d770fb5f0fc2c8a268"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-fault-activation.svg",
+      "sha256": "c844984a23368b63faa600fe660c5a4dc34e321d8c9dead30322f0cf0a73ec6a"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "06c4330a2b05ff4e8fb9de60c7c30887d6ee149f19b9dcf48ca0f1c5e16bf498"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "34d47f3ecea51bbbebc97dabe2a169ef95af6352d4ab3697efa1148a7def3e72"
+    },
+    {
+      "path": "analyze_logical_loss_study.py",
+      "sha256": "be2b49aef7ff9c440a7816f53e400f070bff0418c3c794dccfe68f4e9ad5012a"
+    },
+    {
+      "path": "data/backend-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/integration-remediation.json",
+      "sha256": "6219b91c301cf189c873009ceb20a180bfd4d0d6844754f9c470960818c21391"
+    },
+    {
+      "path": "data/logical-loss-latency-summary.csv",
+      "sha256": "c4357f0b0cbeb3674b3e4bc21bb8a9ac0c45397dbc904788c821db3002fc7958"
+    },
+    {
+      "path": "data/logical-loss-results.jsonl",
+      "sha256": "f6cfcae6b90738723b9cbf495c0b0b67e29117ea88614b7983d3bc6882da97a2"
+    },
+    {
+      "path": "data/logical-loss-run-summary.json",
+      "sha256": "cac3d6116b47d5653328dd849333dc38246fc2086d9ddf9717e4bf7662eb4849"
+    },
+    {
+      "path": "data/logical-loss.sqlite",
+      "sha256": "4675cd84c2d74ba56ee506233deb37d3b46e49325f54548c4d2bd21fbf3201e2"
+    },
+    {
+      "path": "data/proxy-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logical_loss_proxy.py",
+      "sha256": "091b3210898e249bd6e23992f8833f489c9d6677f10b28c28a540a67d107d604"
+    },
+    {
+      "path": "README.md",
+      "sha256": "013e6fd602a344a137a155fa54f95c9e693da89508c4be24dc2bdd165ff4e1c9"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "878706ae76e6a21edfe880e33fb51cc1f608bcd901c5f8799e7b53a367d61e4f"
+    },
+    {
+      "path": "run_logical_loss_study.mjs",
+      "sha256": "8b975b37211e49fdb7449469d498fb867d7613f08d84f23e2c45e91505320689"
+    },
+    {
+      "path": "Test-LogicalLossStudy.ps1",
+      "sha256": "eb47d01ab3f317b04d8270d6181f0b343db247e3395f869156e4b7c1177ec269"
+    },
+    {
+      "path": "test_logical_loss_study.py",
+      "sha256": "f24e16b83bd511cc9e0be2156592423524463c0742736e15b3c0ce78c2c38c18"
+    }
+  ]
+}

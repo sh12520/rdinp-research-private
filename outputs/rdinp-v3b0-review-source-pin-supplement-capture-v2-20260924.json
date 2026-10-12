@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-SUPPLEMENT-V2-20260924",
+  "status": "REVIEW_ONLY_BLOCKED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-supplement-capture-v1-20260924.json",
+    "sha256": "e4695c0605829c74810cba4be553f2ca7f773d9236d38b0c67ee31456d6274bc",
+    "sourcePinCount": 5
+  },
+  "basePinSet": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+    "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5",
+    "sourcePinCount": 52
+  },
+  "scope": "Additive review-only pins for capture supervisor v2. This revision corrects v1's one-port capture filter to match the candidate profile's two ports plus non-initial IPv4 fragments, and adds direct profile consistency coverage. It does not change or freeze protocol semantics and grants no host-run authorization.",
+  "sourcePins": [
+    {
+      "role": "capture_supervisor_candidate_v2_not_integrated_or_target_tested",
+      "path": "outputs/rdinp_v3b0_capture_supervisor_v2.py",
+      "sha256": "d050e7b774d54fd4533101f51cfe0c063c212ac6cfa1d0c3ad42fdf1630f8c9a"
+    },
+    {
+      "role": "capture_supervisor_v2_fake_backend_tests_profile_consistency_included",
+      "path": "outputs/test_rdinp_v3b0_capture_supervisor_v2.py",
+      "sha256": "541f7153a8bde30f9f9c3bdbaf55d1a88fb3091b8a4704f451ee26d55ec5be4a"
+    },
+    {
+      "role": "candidate_machine_profile_read_only_dependency",
+      "path": "outputs/rdinp-v3b0-qualification-candidate-profile-v1-20260924.json",
+      "sha256": "9a15f0803a4f71194536d4ab2a406aca1c00ec85e05ca93b8c649cbb6b61c6ca"
+    },
+    {
+      "role": "capture_supervisor_v2_candidate_note",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v2-note-20260924.md",
+      "sha256": "9fde623d833215fd88a3e101ef573b238f70517f893d8e73a31d2bd7d1cbd64c"
+    },
+    {
+      "role": "capture_supervisor_v2_local_fake_backend_test_snapshot_not_host_qualification",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-local-test-check-v2-20260924.json",
+      "sha256": "9f78e1973b4abd087bbfcc10714d666a64e6263f35e294c9954a66ea3872ecd6"
+    },
+    {
+      "role": "target_linux_unprivileged_preflight_instructions_no_capture_or_install",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v2-target-linux-preflight-20260924.md",
+      "sha256": "f22ed8812c1595f06f5a8ea6741b8f00cc6265ad06f161326876ca5930e27a57"
+    },
+    {
+      "role": "predecessor_capture_v1_review_pin_supplement_superseded_for_v2",
+      "path": "outputs/rdinp-v3b0-review-source-pin-supplement-capture-v1-20260924.json",
+      "sha256": "e4695c0605829c74810cba4be553f2ca7f773d9236d38b0c67ee31456d6274bc"
+    },
+    {
+      "role": "base_review_pin_set_not_release_authorization",
+      "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+      "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5"
+    }
+  ],
+  "remainingBlockers": [
+    "Research-owner decisions D1-D11 remain unresolved; protocol semantics and the formal plan are not frozen",
+    "Run the bundled target-Linux unprivileged preflight and record actual Python, tcpdump/libpcap versions, fixed-filter -ddd result, and test count",
+    "Before sudo integration, stage the pinned helper and interpreter at reviewed root-owned, non-group/world-writable paths and integrate into a new versioned runner",
+    "Any runtime canary requires separate approval and must verify actual tcpdump child identity, both ports, complete fragment capture, bounded stop, exit status, and evidence reconciliation",
+    "No canary, formal host run, or formal matrix is authorized by this supplement"
+  ]
+}

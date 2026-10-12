@@ -1,0 +1,30 @@
+{
+  "recordVersion": "rdinp-v05-pending-phase-terminal-causality-local-test-v1",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "preFixFailure": "The new incomplete-COMMIT terminal-before-start regression failed in both COMMIT_INITIAL and COMMIT_REPLAY subcases: the candidate trace auditor returned errors=[] and accepted terminalAtMs=startMs-1.",
+  "changeScope": "Only the isolated V0.5 terminal trace auditor and its local unit/cross-artifact tests changed. No production Schema, message enum, endpoint, archived evidence or owner decision changed.",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_negotiation_terminal_trace tests.test_negotiation_trace_transcript",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedPython": {"tests": 33, "failures": 0, "errors": 0},
+    "v05Python": {"tests": 176, "failures": 0, "errors": 0}
+  },
+  "runtime": {"python": "3.13.9"},
+  "artifactsSha256": {
+    "negotiation_terminal_trace.py": "4ba09b9edfcf009fa4b30e11fd09d7ec71a5f38fbe80b4f9164328f8822616fa",
+    "tests/test_negotiation_terminal_trace.py": "695c09687bff01030188c7970a90328e8ef2858939ffb3edc1dc07beebc83551",
+    "tests/test_negotiation_trace_transcript.py": "c7f18a4c7342213ecd075abaeebd93e40d5790c07520ebe73a17ac330eb78670"
+  },
+  "qualification": {
+    "signatureVerified": false,
+    "captureProvenanceVerified": false,
+    "deadlineIndependentlyVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "methodRuns": 57600,
+  "pairedSeedsPerCondition": 400,
+  "conditions": 36,
+  "declaredBoundMs": 265,
+  "fullRDINPOversellCountAdmissible": 0,
+  "fullSafeRacePreservation": 1.0,
+  "noPendingSafeRacePreservation": 0.0,
+  "figures": 3
+}

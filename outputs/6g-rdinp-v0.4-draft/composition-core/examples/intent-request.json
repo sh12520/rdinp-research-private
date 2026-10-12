@@ -1,0 +1,28 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "INTENT_REQUEST",
+  "messageId": "00000000-0000-4000-8000-000000000001",
+  "negotiationId": "neg-example-001",
+  "intentId": "intent-example-001",
+  "requestId": "intent-neg-example-001",
+  "sender": {"agentId": "agent-initiator", "role": "INITIATOR"},
+  "recipient": {"agentId": "agent-responder", "role": "RESPONDER"},
+  "createdAt": "2026-09-20T10:00:00Z",
+  "profile": {
+    "profileId": "rdinp-composition-b2-5ms",
+    "profileVersion": 1,
+    "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "body": {
+    "requestedResources": {"cpuMilli": 3000, "bandwidthKbps": 12000},
+    "observedResourceEpoch": 1,
+    "timingContractDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "signature": {
+    "alg": "ES256", "canonicalization": "JCS-RFC8785", "format": "COSE-SIGN1-DETACHED",
+    "kid": "initiator-key-1", "nonce": "nonce-intent-001",
+    "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

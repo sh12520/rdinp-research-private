@@ -1,0 +1,29 @@
+{
+  "crossEndpointIdentityContentJoinVerified": false,
+  "errorCount": 0,
+  "failureCount": 3,
+  "failures": [
+    "failure:test_shared_run_identity_must_match (__main__.EndpointOperationJoinTests.test_shared_run_identity_must_match)",
+    "failure:test_unmatched_peer_only_response_is_cause_unknown (__main__.EndpointOperationJoinTests.test_unmatched_peer_only_response_is_cause_unknown)",
+    "failure:test_wrong_endpoint_role_is_rejected (__main__.EndpointOperationJoinTests.test_wrong_endpoint_role_is_rejected)"
+  ],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "inventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "joinerSha256": "8d46e04e724b51dc81f57067c42625de0642563a62c937ac3b7b8e8f1ed8337d",
+    "parserSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "schemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "testSha256": "b80edce2ae8ca5c78f8161ff326382ec22142072bf0618f184ab80982d373445"
+  },
+  "lossAttributionVerified": false,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic ledgers only; exact identity/content pairing, cause-unknown unmatched packets; no network loss attribution, clock subtraction, PCAP/relay join, or host qualification.",
+  "status": "FAIL",
+  "study": "RDINP V3-B0 exact endpoint operation identity/content join candidate",
+  "testsRun": 10,
+  "valid": false,
+  "version": "endpoint-operation-join-check-v1"
+}

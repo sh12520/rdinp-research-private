@@ -1,0 +1,86 @@
+{
+  "study": "RDINP Day40 feedback-aware reselection audit",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "bbd11815d3e7d4dfe090943d5bda6cc51c1138189ea3fcd7966b83c00ad4d65d"
+    },
+    {
+      "path": "analysis-output/feedback-audit-matrix.csv",
+      "sha256": "90604dde99eb3e97feda01a05ac44f58c145fdd1594b4a3a7405ed8c63645405"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "73f5cd4fe6148e35dd8e6ba311b903be9b16f26664b72f3712ef59f349271a6b"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-audit-classification.svg",
+      "sha256": "61ec0813cc2788e7409dc835fd5b85c4aa30d45af91353b079c3b029f84d5bd5"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-unsafe-by-feedback-contract.svg",
+      "sha256": "25a47b34bd220020c757a2de3ab42ed225202b004e113ccd389aac1f5f06e827"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-switch-wire-cost.svg",
+      "sha256": "68782fdf78394c8a89872ae981ac285a899180f5d40b18c7bd142fd617b8c66d"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "06803766660b06f7134e571db4b426ac11e65a0d843f0c77e3a31a98d907ee66"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "4d2de4e219e1aff6b2d4d55c1d2bed81fe4306174fda45fe007c4859e755d9b0"
+    },
+    {
+      "path": "analyze_corrected_selection_grid.py",
+      "sha256": "35d7bb0a3793ad23dd99e1cb6b808ccc9ce261eec9f65057d182f5bfb5e6a544"
+    },
+    {
+      "path": "data/corrected-candidate-grid.csv",
+      "sha256": "6adec42015113ba0cef2429eef76c4ca2f3ac6eaf49b7214ecdfbe3b42e1be45"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "4245d47815e59eb19efca4aa7ebd31e8a18d88797a4577ce9ff7ff229303ec96"
+    },
+    {
+      "path": "data/legacy-corrected-audit.csv",
+      "sha256": "51469bfdc951e9486df0b7c02740f57381fd8a52f23c9e1c0d7a2bf677ced132"
+    },
+    {
+      "path": "data/representative-comparison.json",
+      "sha256": "8e0178c32d87ab8cef648e9fd57cd27c9a0bab730c2874b624674157d9b7c10c"
+    },
+    {
+      "path": "data/representative-request.json",
+      "sha256": "a94ea2fce4c038e7b338a8ed369c3702a33eba523ac29560eaf7e1873225fb0b"
+    },
+    {
+      "path": "data/representative-result.json",
+      "sha256": "adc1e5a503d88c829114bdb27a3a3a28d282eec93b9753d03338f039118e34b4"
+    },
+    {
+      "path": "generate_corrected_selection_grid.py",
+      "sha256": "351df0b3800927ff65b8c49802b25f07b5c522d92beb2b39bb5ba95cc5b9face"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3b0717a0738b9fa0e4038dd2cea0b736f81a3bd14f0a54e31b3a0e4645c67498"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "b58736ea5db9d252a26a6ec9c189c3d0aaf141254c9c538d246bc3463f3245c9"
+    },
+    {
+      "path": "test_corrected_selection_grid.py",
+      "sha256": "576ccc04321839c7235538507492c9964fd2057411c9716679fffd40660e7ce9"
+    },
+    {
+      "path": "Test-FeedbackAwareSelection.ps1",
+      "sha256": "453726740085831cf1f914636f7905abab38eb1924959d42e1a33ef7e360c023"
+    }
+  ]
+}

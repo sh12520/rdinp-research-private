@@ -1,0 +1,44 @@
+{
+  "checkerSha256": "93afca826933d613013794f2633c7e1ccd65e49d6e37dd15fad97a6e41425df2",
+  "failClosedCaseIds": [
+    "admissible-flags-with-temporal-error",
+    "profile-false-without-admission-reason"
+  ],
+  "failClosedCasesRejected": 2,
+  "inputSha256": {
+    "v2Plan": "68bbd58a68748c46bccee403442cdfabff8eca3b16510b55a75387535e871ae5",
+    "v2Trials": "07756e846cea6064e056e1faa33897ff018442979ae77ade464c0b5ce88550f9",
+    "vectors": "0ab24db8ef6e5c52c9cf24193af2eac15b04b72a23ac2673c97e2e31be39e1f7"
+  },
+  "scopeLimitations": [
+    "V2 logs contain full oracle outputs; they do not test V3 wire messages or V3 retries.",
+    "This check does not rerun evaluate_lifecycle or establish a V3 implementation.",
+    "This check provides no new network, clock, or kernel-loss qualification."
+  ],
+  "status": "PASS_LOCAL_PROJECTION_COMPATIBILITY_CHECK",
+  "v2Evidence": {
+    "allPlanFlagsAndPrimaryReasonsMatched": true,
+    "evidenceClass": "V2_FULL_ORACLE_TO_V3_CODE_PROJECTION_COMPATIBILITY_ONLY",
+    "observationCount": 12,
+    "observationsPerTrial": {
+      "V3B0Q-B2_COMPOSED_WORST-C3": 4,
+      "V3B0Q-NO_LOSS-C1": 4,
+      "V3B0Q-RESPONSE_DROP_2-C2": 4
+    },
+    "projectedDecisionCodeCounts": {
+      "ADMISSIBLE": 6,
+      "CERTIFICATE_EXPIRED": 3,
+      "INSUFFICIENT_REMAINING_VALIDITY": 3
+    },
+    "trialCount": 3
+  },
+  "vectorCaseIds": [
+    "issue-admissible",
+    "pre-expiry-freshness-insufficient",
+    "post-expiry",
+    "not-yet-valid",
+    "other-temporal-failure",
+    "expiry-code-priority-if-multiple-temporal-errors"
+  ],
+  "vectorCasesPassed": 6
+}

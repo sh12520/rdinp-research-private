@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "recordVersion": "rdinp-v3b0-thesis-decision-proposal-v1",
+  "recordId": "RDINP-V3-B0-THESIS-DECISION-PROPOSAL-V1-20260926",
+  "recordStatus": "USER_CONFIRMED_LOCAL_DRAFT_BASELINE",
+  "notAnOwnerDecision": true,
+  "notAProtocolFreeze": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "formalHostRunAllowed": false,
+  "qualificationStatus": "SYNTHETIC_ONLY_BLOCKED_NOT_QUALIFIED",
+  "confirmationInterpretation": {
+    "date": "2026-09-26",
+    "scope": "Recommendations accepted as a local candidate-drafting baseline only; no research-owner identity or institutional approval is asserted."
+  },
+  "sources": {
+    "decisionRegister": {
+      "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+      "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+    },
+    "ownerDecisionIntake": {
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "sha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+      "modified": false
+    },
+    "recommendation": "outputs/rdinp-v3b0-thesis-decision-recommendation-v1-20260926.md"
+  },
+  "localCandidateEvidence": {
+    "d7IdentityCandidate": "outputs/rdinp-v3b0-d7-registry-v3-candidate/README.md",
+    "testReport": "outputs/rdinp-v3b0-d7-registry-v3-candidate/test-report-v1-20260926.json",
+    "result": "11/11 local synthetic tests passed; Python 3.13.9 plus independent Node.js v24.15.0 identity check",
+    "productionSchemasOrEnumsModified": false
+  },
+  "decisions": {
+    "D1": {"recommendedOption": "C", "ownerSelectedOption": null, "status": "PROPOSED"},
+    "D2": {
+      "recommendedOption": "PER_OPERATION_CLASS_PROFILES",
+      "ownerSelectedOption": null,
+      "candidateProfiles": [
+        {"operationClass": "ORDINARY_CONTROL", "rtoNs": "250000000", "maxAttempts": 9, "phaseDeadlineNs": null},
+        {"operationClass": "FRESHNESS_CRITICAL_PROBE", "rtoNs": "80000000", "maxAttempts": 9, "phaseDeadlineNs": null}
+      ],
+      "status": "PROPOSED_PARAMETERS_NOT_HOST_QUALIFIED"
+    },
+    "D3": {
+      "recommendedOption": "C",
+      "ownerSelectedOption": null,
+      "runtimeDomain": null,
+      "dispatchLagBoundNs": null,
+      "successfulCompletionBoundNs": null,
+      "semanticToLatchReserveBoundNs": null,
+      "status": "NO_DEFENSIBLE_HARD_BOUNDS_CURRENTLY_RECORDED"
+    },
+    "D4": {"recommendedOption": "B", "ownerSelectedOption": null, "status": "PROPOSED"},
+    "D5": {
+      "recommendedOption": "A",
+      "ownerSelectedOption": null,
+      "candidateCertificateLifetimeNs": "10000000000",
+      "candidateMinimumRemainingValidityNs": "8000000000",
+      "status": "CANDIDATE_VALUES_NOT_HOST_QUALIFIED"
+    },
+    "D6": {"recommendedOption": "A", "ownerSelectedOption": null, "status": "PROPOSED"},
+    "D7": {
+      "applicability": "CONDITIONAL_ON_STATISTICAL_LANE",
+      "recommendedClaimGrouping": "SEPARATE_CLAIM_PER_REGISTERED_RUNTIME_FAULT_STRATUM",
+      "recommendedSourceIdentityOption": "B_PRESERVE_STABLE_SOURCE_STRATUM_ID",
+      "candidateTargetSuccessProbability": 0.99,
+      "candidateFamilyWiseConfidence": 0.95,
+      "claimCountM": null,
+      "independentUnitDefinition": "PROPOSED_ONLY: non-overlapping complete run block with fresh endpoint processes and reset fault configuration; owner must establish that blocks are independent for the target population.",
+      "retryTransitionsPerBlock": 8,
+      "plannedBlocksPerClaim": null,
+      "status": "NOT_FINALIZED_M_AND_N_REQUIRE_APPROVED_CLAIM_SCHEDULE_AND_INDEPENDENCE_MODEL"
+    },
+    "D8": {"recommendedOption": "A", "ownerSelectedOption": null, "minimumRetryTransitionsPerBlock": 8, "status": "PROPOSED_FOR_A9_WORST_PATH_CLAIM"},
+    "D9": {
+      "recommendedOption": "B",
+      "ownerSelectedOption": null,
+      "candidateApplicationPayloadCapBytes": 1000,
+      "pathMtuFloorBytes": null,
+      "fragmentationPolicy": "DISALLOW_AND_FAIL_CLOSED",
+      "status": "TARGET_DOMAIN_MTU_EVIDENCE_REQUIRED"
+    },
+    "D10": {
+      "recommendedOptions": ["B", "C"],
+      "ownerSelectedOptions": [],
+      "trustRootAndAuthority": null,
+      "revocationAndRotationPolicy": null,
+      "implementationProvenancePolicy": null,
+      "status": "REQUIRES_INSTITUTIONAL_TRUST_ROOT_AND_APPROVER_IDENTITY"
+    },
+    "D11": {
+      "attemptRetirement": "B_RTO_RETIRES_ATTEMPT",
+      "receiveProcessingAdmission": "NO_ADDITIONAL_RESERVE",
+      "terminalLinearization": "L2_ATOMIC_TERMINAL_LATCH",
+      "rtoRetirementEndpoint": "TERMINAL_LATCH",
+      "operationDeadlineEndpoint": "TERMINAL_LATCH",
+      "rmaxEndpoint": "TERMINAL_LATCH",
+      "recordSemanticDecisionTimeSeparately": true,
+      "serverStateConsistency": "S1_SINGLE_LINEARIZABLE_STORE",
+      "finishReadLatchRelation": "SERIALIZABLE_READ_AND_LATCH",
+      "equalCutoffPolicy": "FAIL_CLOSED_AT_OR_AFTER",
+      "sameTimeWinnerRule": "UNIQUE_OPERATION_LOCAL_ORDINAL",
+      "ownerConfirmationRequired": true,
+      "status": "PROPOSED_CANDIDATE_NOT_IMPLEMENTATION_QUALIFIED"
+    }
+  },
+  "authorizationProvenance": {
+    "status": "UNVERIFIED",
+    "approverIdentity": null,
+    "approvalMethod": null,
+    "approvalRecordSha256": null
+  }
+}

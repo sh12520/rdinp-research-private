@@ -1,0 +1,16 @@
+{
+  "archiveBytes": 212809,
+  "archiveEntries": 942,
+  "archiveExpectedSha256": "b488d1bc7f675b5c4f9a688da90c7208d84553c147c0d1715f71604258604726",
+  "archivePath": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-day60-kernel-composition-result.tar.gz",
+  "archiveSha256": "b488d1bc7f675b5c4f9a688da90c7208d84553c147c0d1715f71604258604726",
+  "candidatePlanSha256": "7a6ccc8aa988002a63b0104c142685a3fab2c3bccca25a2ca77228123cd09049",
+  "extractedFiles": 941,
+  "independentValidationErrors": [],
+  "independentValidationValid": true,
+  "kernelMatrixCanonicalTreeSha256": "101f1d506426db75645b1288617eb8917d179953cd8cdd2afcee89dd667b70ce",
+  "kernelMatrixFiles": 937,
+  "serverValidationSha256": "2d8bb9cbc566fdfc76957fe02943829a939a607c1c86897c4dbde8ed5944800a",
+  "sqliteIntegrityChecked": 72,
+  "sqliteIntegrityErrors": []
+}

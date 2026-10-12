@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assumptions": {
+      "items": {
+        "enum": [
+          "ONE_WAY_DELAY_AT_MOST_PROFILE_BOUND",
+          "TIMESTAMP_ERROR_AT_MOST_PROFILE_BOUND",
+          "RELATIVE_DRIFT_AT_MOST_PROFILE_BOUND",
+          "BOTH_BOOT_IDENTITIES_UNCHANGED"
+        ]
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "certificateId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "certificateType": {
+      "const": "FORMALLY_QUALIFIED_BOUNDED_OFFSET_INTERVAL"
+    },
+    "certifiedAbsoluteOffsetAtExpiryNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "certifiedAbsoluteOffsetAtIssueNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "challengeNonce": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "challengeRequestId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "clientBootId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "clientId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "clockModel": {
+      "const": "WALL_OFFSET_TRACKED_BY_LOCAL_MONOTONIC"
+    },
+    "driftAllowanceAtExpiryNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "evidenceSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "expiresClientMonotonicNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "expiresServerMonotonicNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "formalQualification": {
+      "const": true
+    },
+    "integrityMechanism": {
+      "const": "SHA256_EVIDENCE_BINDING_NOT_AUTHENTICATION"
+    },
+    "issuedClientMonotonicNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "issuedClientWallNs": {
+      "type": "integer"
+    },
+    "issuedServerMonotonicNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "issuedServerWallNs": {
+      "type": "integer"
+    },
+    "issuerBuildSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "maxOneWayDelayNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "maxRelativeDriftPpb": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "maximumWallMonotonicDivergenceNs": {
+      "const": 2000000
+    },
+    "offsetLowerAtIssueNs": {
+      "type": "integer"
+    },
+    "offsetUpperAtIssueNs": {
+      "type": "integer"
+    },
+    "planSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "profileId": {
+      "const": "RDINP-V3B-CLOCK-100MS-10S-8S"
+    },
+    "profileMaximumAbsoluteOffsetNs": {
+      "const": 100000000
+    },
+    "protocol": {
+      "const": "6G-RDINP"
+    },
+    "qualificationBoundary": {
+      "const": "CONDITIONAL_ON_DECLARED_DELAY_TIMESTAMP_AND_DRIFT_ASSUMPTIONS"
+    },
+    "qualificationCandidate": {
+      "const": false
+    },
+    "qualificationPlanSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "qualificationReportSha256": {
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "sampleCount": {
+      "const": 25
+    },
+    "sampleTranscriptSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "serverBootId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "serverId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "studyRunId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "timestampErrorNs": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "trialId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "validForNs": {
+      "const": 10000000000
+    },
+    "verifierBuildSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "version": {
+      "const": "clock-certificate-v3b0.1"
+    },
+    "wallClockStepDetected": {
+      "const": false
+    }
+  },
+  "required": [
+    "assumptions",
+    "certificateId",
+    "certificateType",
+    "certifiedAbsoluteOffsetAtExpiryNs",
+    "certifiedAbsoluteOffsetAtIssueNs",
+    "challengeNonce",
+    "challengeRequestId",
+    "clientBootId",
+    "clientId",
+    "clockModel",
+    "driftAllowanceAtExpiryNs",
+    "evidenceSha256",
+    "expiresClientMonotonicNs",
+    "expiresServerMonotonicNs",
+    "formalQualification",
+    "integrityMechanism",
+    "issuedClientMonotonicNs",
+    "issuedClientWallNs",
+    "issuedServerMonotonicNs",
+    "issuedServerWallNs",
+    "issuerBuildSha256",
+    "maxOneWayDelayNs",
+    "maxRelativeDriftPpb",
+    "maximumWallMonotonicDivergenceNs",
+    "offsetLowerAtIssueNs",
+    "offsetUpperAtIssueNs",
+    "planSha256",
+    "profileId",
+    "profileMaximumAbsoluteOffsetNs",
+    "protocol",
+    "qualificationBoundary",
+    "qualificationCandidate",
+    "qualificationPlanSha256",
+    "qualificationReportSha256",
+    "sampleCount",
+    "sampleTranscriptSha256",
+    "serverBootId",
+    "serverId",
+    "studyRunId",
+    "timestampErrorNs",
+    "trialId",
+    "validForNs",
+    "verifierBuildSha256",
+    "version",
+    "wallClockStepDetected"
+  ],
+  "type": "object"
+}

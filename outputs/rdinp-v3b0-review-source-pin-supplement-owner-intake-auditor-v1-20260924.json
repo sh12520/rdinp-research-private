@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-OWNER-INTAKE-AUDITOR-SUPPLEMENT-V1-20260924",
+  "status": "REVIEW_ONLY_BLOCKED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-supplement-owner-intake-v2-20260924.json",
+    "sha256": "720ece1100451cad5650464c148729218b04dc711bc3a740b6412b1fcceba728"
+  },
+  "scope": "Additive review-only pins for the read-only owner-intake completeness auditor and the combined local regression snapshot. The auditor distinguishes schema validity from completeness and cannot make or approve owner decisions.",
+  "sourcePins": [
+    {
+      "role": "read_only_owner_intake_completeness_auditor",
+      "path": "outputs/audit_rdinp_v3b0_owner_decision_intake_v2.py",
+      "sha256": "92b27ba3fa4d54717c1d11bf4e4d84d685df2c6f6f69d72e16727649066551b5"
+    },
+    {
+      "role": "auditor_unit_tests_with_synthetic_fixture_only",
+      "path": "outputs/test_audit_rdinp_v3b0_owner_decision_intake_v2.py",
+      "sha256": "829b2ce905a6e08c8b519e3b38b612827652327c21e1eac8cf0450ddfc709844"
+    },
+    {
+      "role": "auditor_usage_and_safety_boundaries",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-auditor-v1-20260924.md",
+      "sha256": "c3f93f5a99cea753380933a8a16b5b7b278634ac879b1b4ca1c1db4600d565ad"
+    },
+    {
+      "role": "blank_owner_intake_not_approved",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "sha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a"
+    },
+    {
+      "role": "closed_draft_2020_12_intake_schema",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.schema.json",
+      "sha256": "168178e4475361e253812405bf52e29ce2db2d173b181814e595e3ee1c4ac824"
+    },
+    {
+      "role": "authoritative_owner_decision_register_unmodified",
+      "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+      "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+    },
+    {
+      "role": "combined_47_test_and_blank_form_audit_snapshot_not_approval",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-audit-check-v1-20260924.json",
+      "sha256": "ec86d7be91939f34b2f08e37c9588a492087f448701de6bdce8576095b737863"
+    },
+    {
+      "role": "capture_supervisor_v3_regression_test",
+      "path": "outputs/test_rdinp_v3b0_capture_supervisor_v3.py",
+      "sha256": "340687c1e33a63523961cb819062ad314fc3e33d80399f4f4d77dc9919d285f1"
+    },
+    {
+      "role": "capture_supervisor_v3_regression_subject",
+      "path": "outputs/rdinp_v3b0_capture_supervisor_v3.py",
+      "sha256": "2dfa858bf1070aa408970c13fb4adcca634da5be0ee081f1f20e2aca25ae6b86"
+    },
+    {
+      "role": "crosshost_candidate_plan_regression_test",
+      "path": "outputs/test_rdinp_v3b0_crosshost_matrix_candidate_plan.py",
+      "sha256": "d81b79c3fc274627d469e60010714c74bd2e580cce229080339e69bf3f1d04b6"
+    },
+    {
+      "role": "crosshost_candidate_plan_validator",
+      "path": "outputs/validate_rdinp_v3b0_crosshost_matrix_candidate_plan.py",
+      "sha256": "1df87d63416487e2f9b68e31b0c97e07965e26dbded5c3730e86edee138078a8"
+    },
+    {
+      "role": "crosshost_matrix_candidate_not_frozen",
+      "path": "outputs/rdinp-v3b0-crosshost-matrix-candidate-plan-v1-20260924.json",
+      "sha256": "8af44737d318e6e6c3a37f95c2704f8ca0df74d85a64bad7c9e6f3e7bf5e7215"
+    },
+    {
+      "role": "crosshost_matrix_candidate_schema",
+      "path": "outputs/rdinp-v3b0-crosshost-matrix-candidate-plan-v1-20260924.schema.json",
+      "sha256": "41239b05dac0f258592878a6b840c0aacabe8970fefc96cbfafef36e3a9883f5"
+    },
+    {
+      "role": "message_attempt_reference_map",
+      "path": "outputs/rdinp-v3b0-message-attempt-reference-map-v1-20260924.json",
+      "sha256": "8409aae8524afb7aa950aedbae89b2a1035285cb901245e4b35588b24dabcf88"
+    },
+    {
+      "role": "owner_intake_schema_regression_test",
+      "path": "outputs/test_rdinp_v3b0_owner_decision_intake_v2.py",
+      "sha256": "49eb8e17eb138e4ff49aca77a69d038768a566716b18193ad09792ccbab694cb"
+    }
+  ],
+  "remainingBlockers": [
+    "The research owner must complete the intake and supply attributable rationales and evidence references; the current blank form is intentionally incomplete.",
+    "Independent review must verify decision-maker identity, evidence provenance, and consistency with the protocol artifacts.",
+    "Runtime timing bounds, capture behavior, cross-host execution, and qualification claims remain unverified on the target Linux and Windows hosts.",
+    "This supplement is not an approval, protocol freeze, qualification report, or authorization to run the formal host experiment."
+  ]
+}

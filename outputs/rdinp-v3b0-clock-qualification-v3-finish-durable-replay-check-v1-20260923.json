@@ -1,0 +1,139 @@
+{
+  "caseCount": 8,
+  "cases": [
+    {
+      "actual": {
+        "evaluationCalls": 1,
+        "response": {
+          "accepted": true,
+          "delivery": "FIRST_RESULT",
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79,
+          "reason": "NONE",
+          "responseToAttempt": 1
+        }
+      },
+      "case": "first-finish-committed-before-first-result",
+      "expected": "terminal result commits without transport attempt metadata before ACK is returned",
+      "pass": true
+    },
+    {
+      "actual": {
+        "evaluationCalls": 1,
+        "response": {
+          "accepted": true,
+          "delivery": "CACHED_REPLAY",
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79,
+          "reason": "NONE",
+          "responseToAttempt": 2
+        }
+      },
+      "case": "same-semantic-finish-replays-after-reopen",
+      "expected": "cached terminal result after reopen; responseToAttempt advances; no reevaluation",
+      "pass": true
+    },
+    {
+      "actual": {
+        "collisionRejected": true,
+        "evaluationCalls": 1
+      },
+      "case": "same-request-id-mutated-content-rejected-after-reopen",
+      "expected": "semantic collision rejected and committed terminal result remains unchanged",
+      "pass": true
+    },
+    {
+      "actual": {
+        "evaluationCalls": 1,
+        "secondIdRejected": true
+      },
+      "case": "new-request-id-after-terminal-rejected-after-reopen",
+      "expected": "second request ID cannot replace the stored terminal operation",
+      "pass": true
+    },
+    {
+      "actual": {
+        "evaluationCalls": 1,
+        "response": {
+          "accepted": true,
+          "delivery": "CACHED_REPLAY",
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79,
+          "reason": "NONE",
+          "responseToAttempt": 2
+        },
+        "simulatedCrash": true
+      },
+      "case": "committed-terminal-recovered-after-lost-first-ack",
+      "expected": "ACK loss after commit recovers the identical terminal result without reevaluation",
+      "pass": true
+    },
+    {
+      "actual": {
+        "evaluationCalls": 2,
+        "response": {
+          "accepted": true,
+          "delivery": "FIRST_RESULT",
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79,
+          "reason": "NONE",
+          "responseToAttempt": 2
+        },
+        "simulatedCrash": true,
+        "terminalRows": 1
+      },
+      "case": "precommit-crash-rolls-back-before-retry",
+      "expected": "uncommitted result is absent; retry evaluates again and commits one terminal row",
+      "pass": true
+    },
+    {
+      "actual": {
+        "evaluationCalls": 1,
+        "first": {
+          "accepted": false,
+          "delivery": "FIRST_RESULT",
+          "observedLifecycleEvaluations": 2,
+          "observedProbeAttempts": 78,
+          "reason": "SAMPLE_SET_MISMATCH",
+          "responseToAttempt": 1
+        },
+        "replay": {
+          "accepted": false,
+          "delivery": "CACHED_REPLAY",
+          "observedLifecycleEvaluations": 2,
+          "observedProbeAttempts": 78,
+          "reason": "SAMPLE_SET_MISMATCH",
+          "responseToAttempt": 2
+        }
+      },
+      "case": "rejected-terminal-remains-rejected-after-reopen",
+      "expected": "durable rejection is replayed unchanged; no retry reevaluation",
+      "pass": true
+    },
+    {
+      "actual": {
+        "integrityCheck": "ok",
+        "invalidRejected": true,
+        "noRow": true
+      },
+      "case": "invalid-attempt-rejected-without-row-or-evaluation",
+      "expected": "boolean attempt is invalid, no terminal row is written, SQLite integrity is ok",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "inputSha256": {
+    "completionSchema": "6a238067a8e250cd3079a484e0f2ddb03850314259f5f3b88b259a03aa13a0e8",
+    "controlSchema": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697"
+  },
+  "limitations": [
+    "The SQLite store is a local reference model; it is not the remote server database or endpoint code.",
+    "Crash points are deterministic exceptions at transaction boundaries, not OS process termination or power loss.",
+    "Pre-commit retry reevaluates; evaluation side effects must be transactionally coupled or independently idempotent.",
+    "Filesystem durability, concurrent writers, WAL recovery, and actual ACK transmission ordering remain unqualified."
+  ],
+  "passed": 8,
+  "scope": "synthetic SQLite FINISH terminal store; process close/reopen and commit-boundary faults only; no production endpoint or host crash qualification",
+  "status": "PASS",
+  "validatorSha256": "7481a9bc1d732fa5f5c207cd11585a8b7f51d1edf214498ee92dc8acad0532a8"
+}

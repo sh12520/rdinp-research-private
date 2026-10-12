@@ -1,0 +1,19 @@
+{
+  "sourceEvidencePath": "rdinp-v3b0-clock-qualification-v2-attempt3/data/client/client-trials.jsonl",
+  "sourceEvidenceSha256": "07756e846cea6064e056e1faa33897ff018442979ae77ade464c0b5ce88550f9",
+  "projection": "trialId and trialElapsedNs only; values copied from the three preserved attempt-3 client trial records",
+  "trials": [
+    {
+      "trialId": "V3B0Q-NO_LOSS-C1",
+      "trialElapsedNs": 10463458100
+    },
+    {
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2",
+      "trialElapsedNs": 10980634300
+    },
+    {
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3",
+      "trialElapsedNs": 12523457500
+    }
+  ]
+}

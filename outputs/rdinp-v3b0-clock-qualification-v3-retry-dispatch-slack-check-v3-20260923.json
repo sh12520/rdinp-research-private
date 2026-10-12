@@ -1,0 +1,289 @@
+{
+  "boundaryRows": [
+    {
+      "additionalOperationDeadlineReserveNs": 0,
+      "case": "only strict-before-RTO, no response slack and no deadline extension",
+      "completionOffsetAtMaxLagNs": 719999999,
+      "completionOffsetAtNextLagNs": 720000007,
+      "guaranteedResponseSlackNs": 1,
+      "maxConstantTimerDispatchLagPerRetryNs": 0,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    },
+    {
+      "additionalOperationDeadlineReserveNs": 0,
+      "case": "1 ms guaranteed response slack, no deadline extension",
+      "completionOffsetAtMaxLagNs": 719999992,
+      "completionOffsetAtNextLagNs": 720000000,
+      "guaranteedResponseSlackNs": 1000000,
+      "maxConstantTimerDispatchLagPerRetryNs": 124999,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    },
+    {
+      "additionalOperationDeadlineReserveNs": 0,
+      "case": "10 ms guaranteed response slack, no deadline extension",
+      "completionOffsetAtMaxLagNs": 719999992,
+      "completionOffsetAtNextLagNs": 720000000,
+      "guaranteedResponseSlackNs": 10000000,
+      "maxConstantTimerDispatchLagPerRetryNs": 1249999,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    },
+    {
+      "additionalOperationDeadlineReserveNs": 1000000,
+      "case": "1 ns response slack and 1 ms operation reserve",
+      "completionOffsetAtMaxLagNs": 720999999,
+      "completionOffsetAtNextLagNs": 721000007,
+      "guaranteedResponseSlackNs": 1,
+      "maxConstantTimerDispatchLagPerRetryNs": 125000,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    },
+    {
+      "additionalOperationDeadlineReserveNs": 10000000,
+      "case": "1 ns response slack and 10 ms operation reserve",
+      "completionOffsetAtMaxLagNs": 729999999,
+      "completionOffsetAtNextLagNs": 730000007,
+      "guaranteedResponseSlackNs": 1,
+      "maxConstantTimerDispatchLagPerRetryNs": 1250000,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    },
+    {
+      "additionalOperationDeadlineReserveNs": 54820017,
+      "case": "1 ns response slack and all remaining MID reserve (arithmetic ceiling only)",
+      "completionOffsetAtMaxLagNs": 774820015,
+      "completionOffsetAtNextLagNs": 774820023,
+      "guaranteedResponseSlackNs": 1,
+      "maxConstantTimerDispatchLagPerRetryNs": 6852502,
+      "maxLagStrictlyPasses": true,
+      "nextLagFails": true
+    }
+  ],
+  "checks": {
+    "boundedResponseFitsFinalAttemptWithoutFullRto": true,
+    "midReserveMatchesCandidateArithmetic": true,
+    "noPositiveUniversalLagWithoutFixedResponseSlack": true,
+    "oneNsPerRetryLagWithOneNsResponseSlackMissesDeadline": true,
+    "registeredA8CounterexampleStillPresent": true,
+    "registeredA9ModelHasNoLossWordFailures": true,
+    "requestLossTraceRespectsBurstBound": true,
+    "residualMarginEqualsResponseSlackMinusEightDispatchLags": true,
+    "responseLossTraceRespectsBurstBound": true,
+    "retryDispatchReserveIsStrictlySufficientAtEveryTimeout": true,
+    "strictBoundaryRowsAreMaximal": true,
+    "worstCaseResidualBudgetIsStrictlySufficientAtEveryAttempt": true,
+    "zeroTimerLagWithOneNsResponseSlackFinishesBeforeDeadline": true
+  },
+  "generatedOn": "2026-09-23",
+  "inputs": {
+    "candidateTimingResultSha256": "d4a4d49c5dd933465998e3ab3c3179629b8f0356af141e6fb55a8752a6e42e91",
+    "checkerSha256": "70b3d3ca61d723b9cc6e53f79d0d9f4a386f656fafb5ac0002c0d1142e4a5fc0",
+    "retryModelResultSha256": "80ff10bd7fe6c537c5cb5ce73ffc4be6083fd8c91850e5c72f0ba3cda7147dbb",
+    "retryModelSourceSha256": "ef035cfcbef7d329de5cb7bee3290bcefb95459d72b3eb2ea05e52a2db13bb65"
+  },
+  "limitations": [
+    "The dispatch-lag model assumes the same nonnegative lag on each of the eight retry-timer transitions and a separately bounded successful-response slack; other lag distributions need their own model.",
+    "This does not establish a host scheduler bound or show that any measured Day55 jitter applies to V3-B0.",
+    "The registered loss-word result remains conditional; this check exposes a timing precondition that must be added to the theorem/plan or handled by a larger operation deadline."
+  ],
+  "midFreshnessHeadroom": {
+    "maxOneTimeExtraAgeReserveAfterDriftRoundingNs": 54820017,
+    "publishedMarginOver8000msNs": 54825500,
+    "warning": "The latter is an arithmetic ceiling for one total added age reserve, not a recommended retry lag; spending all of it leaves zero admission margin and ignores other unmodeled work."
+  },
+  "registeredRetryModel": {
+    "a8Counterexample": {
+      "deliveredRequestAttempts": [
+        3,
+        6
+      ],
+      "requestOutcomes": "LLDLLDLL",
+      "responseOutcomesForDeliveredRequests": "LL"
+    },
+    "a9FailedPairs": 0,
+    "a9LossWordPairs": 10812,
+    "burstBoundPerDirection": 2,
+    "fixedOperationDeadlineNs": 720000000,
+    "maxAttempts": 9,
+    "rtoNs": 80000000
+  },
+  "residualAttemptBudgetExample": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 720000000,
+        "sendOffsetFromOperationStartNs": 0,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 719999992
+      },
+      {
+        "attempt": 2,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 639875001,
+        "sendOffsetFromOperationStartNs": 80124999,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 639874993
+      },
+      {
+        "attempt": 3,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 559750002,
+        "sendOffsetFromOperationStartNs": 160249998,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 559749994
+      },
+      {
+        "attempt": 4,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 479625003,
+        "sendOffsetFromOperationStartNs": 240374997,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 479624995
+      },
+      {
+        "attempt": 5,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 399500004,
+        "sendOffsetFromOperationStartNs": 320499996,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 399499996
+      },
+      {
+        "attempt": 6,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 319375005,
+        "sendOffsetFromOperationStartNs": 400624995,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 319374997
+      },
+      {
+        "attempt": 7,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 239250006,
+        "sendOffsetFromOperationStartNs": 480749994,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 239249998
+      },
+      {
+        "attempt": 8,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 159125007,
+        "sendOffsetFromOperationStartNs": 560874993,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 159124999
+      },
+      {
+        "attempt": 9,
+        "remainingBudgetIsStrictlySufficient": true,
+        "remainingUntilOperationDeadlineNs": 79000008,
+        "sendOffsetFromOperationStartNs": 640999992,
+        "strictCompletionMarginNs": 8,
+        "worstCaseRemainingToSuccessNs": 79000000
+      }
+    ],
+    "guaranteedResponseSlackNs": 1000000,
+    "interpretation": "At the registered strict boundary, attempt 9 has enough time for the bounded successful response but less than a full RTO. The global operation deadline therefore takes precedence over the last attempt's per-attempt RTO deadline.",
+    "maxAttempts": 9,
+    "maxRetryDispatchLagNs": 124999,
+    "maxSuccessfulResponseLatencyNs": 79000000,
+    "retryDispatches": [
+      {
+        "availableUntilOperationDeadlineNs": 640000000,
+        "nextAttempt": 2,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 80000000,
+        "worstCaseRemainingIncludingThisDispatchNs": 639999992
+      },
+      {
+        "availableUntilOperationDeadlineNs": 559875001,
+        "nextAttempt": 3,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 160124999,
+        "worstCaseRemainingIncludingThisDispatchNs": 559874993
+      },
+      {
+        "availableUntilOperationDeadlineNs": 479750002,
+        "nextAttempt": 4,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 240249998,
+        "worstCaseRemainingIncludingThisDispatchNs": 479749994
+      },
+      {
+        "availableUntilOperationDeadlineNs": 399625003,
+        "nextAttempt": 5,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 320374997,
+        "worstCaseRemainingIncludingThisDispatchNs": 399624995
+      },
+      {
+        "availableUntilOperationDeadlineNs": 319500004,
+        "nextAttempt": 6,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 400499996,
+        "worstCaseRemainingIncludingThisDispatchNs": 319499996
+      },
+      {
+        "availableUntilOperationDeadlineNs": 239375005,
+        "nextAttempt": 7,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 480624995,
+        "worstCaseRemainingIncludingThisDispatchNs": 239374997
+      },
+      {
+        "availableUntilOperationDeadlineNs": 159250006,
+        "nextAttempt": 8,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 560749994,
+        "worstCaseRemainingIncludingThisDispatchNs": 159249998
+      },
+      {
+        "availableUntilOperationDeadlineNs": 79125007,
+        "nextAttempt": 9,
+        "remainingBudgetIsStrictlySufficient": true,
+        "strictCompletionMarginNs": 8,
+        "timeoutOffsetFromOperationStartNs": 640874993,
+        "worstCaseRemainingIncludingThisDispatchNs": 79124999
+      }
+    ],
+    "rtoNs": 80000000
+  },
+  "scope": "Isolated retry-timer dispatch-lag sensitivity on the registered worst A=9 loss trace; no endpoint, timer, network, or scheduler was executed.",
+  "status": "PASS_INTEGER_SENSITIVITY_CHECK_NOT_RUNTIME_EVIDENCE",
+  "timingEquation": {
+    "completionOffsetNs": "A*RTO + (A-1)*dispatchLagPerRetry - responseSlack",
+    "dispatchLagNsAllowedWithoutExtraDeadlineReserveWhenOnlyResponseIsStrictlyBeforeRto": 0,
+    "interpretation": "Because 'response < RTO' permits a response arbitrarily close to RTO, no positive per-retry dispatch lag is guaranteed to preserve the fixed A*RTO deadline unless a quantitative response slack or deadline reserve is added.",
+    "perAttemptDeadline": "min(sendtoReturn + RTO, operationDeadline)",
+    "requiredRemainingAfterAttemptJSend": "(A-j)*(RTO + D) + Rmax; the completion must remain strictly before the fixed operation deadline",
+    "requiredRemainingAtTimeoutBeforeRetryJ": "D + (A-j)*(RTO + D) + Rmax; D is the bounded timeout-to-next-sendto-return interval",
+    "strictDeadlineConditionWithReserve": "(A-1)*(RTO+D)+Rmax < A*RTO + E; equivalently (A-1)*D + Rmax < RTO + E",
+    "strictSuccessCondition": "(A-1)*dispatchLagPerRetry < responseSlack + extraOperationDeadlineReserve",
+    "worstCaseCompletionFromOperationStartNs": "(A-1)*(RTO+D)+Rmax"
+  },
+  "worstRegisteredTrace": {
+    "deliveredRequestAttempts": [
+      3,
+      6,
+      9
+    ],
+    "lastSuccessfulResponseAttempt": 9,
+    "lostResponseAttempts": [
+      3,
+      6
+    ],
+    "requestOutcomesByAttempt": "LLDLLDLLD",
+    "responseLatencyBound": "strictly less than RTO, with no positive minimum slack stated",
+    "responseOutcomesForDeliveredRequests": "LLD",
+    "retryTimerTransitionsBeforeAttempt9": 8
+  }
+}

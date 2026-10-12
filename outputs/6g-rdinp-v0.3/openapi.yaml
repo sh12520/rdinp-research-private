@@ -1,0 +1,422 @@
+openapi: 3.1.1
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: 6G Resource-aware Deterministic Intent Negotiation API
+  version: 0.3.0
+  description: |
+    HTTP+JSON binding for the bilateral 6G-RDINP protocol. This API carries
+    signed protocol messages; HTTP status codes are transport acknowledgements
+    and never replace protocol-level COMMIT_ACK or TERMINATE decisions. JSON
+    Schema validation is necessary but not sufficient: implementations MUST
+    also apply the V0.3 cross-field timing, budget, role and causal rules.
+  license:
+    name: Research Draft
+servers:
+  - url: https://agent.example.org/6g-rdinp/v0.3
+tags:
+  - name: Profile
+  - name: Negotiation
+  - name: Events
+security:
+  - MutualTLS: []
+  - OAuth2:
+      - rdinp.negotiate
+x-rdinp-semantic-rules:
+  timingBoundIR: B_IR*rho_I+Delta_IR+Pi_R+2*epsilon
+  timingBoundRI: B_RI*rho_R+Delta_RI+Pi_I+2*epsilon
+  commitByLatest: deadline-H_IR-H_RI
+  reservationReleaseLatest: deadline-H_RI
+  commitSendGuard: signedAt<=commitBy and signedAt+H_IR<=reservation.validUntil
+  sameInstantPriority: timely authenticated COMMIT precedes timeout release
+paths:
+  /.well-known/6g-rdinp-profile:
+    get:
+      tags: [Profile]
+      operationId: getProtocolProfile
+      summary: Get the static RDINP capability and limit profile
+      description: |
+        Returns protocol support and configured upper limits. This is a static
+        compatibility endpoint, not dynamic agent discovery and not a live
+        resource availability interface.
+      security: []
+      responses:
+        "200":
+          description: Protocol profile
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: public, max-age=300
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/ProtocolProfile
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /negotiations:
+    post:
+      tags: [Negotiation]
+      operationId: createNegotiation
+      summary: Create a negotiation from an initial PROPOSE message
+      description: |
+        The initiator chooses negotiationId, intentId and messageId, signs the
+        PROPOSE message, then submits it to the responder. A byte-equivalent
+        retry with the same idempotency key returns the persisted result.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/DeliveryAttempt"
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp+json;version=0.3:
+            schema:
+              $ref: ./6g-rdinp-v0.3.schema.json#/$defs/ProposeMessage
+          application/json:
+            schema:
+              $ref: ./6g-rdinp-v0.3.schema.json#/$defs/ProposeMessage
+      responses:
+        "201":
+          description: Negotiation created and initial message accepted
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri-reference
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/MessageReceipt
+        "200":
+          description: Idempotent replay of an already accepted initial message
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/MessageReceipt
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/BudgetExceeded"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /negotiations/{negotiationId}:
+    parameters:
+      - $ref: "#/components/parameters/NegotiationId"
+    get:
+      tags: [Negotiation]
+      operationId: getNegotiation
+      summary: Get the persisted negotiation snapshot
+      description: |
+        Returns a recovery snapshot. Clients must verify any embedded terminal
+        decision or commit certificate; the HTTP response itself is not a
+        protocol decision.
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current negotiation snapshot
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+            Cache-Control:
+              schema:
+                type: string
+              example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/NegotiationSnapshot
+        "304":
+          description: Snapshot has not changed
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /negotiations/{negotiationId}/messages:
+    parameters:
+      - $ref: "#/components/parameters/NegotiationId"
+    post:
+      tags: [Negotiation]
+      operationId: submitNegotiationMessage
+      summary: Submit a signed protocol message
+      description: |
+        Accepts any non-initial RDINP message. negotiationId in the path must
+        equal the signed body value. The Idempotency-Key header must equal the
+        signed body idempotencyKey. X-RDINP-Attempt is transport metadata and
+        is not part of the signed logical message. OFFER and COMMIT messages
+        are accepted only after V0.3 timing-profile and reservation-window
+        validation succeeds.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/DeliveryAttempt"
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp+json;version=0.3:
+            schema:
+              $ref: "#/components/schemas/ProtocolMessage"
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProtocolMessage"
+      responses:
+        "200":
+          description: Message accepted or recognized as an idempotent duplicate
+          headers:
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/MessageReceipt
+        "202":
+          description: Message durably accepted; next protocol message will be available by query or event stream
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/MessageReceipt
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "412":
+          $ref: "#/components/responses/PreconditionFailed"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/BudgetExceeded"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /negotiations/{negotiationId}/events:
+    parameters:
+      - $ref: "#/components/parameters/NegotiationId"
+    get:
+      tags: [Events]
+      operationId: streamNegotiationEvents
+      summary: Stream recoverable negotiation events
+      description: |
+        Optional Server-Sent Events binding. Events improve timeliness but are
+        not authoritative. After disconnect, clients recover with GET snapshot
+        or a signed STATUS_QUERY/STATUS_RESPONSE exchange.
+      parameters:
+        - name: Last-Event-ID
+          in: header
+          required: false
+          schema:
+            type: string
+            maxLength: 128
+      responses:
+        "200":
+          description: SSE stream; each data field contains a NegotiationEvent JSON object
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: no-store
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              x-sse-event-schema:
+                $ref: ./6g-rdinp-v0.3.schema.json#/$defs/NegotiationEvent
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+components:
+  securitySchemes:
+    MutualTLS:
+      type: mutualTLS
+      description: Mutual TLS with agent identity bound to the authenticated certificate.
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://authorization.example.org/oauth2/token
+          scopes:
+            rdinp.negotiate: Submit and query negotiations
+  parameters:
+    NegotiationId:
+      name: negotiationId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Must equal the signed negotiationId when a request carries a message body.
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 256
+        pattern: "^[A-Za-z0-9._:-]+$"
+      description: Must equal the signed body idempotencyKey.
+    DeliveryAttempt:
+      name: X-RDINP-Attempt
+      in: header
+      required: true
+      schema:
+        type: integer
+        minimum: 0
+      description: Zero-based transport attempt counter. Retries keep the signed body byte-equivalent.
+  headers:
+    ETag:
+      description: Strong entity tag for the persisted negotiation snapshot.
+      schema:
+        type: string
+  schemas:
+    ProtocolMessage:
+      oneOf:
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/ProposeMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/CounterMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/OfferMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/CommitMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/CommitAckMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/AbortRequestMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/TerminateMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/TerminateAckMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/StatusQueryMessage
+        - $ref: ./6g-rdinp-v0.3.schema.json#/$defs/StatusResponseMessage
+      discriminator:
+        propertyName: messageType
+        mapping:
+          PROPOSE: ./6g-rdinp-v0.3.schema.json#/$defs/ProposeMessage
+          COUNTER: ./6g-rdinp-v0.3.schema.json#/$defs/CounterMessage
+          OFFER: ./6g-rdinp-v0.3.schema.json#/$defs/OfferMessage
+          COMMIT: ./6g-rdinp-v0.3.schema.json#/$defs/CommitMessage
+          COMMIT_ACK: ./6g-rdinp-v0.3.schema.json#/$defs/CommitAckMessage
+          ABORT_REQUEST: ./6g-rdinp-v0.3.schema.json#/$defs/AbortRequestMessage
+          TERMINATE: ./6g-rdinp-v0.3.schema.json#/$defs/TerminateMessage
+          TERMINATE_ACK: ./6g-rdinp-v0.3.schema.json#/$defs/TerminateAckMessage
+          STATUS_QUERY: ./6g-rdinp-v0.3.schema.json#/$defs/StatusQueryMessage
+          STATUS_RESPONSE: ./6g-rdinp-v0.3.schema.json#/$defs/StatusResponseMessage
+    ErrorResponse:
+      $ref: ./6g-rdinp-v0.3.schema.json#/$defs/ErrorResponse
+  responses:
+    BadRequest:
+      description: Malformed JSON, schema violation, or path/body mismatch
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unauthenticated:
+      description: Transport authentication failed
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Forbidden:
+      description: Authenticated principal is not authorized for this negotiation
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Negotiation not found or intentionally hidden
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: Idempotency, version, state transition, or commit conflict
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Gone:
+      description: Negotiation is terminal and no longer accepts the submitted operation
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    PreconditionFailed:
+      description: Resource version, reservation, fencing token, or deadline precondition failed
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    PayloadTooLarge:
+      description: Signed message exceeds maxMessageBytes
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unprocessable:
+      description: Syntactically valid message fails a cross-field timing, budget, causal or resource rule
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    BudgetExceeded:
+      description: Negotiation message, round, or physical transmission budget exhausted
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ServiceUnavailable:
+      description: Requested deterministic guarantee cannot currently be provided
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 0
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+

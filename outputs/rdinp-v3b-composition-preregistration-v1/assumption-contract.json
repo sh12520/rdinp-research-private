@@ -1,0 +1,79 @@
+{
+  "clock": {
+    "certificateType": "FORMALLY_QUALIFIED_BOUNDED_OFFSET_INTERVAL",
+    "formalQualificationRequired": true,
+    "maximumCertifiedAbsoluteOffsetNs": 100000000,
+    "maximumRelativeDriftPpm": 100.0,
+    "minimumRemainingValidityNsAtTrialStart": 8000000000,
+    "requiredBindings": [
+      "studyRunId",
+      "clientBootId",
+      "serverBootId",
+      "challengeNonce",
+      "planSha256",
+      "issuedClientMonotonicNs",
+      "issuedServerMonotonicNs",
+      "expiresClientMonotonicNs",
+      "expiresServerMonotonicNs",
+      "evidenceSha256"
+    ],
+    "wallClockStepDetectionRequired": true
+  },
+  "deadline": {
+    "attemptBudgetPerRoundTrip": 9,
+    "attemptTimeoutMs": 250,
+    "clockTranslationGuardMs": 200,
+    "criticalRoundTrips": 2,
+    "fixedDeadlineMs": 6000,
+    "formula": "2*9*250 + 100_processing + 400_scheduling + 200_clock + 300_terminal = 5500 ms",
+    "processingGuardMs": 100,
+    "schedulingGuardMs": 400,
+    "terminalizationGuardMs": 300,
+    "unallocatedReserveMs": 500
+  },
+  "fault": {
+    "burstBound": 2,
+    "inBoundDefinition": "No direction loses more than two consecutive datagrams for a logical round trip.",
+    "kernelEvidenceRequired": true,
+    "outOfBoundDefinition": "The registered nine-attempt exhaustion trace violates the burst assumption and must terminate without an in-bound agreement claim.",
+    "pcapRequired": true
+  },
+  "identity": {
+    "semanticDigestExcludes": [
+      "attempt",
+      "sendMonotonicNs"
+    ],
+    "semanticDigestIncludes": [
+      "logicalRequestId",
+      "operation",
+      "resourceEpoch",
+      "resourceDemand",
+      "clockCertificateId",
+      "clockCertificateSha256",
+      "leaseToken"
+    ],
+    "transportIdentity": [
+      "studyRunId",
+      "trialId",
+      "operation",
+      "logicalRequestId",
+      "attempt",
+      "direction"
+    ]
+  },
+  "resource": {
+    "authoritativeClock": "SERVER_LOCAL_MONOTONIC",
+    "leaseMs": 4000,
+    "releaseDeadlineMs": 7000,
+    "states": [
+      "AVAILABLE",
+      "RESERVED",
+      "CONFIRMED",
+      "REJECTED",
+      "EXPIRED"
+    ],
+    "temporaryStateMustReleaseAfterAssumptionFailure": true
+  },
+  "version": "composition-preregistration-v1"
+}
+

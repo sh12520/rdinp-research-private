@@ -1,0 +1,32 @@
+{
+ "revision": "RDINP-A1-CANDIDATE-2",
+ "files": [
+  "CONTRACT.md",
+  "SIGNING-AND-PREIMAGES.md",
+  "CONDITIONAL-PROOF.md",
+  "TEST-PLAN.md",
+  "RUNBOOK.md",
+  "message.schema.json",
+  "contracts.schema.json",
+  "trust.schema.json",
+  "openapi.json",
+  "requirements.txt",
+  "contracts.py",
+  "crypto.py",
+  "events.py",
+  "authority.py",
+  "endpoint.py",
+  "initiator.py",
+  "audit_contract.py",
+  "test_candidate.py",
+  "crash_responder.py",
+  "crash_initiator.py",
+  "local_demo.py",
+  "run_validation.py",
+  "review_saved_run.py",
+  "seal_candidate.py",
+  "SOURCE-FILES.json",
+  "test_minimal_fixes.py",
+  "audit_minimal_static.py"
+ ]
+}

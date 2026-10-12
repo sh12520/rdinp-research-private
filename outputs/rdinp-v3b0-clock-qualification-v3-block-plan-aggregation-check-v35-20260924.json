@@ -1,0 +1,56 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 10,
+  "inputs": {
+    "blockEvidenceV3SchemaSha256": "488b7bfa0c2c34858cf93a4693c7f7422ffa5dccdb3e7f26eb8572fc0d23f4ba",
+    "evaluatorDesignNoteSha256": "371ea8eff63d2cae374ae764e8d25089ec39b3d062429c4f9739003fafe014c6",
+    "parentSnapshotV34Sha256": "02a906aaee3e881051c779a065ab98dcd11d2baf2aed9af4022b20b634b3cc4d",
+    "rawLedgerEvaluatorSha256": "7eae29ca2b8a2a8dff0e43ee73efff4728e037a5ccc3d0332e806e0591b4b6bf",
+    "rawLedgerEvaluatorTestsSha256": "09afcbb4cf9ef60909f03d63a9c0b624efa49c0672e1c3753d9243aa92c4b951",
+    "rawLedgerEventSchemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "rawLedgerReducerSha256": "b75c854a9c33dce3e5e64aa07d7c40987f7a8c775fc5086600e72dc3ec72d0ea",
+    "rawLedgerVerifierSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "snapshotGeneratorV34Sha256": "ed60e6b77811fc87a91e55ae77e967a268780a2a42c17402e9c1b7711cdc621a",
+    "snapshotGeneratorV35Sha256": "de1874f2fe9023c69007229d4226a6c8163db9db8989f9bffd24ef057b77a372"
+  },
+  "openItems": [
+    "D11 protocol-completion endpoint unresolved",
+    "failure/refusal delivery and peer agreement not established",
+    "failure-terminalization worst-case execution-time reserve not registered or measured",
+    "manifest/preregistration authorization and cross-endpoint raw-byte join absent",
+    "no formal host evidence or qualification"
+  ],
+  "parentSnapshot": {
+    "historicalSnapshotPreserved": true,
+    "inputCount": 15,
+    "parentInputHashesRevalidated": true,
+    "sha256": "02a906aaee3e881051c779a065ab98dcd11d2baf2aed9af4022b20b634b3cc4d",
+    "testsRun": 105,
+    "v33AncestorInputsRevalidated": true,
+    "version": "operation-block-plan-aggregation-check-v34"
+  },
+  "protocolDecisionFrozen": false,
+  "rawLedgerEvaluator": {
+    "failedOperationCannotPassSuccessfulResponseLatency": true,
+    "separateTerminalOutcomeDeadlineGate": true,
+    "syntheticBoundaryCases": [
+      "before deadline",
+      "at deadline",
+      "after deadline"
+    ],
+    "terminalEventAndOperationDeadlineRecomputedFromRawLedger": true
+  },
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v34 parent preserves the A=9 integer envelope and endpoint-aware block schema. This v35 delta adds a synthetic raw-initiator-ledger evaluator that checks terminal references and immutable operation deadlines, with a separate observation-only deadline gate for both COMPLETED and FAILED outcomes. It does not establish refusal delivery, bounded failure execution, D11, cross-endpoint agreement, or host qualification.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 endpoint-aware timing block raw-ledger evaluator candidate",
+  "testsRun": 117,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v35"
+}

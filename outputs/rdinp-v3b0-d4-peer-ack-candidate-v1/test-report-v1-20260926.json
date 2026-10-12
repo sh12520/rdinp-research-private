@@ -1,0 +1,68 @@
+{
+  "study": "RDINP V3-B0.1 D4 client-side FINISH-ACK peer-visibility candidate",
+  "version": "d4-peer-ack-observer-v1",
+  "status": "NON_BINDING_LOCAL_CANDIDATE",
+  "valid": true,
+  "qualificationStatus": "SYNTHETIC_ONLY_BLOCKED_NOT_QUALIFIED",
+  "decisionStatus": {
+    "recommendedOption": "B",
+    "ownerSelectedOption": null,
+    "protocolDecisionFrozen": false,
+    "productionSchemaOrEnumModified": false
+  },
+  "environment": {
+    "python": "Python 3.13.9",
+    "validator": "jsonschema Draft 2020-12"
+  },
+  "checks": {
+    "unitTestsPassed": 13,
+    "unitTestsTotal": 13,
+    "candidateAckSchemaMetaValidated": true,
+    "ackAtExactDeadlineDoesNotConfirmPeerReason": true,
+    "missingAckYieldsLocalPeerOutcomeUnconfirmed": true,
+    "requestAndAttemptCorrelationRequired": true,
+    "sameSemanticAckReplayAcrossSentAttemptsIsIdempotent": true,
+    "changedSemanticAckDoesNotRewriteTerminal": true,
+    "lateAckDoesNotRewriteLatchedLocalOutcome": true,
+    "conflictingLatePeerEvidenceIsDetected": true,
+    "serverClientCompositionTimelyAckConfirmsSameReason": true,
+    "serverClientCompositionLostAckDoesNotClaimAgreement": true
+  },
+  "firstRunDisposition": "One assertion initially expected a late identical replay to have the timeout-only observation label. The model correctly returned IDEMPOTENT_TERMINAL_ACK_REPLAY because the collision terminal had already been latched before the deadline. The assertion was corrected; the final complete run passed 10/10.",
+  "inputs": {
+    "candidateModel": {
+      "path": "outputs/rdinp-v3b0-d4-peer-ack-candidate-v1/client_finish_ack.py",
+      "sha256": "15A2F51860DA8EC2A05307E944A861C034460AA51E723807C0F1141A7099C288"
+    },
+    "unitTests": {
+      "path": "outputs/rdinp-v3b0-d4-peer-ack-candidate-v1/test_client_finish_ack.py",
+      "sha256": "8797276852E10797ACEBE06E5A867DEB00BBF82522EAFCC5348E1C0048BB2F8C"
+    },
+    "candidateAckSchema": {
+      "path": "outputs/rdinp-v3b0-clock-qualification-v3-trial-finish-collision-ack-candidate.schema.json",
+      "sha256": "19F36D73FD4E4E93B01888DCD226D7535CE2B83FB4348EC299A734C19D5C45AE"
+    },
+    "compositionTests": {
+      "path": "outputs/rdinp-v3b0-d4-peer-ack-candidate-v1/test_server_client_composition.py",
+      "sha256": "A06FCC1B0D0FD6F9AB044FAC08691F5F0DC866900F1C1BC163F4BC95C646571B"
+    },
+    "existingServerFinishModel": {
+      "path": "outputs/verify_rdinp_v3b0_probe_finish_interleaving.py",
+      "sha256": "39328F7388C8158AF5CA9896E41BD17CBD28EF10A3EE74A13483BBBBBE90F0FB"
+    },
+    "existingProbeModel": {
+      "path": "outputs/verify_rdinp_v3b0_probe_attempt_model.py",
+      "sha256": "4D0C1610486CDFF5280E9E607837480285108EBCD4D0864E43C2DEDF77059548"
+    },
+    "candidateReadme": {
+      "path": "outputs/rdinp-v3b0-d4-peer-ack-candidate-v1/README.md",
+      "sha256": "90B84DAB0B5CA7C77BDD947BDDE058D614067AE1616407E975E178624CC5167C"
+    }
+  },
+  "limitations": [
+    "This is an in-memory reference model, not an endpoint or cross-runtime test.",
+    "Deadline values are abstract local ticks; no timing profile or real D/Rmax bound is qualified.",
+    "A later matching ACK after local timeout is retained as diagnostic evidence only and does not revise the local terminal; owner approval is still required for this candidate treatment.",
+    "No UDP, durable storage, process restart, Linux/Windows implementation, wireless path, or formal protocol proof was exercised."
+  ]
+}

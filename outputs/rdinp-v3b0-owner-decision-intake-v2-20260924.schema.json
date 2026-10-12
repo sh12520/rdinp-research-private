@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-owner-decision-intake-v2.schema.json",
+  "$comment": "Review-only owner input form. It cannot approve, freeze, or authorize a run. Option meanings are defined in the source decision register.",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "recordVersion": {"const": "rdinp-v3b0-owner-decision-intake-v2"},
+    "recordId": {"const": "RDINP-V3-B0-OWNER-DECISION-INTAKE-V2-20260924"},
+    "recordStatus": {"const": "OPEN_FOR_REVIEW"},
+    "protocolDecisionFrozen": {"const": false},
+    "approved": {"const": false},
+    "formalHostRunAllowed": {"const": false},
+    "notAReleaseManifest": {"const": true},
+    "notAnApproval": {"const": true},
+    "sourceDecisionRegister": {"$ref": "#/$defs/sourceDecisionRegister"},
+    "useLimit": {"type": "string", "minLength": 1},
+    "decisions": {"$ref": "#/$defs/decisions"},
+    "approvalProvenance": {"$ref": "#/$defs/approvalProvenance"}
+  },
+  "required": ["$schema", "recordVersion", "recordId", "recordStatus", "protocolDecisionFrozen", "approved", "formalHostRunAllowed", "notAReleaseManifest", "notAnApproval", "sourceDecisionRegister", "useLimit", "decisions", "approvalProvenance"],
+  "additionalProperties": false,
+  "$defs": {
+    "nullableText": {"type": ["string", "null"]},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceDecisionRegister": {
+      "type": "object",
+      "properties": {
+        "path": {"const": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["path", "sha256"],
+      "additionalProperties": false
+    },
+    "evidenceRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "decisionCommon": {
+      "type": "object",
+      "properties": {
+        "options": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string"}},
+        "selectedOption": {"type": ["string", "null"]},
+        "rationale": {"$ref": "#/$defs/nullableText"},
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}
+      },
+      "required": ["options", "selectedOption", "rationale", "recordedBy", "recordedAtUtc", "evidenceRefs"],
+      "additionalProperties": false
+    },
+    "decisions": {
+      "type": "object",
+      "properties": {
+        "D1": {"$ref": "#/$defs/D1"},
+        "D2": {"$ref": "#/$defs/D2"},
+        "D3": {"$ref": "#/$defs/D3"},
+        "D4": {"$ref": "#/$defs/D4"},
+        "D5": {"$ref": "#/$defs/D5"},
+        "D6": {"$ref": "#/$defs/D6"},
+        "D7": {"$ref": "#/$defs/D7"},
+        "D8": {"$ref": "#/$defs/D8"},
+        "D9": {"$ref": "#/$defs/D9"},
+        "D10": {"$ref": "#/$defs/D10"},
+        "D11": {"$ref": "#/$defs/D11"}
+      },
+      "required": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"],
+      "additionalProperties": false
+    },
+    "D1": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C"]}, "selectedOption": {"enum": ["A", "B", "C", null]}}}]},
+    "D2": {
+      "type": "object",
+      "properties": {
+        "options": {"const": ["UNIFIED_RTO_PROFILE", "PER_OPERATION_CLASS_PROFILES"]},
+        "selectedOption": {"enum": ["UNIFIED_RTO_PROFILE", "PER_OPERATION_CLASS_PROFILES", null]},
+        "rationale": {"$ref": "#/$defs/nullableText"},
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"},
+        "operationProfiles": {"type": "array", "items": {"type": "object", "properties": {"operationClass": {"type": "string", "minLength": 1}, "rtoNs": {"type": "string", "pattern": "^[0-9]+$"}, "maxAttempts": {"type": "integer", "minimum": 1}, "phaseDeadlineNs": {"type": ["string", "null"], "pattern": "^[0-9]+$"}}, "required": ["operationClass", "rtoNs", "maxAttempts", "phaseDeadlineNs"], "additionalProperties": false}}
+      },
+      "required": ["options", "selectedOption", "rationale", "recordedBy", "recordedAtUtc", "evidenceRefs", "operationProfiles"],
+      "additionalProperties": false
+    },
+    "D3": {
+      "type": "object",
+      "properties": {
+        "options": {"const": ["A", "B", "C"]},
+        "selectedOption": {"enum": ["A", "B", "C", null]},
+        "rationale": {"$ref": "#/$defs/nullableText"},
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"},
+        "runtimeDomain": {"$ref": "#/$defs/nullableText"},
+        "dispatchLagBoundNs": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+        "successfulCompletionBoundNs": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+        "semanticToLatchReserveBoundNs": {"type": ["string", "null"], "pattern": "^[0-9]+$"}
+      },
+      "required": ["options", "selectedOption", "rationale", "recordedBy", "recordedAtUtc", "evidenceRefs", "runtimeDomain", "dispatchLagBoundNs", "successfulCompletionBoundNs", "semanticToLatchReserveBoundNs"],
+      "additionalProperties": false
+    },
+    "D4": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C"]}, "selectedOption": {"enum": ["A", "B", "C", null]}}}]},
+    "D5": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C", "D"]}, "selectedOption": {"enum": ["A", "B", "C", "D", null]}}}]},
+    "D6": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C"]}, "selectedOption": {"enum": ["A", "B", "C", null]}}}]},
+    "D7": {
+      "type": "object",
+      "properties": {
+        "applicability": {"enum": ["PENDING_D1", "APPLICABLE", "NOT_APPLICABLE"]},
+        "rationale": {"$ref": "#/$defs/nullableText"},
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "targetSuccessProbability": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1},
+        "familyWiseConfidence": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1},
+        "claimCountM": {"type": ["integer", "null"], "minimum": 1},
+        "independentUnitDefinition": {"$ref": "#/$defs/nullableText"},
+        "retryTransitionsPerBlock": {"type": ["integer", "null"], "minimum": 0},
+        "plannedBlocksPerClaim": {"type": ["integer", "null"], "minimum": 1},
+        "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}
+      },
+      "required": ["applicability", "rationale", "recordedBy", "recordedAtUtc", "targetSuccessProbability", "familyWiseConfidence", "claimCountM", "independentUnitDefinition", "retryTransitionsPerBlock", "plannedBlocksPerClaim", "evidenceRefs"],
+      "additionalProperties": false
+    },
+    "D8": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C"]}, "selectedOption": {"enum": ["A", "B", "C", null]}}}]},
+    "D9": {"allOf": [{"$ref": "#/$defs/decisionCommon"}, {"properties": {"options": {"const": ["A", "B", "C"]}, "selectedOption": {"enum": ["A", "B", "C", null]}}}]},
+    "D10": {
+      "type": "object",
+      "properties": {
+        "options": {"const": ["A", "B", "C"]},
+        "selectedOptions": {"type": "array", "uniqueItems": true, "items": {"enum": ["A", "B", "C"]}},
+        "rationale": {"$ref": "#/$defs/nullableText"},
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"},
+        "trustRootAndAuthority": {"$ref": "#/$defs/nullableText"},
+        "revocationAndRotationPolicy": {"$ref": "#/$defs/nullableText"},
+        "implementationProvenancePolicy": {"$ref": "#/$defs/nullableText"}
+      },
+      "required": ["options", "selectedOptions", "rationale", "recordedBy", "recordedAtUtc", "evidenceRefs", "trustRootAndAuthority", "revocationAndRotationPolicy", "implementationProvenancePolicy"],
+      "additionalProperties": false
+    },
+    "axisAB": {"type": "object", "properties": {"options": {"type": "array", "const": ["A", "B"]}, "selectedOption": {"enum": ["A", "B", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "evidenceRefs"], "additionalProperties": false},
+    "axisSemanticLatchDual": {"type": "object", "properties": {"options": {"type": "array", "const": ["SEMANTIC_DECISION", "TERMINAL_LATCH", "DUAL_ENDPOINTS"]}, "selectedOption": {"enum": ["SEMANTIC_DECISION", "TERMINAL_LATCH", "DUAL_ENDPOINTS", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "evidenceRefs"], "additionalProperties": false},
+    "D11": {
+      "type": "object",
+      "properties": {
+        "recordedBy": {"$ref": "#/$defs/nullableText"},
+        "recordedAtUtc": {"$ref": "#/$defs/nullableText"},
+        "attemptRetirement": {"$ref": "#/$defs/axisAB"},
+        "receiveProcessingAdmission": {"type": "object", "properties": {"options": {"const": ["NO_ADDITIONAL_RESERVE", "C_RECEIVE_PLUS_EXECUTION_RESERVE"]}, "selectedOption": {"enum": ["NO_ADDITIONAL_RESERVE", "C_RECEIVE_PLUS_EXECUTION_RESERVE", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "executionReserveNs": {"type": ["string", "null"], "pattern": "^[0-9]+$"}, "reserveEvidenceRef": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "executionReserveNs", "reserveEvidenceRef", "evidenceRefs"], "additionalProperties": false},
+        "terminalLinearization": {"type": "object", "properties": {"options": {"const": ["L1_SEMANTIC_DECISION", "L2_ATOMIC_TERMINAL_LATCH"]}, "selectedOption": {"enum": ["L1_SEMANTIC_DECISION", "L2_ATOMIC_TERMINAL_LATCH", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "evidenceRefs"], "additionalProperties": false},
+        "rtoRetirementEndpoint": {"$ref": "#/$defs/axisSemanticLatchDual"},
+        "operationDeadlineEndpoint": {"$ref": "#/$defs/axisSemanticLatchDual"},
+        "rmaxEndpoint": {"$ref": "#/$defs/axisSemanticLatchDual"},
+        "serverStateConsistency": {"type": "object", "properties": {"options": {"const": ["S1_SINGLE_LINEARIZABLE_STORE", "S2_COMMIT_WATERMARK"]}, "selectedOption": {"enum": ["S1_SINGLE_LINEARIZABLE_STORE", "S2_COMMIT_WATERMARK", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "evidenceRefs"], "additionalProperties": false},
+        "finishReadLatchRelation": {"type": "object", "properties": {"options": {"const": ["IMMUTABLE_READ_SNAPSHOT_THEN_LATCH", "SERIALIZABLE_READ_AND_LATCH"]}, "selectedOption": {"enum": ["IMMUTABLE_READ_SNAPSHOT_THEN_LATCH", "SERIALIZABLE_READ_AND_LATCH", null]}, "rationale": {"$ref": "#/$defs/nullableText"}, "evidenceRefs": {"$ref": "#/$defs/evidenceRefs"}}, "required": ["options", "selectedOption", "rationale", "evidenceRefs"], "additionalProperties": false},
+        "equalCutoffPolicy": {"const": "FAIL_CLOSED_AT_OR_AFTER"},
+        "sameTimeWinnerRule": {"const": "UNIQUE_OPERATION_LOCAL_ORDINAL"}
+      },
+      "required": ["recordedBy", "recordedAtUtc", "attemptRetirement", "receiveProcessingAdmission", "terminalLinearization", "rtoRetirementEndpoint", "operationDeadlineEndpoint", "rmaxEndpoint", "serverStateConsistency", "finishReadLatchRelation", "equalCutoffPolicy", "sameTimeWinnerRule"],
+      "additionalProperties": false
+    },
+    "approvalProvenance": {
+      "type": "object",
+      "properties": {
+        "status": {"const": "UNVERIFIED"},
+        "approverIdentity": {"type": ["string", "null"]},
+        "approvalMethod": {"type": ["string", "null"]},
+        "approvalRecordSha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      },
+      "required": ["status", "approverIdentity", "approvalMethod", "approvalRecordSha256"],
+      "additionalProperties": false
+    }
+  }
+}

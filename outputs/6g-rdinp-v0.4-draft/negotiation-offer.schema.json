@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:negotiation-offer:0.4-draft",
+  "title": "6G-RDINP V0.4 draft OFFER with derived receive window",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "messageId", "negotiationId",
+    "intentId", "sender", "recipient", "createdAt", "expiresAt", "deadline",
+    "payloadDigest", "payload", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "OFFER"},
+    "messageId": {"type": "string", "format": "uuid"},
+    "negotiationId": {"type": "string", "minLength": 1},
+    "intentId": {"type": "string", "minLength": 1},
+    "sender": {"$ref": "#/$defs/participant"},
+    "recipient": {"$ref": "#/$defs/participant"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "deadline": {"type": "string", "format": "date-time"},
+    "payloadDigest": {"type": "string", "minLength": 16},
+    "payload": {"$ref": "#/$defs/offerPayload"},
+    "signature": {"$ref": "#/$defs/signature"}
+  },
+  "$defs": {
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": {"type": "string", "minLength": 1},
+        "role": {"enum": ["INITIATOR", "RESPONDER"]}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "scope": {"const": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    },
+    "remainingPathBound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula", "direction", "maxConsecutiveLosses", "retryIntervalMs",
+        "maxOneWayDelayMs", "maxReceiverProcessingTimeMs", "maxClockSkewMs",
+        "calculatedBoundMs", "secureFormula", "maxSenderSecurityProcessingTimeMs",
+        "maxCanonicalMessageBytes", "securityProfileId", "signatureFormat",
+        "signatureAlgorithm", "cryptoTimingEvidenceId", "keyResolutionMode",
+        "calculatedSecureBoundMs", "assuranceClass"
+      ],
+      "properties": {
+        "formula": {"const": "B_X_R_PLUS_D_PLUS_P_PLUS_2E"},
+        "direction": {"const": "INITIATOR_TO_RESPONDER"},
+        "maxConsecutiveLosses": {"type": "integer", "minimum": 0},
+        "retryIntervalMs": {"type": "integer", "minimum": 1},
+        "maxOneWayDelayMs": {"type": "integer", "minimum": 0},
+        "maxReceiverProcessingTimeMs": {"type": "integer", "minimum": 0},
+        "maxClockSkewMs": {"type": "integer", "minimum": 0},
+        "calculatedBoundMs": {"type": "integer", "minimum": 0},
+        "secureFormula": {"const": "S_X_PLUS_B_X_R_PLUS_D_PLUS_P_PLUS_2E"},
+        "maxSenderSecurityProcessingTimeMs": {"type": "integer", "minimum": 0},
+        "maxCanonicalMessageBytes": {"type": "integer", "minimum": 1},
+        "securityProfileId": {"type": "string", "minLength": 1},
+        "signatureFormat": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "signatureAlgorithm": {"enum": ["ES256", "Ed25519"]},
+        "cryptoTimingEvidenceId": {"type": "string", "minLength": 1},
+        "keyResolutionMode": {"const": "PRELOADED_OR_BOUNDED"},
+        "calculatedSecureBoundMs": {"type": "integer", "minimum": 0},
+        "assuranceClass": {"enum": ["EMPIRICAL_PROBABILISTIC", "LOWER_LAYER_DETERMINISTIC"]}
+      }
+    },
+    "reservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reservationId", "fencingToken", "status", "validUntil", "resourceId", "amount", "unit"],
+      "properties": {
+        "reservationId": {"type": "string", "minLength": 1},
+        "fencingToken": {"type": "string", "minLength": 1},
+        "status": {"const": "TENTATIVE"},
+        "validUntil": {"type": "string", "format": "date-time"},
+        "resourceId": {"type": "string", "minLength": 1},
+        "amount": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "offerPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptedProposalId", "intentDigest", "profileId", "profileVersion",
+        "timingProfileDigest", "commitBy", "reservationUntil",
+        "remainingPathBound", "reservation"
+      ],
+      "properties": {
+        "acceptedProposalId": {"type": "string", "minLength": 1},
+        "intentDigest": {"type": "string", "minLength": 16},
+        "profileId": {"type": "string", "minLength": 1},
+        "profileVersion": {"type": "integer", "minimum": 1},
+        "timingProfileDigest": {"type": "string", "minLength": 16},
+        "commitBy": {"type": "string", "format": "date-time"},
+        "reservationUntil": {"type": "string", "format": "date-time"},
+        "remainingPathBound": {"$ref": "#/$defs/remainingPathBound"},
+        "reservation": {"$ref": "#/$defs/reservation"}
+      }
+    }
+  }
+}

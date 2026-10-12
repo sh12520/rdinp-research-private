@@ -1,0 +1,82 @@
+{
+  "study": "RDINP Day46 replicated-resource deterministic deadline closure",
+  "generatedOn": "2026-09-12",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "c2906e770750dacaa3d8c7efab6a0ce750b34c48f0795616935ae9d2830992fa"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "59e07dc4f6a256cee225f7d07beffa6a0a3f2f57b4ca7ae194c0661983276679"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-certified-bound-by-payload-loss.svg",
+      "sha256": "b75c0f850363427d2e59893b2de2d194265af024cab30b4d97152c19852423c7"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-dominant-recovery-branch.svg",
+      "sha256": "7c3efdd87ec8d5e9d27c684bb1eea095a6a2fbd54a2851f54799307af8c82823"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-boundary-gates.svg",
+      "sha256": "bb47971974caa4acf5684e90182a2daba9de1e198a98f5be43f9bc18b6634ddd"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "28671fce96218405a6ff36ba364db953ee74e7025564f7bb6de7358c7168f076"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "83f12eedbaa8336f8decf508ff4706397a75335e6da1c8a4a869449479197f74"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "5c414e7c48c46c86ae3bdb76ee14eb6165022a49efa7ebf1f91c651d23d83962"
+    },
+    {
+      "path": "analyze_replicated_resource_timing.py",
+      "sha256": "264c6537a7a78179a4e2b233c47078e06a947cff0f79ad03a883bd2ac490559d"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "dbf28139ff32d84e15645d46706ffbc377b1cdfd9274d45fe2086eff5e543b9c"
+    },
+    {
+      "path": "data/representative-profile.json",
+      "sha256": "2e30389be2260ea1b2659b50488bc35db76fb7d35faaf91d6d0a5565d0dd7c11"
+    },
+    {
+      "path": "data/representative-result.json",
+      "sha256": "8925fbdaf8f1a352edd5d70d8692f513a3ac94e018c77c52851e33449a670d1f"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "9a2a06acb83b2e2bbeb55de53a47aef7d2975a1794c1d9dd1747d36efb272180"
+    },
+    {
+      "path": "data/timing-grid.csv",
+      "sha256": "de06e2870bf4db5e74e4caa989874ce484b47bf1b1d93c53d840ba23c5ab0812"
+    },
+    {
+      "path": "generate_replicated_resource_timing_grid.py",
+      "sha256": "bddce8b3e5e757676161645efdc1ae55f2a3d3a953a6549fd7f0294da6a88cfd"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ead0ad37221993f1aaecc85648efbc4c28b8652d23a41822f152b90061325c53"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "c4e9517eeaf00c79ad1e0672a8d9c5cee99a97f3f6fa95362e38a6b76001b7e3"
+    },
+    {
+      "path": "Test-ReplicatedResourceTimingStudy.ps1",
+      "sha256": "0e7936784275a53cd9b1d56a99cd01eba78cd0e0560faf8924f63e59596de69f"
+    },
+    {
+      "path": "test_replicated_resource_timing.py",
+      "sha256": "0cec33268ad03e0830d9a0ece736cb823cbdb78ee1bceea64a3645428f342ac1"
+    }
+  ]
+}

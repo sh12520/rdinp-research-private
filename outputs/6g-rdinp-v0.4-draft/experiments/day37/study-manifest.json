@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day37 discrete-event fragment network",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "624a71eb7632dcdf7c2c627f479e942e01ca17b2da27e369b15a000bf71a0cdd"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "ea20f0a95a864d7676691cb83bba0ef31cc86982e3cdbb77c2bdcc15a8d12104"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-bound-utilization.svg",
+      "sha256": "40abfef15164364b8a8bce182099cf90a2348d87eed50cbea91a6422f185b1da"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-duplicate-reorder.svg",
+      "sha256": "c466608260daaae24bbb5dc4488808233fc0fc63991af0918c0cbb55f156101d"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-fail-closed-outcomes.svg",
+      "sha256": "03ecacbdee00d0cfdbf4b84a39bf0b6ddabe7a043c9cf73a008f6c8069b77c2b"
+    },
+    {
+      "path": "analysis-output/pattern-summary.csv",
+      "sha256": "7b64f5172089e3e876ed87210837a8b300de7c6b12418119d7e8722092479de5"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "4218e29152f451da3a9be026109ea02a74571c2dc70bd28e2f56495134670c93"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "f17798934bc1dbd9a0cdcae0655ca8d8db4e3e8d5092ec45f12a3343300abdda"
+    },
+    {
+      "path": "analyze_fragment_trajectories.py",
+      "sha256": "7eac4dba41e672a13ea034754ac8a6bf077268b60c24ccd9f279cd2e524d4b48"
+    },
+    {
+      "path": "data/representative-contract.json",
+      "sha256": "f5f33670cc4a3e9c7fc2744b33bce471e8ea1d22a015fae825fa89f2586b82c0"
+    },
+    {
+      "path": "data/representative-trace.json",
+      "sha256": "fc959b688da7a462d6d0ef1e7c025279ee0d3d75bd1a8596dbdf0ae08e6d0718"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "d7bfffd9f52600235d58cdf7aefd92b774da6e87ae014373ef1137277cd9e1cc"
+    },
+    {
+      "path": "data/trajectory-results.csv",
+      "sha256": "26120bebcf7dbf5c4b312df88d7997be48ddb22391b935c46caa9bf7d8c5d01c"
+    },
+    {
+      "path": "generate_fragment_trajectories.py",
+      "sha256": "1b6f3d6e3665324bc25ab622006aa197779f322a91f3fea86da152fe77003a6d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "dd3a0d6eee3f9522233ee00c87ebbe2778bcc14d6434edaf7dcda639ed61d9e6"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "459908fc740ad67a0b36a4bf89bc462ce791545bc5821d8ff8e62331ad2caa17"
+    },
+    {
+      "path": "test_fragment_trajectories.py",
+      "sha256": "df5e48ffcbf7b5a00bbf5f9429ed9a3fbbbcee6287c035ad90df0f4edb7fede7"
+    },
+    {
+      "path": "Test-FragmentNetworkStudy.ps1",
+      "sha256": "70f60914c16d639c9297e4a14716d5ef3c13d09924b74faa2d15c57398fc42f8"
+    }
+  ]
+}

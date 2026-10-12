@@ -1,0 +1,267 @@
+{
+  "archive": {
+    "bytes": 39235,
+    "sha256": "ed274d391d26950e17f8ce44c619dc2c77eb9e2525010230f469ca8267710b4f"
+  },
+  "claimBoundary": "One Ubuntu 18.04/Linux 5.4 host, fixed namespace topology, 5 ms one-way netem, no injected loss, four deterministic resource scenarios, three operational replicates each.",
+  "decision": "DAY59_RESOURCE_SEMANTICS_PASS",
+  "evidenceStableSha256": "b29f6f1b10f7c8234d64ef0dadf2c9fac2072285f479c5bf59f1ca8ba8c8b482",
+  "idempotency": {
+    "commitReplayChecksPassed": 6,
+    "commitSideEffects": 6,
+    "intentReplayChecksPassed": 12,
+    "intentSideEffects": 12,
+    "orphanReservations": 0
+  },
+  "pcap": {
+    "captured": 144,
+    "dropped": 0,
+    "expected": 144,
+    "nonzeroReceivedMinusCapturedTrials": [],
+    "received": 144,
+    "records": 144
+  },
+  "scenarioSummaries": {
+    "EPOCH_AFTER_RESERVE": {
+      "allCommitReplaysEqual": true,
+      "allIntentReplaysEqual": true,
+      "allValid": true,
+      "commitFirstRttMs": {
+        "max": 29.301738,
+        "mean": 25.460267,
+        "median": 28.787755,
+        "min": 18.291308,
+        "n": 3,
+        "sd": 6.213817223642243
+      },
+      "commitReplayRttMs": {
+        "max": 10.969878,
+        "mean": 10.711049,
+        "median": 10.593764,
+        "min": 10.569505,
+        "n": 3,
+        "sd": 0.22448042943873736
+      },
+      "deadlineSlackMs": {
+        "max": 1931.600632,
+        "mean": 1902.6543803333334,
+        "median": 1894.617636,
+        "min": 1881.744873,
+        "n": 3,
+        "sd": 25.881289013031015
+      },
+      "intentFirstRttMs": {
+        "max": 30.658127,
+        "mean": 24.082879333333334,
+        "median": 22.666347,
+        "min": 18.924164,
+        "n": 3,
+        "sd": 5.993863095690152
+      },
+      "intentReplayRttMs": {
+        "max": 46.353549,
+        "mean": 35.81701866666667,
+        "median": 41.758108,
+        "min": 19.339399,
+        "n": 3,
+        "sd": 14.453839694199266
+      },
+      "maxFinalTentativeBandwidthKbps": 0,
+      "maxFinalTentativeCpuMilli": 0,
+      "n": 3,
+      "terminalLatencyMs": {
+        "max": 118.255127,
+        "mean": 97.34561966666666,
+        "median": 105.382364,
+        "min": 68.399368,
+        "n": 3,
+        "sd": 25.881289013031104
+      },
+      "terminalOutcomes": {
+        "RESOURCE_COMMITTED": 3
+      }
+    },
+    "EPOCH_BEFORE_RESERVE": {
+      "allCommitReplaysEqual": true,
+      "allIntentReplaysEqual": true,
+      "allValid": true,
+      "commitFirstRttMs": null,
+      "commitReplayRttMs": null,
+      "deadlineSlackMs": {
+        "max": 1962.5601,
+        "mean": 1962.3440553333332,
+        "median": 1962.419976,
+        "min": 1962.05209,
+        "n": 3,
+        "sd": 0.26237663909985587
+      },
+      "intentFirstRttMs": {
+        "max": 26.668687,
+        "mean": 26.481106999999998,
+        "median": 26.438394,
+        "min": 26.33624,
+        "n": 3,
+        "sd": 0.17028961280418647
+      },
+      "intentReplayRttMs": {
+        "max": 10.893839,
+        "mean": 10.731966,
+        "median": 10.764269,
+        "min": 10.53779,
+        "n": 3,
+        "sd": 0.1802091436553654
+      },
+      "maxFinalTentativeBandwidthKbps": 0,
+      "maxFinalTentativeCpuMilli": 0,
+      "n": 3,
+      "terminalLatencyMs": {
+        "max": 37.94791,
+        "mean": 37.65594466666667,
+        "median": 37.580024,
+        "min": 37.4399,
+        "n": 3,
+        "sd": 0.26237663909985004
+      },
+      "terminalOutcomes": {
+        "RESOURCE_REJECTED": 3
+      }
+    },
+    "STABLE_FEASIBLE": {
+      "allCommitReplaysEqual": true,
+      "allIntentReplaysEqual": true,
+      "allValid": true,
+      "commitFirstRttMs": {
+        "max": 24.766706,
+        "mean": 22.908434,
+        "median": 23.894637,
+        "min": 20.063959,
+        "n": 3,
+        "sd": 2.501680356162433
+      },
+      "commitReplayRttMs": {
+        "max": 10.976064,
+        "mean": 10.922465,
+        "median": 10.897911,
+        "min": 10.89342,
+        "n": 3,
+        "sd": 0.04647237750535169
+      },
+      "deadlineSlackMs": {
+        "max": 1939.593106,
+        "mean": 1929.692656,
+        "median": 1929.678272,
+        "min": 1919.80659,
+        "n": 3,
+        "sd": 9.893265842438339
+      },
+      "intentFirstRttMs": {
+        "max": 32.889316,
+        "mean": 24.444665,
+        "median": 22.963434,
+        "min": 17.481245,
+        "n": 3,
+        "sd": 7.810102236320661
+      },
+      "intentReplayRttMs": {
+        "max": 11.093672,
+        "mean": 10.790662666666666,
+        "median": 10.796757,
+        "min": 10.481559,
+        "n": 3,
+        "sd": 0.30610200402207927
+      },
+      "maxFinalTentativeBandwidthKbps": 0,
+      "maxFinalTentativeCpuMilli": 0,
+      "n": 3,
+      "terminalLatencyMs": {
+        "max": 80.19341,
+        "mean": 70.307344,
+        "median": 70.321728,
+        "min": 60.406894,
+        "n": 3,
+        "sd": 9.893265842438279
+      },
+      "terminalOutcomes": {
+        "RESOURCE_COMMITTED": 3
+      }
+    },
+    "STABLE_INFEASIBLE": {
+      "allCommitReplaysEqual": true,
+      "allIntentReplaysEqual": true,
+      "allValid": true,
+      "commitFirstRttMs": null,
+      "commitReplayRttMs": null,
+      "deadlineSlackMs": {
+        "max": 1966.290621,
+        "mean": 1963.4612073333333,
+        "median": 1965.115235,
+        "min": 1958.977766,
+        "n": 3,
+        "sd": 3.9269985617938175
+      },
+      "intentFirstRttMs": {
+        "max": 29.480016,
+        "mean": 25.181867666666665,
+        "median": 23.624505,
+        "min": 22.441082,
+        "n": 3,
+        "sd": 3.7690425602179563
+      },
+      "intentReplayRttMs": {
+        "max": 10.936168,
+        "mean": 10.893138666666667,
+        "median": 10.916568,
+        "min": 10.82668,
+        "n": 3,
+        "sd": 0.0583832662783898
+      },
+      "maxFinalTentativeBandwidthKbps": 0,
+      "maxFinalTentativeCpuMilli": 0,
+      "n": 3,
+      "terminalLatencyMs": {
+        "max": 41.022234,
+        "mean": 36.538792666666666,
+        "median": 34.884765,
+        "min": 33.709379,
+        "n": 3,
+        "sd": 3.926998561793768
+      },
+      "terminalOutcomes": {
+        "RESOURCE_REJECTED": 3
+      }
+    }
+  },
+  "terminalOutcomes": {
+    "RESOURCE_COMMITTED": 6,
+    "RESOURCE_REJECTED": 6
+  },
+  "timing": {
+    "allDeadlineSlackMs": {
+      "max": 1966.290621,
+      "mean": 1939.53807475,
+      "median": 1949.2854360000001,
+      "min": 1881.744873,
+      "n": 12,
+      "sd": 28.944650314124786
+    },
+    "allTerminalLatencyMs": {
+      "max": 118.255127,
+      "mean": 60.46192525,
+      "median": 50.714563999999996,
+      "min": 33.709379,
+      "n": 12,
+      "sd": 28.944650314124804
+    },
+    "maxTerminalLatency": {
+      "trialId": "D59-RS-EPOCH_AFTER_RESERVE-R1",
+      "valueMs": 118.255127
+    },
+    "minDeadlineSlack": {
+      "trialId": "D59-RS-EPOCH_AFTER_RESERVE-R1",
+      "valueMs": 1881.744873
+    }
+  },
+  "trials": 12,
+  "validTrials": 12,
+  "validationSha256": "0758c71d53f96a580778588362508930203160cb17175712b4f60c74468a068e"
+}

@@ -1,0 +1,158 @@
+{
+  "artifact": "Late reply receipt vs validated-adjudication cutoff finite counterexample",
+  "version": "v1-20261007",
+  "status": "PASS_FINITE_LOCAL_ARITHMETIC_ONLY",
+  "policyFrozen": false,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "sourceSchemaOrOnlineTerminalsChanged": false,
+  "verification": {
+    "runtimePython": "3.13.9",
+    "runtimeNode": "v24.15.0",
+    "combinedDiagnosticExitCode": 0,
+    "pythonSource": "import json\ncases=[]\nfor ingress in range(5):\n    for verified in range(ingress,5):\n        cases.append({'ingressMs':ingress,'verifiedMs':verified,'deadlineMs':2,'ingressBeforeDeadline':ingress<2,'validationBeforeDeadline':verified<2})\nassert len(cases)==15\nassert sum(c['ingressBeforeDeadline'] for c in cases)==9\nassert sum(c['validationBeforeDeadline'] for c in cases)==3\nassert sum(c['ingressBeforeDeadline'] != c['validationBeforeDeadline'] for c in cases)==6\nassert all(not c['validationBeforeDeadline'] or c['ingressBeforeDeadline'] for c in cases)\nassert {'ingressMs':1,'verifiedMs':2,'deadlineMs':2,'ingressBeforeDeadline':True,'validationBeforeDeadline':False} in cases\nprint(json.dumps({'cases':cases,'counts':{'orderedCases':15,'ingressEligible':9,'validationEligible':3,'differentPolicyResults':6},'source':'finite toy arithmetic only','hostQualification':False,'policyFrozen':False},separators=(',',':')))",
+    "nodeSource": "const rows=[]; for(let ingress=0;ingress<5;ingress++) for(let verified=ingress;verified<5;verified++) rows.push([ingress,verified,ingress<2,verified<2]); const counts={orderedCases:rows.length,ingressEligible:rows.filter(r=>r[2]).length,validationEligible:rows.filter(r=>r[3]).length,differentPolicyResults:rows.filter(r=>r[2]!==r[3]).length}; if(JSON.stringify(counts)!==JSON.stringify({orderedCases:15,ingressEligible:9,validationEligible:3,differentPolicyResults:6}) || rows.some(r=>r[3]&&!r[2])) process.exit(1); console.log(JSON.stringify({counts,exitCode:0,hostQualification:false,policyFrozen:false}));",
+    "pythonResult": {
+      "cases": [
+        {
+          "ingressMs": 0,
+          "verifiedMs": 0,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": true
+        },
+        {
+          "ingressMs": 0,
+          "verifiedMs": 1,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": true
+        },
+        {
+          "ingressMs": 0,
+          "verifiedMs": 2,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 0,
+          "verifiedMs": 3,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 0,
+          "verifiedMs": 4,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 1,
+          "verifiedMs": 1,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": true
+        },
+        {
+          "ingressMs": 1,
+          "verifiedMs": 2,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 1,
+          "verifiedMs": 3,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 1,
+          "verifiedMs": 4,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": true,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 2,
+          "verifiedMs": 2,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 2,
+          "verifiedMs": 3,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 2,
+          "verifiedMs": 4,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 3,
+          "verifiedMs": 3,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 3,
+          "verifiedMs": 4,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        },
+        {
+          "ingressMs": 4,
+          "verifiedMs": 4,
+          "deadlineMs": 2,
+          "ingressBeforeDeadline": false,
+          "validationBeforeDeadline": false
+        }
+      ],
+      "counts": {
+        "orderedCases": 15,
+        "ingressEligible": 9,
+        "validationEligible": 3,
+        "differentPolicyResults": 6
+      },
+      "source": "finite toy arithmetic only",
+      "hostQualification": false,
+      "policyFrozen": false
+    },
+    "nodeResult": {
+      "counts": {
+        "orderedCases": 15,
+        "ingressEligible": 9,
+        "validationEligible": 3,
+        "differentPolicyResults": 6
+      },
+      "exitCode": 0,
+      "hostQualification": false,
+      "policyFrozen": false
+    },
+    "independentCountAgreement": true,
+    "scope": "Constructed ordered local times only. No signatures, traces, network, queues, lease or host provenance verified; not extra unittest methods or scientific samples."
+  },
+  "recommendedPolicy": "B_VALIDATED_ADJUDICATION_STRICTLY_BEFORE_DEADLINE_REVIEW_ONLY",
+  "ownerDecisionRequired": true,
+  "sha256": {
+    "negotiation-message.schema.json": "bbc14702237b51c5bf88c515944266bf6b4b1d3e453808f52b335473b71e3abd",
+    "negotiation_terminal_trace.py": "4d4283ac797ab0a33cf7b89f8a77b7daf8dc3834585bd0a5e2b90f71ebc9d2b3",
+    "signed_intent_timeout_evidence_v1.py": "bd17d3acad1c6b5f3eeb0f779a71cd944823c9ba9368c1371d0773aa44af15bf",
+    "signed_intent_timeout_evidence_node_v1.js": "f85432020ca04d2faa6868ba35f6ff505953f46142fea88fba78526012cbfff6",
+    "SIGNED-INTENT-TIMEOUT-EVIDENCE-v1-20261007.md": "65f27f72a43cefbdc3ef5aba63ad388cd48890e8e454886bfbe9f8be72d4086e",
+    "../rdinp-v05-four-stage-conditional-proof-v1-20260925.md": "064b4a7d5ec3d37a634aba6951a5b0505f776fbdddcb93983ffb97d303870259",
+    "../rdinp-v05-full-negotiation-proof-obligations-v1-20260924.md": "d668ec1fa4bb6e877dc9388189d40d053d962ffc9661d37dfa6cb064fb051ea3"
+  },
+  "nextAction": "Research owner selects receipt cutoff policy and late-latch recovery scope before new online acceptance semantics or evidence sidecar API are implemented."
+}

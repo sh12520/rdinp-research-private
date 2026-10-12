@@ -1,0 +1,1818 @@
+{
+  "errors": [],
+  "expectedAggregatePcapRecords": 648,
+  "expectedTrials": 72,
+  "observedAggregatePcapRecords": 648,
+  "observedTrials": 72,
+  "status": "REFERENCE_MODEL_ONLY",
+  "study": "RDINP Day60 deterministic composition reference",
+  "terminalDistribution": {
+    "ASSUMPTION_BOUND_EXCEEDED": 36,
+    "RESOURCE_COMMITTED": 18,
+    "RESOURCE_REJECTED": 18
+  },
+  "trialResults": [
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 8,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 1,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 16,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 90,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B0-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 11,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 11,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 11,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 17,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 17,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 17,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 2,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 19,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 19,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 19,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 6,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 140,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B1-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 10,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 10,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 10,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 14,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 14,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 14,
+      "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_REJECTED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 1,
+      "releaseEffectCount": 0,
+      "resourceState": "REJECTED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-BEFORE_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 18,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 18,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 18,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 1,
+      "epochTransitionCount": 0,
+      "errors": [],
+      "intentEffectCount": 0,
+      "pcapPacketCount": 3,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "AVAILABLE",
+      "serverObserved": false,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-REQUEST-B_PLUS_ONE-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 22,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-IN_BOUND-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 22,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-IN_BOUND-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 1,
+      "committed": {
+        "bandwidthKbps": 12000,
+        "cpuMilli": 3000
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 22,
+      "reason": "COMMIT_APPLIED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 0,
+      "resourceState": "CONFIRMED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "RESOURCE_COMMITTED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-IN_BOUND-R3",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R1",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R2",
+      "valid": true
+    },
+    {
+      "commitEffectCount": 0,
+      "committed": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "currentResourceEpoch": 2,
+      "epochTransitionCount": 1,
+      "errors": [],
+      "intentEffectCount": 1,
+      "pcapPacketCount": 9,
+      "reason": "LOSS_BOUND_EXCEEDED",
+      "rejectEffectCount": 0,
+      "releaseEffectCount": 1,
+      "resourceState": "EXPIRED",
+      "serverObserved": true,
+      "tentative": {
+        "bandwidthKbps": 0,
+        "cpuMilli": 0
+      },
+      "terminalAtOrBeforeMs": 190,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "trialId": "D60-COMP-B2-AFTER_RESERVE-RESPONSE-B_PLUS_ONE-R3",
+      "valid": true
+    }
+  ],
+  "valid": true,
+  "validTrials": 72
+}

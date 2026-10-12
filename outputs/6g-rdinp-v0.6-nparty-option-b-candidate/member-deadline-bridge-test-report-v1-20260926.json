@@ -1,0 +1,54 @@
+{
+  "recordVersion": "rdinp-v06-member-deadline-bridge-test-report-v1",
+  "recordedAtUtc": "2026-09-26T15:05:35Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY_WITH_EXAMPLE_MARGIN_GAP",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_member_deadline_bridge.py -v",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+    "D:\\Anaconda3\\python.exe -B -c <read-only example bridge audit>"
+  ],
+  "results": {
+    "focusedBridgeTests": 4,
+    "focusedFailures": 0,
+    "fullCandidateTests": 84,
+    "fullCandidateFailures": 0,
+    "fullCandidateErrors": 0,
+    "fullCandidateSkipped": 0
+  },
+  "exampleStressInput": {
+    "note": "hypothetical whole-run member-minus-coordinator interval, not a qualified V3-B0 monotonic-clock mapping",
+    "lowerOffsetMs": -100,
+    "upperOffsetMs": 100,
+    "coordinatorTerminalGuardMs": 1025,
+    "coordinatorTerminalDeadlineMs": 1100,
+    "memberSafeCutoffMs": 1000,
+    "availableCoordinatorMarginMs": 75,
+    "requiredOffsetWidthMs": 200,
+    "minimumStrictCoordinatorDeadlineMs": 1226,
+    "algebraicTimelySufficient": false
+  },
+  "propertiesExercised": [
+    "member cutoff D+L is safe for every offset theta in the stated interval",
+    "timely liveness for every coordinator delivery x<=G requires strict G+U<D+L; equality fails",
+    "small finite exhaustive enumeration agrees with both safety and strict liveness inequalities",
+    "nanosecond offset bounds are outward-rounded before integer-millisecond use",
+    "an invalid group plan or malformed offset interval is rejected"
+  ],
+  "limitations": {
+    "candidateOnly": true,
+    "productionSchemaModified": false,
+    "examplePlanModified": false,
+    "formalCrossHostClockQualification": false,
+    "qualifiedWholeRunMonotonicOffsetIntervalAvailable": false,
+    "v3b0WallOffsetCertificateDirectlyConsumed": false,
+    "realNetworkDelayOrLossHardBoundsProved": false,
+    "newDeadlineParameterFrozen": false
+  },
+  "artifacts": {
+    "member_deadline_bridge.py": "4105e651f42aa57a30ca6761dd84cd37148a29d2dc14d40e2b1fb35035da4f80",
+    "tests/test_member_deadline_bridge.py": "16b6316401af2b701cb245b2bfca197b6ba4fd7ea2df140005f7aee51a29aa76",
+    "MEMBER-DEADLINE-BRIDGE-CANDIDATE.md": "1108fa41aae295af2e64ef0a570dca44227f54995ffdbe5dec78dca259d7b271",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a",
+    "README.md": "1d62bef0ac6caf0d8bcfe0fda3bf025e2d2b8430aff81bdd4cd56078815ba20b"
+  }
+}

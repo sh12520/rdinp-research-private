@@ -1,0 +1,185 @@
+{
+  "attemptTimeoutMs": 250,
+  "backendUdpPort": 46062,
+  "burstBound": 2,
+  "evidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_QUALIFICATION_NOT_KERNEL_LOSS",
+  "explicitAbortMessage": "QUAL_MATRIX_ABORT",
+  "externalUdpPort": 46061,
+  "files": [
+    {
+      "bytes": 25211,
+      "path": "analyze_qualification.py",
+      "sha256": "d19b058aa3ccf599c7b970a5cf1708e4bbbf2191690b9b614d4dcef49fa3924e"
+    },
+    {
+      "bytes": 2034,
+      "path": "build_manifest.py",
+      "sha256": "764e9ad4e338ccc18a4a1b76e4448a2a9334d3e687e40426bc3dd15816f3da9d"
+    },
+    {
+      "bytes": 861,
+      "path": "build_plan.py",
+      "sha256": "e2413a6bd492935297541e9f3a145f1b537ebfcdcfcb1a22b509b70d8494c8d5"
+    },
+    {
+      "bytes": 2693,
+      "path": "common/hash_ledger.py",
+      "sha256": "4ebc6299a76925d7dee82121870fb5cc7fd5eff84c9eae69e4f66a55fab438fe"
+    },
+    {
+      "bytes": 16714,
+      "path": "common/loss_relay.py",
+      "sha256": "84dd131e48df06dba58e1255ea892952dd84b0fe9ae77dab8aaabad566131c77"
+    },
+    {
+      "bytes": 8508,
+      "path": "common/plan.py",
+      "sha256": "275bd0a96226e9e61df97a995c05eff786ecc0225f228c1cf38079bad29f1702"
+    },
+    {
+      "bytes": 25672,
+      "path": "common/qualification_client.py",
+      "sha256": "2a490c669286566b039d422529c2fd927337373ae5b14b5864c449aaaefc2cc7"
+    },
+    {
+      "bytes": 32977,
+      "path": "common/qualification_server.py",
+      "sha256": "d574a7a11b34a90e60beac23b6c47d48f26e997da414ac1a878e28b1c7f84867"
+    },
+    {
+      "bytes": 2236,
+      "path": "FORMAL-PROOF.md",
+      "sha256": "bcf2c535f9421efb294e3db61fd0d3cc9604c56fedd6bc0c3d2346fd9346f45d"
+    },
+    {
+      "bytes": 758,
+      "path": "linux/package-host-evidence-once.sh",
+      "sha256": "ae7703792a59925547a4026c561d78a81e05b1375c22c6abd81067cc5a6283a8"
+    },
+    {
+      "bytes": 617,
+      "path": "linux/preflight.sh",
+      "sha256": "b6519f5c2fd955e48d0395fd8981eaf1d73c0b924412c1ffcda5f5116d07a910"
+    },
+    {
+      "bytes": 4874,
+      "path": "linux/run-host-matrix-once.sh",
+      "sha256": "646522b1b6a22ac4ce225e042dd20d3eb947e5ed2eee32e11772ccc7fc664e72"
+    },
+    {
+      "bytes": 4571,
+      "path": "PREREGISTRATION.md",
+      "sha256": "8d2ef646c7edf4ec8c8c4e6fa35f2a12f0193b1f4fbd893e7f92a2486557a85b"
+    },
+    {
+      "bytes": 18875,
+      "path": "qualification-plan.json",
+      "sha256": "e999ad7a36270c13ecdd5061a39c4e63e944aa95dba65e40f0ec8ed60e3c6300"
+    },
+    {
+      "bytes": 2496,
+      "path": "README.md",
+      "sha256": "3bd4660968ce4b15abc92a5448f2dcdc79d84c2ce861a15c9b920e9a955f3e5f"
+    },
+    {
+      "bytes": 2039,
+      "path": "RESEARCH-PROPOSAL.md",
+      "sha256": "26cb8d0a5b7a9d77b59d537c28ebd4ed3401ad8eb4e07bb6941ca6af7c89b011"
+    },
+    {
+      "bytes": 3537,
+      "path": "RUNBOOK.md",
+      "sha256": "1198603b9e172ba75cefc6993480dc3e9b3359c0cadb5f1a23aed2002fd2c533"
+    },
+    {
+      "bytes": 421,
+      "path": "tests/compile_sources.py",
+      "sha256": "d4792c1d2e1bea47e7687431d56e4cd62577e417fc8792b9f0ac68ae314d676c"
+    },
+    {
+      "bytes": 663,
+      "path": "tests/Parse-PowerShell.ps1",
+      "sha256": "68813e018437b1dc5e9e5e97ce7d4ff9f44c8399831a148959032ac3f0934331"
+    },
+    {
+      "bytes": 6490,
+      "path": "tests/run_abort_smoke.py",
+      "sha256": "6d52ea34a0e8f05921193aedbcecef8c3fddfeae5bd7921d132d900ddb38f09e"
+    },
+    {
+      "bytes": 6078,
+      "path": "tests/run_client_abort_smoke.py",
+      "sha256": "dbecc58ed9b177c71c875482acf67607a8117db7559e47619272d81ac12cdf19"
+    },
+    {
+      "bytes": 7034,
+      "path": "tests/run_host_abort_smoke.py",
+      "sha256": "83ef15c67a53fc40b292921041051040b34af47693473614f9aa23bd9e0262d3"
+    },
+    {
+      "bytes": 7211,
+      "path": "tests/run_loopback_smoke.py",
+      "sha256": "a71e9bcda48ff907ccd6abc3d29650c5b88f81962c7f439fd51f4fdf391f289c"
+    },
+    {
+      "bytes": 9413,
+      "path": "tests/test_v3a.py",
+      "sha256": "4c3c7a92f1673856be757413c311603b64c3eb8972a3602af86d6db0c2fc2648"
+    },
+    {
+      "bytes": 6385,
+      "path": "tests/test_v3a2_diagnostics.py",
+      "sha256": "39bde68e626fc40ebb51df645900267d18aefe10b53ffd8ad7bfb52adcce6fb1"
+    },
+    {
+      "bytes": 1857,
+      "path": "THREAT-MODEL.md",
+      "sha256": "b4f587418ed35a51b7d9dcfa53deaa3a20b1cdd1544c97fdf1ef9c0baf72c4b3"
+    },
+    {
+      "bytes": 1650,
+      "path": "V3A-RUN1-DISPOSITION.md",
+      "sha256": "97a937322eca46710f726e817967f4994a0544a3658c8c480be20055aa650754"
+    },
+    {
+      "bytes": 1751,
+      "path": "verify_manifest.py",
+      "sha256": "90beb4ee8d8a70af5ee8f30cd55cf29a18afb116eae3a9988faa24d2005ab1cd"
+    },
+    {
+      "bytes": 5224,
+      "path": "windows/Combine-And-ValidateOnce.ps1",
+      "sha256": "6a61fe9cd3e6928de4b801268cca3a6ea0cbf97943932da4a2bd1ada0f05cdd0"
+    },
+    {
+      "bytes": 1624,
+      "path": "windows/Package-ClientEvidenceOnce.ps1",
+      "sha256": "fd064a77cbfa7e106f0c852760ed85b783aef7842d800a50f20fa6aba23cac1f"
+    },
+    {
+      "bytes": 1184,
+      "path": "windows/Preflight.ps1",
+      "sha256": "903b2ccb63b1326167a7bf6967aafd680f084190db96f1b07765607eaff88e55"
+    },
+    {
+      "bytes": 3231,
+      "path": "windows/Run-ClientMatrixOnce.ps1",
+      "sha256": "6fa46b78e908cdf79311f0d400f99414f8484721df6716838ed737e3fb4d22c0"
+    }
+  ],
+  "formalClockQualification": false,
+  "identityComparison": "MULTISET_PLUS_ADJACENT_PAYLOAD_SHA256",
+  "instrumentFidelityRequired": true,
+  "matrixDeadlineMs": 120000,
+  "maxAttempts": 9,
+  "maximumFreshRunAttempts": 3,
+  "planSha256": "4137141417606e09586cdcaeeea71a9474c71edcd60a54e12335293f8a30e7e0",
+  "privilegeRequired": false,
+  "protocol": "6G-RDINP",
+  "runSelectionRule": "FIRST_FULL_RUN_PASSING_ALL_ELIGIBILITY_AND_INSTRUMENT_FIDELITY_GATES",
+  "sampleTargetPerTrial": 25,
+  "study": "RDINP cross-host bounded-retry qualification V3-A2",
+  "trialCount": 24,
+  "trialDeadlineMs": 5000,
+  "version": "retry-qualification-v3a2"
+}

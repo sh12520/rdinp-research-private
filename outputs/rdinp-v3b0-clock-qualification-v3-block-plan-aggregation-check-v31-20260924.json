@@ -1,0 +1,55 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 18,
+  "inputs": {
+    "endpointTypedProfileCheckSha256": "b053096693eedff2c84de2da83a61252875eae34f7a685c8fb79b195e3ee872e",
+    "endpointTypedProfileSchemaSha256": "5bfc83ffbcb46e91aec2b0bb6c51b987418944712b905a3779b610fb9d7f03b9",
+    "endpointTypedProfileSha256": "7aafb0321acf32f327cc3797369665cc98d0c899148f5ef020b7bea6c7bcbe16",
+    "endpointTypedProfileValidatorSha256": "4903afc8e1dc15c1a6a65a03288e435e9bae4ea405c67d0464cb66c6fc514d36",
+    "interfaceDraftSha256": "1c613d363252d4b0fc650c50fe1bd89cd40a8f961cd7d399e27acc4b191a707a",
+    "messageAttemptReferenceMapSha256": "8409aae8524afb7aa950aedbae89b2a1035285cb901245e4b35588b24dabcf88",
+    "operationProfileRegistryBuilderSha256": "2adbe0ed19a0cbf766d4fb8ab277abe712be88926d19ab44ad529304bd8bc7a4",
+    "operationProfileRegistryDesignNoteSha256": "b73559b7ebc41adcbbc4ebb75b40bfa504626f9440e9a33e24f4c63ad6a6668e",
+    "operationProfileRegistrySchemaSha256": "d18005954e0e0ba7ae79e05902f3c453c64eb03b6f8618cc9bea388fd79e4dd5",
+    "operationProfileRegistrySha256": "f74d486b0593ac5d0dcd3929dea8319f268e2666111bf35eeb7a7a0e3d77a9db",
+    "operationProfileRegistryTestSha256": "c45147bb5a7077d1c01423882fe8a282730d6be50640013cd990cfbf548a7142",
+    "operationTimingInventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "parentSnapshotV30Sha256": "65c6730dc0e5c3b6e7c49dc39e81eda897a272ee493e6cbe79d4ea7dec66c0c5",
+    "preregistrationDraftSha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "snapshotGeneratorV30Sha256": "62421ee0d5f2946d1825908831fef9db7796de88b051dea80c52bcc4b086e9c9",
+    "snapshotGeneratorV31Sha256": "a9ce25e5ab7e58a4efbaffd40ef3ee11a0bdc4109087f08f76399451641dc62d",
+    "terminalEndpointAuditNoteSha256": "b5a468d4453172b02791f52bc63dc08cb3ce573508576b7b83d2da241cc6eeda",
+    "terminalEndpointAuditSha256": "b3a16f77efdb71dbddbe26f4099d0f48062c2cf28be3e495c5230c6b51da954e"
+  },
+  "parentSnapshot": {
+    "historicalSnapshotPreserved": true,
+    "inputCount": 53,
+    "sha256": "65c6730dc0e5c3b6e7c49dc39e81eda897a272ee493e6cbe79d4ea7dec66c0c5",
+    "testsRun": 76,
+    "version": "operation-block-plan-aggregation-check-v30"
+  },
+  "protocolDecisionFrozen": false,
+  "registryCoverage": {
+    "familiesBlockedByUnresolvedD11": 12,
+    "familiesWithoutDOrRBounds": 12,
+    "familiesWithoutExplicitRtoRow": 0,
+    "freshnessCriticalCandidateFamilyCount": 2,
+    "inventoryFamilyCount": 12,
+    "ordinaryCandidateFamilyCount": 10,
+    "profiledFamilyCount": 12
+  },
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v30 parent preserves the prior synthetic baseline; this v31 delta binds the current endpoint-typed timing candidate, current preregistration/interface, and exact 12-family candidate RTO/deadline inventory. D/R host bounds and D11 remain unresolved; no formal experiment or qualification is authorized.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 endpoint-typed, per-operation timing registry and planned-block reconciliation candidate",
+  "testsRun": 86,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v31"
+}

@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day35 finite replica-proof boundary grid",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "6e18e6698507a7ce4df1dc88260e3310e2009f54c6b67a934b3aa32633774ef3"
+    },
+    {
+      "path": "analysis-output/candidate-admission.csv",
+      "sha256": "adb832cef19fca76592c390be67f61e0178478c7f1e098fcb4b77e05a88379e3"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "3e750a6ba46df5af474fc0db0876b6b395d154b55d4a13bebc6d50e06b0f7946"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-candidate-admission.svg",
+      "sha256": "5c5f2260f1e2ecc3b8be3138314887359068cee54c8f34e79a85bb931bdd97fd"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-max-proof-by-quorum.svg",
+      "sha256": "15dcb7d4d2d650ff7b340da4dc0b6e81145ef1793dc8557ed20e3d499812520a"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-compact-admission-matrix.svg",
+      "sha256": "ab07eb22bb1e823056eef9f7bff36dfaf8cb6887671fabcaea5b4e9de1ca0dab"
+    },
+    {
+      "path": "analysis-output/proof-size-summary.csv",
+      "sha256": "338e9ca254231661e9b32bd9ead809cc9f526f386b5228971d89d5b50fe8dfd1"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "9d21832814082d56bc4dd338fd0afaa4d9f70494140b5002dc09d81bc25460d9"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "475f17df68f53d2e78466a697a2b4b556faf9d56178cd14ff75852b7b3a99cc3"
+    },
+    {
+      "path": "analyze_boundary_grid.py",
+      "sha256": "39472ed49795d344cafe7d30ff8472e38853f72e5d3c1933a6d67f9603ecd682"
+    },
+    {
+      "path": "data/boundary-grid.csv",
+      "sha256": "69b5c815fd89be18151f23b128ccdf34fb9242eeb599e3e5b9a9c2dffa1cac97"
+    },
+    {
+      "path": "data/finite-domain-candidate-budget.json",
+      "sha256": "77a11a1fe478bb4575f0134ab6b46cfd9489db6fe8b8b6f01c67a1b6267b278f"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "eeead17cc83addcec1e981cf0b010d7d57f7b59215793c9390b5bc4037c71eed"
+    },
+    {
+      "path": "generate_boundary_grid.js",
+      "sha256": "39f3c96b82e4f42438f95aa52de2a095bc79211a347d21916336c86d15cde07d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9ec8b483a599a5ee0dd3a7a3c5607492f222bb711270335e39e1d46679797be3"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "88ba8647abc7bf792535f49bf0264a23763d32c2f7f67d3991152bd57f0fce61"
+    },
+    {
+      "path": "test_boundary_grid.py",
+      "sha256": "6e03996832e360621b62632079f351a0995d960cceced671aae1782db12a77dc"
+    },
+    {
+      "path": "Test-ProofBoundaryGrid.ps1",
+      "sha256": "e0b0e5d1bf496fc2a303ffd888f6252a37d13e935a02a2fd51642a49a5272c30"
+    }
+  ]
+}

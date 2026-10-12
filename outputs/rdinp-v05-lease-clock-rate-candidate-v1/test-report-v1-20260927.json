@@ -1,0 +1,27 @@
+{
+  "recordVersion": "rdinp-v05-lease-clock-rate-candidate-local-test-v1",
+  "recordedAtLocal": "2026-09-27T02:20:30+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest -q test_lease_clock_rate",
+  "testCount": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "finding": "The shared-clock scalar lease margin L>T does not alone imply cross-host physical-time lease overlap; a conservative sufficient rate-aware condition is L*(1e6-clientSlowPpm)>T*(1e6+serverFastPpm).",
+  "artifactsSha256": {
+    "lease-clock-rate-candidate.schema.json": "2c1e8966a1834271b15ab7402468e472666dbb7b445cee0c5cd3204ba141fdf8",
+    "lease_clock_rate.py": "11d4e29903f2c21771666996e2142016721baf40d5efafd5ba58dd5810097e19",
+    "example-synthetic-zero-rate-error.json": "744a830ad5bfd6607bc4cb9cfbb014a8b42c0eccc238fd002982416760eaf17d",
+    "test_lease_clock_rate.py": "256bf576243af49163d9595cb9080176ab359f5dabfe80fb61f19fbbf3473cdd",
+    "README.md": "0edec7f2ff2bd3ac23ed0128ad3a7753973733d0328b467d3083dd56de9f7b55"
+  },
+  "qualification": {
+    "causalAnchorVerified": false,
+    "clockRateBoundsProven": false,
+    "crossHostTimingDomainQualified": false,
+    "leaseEffectTimingVerified": false,
+    "hostQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

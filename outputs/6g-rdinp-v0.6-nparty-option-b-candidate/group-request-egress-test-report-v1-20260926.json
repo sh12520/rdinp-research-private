@@ -1,0 +1,41 @@
+{
+  "recordVersion": "rdinp-v0.6-option-b-group-request-egress-test-report-v1",
+  "recordedAtUtc": "2026-09-26T15:20:44Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest -v tests.test_group_request_egress",
+  "focusedTests": 5,
+  "fullCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 89,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "syntheticExample": {
+    "members": 3,
+    "waves": 2,
+    "attemptBudgetPerStream": 9,
+    "requestDatagramBudget": 54,
+    "wireDatagramBudgetIfOneResponsePerRequest": 108,
+    "identicalAttemptOneSentNineTimesValidForBudget": true,
+    "identicalAttemptOneSentTenTimesRejected": true
+  },
+  "qualification": {
+    "multiPartyScopeApproved": false,
+    "completeEgressProvenanceVerified": false,
+    "responseEgressVerified": false,
+    "networkDeliveryVerified": false,
+    "hostQualified": false,
+    "productionSchemaModified": false,
+    "productionEnumModified": false
+  },
+  "artifacts": {
+    "group_request_egress.py": "39ce8c05be3788f33827bbdd3a5e70f006c98ef2c8b1b168af425394eb9ea335",
+    "tests/test_group_request_egress.py": "68ff71587b282a2997eea9164987853d298f859fc180ddd3f36a87886e97be07",
+    "GROUP-REQUEST-EGRESS-ACCOUNTING-CANDIDATE.md": "3d1ea240f31f7652e68c438fa20e05e2ad42c347ea832f6e99ad2feceac1f6ce",
+    "README.md": "a215665b454067b66bf403286dc3687ad85329f04299bfd8de38feb0f70510f7"
+  },
+  "nonClaims": [
+    "a caller-supplied egress list is not authenticated as a complete real endpoint log",
+    "response egress, request arrival, packet capture, signatures, timing bounds and IP fragmentation are not verified",
+    "the candidate plan's two-times-sum-A budget is not yet a measured or qualified wireless packet bound"
+  ]
+}

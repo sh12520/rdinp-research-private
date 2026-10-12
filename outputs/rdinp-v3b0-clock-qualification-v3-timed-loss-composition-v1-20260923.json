@@ -1,0 +1,828 @@
+{
+  "checkerSha256": "b2ca61bf8c2594ce90823fb83cf65f3280c658cea03a1207eeca2172473d5368",
+  "checks": {
+    "A9Has10812LossPairs": true,
+    "A9HasNoLossPairWithoutAnAck": true,
+    "eightNanosecondsLateBoundaryIsRejected": true,
+    "exactDeadlineEqualityIsRejected": true,
+    "integerStrictBoundIs124999Ns": true,
+    "interiorProfileAcceptsAllPossibleAckMappings": true,
+    "interiorProfileSendsAllNineBeforeDeadline": true,
+    "interiorProfileWorstMarginIs9200000Ns": true,
+    "oneNanosecondInsideHasEightNanosecondMargin": true,
+    "responseEqualToRtoIsRejectedAtAttemptCutoff": true,
+    "savedLossMatrixMatchesAllA1ThroughA9": true
+  },
+  "derivedStrictIntegerBoundary": {
+    "attempts": 9,
+    "largestIntegerDispatchLagNs": 124999,
+    "maxValidatedResponseCompletionNs": 79000000,
+    "nextIntegerDispatchLagNs": 125000,
+    "note": "The one-nanosecond-inside point is sensitivity analysis only; its eight-nanosecond margin is too small to recommend as a deployed profile.",
+    "rtoNs": 80000000,
+    "strictCondition": "(A-1)*D + Rmax < RTO"
+  },
+  "inputs": {
+    "lossModelPriorStatus": "PASS_ABSTRACT_FINITE_RETRY_IDEMPOTENCY_MODEL",
+    "lossModelResult": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-v3b0-clock-qualification-v3-retry-idempotency-model-result-20260923.json",
+    "lossModelResultSha256": "80ff10bd7fe6c537c5cb5ce73ffc4be6083fd8c91850e5c72f0ba3cda7147dbb",
+    "lossModelSource": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-v3b0-retry-idempotency-model.py",
+    "lossModelSourceSha256": "ef035cfcbef7d329de5cb7bee3290bcefb95459d72b3eb2ea05e52a2db13bb65"
+  },
+  "lossMatrixCrosscheck": [
+    {
+      "attempts": 1,
+      "directionalLossTracePairs": 3,
+      "failedPairs": 2,
+      "minimumDeliveredRequests": 0,
+      "requestLossWords": 2
+    },
+    {
+      "attempts": 2,
+      "directionalLossTracePairs": 9,
+      "failedPairs": 4,
+      "minimumDeliveredRequests": 0,
+      "requestLossWords": 4
+    },
+    {
+      "attempts": 3,
+      "directionalLossTracePairs": 25,
+      "failedPairs": 6,
+      "minimumDeliveredRequests": 1,
+      "requestLossWords": 7
+    },
+    {
+      "attempts": 4,
+      "directionalLossTracePairs": 69,
+      "failedPairs": 8,
+      "minimumDeliveredRequests": 1,
+      "requestLossWords": 13
+    },
+    {
+      "attempts": 5,
+      "directionalLossTracePairs": 189,
+      "failedPairs": 8,
+      "minimumDeliveredRequests": 1,
+      "requestLossWords": 24
+    },
+    {
+      "attempts": 6,
+      "directionalLossTracePairs": 519,
+      "failedPairs": 6,
+      "minimumDeliveredRequests": 2,
+      "requestLossWords": 44
+    },
+    {
+      "attempts": 7,
+      "directionalLossTracePairs": 1428,
+      "failedPairs": 3,
+      "minimumDeliveredRequests": 2,
+      "requestLossWords": 81
+    },
+    {
+      "attempts": 8,
+      "directionalLossTracePairs": 3930,
+      "failedPairs": 1,
+      "minimumDeliveredRequests": 2,
+      "requestLossWords": 149
+    },
+    {
+      "attempts": 9,
+      "directionalLossTracePairs": 10812,
+      "failedPairs": 0,
+      "minimumDeliveredRequests": 3,
+      "requestLossWords": 274
+    }
+  ],
+  "modelBoundary": {
+    "burstBoundPerDirection": 2,
+    "fixedOperationDeadlineRule": "A * RTO from operation start; retries never extend it",
+    "kind": "abstract finite loss-word plus timing-bound composition",
+    "maximumAttempts": 9,
+    "notEstablished": [
+      "No runtime value or host bound for D or Rmax is measured here.",
+      "No Windows/server clock relationship or one-way delay is qualified.",
+      "No packet capture or real UDP experiment was performed.",
+      "The result is conditional on the prior B=2 finite loss-word model and the stated D/Rmax bounds."
+    ],
+    "requestReordering": "arbitrary server request order retained from the prior model; response-loss positions may map to any same-cardinality subset of delivered request attempt IDs",
+    "retryDispatchRule": "attempt i is no later than (i-1)*(RTO+D) when no earlier ACK was accepted",
+    "retryTimeoutNs": 80000000,
+    "strictAcceptanceRule": "response completion < min(attempt send + RTO, immutable operation deadline)",
+    "validatedResponseBoundMeaning": "maximum elapsed time from an attempt send to full identity/digest/status/responseToAttempt validation and acceptance under a registered local monotonic clock"
+  },
+  "status": "PASS_FINITE_TIMED_LOSS_COMPOSITION_NOT_RUNTIME_EVIDENCE",
+  "study": "RDINP V3-B0 bounded-loss retries with timed response and dispatch composition",
+  "timedProfiles": [
+    {
+      "A9AllLossPairsHaveAtLeastOneAck": true,
+      "A9AllNineAttemptsDispatchBeforeDeadline": true,
+      "A9AllPossibleAckMappingsStrictlyTimely": true,
+      "A9StrictTimingGatePass": true,
+      "attemptAnalyses": [
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 1,
+          "directionalLossTracePairs": 3,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 1
+          },
+          "lastPlannedAttemptSendOffsetNs": 0,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 0,
+            "deadlineMarginNs": 10000000,
+            "deliveredRequestAttempts": [
+              1
+            ],
+            "firstPossibleSuccessAttempt": 1,
+            "operationDeadlineNs": 80000000,
+            "perAttemptCutoffNs": 80000000,
+            "possibleAckAttemptSet": [
+              1
+            ],
+            "requestOutcomes": "D",
+            "responseCompletionUpperBoundNs": 70000000,
+            "responseOutcomesForDeliveredRequests": "D"
+          },
+          "latestResponseCompletionUpperBoundNs": 70000000,
+          "minimumDeadlineMarginNs": 10000000,
+          "minimumPerAttemptCutoffMarginNs": 10000000,
+          "noAckPairs": 2,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 80000000,
+          "pairsWithAtLeastOneDeliveredAck": 1,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 1,
+          "requestLossWordCount": 2,
+          "timelyAckIdentityMappings": 1
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 2,
+          "directionalLossTracePairs": 9,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 4,
+            "2": 3
+          },
+          "lastPlannedAttemptSendOffsetNs": 80100000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 80100000,
+            "deadlineMarginNs": 9900000,
+            "deliveredRequestAttempts": [
+              1,
+              2
+            ],
+            "firstPossibleSuccessAttempt": 2,
+            "operationDeadlineNs": 160000000,
+            "perAttemptCutoffNs": 160000000,
+            "possibleAckAttemptSet": [
+              2
+            ],
+            "requestOutcomes": "DD",
+            "responseCompletionUpperBoundNs": 150100000,
+            "responseOutcomesForDeliveredRequests": "DL"
+          },
+          "latestResponseCompletionUpperBoundNs": 150100000,
+          "minimumDeadlineMarginNs": 9900000,
+          "minimumPerAttemptCutoffMarginNs": 9900000,
+          "noAckPairs": 4,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 160000000,
+          "pairsWithAtLeastOneDeliveredAck": 5,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 7,
+          "requestLossWordCount": 4,
+          "timelyAckIdentityMappings": 7
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 3,
+          "directionalLossTracePairs": 25,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 17,
+            "2": 12,
+            "3": 8
+          },
+          "lastPlannedAttemptSendOffsetNs": 160200000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 160200000,
+            "deadlineMarginNs": 9800000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3
+            ],
+            "firstPossibleSuccessAttempt": 3,
+            "operationDeadlineNs": 240000000,
+            "perAttemptCutoffNs": 240000000,
+            "possibleAckAttemptSet": [
+              3
+            ],
+            "requestOutcomes": "DDD",
+            "responseCompletionUpperBoundNs": 230200000,
+            "responseOutcomesForDeliveredRequests": "DLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 230200000,
+          "minimumDeadlineMarginNs": 9800000,
+          "minimumPerAttemptCutoffMarginNs": 9800000,
+          "noAckPairs": 6,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 240000000,
+          "pairsWithAtLeastOneDeliveredAck": 19,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 37,
+          "requestLossWordCount": 7,
+          "timelyAckIdentityMappings": 37
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 4,
+          "directionalLossTracePairs": 69,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 72,
+            "2": 49,
+            "3": 31,
+            "4": 17
+          },
+          "lastPlannedAttemptSendOffsetNs": 240300000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 240300000,
+            "deadlineMarginNs": 9700000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "firstPossibleSuccessAttempt": 4,
+            "operationDeadlineNs": 320000000,
+            "perAttemptCutoffNs": 320000000,
+            "possibleAckAttemptSet": [
+              4
+            ],
+            "requestOutcomes": "DDDD",
+            "responseCompletionUpperBoundNs": 310300000,
+            "responseOutcomesForDeliveredRequests": "LDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 310300000,
+          "minimumDeadlineMarginNs": 9700000,
+          "minimumPerAttemptCutoffMarginNs": 9700000,
+          "noAckPairs": 8,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 320000000,
+          "pairsWithAtLeastOneDeliveredAck": 61,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 169,
+          "requestLossWordCount": 13,
+          "timelyAckIdentityMappings": 169
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 5,
+          "directionalLossTracePairs": 189,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 308,
+            "2": 201,
+            "3": 125,
+            "4": 67,
+            "5": 31
+          },
+          "lastPlannedAttemptSendOffsetNs": 320400000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 320400000,
+            "deadlineMarginNs": 9600000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "firstPossibleSuccessAttempt": 5,
+            "operationDeadlineNs": 400000000,
+            "perAttemptCutoffNs": 400000000,
+            "possibleAckAttemptSet": [
+              5
+            ],
+            "requestOutcomes": "DDDDD",
+            "responseCompletionUpperBoundNs": 390400000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 390400000,
+          "minimumDeadlineMarginNs": 9600000,
+          "minimumPerAttemptCutoffMarginNs": 9600000,
+          "noAckPairs": 8,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 400000000,
+          "pairsWithAtLeastOneDeliveredAck": 181,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 732,
+          "requestLossWordCount": 24,
+          "timelyAckIdentityMappings": 732
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 6,
+          "directionalLossTracePairs": 519,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 1324,
+            "2": 842,
+            "3": 510,
+            "4": 274,
+            "5": 129,
+            "6": 48
+          },
+          "lastPlannedAttemptSendOffsetNs": 400500000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 400500000,
+            "deadlineMarginNs": 9500000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "firstPossibleSuccessAttempt": 6,
+            "operationDeadlineNs": 480000000,
+            "perAttemptCutoffNs": 480000000,
+            "possibleAckAttemptSet": [
+              6
+            ],
+            "requestOutcomes": "DDDDLD",
+            "responseCompletionUpperBoundNs": 470500000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 470500000,
+          "minimumDeadlineMarginNs": 9500000,
+          "minimumPerAttemptCutoffMarginNs": 9500000,
+          "noAckPairs": 6,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 480000000,
+          "pairsWithAtLeastOneDeliveredAck": 513,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 3127,
+          "requestLossWordCount": 44,
+          "timelyAckIdentityMappings": 3127
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 7,
+          "directionalLossTracePairs": 1428,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 5725,
+            "2": 3573,
+            "3": 2133,
+            "4": 1131,
+            "5": 550,
+            "6": 223,
+            "7": 65
+          },
+          "lastPlannedAttemptSendOffsetNs": 480600000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 480600000,
+            "deadlineMarginNs": 9400000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "firstPossibleSuccessAttempt": 7,
+            "operationDeadlineNs": 560000000,
+            "perAttemptCutoffNs": 560000000,
+            "possibleAckAttemptSet": [
+              7
+            ],
+            "requestOutcomes": "DDDDLLD",
+            "responseCompletionUpperBoundNs": 550600000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 550600000,
+          "minimumDeadlineMarginNs": 9400000,
+          "minimumPerAttemptCutoffMarginNs": 9400000,
+          "noAckPairs": 3,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 560000000,
+          "pairsWithAtLeastOneDeliveredAck": 1425,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 13400,
+          "requestLossWordCount": 81,
+          "timelyAckIdentityMappings": 13400
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 8,
+          "directionalLossTracePairs": 3930,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 24888,
+            "2": 15309,
+            "3": 9043,
+            "4": 4771,
+            "5": 2343,
+            "6": 1014,
+            "7": 350,
+            "8": 77
+          },
+          "lastPlannedAttemptSendOffsetNs": 560700000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 560700000,
+            "deadlineMarginNs": 9300000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              5,
+              8
+            ],
+            "firstPossibleSuccessAttempt": 8,
+            "operationDeadlineNs": 640000000,
+            "perAttemptCutoffNs": 640000000,
+            "possibleAckAttemptSet": [
+              8
+            ],
+            "requestOutcomes": "DDDLDLLD",
+            "responseCompletionUpperBoundNs": 630700000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 630700000,
+          "minimumDeadlineMarginNs": 9300000,
+          "minimumPerAttemptCutoffMarginNs": 9300000,
+          "noAckPairs": 1,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 640000000,
+          "pairsWithAtLeastOneDeliveredAck": 3929,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 57795,
+          "requestLossWordCount": 149,
+          "timelyAckIdentityMappings": 57795
+        },
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 9,
+          "directionalLossTracePairs": 10812,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 108679,
+            "2": 66089,
+            "3": 38720,
+            "4": 20361,
+            "5": 10102,
+            "6": 4518,
+            "7": 1726,
+            "8": 503,
+            "9": 80
+          },
+          "lastPlannedAttemptSendOffsetNs": 640800000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 640800000,
+            "deadlineMarginNs": 9200000,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              6,
+              9
+            ],
+            "firstPossibleSuccessAttempt": 9,
+            "operationDeadlineNs": 720000000,
+            "perAttemptCutoffNs": 720000000,
+            "possibleAckAttemptSet": [
+              9
+            ],
+            "requestOutcomes": "DDDLLDLLD",
+            "responseCompletionUpperBoundNs": 710800000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 710800000,
+          "minimumDeadlineMarginNs": 9200000,
+          "minimumPerAttemptCutoffMarginNs": 9200000,
+          "noAckPairs": 0,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 720000000,
+          "pairsWithAtLeastOneDeliveredAck": 10812,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 250778,
+          "requestLossWordCount": 274,
+          "timelyAckIdentityMappings": 250778
+        }
+      ],
+      "attemptCounts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Synthetic interior point: 100 us maximum retry dispatch lag and 70 ms maximum validated response completion; leaves 9.2 ms at the A=9 worst trace.",
+      "maxRetryDispatchLagNs": 100000,
+      "maxValidatedResponseCompletionNs": 70000000,
+      "profileId": "interior-reserve-example",
+      "responseBoundStrictlyBelowRto": true,
+      "rtoNs": 80000000
+    },
+    {
+      "A9AllLossPairsHaveAtLeastOneAck": true,
+      "A9AllNineAttemptsDispatchBeforeDeadline": true,
+      "A9AllPossibleAckMappingsStrictlyTimely": true,
+      "A9StrictTimingGatePass": true,
+      "attemptAnalyses": [
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": true,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 9,
+          "directionalLossTracePairs": 10812,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 108679,
+            "2": 66089,
+            "3": 38720,
+            "4": 20361,
+            "5": 10102,
+            "6": 4518,
+            "7": 1726,
+            "8": 503,
+            "9": 80
+          },
+          "lastPlannedAttemptSendOffsetNs": 640999992,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": true,
+            "attemptSendOffsetNs": 640999992,
+            "deadlineMarginNs": 8,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              6,
+              9
+            ],
+            "firstPossibleSuccessAttempt": 9,
+            "operationDeadlineNs": 720000000,
+            "perAttemptCutoffNs": 720000000,
+            "possibleAckAttemptSet": [
+              9
+            ],
+            "requestOutcomes": "DDDLLDLLD",
+            "responseCompletionUpperBoundNs": 719999992,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 719999992,
+          "minimumDeadlineMarginNs": 8,
+          "minimumPerAttemptCutoffMarginNs": 8,
+          "noAckPairs": 0,
+          "operationDeadlineEqualOrLateMappings": 0,
+          "operationDeadlineNs": 720000000,
+          "pairsWithAtLeastOneDeliveredAck": 10812,
+          "perAttemptCutoffEqualOrLateMappings": 0,
+          "possibleAckIdentityMappings": 250778,
+          "requestLossWordCount": 274,
+          "timelyAckIdentityMappings": 250778
+        }
+      ],
+      "attemptCounts": [
+        9
+      ],
+      "description": "Synthetic integer sensitivity point one nanosecond inside the strict D bound for 1 ms response slack; the A=9 worst trace has only 8 ns margin and is not an operational recommendation.",
+      "maxRetryDispatchLagNs": 124999,
+      "maxValidatedResponseCompletionNs": 79000000,
+      "profileId": "one-nanosecond-inside-integer-boundary",
+      "responseBoundStrictlyBelowRto": true,
+      "rtoNs": 80000000
+    },
+    {
+      "A9AllLossPairsHaveAtLeastOneAck": true,
+      "A9AllNineAttemptsDispatchBeforeDeadline": true,
+      "A9AllPossibleAckMappingsStrictlyTimely": false,
+      "A9StrictTimingGatePass": false,
+      "attemptAnalyses": [
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": false,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 9,
+          "directionalLossTracePairs": 10812,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 108679,
+            "2": 66089,
+            "3": 38720,
+            "4": 20361,
+            "5": 10102,
+            "6": 4518,
+            "7": 1726,
+            "8": 503,
+            "9": 80
+          },
+          "lastPlannedAttemptSendOffsetNs": 641000000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": false,
+            "attemptSendOffsetNs": 641000000,
+            "deadlineMarginNs": 0,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              6,
+              9
+            ],
+            "firstPossibleSuccessAttempt": 9,
+            "operationDeadlineNs": 720000000,
+            "perAttemptCutoffNs": 720000000,
+            "possibleAckAttemptSet": [
+              9
+            ],
+            "requestOutcomes": "DDDLLDLLD",
+            "responseCompletionUpperBoundNs": 720000000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 720000000,
+          "minimumDeadlineMarginNs": 0,
+          "minimumPerAttemptCutoffMarginNs": 0,
+          "noAckPairs": 0,
+          "operationDeadlineEqualOrLateMappings": 80,
+          "operationDeadlineNs": 720000000,
+          "pairsWithAtLeastOneDeliveredAck": 10812,
+          "perAttemptCutoffEqualOrLateMappings": 80,
+          "possibleAckIdentityMappings": 250778,
+          "requestLossWordCount": 274,
+          "timelyAckIdentityMappings": 250698
+        }
+      ],
+      "attemptCounts": [
+        9
+      ],
+      "description": "Synthetic boundary: a worst legal success reaches the absolute operation deadline exactly and must be rejected by the strict cutoff.",
+      "maxRetryDispatchLagNs": 125000,
+      "maxValidatedResponseCompletionNs": 79000000,
+      "profileId": "exact-deadline-equality",
+      "responseBoundStrictlyBelowRto": true,
+      "rtoNs": 80000000
+    },
+    {
+      "A9AllLossPairsHaveAtLeastOneAck": true,
+      "A9AllNineAttemptsDispatchBeforeDeadline": true,
+      "A9AllPossibleAckMappingsStrictlyTimely": false,
+      "A9StrictTimingGatePass": false,
+      "attemptAnalyses": [
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": false,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 9,
+          "directionalLossTracePairs": 10812,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 108679,
+            "2": 66089,
+            "3": 38720,
+            "4": 20361,
+            "5": 10102,
+            "6": 4518,
+            "7": 1726,
+            "8": 503,
+            "9": 80
+          },
+          "lastPlannedAttemptSendOffsetNs": 641000008,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": false,
+            "attemptSendOffsetNs": 641000008,
+            "deadlineMarginNs": -8,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              6,
+              9
+            ],
+            "firstPossibleSuccessAttempt": 9,
+            "operationDeadlineNs": 720000000,
+            "perAttemptCutoffNs": 720000000,
+            "possibleAckAttemptSet": [
+              9
+            ],
+            "requestOutcomes": "DDDLLDLLD",
+            "responseCompletionUpperBoundNs": 720000008,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 720000008,
+          "minimumDeadlineMarginNs": -8,
+          "minimumPerAttemptCutoffMarginNs": -8,
+          "noAckPairs": 0,
+          "operationDeadlineEqualOrLateMappings": 80,
+          "operationDeadlineNs": 720000000,
+          "pairsWithAtLeastOneDeliveredAck": 10812,
+          "perAttemptCutoffEqualOrLateMappings": 80,
+          "possibleAckIdentityMappings": 250778,
+          "requestLossWordCount": 274,
+          "timelyAckIdentityMappings": 250698
+        }
+      ],
+      "attemptCounts": [
+        9
+      ],
+      "description": "Synthetic counter-boundary: a worst legal success is eight nanoseconds beyond the absolute deadline and must fail closed.",
+      "maxRetryDispatchLagNs": 125001,
+      "maxValidatedResponseCompletionNs": 79000000,
+      "profileId": "eight-nanoseconds-after-deadline",
+      "responseBoundStrictlyBelowRto": true,
+      "rtoNs": 80000000
+    },
+    {
+      "A9AllLossPairsHaveAtLeastOneAck": true,
+      "A9AllNineAttemptsDispatchBeforeDeadline": true,
+      "A9AllPossibleAckMappingsStrictlyTimely": false,
+      "A9StrictTimingGatePass": false,
+      "attemptAnalyses": [
+        {
+          "allPlannedAttemptsCanBeSentBeforeDeadline": true,
+          "allPossibleAckMappingsStrictlyTimely": false,
+          "attemptNotDispatchedMappings": 0,
+          "attempts": 9,
+          "directionalLossTracePairs": 10812,
+          "firstPossibleSuccessAttemptHistogram": {
+            "1": 108679,
+            "2": 66089,
+            "3": 38720,
+            "4": 20361,
+            "5": 10102,
+            "6": 4518,
+            "7": 1726,
+            "8": 503,
+            "9": 80
+          },
+          "lastPlannedAttemptSendOffsetNs": 640000000,
+          "latestCase": {
+            "acceptedBeforeBothCutoffs": false,
+            "attemptSendOffsetNs": 640000000,
+            "deadlineMarginNs": 0,
+            "deliveredRequestAttempts": [
+              1,
+              2,
+              3,
+              6,
+              9
+            ],
+            "firstPossibleSuccessAttempt": 9,
+            "operationDeadlineNs": 720000000,
+            "perAttemptCutoffNs": 720000000,
+            "possibleAckAttemptSet": [
+              9
+            ],
+            "requestOutcomes": "DDDLLDLLD",
+            "responseCompletionUpperBoundNs": 720000000,
+            "responseOutcomesForDeliveredRequests": "LLDLL"
+          },
+          "latestResponseCompletionUpperBoundNs": 720000000,
+          "minimumDeadlineMarginNs": 0,
+          "minimumPerAttemptCutoffMarginNs": 0,
+          "noAckPairs": 0,
+          "operationDeadlineEqualOrLateMappings": 80,
+          "operationDeadlineNs": 720000000,
+          "pairsWithAtLeastOneDeliveredAck": 10812,
+          "perAttemptCutoffEqualOrLateMappings": 250778,
+          "possibleAckIdentityMappings": 250778,
+          "requestLossWordCount": 274,
+          "timelyAckIdentityMappings": 0
+        }
+      ],
+      "attemptCounts": [
+        9
+      ],
+      "description": "Synthetic strictness check: a response completion bound equal to RTO lands on the per-attempt cutoff and is not accepted.",
+      "maxRetryDispatchLagNs": 0,
+      "maxValidatedResponseCompletionNs": 80000000,
+      "profileId": "response-bound-equals-rto",
+      "responseBoundStrictlyBelowRto": false,
+      "rtoNs": 80000000
+    }
+  ]
+}

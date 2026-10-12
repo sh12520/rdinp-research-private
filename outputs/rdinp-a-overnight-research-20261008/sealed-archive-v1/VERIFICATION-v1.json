@@ -1,0 +1,21 @@
+{
+  "archiveId": "sha256:e0d5cb538677ad8dcd8eb889c11aec118df3990a9db77c79bcaa8d910571905c",
+  "checks": 1342,
+  "domainQualified": false,
+  "experimentsExecuted": 0,
+  "failures": [],
+  "gitHead": null,
+  "limits": "No execution authentication, protocol completeness, real resource/time/loss or operating-domain qualification.",
+  "localResearchLinksChecked": 21,
+  "originalProgramsExecuted": 0,
+  "originalTestsExecuted": 0,
+  "ownerArchiveAcceptance": false,
+  "protocolComplete": false,
+  "recordVersion": "RDINP-A-ARCHIVE-INDEPENDENT-FILE-VERIFICATION-V1",
+  "recordedAtUtc": "2026-10-08T08:34:58.588950+00:00",
+  "runArtifactId": "sha256:874f6b761a19aa615ae47f43628d5203bf51a28efbd9a07ffa6b6682e0a83616",
+  "selectedPathCount": 325,
+  "sourceSnapshotId": "sha256:b7e596036fd25dba696f3806d9e9ce895bc6f1ef2117d1d5efaf57de1e97998c",
+  "status": "PASS_SCOPED_ARCHIVE_INTEGRITY_ONLY",
+  "validatorSourceSha256": "9e6db97a334116b27c1ee65b0556caeeee034383fea87b798cd36f17c566937a"
+}

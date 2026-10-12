@@ -1,0 +1,116 @@
+{
+  "attemptBudgetDerivation": "(B+1)^2",
+  "attemptTimeoutMs": 250,
+  "burstBound": 2,
+  "clientOverallDeadlineMs": 70000,
+  "evidenceClass": "CALIBRATION_ONLY_NOT_FORMAL_QUALIFICATION",
+  "files": [
+    {
+      "bytes": 7958,
+      "path": "analyze_calibration.py",
+      "sha256": "14c1072e0f26ff28d9b95a60b9477ae80ccd9798856ffe70ad31048d6b2be1b3"
+    },
+    {
+      "bytes": 2395,
+      "path": "BOUNDED-RETRY-DERIVATION.md",
+      "sha256": "eed6fb1f2f0d563a918336ea94a1a6b4874f403b19156bc049e0e5daefa4a9e0"
+    },
+    {
+      "bytes": 1255,
+      "path": "build_manifest.py",
+      "sha256": "8a9a53ca67d32069996f06d8d0fe3088425074cc207dff95af999e193d882ff9"
+    },
+    {
+      "bytes": 4771,
+      "path": "common/bounded-clock-certificate.schema.json",
+      "sha256": "a488ed56e44ae478fd820f11c2556c832f00d9af5169bc0719b4c6bb275e002c"
+    },
+    {
+      "bytes": 3461,
+      "path": "common/clock_bound.py",
+      "sha256": "9499d48842d88edaaa9a628cf25680ae70b61b18a6606e41d4be989582a1b4d3"
+    },
+    {
+      "bytes": 12321,
+      "path": "common/clock_probe_client.py",
+      "sha256": "a57f825f9c64df6e89972837752e137207500f1f9e84cbb9471ac4c0cd004876"
+    },
+    {
+      "bytes": 11813,
+      "path": "common/clock_probe_server.py",
+      "sha256": "40cb34e553035ef99133b2e33e278d1492b42c46beeb0b2f4044900ca80f6a8e"
+    },
+    {
+      "bytes": 913,
+      "path": "common/retry_budget.py",
+      "sha256": "83d0d8167c7d2ec1fc5a64c09a9b0579cec23288a2c3855273e12586ee0837d0"
+    },
+    {
+      "bytes": 681,
+      "path": "linux/preflight.sh",
+      "sha256": "eb20f7fd8e04f5f7a955eee885a15b7676513d36ed4234dc7b07afb60e4b9fcb"
+    },
+    {
+      "bytes": 1186,
+      "path": "linux/run-server-once.sh",
+      "sha256": "07975099fa1c4495f4d82d423743cf2d25ee277e60d9cdc24a33c7509afeb8b0"
+    },
+    {
+      "bytes": 1475,
+      "path": "PREREGISTRATION.md",
+      "sha256": "b31d64649b487c82868c7947ddce37b4efc583ac81e746330b4d5aba2d328ebb"
+    },
+    {
+      "bytes": 860,
+      "path": "README.md",
+      "sha256": "9e98f8ccbd3a9516f1ed9b23a1575a39f7f8bdc28fd6d9404b8c20f6016fbc4f"
+    },
+    {
+      "bytes": 1869,
+      "path": "RUNBOOK.md",
+      "sha256": "b608c69143b40416e7fcb44c081c841b8bd4159dd49f3972eca3693b8f8a947a"
+    },
+    {
+      "bytes": 1342,
+      "path": "SMOKE-TEST-REPORT.md",
+      "sha256": "1b9dbd21dc06a2ef105bf9202b34691fb4b305f782fed50cabcc5f95c7c28754"
+    },
+    {
+      "bytes": 7074,
+      "path": "tests/run_loss_smoke.py",
+      "sha256": "6073ab08b931291c2eae459645e88d9487144aaeb2c328d71a43f49a7e2fb032"
+    },
+    {
+      "bytes": 5308,
+      "path": "tests/test_clock_v2.py",
+      "sha256": "876add8bc5364f6754604eb8e15fd1fa1a8050ef0b67706d1d3f75c6515b7fbb"
+    },
+    {
+      "bytes": 1304,
+      "path": "V1-FAILURE-RATIONALE.md",
+      "sha256": "b9068f907367dfffe0b7d5d04d17934c11609b302c57f09395049bcf5ab88e37"
+    },
+    {
+      "bytes": 1325,
+      "path": "verify_manifest.py",
+      "sha256": "9eb43144e9e94fba13b8297b45408325a487a4ab232f0e137c761c24a43a0f23"
+    },
+    {
+      "bytes": 766,
+      "path": "windows/Preflight.ps1",
+      "sha256": "3459d7951d14ba6882b60ebeb6e85e7b2c5c48877ed6013cd8acba0c6f02ed1e"
+    },
+    {
+      "bytes": 2314,
+      "path": "windows/Run-ClientOnce.ps1",
+      "sha256": "913a46cba9cc31f6d80172ccef5bf2d2585d8d3e76f98c513af9093590fab5c4"
+    }
+  ],
+  "privilegeRequired": false,
+  "roundTripAttemptBudget": 9,
+  "sampleTarget": 25,
+  "serverSessionTimeoutMs": 75000,
+  "study": "RDINP cross-host bounded-retry clock calibration",
+  "udpPort": 46061,
+  "version": "calibration-v2"
+}

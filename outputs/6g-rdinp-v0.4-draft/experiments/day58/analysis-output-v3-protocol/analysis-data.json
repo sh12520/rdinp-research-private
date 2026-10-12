@@ -1,0 +1,98 @@
+{
+  "archive": {
+    "bytes": 27235,
+    "sha256": "22f930e985021d05e07586d889a39b96ce6bbf4d13cd24e74c305efea5f96eac"
+  },
+  "coldStartDiagnostic": {
+    "firstTrialId": "D58V3-B0-REQUEST-IN_BOUND-R1",
+    "firstTrialPcapRelativeMs": [
+      0.0,
+      10.20503,
+      10.401011,
+      15.467882
+    ],
+    "maxResponseLatencyExcludingFirstTrialNs": 11265305,
+    "nextReplicatePcapRelativeMs": [
+      0.0,
+      5.051851,
+      5.213976,
+      10.290861
+    ]
+  },
+  "decision": "FORMAL_V3_MATRIX_PASS",
+  "descriptive": {
+    "acceptedResponseGuardSlackNs": {
+      "max": 59589929,
+      "mean": 58288703.277777776,
+      "median": 58609360.0,
+      "min": 49169699,
+      "n": 18,
+      "sd": 2311612.967062579
+    },
+    "acceptedResponseLatencyNs": {
+      "max": 20761840,
+      "mean": 11507494.055555556,
+      "median": 11098723.0,
+      "min": 10370491,
+      "n": 18,
+      "sd": 2328937.1066783303
+    },
+    "allSendJitterNs": {
+      "max": 358781,
+      "mean": 169990.70833333334,
+      "median": 129967.0,
+      "min": 37469,
+      "n": 72,
+      "sd": 123228.25924326367
+    },
+    "guardDispatchJitterNs": {
+      "max": 338142,
+      "mean": 287097.72222222225,
+      "median": 289015.5,
+      "min": 130190,
+      "n": 18,
+      "sd": 47683.00803628992
+    },
+    "negativeTerminalDeadlineSlackNs": {
+      "max": 19869810,
+      "mean": 19712902.277777776,
+      "median": 19710984.5,
+      "min": 19661858,
+      "n": 18,
+      "sd": 47683.00803628992
+    },
+    "trialMaxSendJitterNs": {
+      "max": 358781,
+      "mean": 214059.47222222222,
+      "median": 272118.0,
+      "min": 37491,
+      "n": 36,
+      "sd": 118166.68497423123
+    }
+  },
+  "maxGuardDispatchJitterNs": {
+    "trialId": "D58V3-B1-REQUEST-B_PLUS_ONE-R1",
+    "value": 338142
+  },
+  "maxResponseLatencyNs": {
+    "trialId": "D58V3-B0-REQUEST-IN_BOUND-R1",
+    "value": 20761840
+  },
+  "maxSendJitterNs": {
+    "trialId": "D58V3-B2-REQUEST-IN_BOUND-R1",
+    "value": 358781
+  },
+  "pcap": {
+    "captured": 180,
+    "dropped": 0,
+    "received": 180,
+    "records": 180
+  },
+  "terminalOutcomes": {
+    "ASSUMPTION_BOUND_EXCEEDED": 18,
+    "RESPONSE_ACCEPTED": 18
+  },
+  "trials": 36,
+  "validTrials": 36,
+  "validationSha256": "481c144c2a772ba3ff0f4c47546cfc80b0f0285f6f76b841f68097835873ccb2"
+}

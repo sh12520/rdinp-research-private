@@ -1,0 +1,31 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-identity-chain-v3-local-test-v6",
+  "recordedAtLocal": "2026-09-28T00:00:15+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "tests": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "initialFailingEvidence": "Before this repair, the new cross-runtime negative test failed in registry, plan and evaluation subcases: Node returned identityCompatible=true for shape-invalid documents after registry→plan→evaluation byte hashes were repinned. Python rejected each with the corresponding closed Schema.",
+  "scope": "Node now checks exact SHA-256-pinned source schedule, registry, plan and evaluation Schemas before seven-field identity projection. Local negatives include registry retry-count maximum and conditional minimum, extra plan field, and non-candidate evaluation result. Positive output exposes allPinnedSchemasValidated plus four per-layer gates.",
+  "validatorLimit": "The independent Node validator implements only keywords used in these four pinned Schemas and rejects unsupported keywords. It is not a general Draft 2020-12 engine; Python uses jsonschema separately. The gates do not establish provenance, statistical independence, D/Rmax bounds, owner approval or host qualification.",
+  "artifactsSha256": {
+    "verify_identity_chain_v3_node.js": "467547df580707ee394a109754e52c001e97d97603d4ca3389066fb751f2a172",
+    "test_d7_identity_chain_v3.py": "040cb23c4959a93de6d56ac982d06c1dd0003305ad2a06dc8305187e0a987b91",
+    "README.md": "028e3d6cb667073a5217efdc535fd5b62f96644204a62c619b36bb9156028e67",
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d",
+    "registered-claim-registry-v3-candidate.schema.json": "2818d3e17d5b37eddb163a6574ad6387c6a6cafe95bbb13f273f9896a41857c6",
+    "fault-identity-plan-v3-candidate.schema.json": "c1da480d7c5f34b4201ebc1066b68989734e9f0b859216b7111ab852fe9d0597",
+    "fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002"
+  },
+  "qualification": {
+    "allPinnedSchemaGatesVerifiedLocally": true,
+    "sourceProvenanceVerified": false,
+    "statisticalClaimQualified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

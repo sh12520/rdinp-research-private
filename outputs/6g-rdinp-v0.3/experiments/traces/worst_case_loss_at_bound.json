@@ -1,0 +1,207 @@
+{
+  "metrics": {
+    "scenario": "worst_case_loss_at_bound",
+    "expectedOutcome": "CONFIRMED",
+    "actualOutcome": "CONFIRMED",
+    "passed": true,
+    "deadlineMet": true,
+    "elapsedMs": 302,
+    "iState": "CONFIRMED",
+    "rState": "CONFIRMED",
+    "ledgerState": "COMMITTED",
+    "logicalMessages": 4,
+    "physicalTxIR": 6,
+    "physicalTxRI": 4,
+    "physicalTxTotal": 10,
+    "wireBytesIR": 10737,
+    "wireBytesRI": 10584,
+    "wireBytesTotal": 21321,
+    "lostPackets": 6,
+    "duplicateDeliveries": 0,
+    "authenticationDrops": 0,
+    "staleReplays": 0,
+    "assumptionViolated": false,
+    "oversold": false,
+    "errorCode": null
+  },
+  "trace": [
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "3068ca5d-4771-4646-a256-db844596c45b",
+      "payloadDigest": "yoKmHQ2UkUiy982k3LTyi3KfviBac8rb9hiLvUYq97g",
+      "logicalDigest": "JtznyHU3_W-150mjohW7Q-rvIv1WDih0Bp0E6wuzjig",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.025Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "3068ca5d-4771-4646-a256-db844596c45b",
+      "payloadDigest": "yoKmHQ2UkUiy982k3LTyi3KfviBac8rb9hiLvUYq97g",
+      "logicalDigest": "JtznyHU3_W-150mjohW7Q-rvIv1WDih0Bp0E6wuzjig",
+      "attempt": 2,
+      "bytes": 2123,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.050Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "3068ca5d-4771-4646-a256-db844596c45b",
+      "payloadDigest": "yoKmHQ2UkUiy982k3LTyi3KfviBac8rb9hiLvUYq97g",
+      "logicalDigest": "JtznyHU3_W-150mjohW7Q-rvIv1WDih0Bp0E6wuzjig",
+      "attempt": 3,
+      "bytes": 2123,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.082Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "3068ca5d-4771-4646-a256-db844596c45b"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.082Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "ccaa2905-9c0a-4885-8da7-860c76b43a9e",
+      "payloadDigest": "kcqes6-uNRsG5Vt4w66Jacm1cdSEKZ8gA0Ecmmg9MG8",
+      "logicalDigest": "xpAGQzxUeJ4rnDf5Djr0sGoVxqunGzCXsIc7rxAbmXU",
+      "attempt": 1,
+      "bytes": 2181,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.112Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "ccaa2905-9c0a-4885-8da7-860c76b43a9e",
+      "payloadDigest": "kcqes6-uNRsG5Vt4w66Jacm1cdSEKZ8gA0Ecmmg9MG8",
+      "logicalDigest": "xpAGQzxUeJ4rnDf5Djr0sGoVxqunGzCXsIc7rxAbmXU",
+      "attempt": 2,
+      "bytes": 2181,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.151Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "ccaa2905-9c0a-4885-8da7-860c76b43a9e"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.151Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "79c4713f-a994-471f-8a3d-dd75efca78b9",
+      "payloadDigest": "XkjvPiNvTsD6ok7Df0TFSUAFCSVhB6f58N243LFleEI",
+      "logicalDigest": "MS-PEWfs1rNy_JPgz6XxuFHAr4DVF1S2k2UBhdg5d-E",
+      "attempt": 1,
+      "bytes": 1456,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.176Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "79c4713f-a994-471f-8a3d-dd75efca78b9",
+      "payloadDigest": "XkjvPiNvTsD6ok7Df0TFSUAFCSVhB6f58N243LFleEI",
+      "logicalDigest": "MS-PEWfs1rNy_JPgz6XxuFHAr4DVF1S2k2UBhdg5d-E",
+      "attempt": 2,
+      "bytes": 1456,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.201Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "79c4713f-a994-471f-8a3d-dd75efca78b9",
+      "payloadDigest": "XkjvPiNvTsD6ok7Df0TFSUAFCSVhB6f58N243LFleEI",
+      "logicalDigest": "MS-PEWfs1rNy_JPgz6XxuFHAr4DVF1S2k2UBhdg5d-E",
+      "attempt": 3,
+      "bytes": 1456,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.233Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "79c4713f-a994-471f-8a3d-dd75efca78b9"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.233Z",
+      "direction": "RI",
+      "messageType": "COMMIT_ACK",
+      "messageId": "5337e680-8e77-4088-954a-9ccf56b3ee71",
+      "payloadDigest": "dR826Z4QQR4Te1QAAe8KcSEKCR63rzlK2vccQz18EUQ",
+      "logicalDigest": "t4E6pWhy4_O_Bm862riqqh_V_JDuWkN3cpaVH3auTrY",
+      "attempt": 1,
+      "bytes": 3111,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.263Z",
+      "direction": "RI",
+      "messageType": "COMMIT_ACK",
+      "messageId": "5337e680-8e77-4088-954a-9ccf56b3ee71",
+      "payloadDigest": "dR826Z4QQR4Te1QAAe8KcSEKCR63rzlK2vccQz18EUQ",
+      "logicalDigest": "t4E6pWhy4_O_Bm862riqqh_V_JDuWkN3cpaVH3auTrY",
+      "attempt": 2,
+      "bytes": 3111,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.302Z",
+      "direction": "RI",
+      "messageType": "COMMIT_ACK",
+      "messageId": "5337e680-8e77-4088-954a-9ccf56b3ee71"
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 100.0,
+        "tentative": 0.0,
+        "committed": 10.0
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "85398075-50d5-40c5-9cfc-d478229714a3",
+        "r_state": "CONFIRMED",
+        "ledger_state": "COMMITTED",
+        "terminal_kind": "COMMIT_ACK"
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": "f9fa7c97-7058-4c05-a73d-5116f91dc458",
+        "negotiation_id": "85398075-50d5-40c5-9cfc-d478229714a3",
+        "resource_id": "edge-gpu-01",
+        "amount": 10.0,
+        "status": "COMMITTED"
+      }
+    ]
+  }
+}

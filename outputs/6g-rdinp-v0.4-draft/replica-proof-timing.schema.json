@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replica-proof-timing:0.4-draft",
+  "title": "RDINP stop-and-wait replica-proof timing contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "proofBudgetDigest",
+    "fragmentTransportMode", "proofWireBytes", "fragmentPayloadBytes",
+    "proofFragments", "boundedConsecutiveFragmentLoss",
+    "fragmentRetryIntervalMs", "maxSuccessfulFragmentRoundTripMs",
+    "clockErrorMs", "certifiedEncodeMs", "maxReassemblyMs",
+    "certifiedVerifyMs", "certifiedPersistMs",
+    "otherRecoveryPhasesBoundMs", "remainingDeadlineMs"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICA_PROOF_TIMING"},
+    "proofBudgetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fragmentTransportMode": {"const": "SEQUENTIAL-STOP-AND-WAIT-ARQ"},
+    "proofWireBytes": {"type": "integer", "minimum": 1},
+    "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "proofFragments": {"type": "integer", "minimum": 1},
+    "boundedConsecutiveFragmentLoss": {"type": "integer", "minimum": 0},
+    "fragmentRetryIntervalMs": {"type": "integer", "minimum": 1},
+    "maxSuccessfulFragmentRoundTripMs": {"type": "integer", "minimum": 1},
+    "clockErrorMs": {"type": "integer", "minimum": 0},
+    "certifiedEncodeMs": {"type": "integer", "minimum": 0},
+    "maxReassemblyMs": {"type": "integer", "minimum": 0},
+    "certifiedVerifyMs": {"type": "integer", "minimum": 0},
+    "certifiedPersistMs": {"type": "integer", "minimum": 0},
+    "otherRecoveryPhasesBoundMs": {"type": "integer", "minimum": 0},
+    "remainingDeadlineMs": {"type": "integer", "minimum": 0}
+  }
+}

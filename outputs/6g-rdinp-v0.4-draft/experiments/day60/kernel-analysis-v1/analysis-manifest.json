@@ -1,0 +1,71 @@
+{
+  "analysis": "RDINP Day60 kernel composition strict analysis v1",
+  "files": [
+    {
+      "bytes": 10000,
+      "path": "analysis-data.json",
+      "sha256": "f05b2d8fccf553262a99f1f32120480ffe9032bb1b81f89779a0b40ebbb1c53d"
+    },
+    {
+      "bytes": 4020,
+      "path": "analysis-report.md",
+      "sha256": "308af9dcfd55fca44f319e4616bc64786ede6049d26a0613fd809b797b3afdeb"
+    },
+    {
+      "bytes": 35743,
+      "path": "analyze.py",
+      "sha256": "df93eb61012b7f2953166cdfe17c70313b9917fc00a5bbeec9b99c416090e40e"
+    },
+    {
+      "bytes": 3237,
+      "path": "cell-summary.csv",
+      "sha256": "1de7abd9deb0d7689654cd9070b077f66212b6d83df11c20f3b93ee18b3671e7"
+    },
+    {
+      "bytes": 2538,
+      "path": "figure-catalog.md",
+      "sha256": "280359f115be724ec47dfeddebb53c520354fbb75c47e991fb47bce552caa6e7"
+    },
+    {
+      "bytes": 13445,
+      "path": "figures/figure-01-elapsed-vs-deadline.svg",
+      "sha256": "6d3faecc6789b3697d00385df489097d963070d9bad33d864cf2cd29e1a584f5"
+    },
+    {
+      "bytes": 9095,
+      "path": "figures/figure-02-cell-deadline-slack.svg",
+      "sha256": "69415aeb05c22191aa7c24ba79ce29bcb1d4b263198ea0a9fa1f9b66d893151c"
+    },
+    {
+      "bytes": 9862,
+      "path": "figures/figure-03-send-jitter.svg",
+      "sha256": "0515e576b1be9e91e7c1ae407b4dadae48ae77d606bd067ab041393ad3c8ee7b"
+    },
+    {
+      "bytes": 5218,
+      "path": "figures/figure-04-resource-terminal-states.svg",
+      "sha256": "f606d25d5c34413621a7125381a540e447eec16e429c80d3ed89052c90f53850"
+    },
+    {
+      "bytes": 83161,
+      "path": "independent-validation.json",
+      "sha256": "5b37b4c2dc5c8b53741ecfe31e42ba09f361d29605a1a1831af8ad59a0a3434b"
+    },
+    {
+      "bytes": 887,
+      "path": "integrity-report.json",
+      "sha256": "532d446abc5b5dbfd73fbb4bb44f943fc380f4f6e506639b437c8194b8f56cff"
+    },
+    {
+      "bytes": 3449,
+      "path": "stats-appendix.md",
+      "sha256": "e421c37418a69cb540eac56332074a47c0e5be887d3879ba3aac51eac874b180"
+    },
+    {
+      "bytes": 15387,
+      "path": "trial-summary.csv",
+      "sha256": "a2fd88196d612985340d06e6d59c70e1f1437a9307f3e9c94cdf4e1747721420"
+    }
+  ],
+  "sourceArchiveSha256": "b488d1bc7f675b5c4f9a688da90c7208d84553c147c0d1715f71604258604726"
+}

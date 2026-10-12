@@ -1,0 +1,5 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:6g-rdinp:transport-commit-request:0.4-draft","type":"object","additionalProperties":false,
+ "required":["protocol","version","messageType","reservationId","fencingToken","profileVersion","selectionResultDigest"],
+ "properties":{"protocol":{"const":"6G-RDINP"},"version":{"const":"0.4-draft"},"messageType":{"const":"COMMIT_SELECTED_TRANSPORT"},"reservationId":{"type":"string","format":"uuid"},"fencingToken":{"type":"string","format":"uuid"},"profileVersion":{"type":"integer","minimum":1},"selectionResultDigest":{"type":"string","pattern":"^[0-9a-f]{64}$"}}
+}

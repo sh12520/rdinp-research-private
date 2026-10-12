@@ -1,0 +1,1494 @@
+--- Candidate-1/audit_contract.py
++++ Candidate-2/audit_contract.py
+@@ -19,6 +19,7 @@
+     check("acyclic recomputation",c.digest==digest("TIMING",c.timing) and c.policy_digest==digest("POLICY",c.policy))
+     check("guardability without successful commit",c.guard_bound<c.plan["leaseNs"])
+     check("phase order",tuple(x["phase"] for x in c.plan["phases"])==PHASES)
++    check("explicit initial budget",c.plan["initialBudgetMs"]==100 and c.plan["initialBudgetMs"]+c.H[0]<c.cutoff_ms(0))
+     for scope,key,value in (("policy","unexpected",True),("timing","phasePlanRawSha256","0"*64),("plan","leaseNs",1),("plan","terminalDeadlineMs",1)):
+         p=copy.deepcopy(c.plan);policy=copy.deepcopy(c.policy);t=copy.deepcopy(c.timing)
+         {"plan":p,"policy":policy,"timing":t}[scope][key]=value
+@@ -35,7 +36,7 @@
+     check("closed response API",all("content" in api["paths"][p]["post"]["responses"]["200"] for p in api["paths"]))
+     files=("CONTRACT.md","SIGNING-AND-PREIMAGES.md","message.schema.json","contracts.schema.json","trust.schema.json","openapi.json","contracts.py","audit_contract.py")
+     pins={f:sha((ROOT/f).read_bytes()) for f in files}
+-    return {"revision":REVISION,"scope":"PHASE_1_STATIC_ONLY","result":"PASS","checks":checks,"pins":pins,"sourceSnapshotId":"sha256:"+sha(jcs(pins)),"gitHead":None,"qualified":False}
++    return {"revision":REVISION,"scope":"PHASE_1_STATIC_ONLY","result":"PASS","checks":checks,"checkCount":len(checks),"pins":pins,"sourceSnapshotId":"sha256:"+sha(jcs(pins)),"gitHead":None,"qualified":False}
+ 
+ 
+ if __name__=="__main__":
+--- Candidate-1/CONDITIONAL-PROOF.md
++++ Candidate-2/CONDITIONAL-PROOF.md
+@@ -1,4 +1,4 @@
+-# Conditional proof / implementation alignment — RDINP-A1-CANDIDATE-1
++# Conditional proof / implementation alignment — RDINP-A1-CANDIDATE-2
+ 
+ Status: mathematical derivations and code-alignment review, NOT mechanized whole-program proof. PROVEN below applies only to the stated abstract lemma. Actual Python/SQLite/HTTP paths are TESTED_ONLY; end-to-end timing/storage/authenticity implications are CONDITIONAL. B qualification and universal implementation correctness remain UNRESOLVED, not implicitly true.
+ 
+@@ -32,7 +32,11 @@
+ 
+ ## T2: full sequence, publication and strict equality — CONDITIONAL
+ 
+-Let h_i=(K_i−1)R_i+C_i and d_i bound latch→durable winner/next phase setup (including commitPossible). Rejection needs h0+d0+h1+V_reject < T_reject. Success needs sum(h_i)+sum(d_i for transitions)+V_commit < T_final. Contract checks cumulative h/d against all cutoffs and success/failure reserves. Timers are relative to immutable start, never slid by retries. Failure trigger F obeys F+J_fail+V_fail+margin < T_final. Phase completion is post-store clock upper check strictly <cutoff; equality rolls back provisional selection before exposure. Publication is immutable result queue insertion AFTER terminal persistence; post-insertion observation bounds it from above, not pre-trace time. Trace/caller scheduling after publication is separate. Observed late publication/clock failure never claims deadline success.
++Let I=first_phase_origin−immutable_start, including initial durable state, start trace and first serializer setup; require 0<=I<=I_budget=initialBudgetMs. Let h_i=(K_i−1)R_i+C_i and d_i bound validated latch→next phase origin (including winner persistence/commitPossible). C_i starts at the attempt due, not negotiation start; authenticated receipt persistence and draft validation occur within C_i. Rejection requires I_budget+h0+d0+h1+V_reject < T_reject; success requires I_budget+sum(h_i)+sum(d_i for transitions i=0..2)+V_commit < T_final. V begins at the last validated latch and includes last winner persistence, terminal persistence and queue publication; no additional d_last is counted. For every i, I_budget+sum(h_0..h_i)+sum(d_0..d_(i−1)) < effective_cutoff_i. Contract prefix starts at I_budget. Observed I>I_budget safely refuses BEFORE any send, never sliding start and never counting as successful liveness; I=I_budget can succeed only with strict cumulative slack. Failure trigger F obeys F+J_fail+V_fail+margin < T_final. Permanent initial persistence stalls cannot guarantee publication and violate the execution premise.
++
++Induction: phase 0 origin <=start+I_budget. Each phase latches within h_i of its origin under T1; next origin <=latch+d_i. Thus the cumulative expression bounds every latch and the final V bounds publication. This closes the previously missing initial interval without redefining start or altering RTO/non-retirement. Phase selection uses private draft + strict post-store upper validation; official main-loop winner appears only after successful persistence. ClockError discards draft and sets a sticky controller fault under the same serializer, so good later ticks/competing replies cannot make the failed selection usable. Receipt knowledge is persisted independently, before draft processing. Winner-persist failure restores pre-winner state and stops progress (cleanup storage must still be operative). Process exit before draft validation leaves no draft on disk; after successful validated persistence, only offline recovery is allowed. The observations do not make clock/store/fsync one atomic event.
++
++Publication remains immutable result queue insertion AFTER terminal persistence; post-insertion sample bounds it from above. Trace/caller scheduling after publication is separate. Late publication/clock failure never claims deadline success. All arithmetic is sufficient only under actual I/C/d/V, scheduler, clock and storage bounds; local finite tests do not qualify these bounds.
+ 
+ Mapping: Contract.cutoff_ms + checks; Initiator phase condition serializer/post-store rollback, terminal queue publication, terminal recovery. V8 equality before/after store and publication overrun. No finite running program can guarantee dispatch/publication during arbitrary permanent pause or failed durable storage. Those are explicit failed premises, not protocol rejection or a new clock origin. Client clock failure safely publishes without a fabricated timestamp when storage/scheduler still execute.
+ 
+@@ -40,7 +44,7 @@
+ 
+ At server final check t, guard t+T_tail+epsilon < expiry. If the **entire** remaining transaction tail actual duration <=T_tail, durable completion return observation is <=t+T_tail<expiry. An earlier INSERT/check time alone cannot prove this. The journal/transactions/hash/metadata write/fsync/commit-return sample are all in the tail. If actual tail exceeds declaration or return reaches expiry, a persistent commit may already exist: record premise violation and preserve it, never fabricate NOT_APPLIED/rollback. V6 intentionally retains this counterexample. No finite local stress test proves a hard T_tail; ordinary host/fsync lacks qualified worst-case source here.
+ 
+-Noncircular guardability: client prefix S=h0+d0+h1+d1, last necessary COMMIT send S+(K2−1)R2, plus client send jitter/observation error; convert by ceil(serverRateUpper/clientRateLower), add real request-delivery bound converted by server upper rate, server preprocessing/transaction-lock bound and server observation error. This is B_check independent of successful commit. Require lease >B_check+T_tail+epsilon. Otherwise startup rejects contract; increasing attempts/numbers does not repair infeasibility silently. Reservation anchor is causally after negotiation start, making this prefix bound conservative. Inputs are declared unqualified fixture values, not real host qualifications. Plan unit conversion is explicit in SIGNING-AND-PREIMAGES.md.
++Noncircular guardability: conservative client prefix S=I_budget+h0+d0+h1+d1, last necessary COMMIT send S+(K2−1)R2, plus client send jitter/observation error; convert by ceil(serverRateUpper/clientRateLower), add real request-delivery bound converted by server upper rate, server preprocessing/transaction-lock bound and server observation error. This is B_check independent of successful commit. Require lease >B_check+T_tail+epsilon. Otherwise startup rejects contract; increasing attempts/numbers does not repair infeasibility silently. Reservation anchor is causally after negotiation start, making this start-based prefix conservative; no claim that initial delay actually consumes the lease before reservation. Strict-tail semantics/guard remain unchanged. Inputs are declared unqualified fixture values, not real host qualifications. Plan unit conversion is explicit in SIGNING-AND-PREIMAGES.md.
+ 
+ Mapping: Contract.guard_bound, Authority final guard and post-return monitoring. Guard equality/infeasible lease/tail-overrun tests. Liveness additionally needs reserve admission or a stable capacity rejection, and the declared bounded execution assumptions. Safe refusal alone does not establish successful liveness.
+ 
+--- Candidate-1/CONTRACT.md
++++ Candidate-2/CONTRACT.md
+@@ -1,6 +1,8 @@
+-# RDINP-A1-CANDIDATE-1 — approved-semantics implementation contract
++# RDINP-A1-CANDIDATE-2 — approved-semantics implementation contract
+ 
+ Status: NEW CANDIDATE, not approved release or qualified running domain. This document, SIGNING-AND-PREIMAGES.md, schemas and API are normative for this revision only. Older V0.5 and v30 are not modified or inherited as qualification. Scope is exactly two principals, one responder authority, one SQLite logical quota. No consensus/common-knowledge, physical CPU/bandwidth, production trust, online recovery or unconditional timing claim.
++
++Candidate-2 changes only Owner-authorized A-B01/A-B02. Candidate-1 source/run/archive and rejected acceptance review remain immutable; no implicit DB migration. Static audit v3 in Candidate-1 had 21 checks, not the 22 previously described; old reports are not rewritten.
+ 
+ ## C1 Configuration and identity
+ 
+@@ -32,6 +34,8 @@
+ 
+ Absolute per-phase cutoffs are measured from immutable negotiation start, never slid. Failure trigger reserves failure dispatch/persistence/publication budgets before final deadline. Rejection success has its own final budget, commitment success its own. TERMINAL_PERSISTED precedes TERMINAL_PUBLISHED. Deadline equality fails closed; when actual publication is late, report PREMISE_VIOLATION, never claim timely termination. Without bounded scheduler/storage costs only eventual stopping upon resumed dispatch is supported.
+ 
++The provisional response selection is a private draft, not self.winners and not the shared/persistent state. Post-store upper sampling must succeed strictly before cutoff. ClockError discards the draft and sets a sticky controller fault under the serializer; later good ticks or competing replies cannot resume negotiation. Authenticated receipt knowledge is durably retained separately before draft selection. After a valid upper sample, winner state is persisted before the main loop may consume it. Persist exceptions restore pre-winner state and stop the controller; if the storage domain cannot perform cleanup/persistence, no completion/durability guarantee is asserted. A crash before draft validation cannot leave a persisted draft; crash after validated persistence uses existing offline recovery only.
++
+ Effect knowledge is separate from protocol confirmation: before possible COMMIT, NO_COMMIT_SENT; after send without authoritative receipt, UNKNOWN; first valid success receipt gives COMMITTED even if second confirmation fails (RECOVERY_REQUIRED with COMMITTED knowledge); valid permanent receipt gives NOT_APPLIED. Conflicting authenticated authority evidence is quarantined, not resolved by choosing a convenient reply. Timeout/problem does not undo knowledge. No online recovery extension: offline inspection of retained receipts/database is allowed.
+ 
+ ## C5 Sufficient conditions and accounting
+@@ -40,6 +44,10 @@
+ 
+ Cumulative H and transition budgets must strictly precede cutoffs; success publication reserve and failure dispatch/publication reserve must fit final deadlines. Lease guardability is checked without assuming successful commit: prefix before first COMMIT + last required scheduled send, conservatively converted by serverRateUpperPpm/clientRateLowerPpm, plus request-delivery and server-precheck bounds and observation error, plus tail+margin, must be strictly below lease. If these conditions are arithmetically infeasible reject configuration; never enlarge parameters silently. Rate/delivery/precheck/tail assertions need B evidence, not supplied by this A implementation.
+ 
++Initial cost I is client-clock duration from immutable startNs (before initial state construction/persistence) to the first phase_start sample, INITIAL_READY.observedNs. It includes initial durable state, the NEGOTIATION_START trace and acquiring/setting the first phase serializer state. plan.initialBudgetMs bounds I. Observed I<=budget is admitted; I>budget refuses before any SEND_ACTUAL, with ASSUMPTION_FAILURE/NO_COMMIT_SENT and a premise violation. Equality here is allowed only because all cumulative phase/deadline feasibility inequalities remain strict. Cutoff equality never becomes legal.
++
++Prefix feasibility begins at I_budget, not zero: phase i requires I_budget+sum(H_0..H_i)+sum(d_0..d_(i-1)) < effective_cutoff_i. d_i is successful latch-to-next-phase-origin (includes winner persistence and commitPossible where applicable). C_i covers each due-to-validated-upper path, including request construction, signing/schedule jitter, receipt-knowledge persistence and private draft processing; it does NOT cover initial I or post-latch d_i. Final V covers last latch-to-terminal persistence/queue publication including last winner persistence, not an extra d_last counted twice. Rejection and success add I_budget to their complete sequence inequalities. Conservative start-based lease feasibility also includes I_budget; the strict-tail check/effect semantics themselves are unchanged. Safe initial refusal is not successful liveness. All original fixture cutoff/deadline/R/C/lease/tail numbers are unchanged; new I_budget=100 ms is an unqualified local mechanism input, not measured WCET.
++
+ ## C6 Evidence and API
+ 
+ openapi.json defines only POST /rdinp/intent and /rdinp/commit; local runner binds 127.0.0.1 ephemeral ports only. Request body is message.schema.json; signed PROBLEM is never authoritative. Body cap 65536 bytes is parser protection, not MTU qualification. Invalid unauthenticated input can receive unsigned HTTP problem and no effects. Valid signed replies bind exact raw/JCS request hashes. Events include role, boot, clock, ns, ordinal, negotiation, phase, attempt, raw hash and transaction correlation as applicable. Durability-return/publication instrumentation is external observation, not an atomic time certificate or retroactively inserted commit timestamp.
+--- Candidate-1/contracts.py
++++ Candidate-2/contracts.py
+@@ -5,7 +5,7 @@
+ from jsonschema import Draft202012Validator
+ 
+ ROOT = Path(__file__).resolve().parent
+-REVISION = "RDINP-A1-CANDIDATE-1"
++REVISION = "RDINP-A1-CANDIDATE-2"
+ MAX = 9007199254740991
+ PHASES = ("INTENT_INITIAL", "INTENT_REPLAY", "COMMIT_INITIAL", "COMMIT_REPLAY")
+ 
+@@ -73,9 +73,9 @@
+         self.digest=digest("TIMING",timing)
+         self.message_validator=Draft202012Validator(json.loads((ROOT/"message.schema.json").read_text(encoding="utf-8")))
+         p=self.plan; t=self.timing; r=self.policy["resourceRules"]; c=self.policy["clockRules"]
+-        for n in (p["rejectDeadlineMs"],p["terminalDeadlineMs"],p["cleanupBudgetMs"],r["cleanupDispatchBudgetMs"],r["cleanupCompletionBudgetMs"],t["successRejectPublishBudget"],t["successCommitPublishBudget"],t["failureDispatchBudget"],t["failurePublishBudget"],t["deadlineSafetyMargin"]):checked(n*1000000)
++        for n in (p["initialBudgetMs"],p["rejectDeadlineMs"],p["terminalDeadlineMs"],p["cleanupBudgetMs"],r["cleanupDispatchBudgetMs"],r["cleanupCompletionBudgetMs"],t["successRejectPublishBudget"],t["successCommitPublishBudget"],t["failureDispatchBudget"],t["failurePublishBudget"],t["deadlineSafetyMargin"]):checked(n*1000000)
+         if tuple(x["phase"] for x in p["phases"])!=PHASES: raise ValueError("phase order")
+-        self.H=[]; prefix=0
++        self.H=[]; prefix=p["initialBudgetMs"]
+         for i,x in enumerate(p["phases"]):
+             k=checked((x["requestLossBound"]+1)*(x["responseLossBound"]+1))
+             if x["attempts"]<k: raise ValueError("attempt bound infeasible")
+@@ -89,7 +89,7 @@
+         if p["rejectDeadlineMs"]>p["terminalDeadlineMs"]: raise ValueError("reject after overall deadline")
+         if r["cleanupDispatchBudgetMs"]+r["cleanupCompletionBudgetMs"]>p["cleanupBudgetMs"]: raise ValueError("cleanup infeasible")
+         # Guardability independent of successful commit: latest guaranteed request -> final check.
+-        pre=self.H[0]+p["phases"][0]["transitionMs"]+self.H[1]+p["phases"][1]["transitionMs"]
++        pre=p["initialBudgetMs"]+self.H[0]+p["phases"][0]["transitionMs"]+self.H[1]+p["phases"][1]["transitionMs"]
+         x=p["phases"][2]; k=(x["requestLossBound"]+1)*(x["responseLossBound"]+1)
+         client_ns=checked((pre+(k-1)*x["retryMs"])*1000000+p["sendJitterNs"]+c["clientObservationErrorNs"])
+         upper=c["serverRateUpperPpm"]; lower=c["clientRateLowerPpm"]
+@@ -122,7 +122,7 @@
+ 
+ def example_contract():
+     """Local mechanism fixture only. Numbers are NOT observed or qualified hard bounds."""
+-    plan={"revision":REVISION,"phases":[{"phase":phase,"requestLossBound":1,"responseLossBound":1,"attempts":4,"retryMs":40,"cleanMs":120,"cutoffMs":(i+1)*1000,"transitionMs":20} for i,phase in enumerate(PHASES)],"rejectDeadlineMs":2500,"terminalDeadlineMs":5000,"leaseNs":10000000000,"cleanupBudgetMs":100,"requestDeliveryNs":10000000,"serverPrecheckNs":100000000,"sendJitterNs":10000000}
++    plan={"revision":REVISION,"initialBudgetMs":100,"phases":[{"phase":phase,"requestLossBound":1,"responseLossBound":1,"attempts":4,"retryMs":40,"cleanMs":120,"cutoffMs":(i+1)*1000,"transitionMs":20} for i,phase in enumerate(PHASES)],"rejectDeadlineMs":2500,"terminalDeadlineMs":5000,"leaseNs":10000000000,"cleanupBudgetMs":100,"requestDeliveryNs":10000000,"serverPrecheckNs":100000000,"sendJitterNs":10000000}
+     policy={"revision":REVISION,"clientRules":{"attemptLifetime":"UNTIL_PHASE_CUTOFF","completionEvent":"VERIFIED_PHASE_WINNER_LATCH","deadlineEquality":"FAIL_CLOSED","commitPossibleWriteAhead":True,"onlineUnknownClosurePromised":False,"firstEffectPhasePrerequisites":True},"resourceRules":{"authorityKind":"SQLITE_LOGICAL_QUOTA","leaseEvent":"DURABLE_COMMIT_RETURN","commitTailBudgetNs":50000000,"commitTailMarginNs":1000000,"cleanupDispatchBudgetMs":50,"cleanupCompletionBudgetMs":50},"clockRules":{"clientUnit":"NANOSECONDS","serverUnit":"NANOSECONDS","bootBound":True,"requireNondecreasing":True,"maxTimestampNs":MAX,"clientRateLowerPpm":1000000,"serverRateUpperPpm":1000000,"clientObservationErrorNs":0,"serverObservationErrorNs":0},"transportRules":{"binding":"HTTP_JSON_ES256_DETACHED_JWS","messageAccounting":"LOGICAL_ENDPOINT_SENDS","applicationDuplicationInGuarantee":"NONE","transparentApplicationRetries":False,"redirectsAllowed":False,"sameAttemptRawIdentityRequired":True,"admittedArrivalReplyPolicy":"ONE_CORRELATED_REPLY_UNDER_LIVE_BOUNDED_EXECUTION"}}
+     timing={"protocolRevision":REVISION,"contractKind":"CONDITIONAL_BILATERAL_LOGICAL_AUTHORITY","phasePlanRawSha256":sha(jcs(plan)),"policyProfileDigest":digest("POLICY",policy),"timeUnit":"MILLISECONDS","successRejectPublishBudget":100,"successCommitPublishBudget":100,"failureDispatchBudget":50,"failurePublishBudget":100,"deadlineSafetyMargin":10}
+     return Contract(jcs(plan),policy,timing)
+--- Candidate-1/contracts.schema.json
++++ Candidate-2/contracts.schema.json
+@@ -1,18 +1,306 @@
+ {
+- "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:rdinp:a1:contracts:1",
+- "type":"object","additionalProperties":false,"required":["plan","policy","timing"],
+- "properties":{"plan":{"$ref":"#/$defs/plan"},"policy":{"$ref":"#/$defs/policy"},"timing":{"$ref":"#/$defs/timing"}},
+- "$defs":{
+-  "uint":{"type":"integer","minimum":0,"maximum":9007199254740991},"pos":{"type":"integer","minimum":1,"maximum":9007199254740991},"hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},"revision":{"const":"RDINP-A1-CANDIDATE-1"},
+-  "phase":{"type":"object","additionalProperties":false,"required":["phase","requestLossBound","responseLossBound","attempts","retryMs","cleanMs","cutoffMs","transitionMs"],"properties":{"phase":{"enum":["INTENT_INITIAL","INTENT_REPLAY","COMMIT_INITIAL","COMMIT_REPLAY"]},"requestLossBound":{"type":"integer","minimum":0,"maximum":16},"responseLossBound":{"type":"integer","minimum":0,"maximum":16},"attempts":{"type":"integer","minimum":1,"maximum":289},"retryMs":{"$ref":"#/$defs/pos"},"cleanMs":{"$ref":"#/$defs/pos"},"cutoffMs":{"$ref":"#/$defs/pos"},"transitionMs":{"$ref":"#/$defs/uint"}}},
+-  "plan":{"type":"object","additionalProperties":false,"required":["revision","phases","rejectDeadlineMs","terminalDeadlineMs","leaseNs","cleanupBudgetMs","requestDeliveryNs","serverPrecheckNs","sendJitterNs"],"properties":{"revision":{"$ref":"#/$defs/revision"},"phases":{"type":"array","minItems":4,"maxItems":4,"items":{"$ref":"#/$defs/phase"}},"rejectDeadlineMs":{"$ref":"#/$defs/pos"},"terminalDeadlineMs":{"$ref":"#/$defs/pos"},"leaseNs":{"$ref":"#/$defs/pos"},"cleanupBudgetMs":{"$ref":"#/$defs/pos"},"requestDeliveryNs":{"$ref":"#/$defs/uint"},"serverPrecheckNs":{"$ref":"#/$defs/uint"},"sendJitterNs":{"$ref":"#/$defs/uint"}}},
+-  "policy":{"type":"object","additionalProperties":false,"required":["revision","clientRules","resourceRules","clockRules","transportRules"],"properties":{
+-   "revision":{"$ref":"#/$defs/revision"},
+-   "clientRules":{"const":{"attemptLifetime":"UNTIL_PHASE_CUTOFF","completionEvent":"VERIFIED_PHASE_WINNER_LATCH","deadlineEquality":"FAIL_CLOSED","commitPossibleWriteAhead":true,"onlineUnknownClosurePromised":false,"firstEffectPhasePrerequisites":true}},
+-   "resourceRules":{"type":"object","additionalProperties":false,"required":["authorityKind","leaseEvent","commitTailBudgetNs","commitTailMarginNs","cleanupDispatchBudgetMs","cleanupCompletionBudgetMs"],"properties":{"authorityKind":{"const":"SQLITE_LOGICAL_QUOTA"},"leaseEvent":{"const":"DURABLE_COMMIT_RETURN"},"commitTailBudgetNs":{"$ref":"#/$defs/pos"},"commitTailMarginNs":{"$ref":"#/$defs/uint"},"cleanupDispatchBudgetMs":{"$ref":"#/$defs/pos"},"cleanupCompletionBudgetMs":{"$ref":"#/$defs/pos"}}},
+-   "clockRules":{"type":"object","additionalProperties":false,"required":["clientUnit","serverUnit","bootBound","requireNondecreasing","maxTimestampNs","clientRateLowerPpm","serverRateUpperPpm","clientObservationErrorNs","serverObservationErrorNs"],"properties":{"clientUnit":{"const":"NANOSECONDS"},"serverUnit":{"const":"NANOSECONDS"},"bootBound":{"const":true},"requireNondecreasing":{"const":true},"maxTimestampNs":{"const":9007199254740991},"clientRateLowerPpm":{"$ref":"#/$defs/pos"},"serverRateUpperPpm":{"$ref":"#/$defs/pos"},"clientObservationErrorNs":{"$ref":"#/$defs/uint"},"serverObservationErrorNs":{"$ref":"#/$defs/uint"}}},
+-   "transportRules":{"const":{"binding":"HTTP_JSON_ES256_DETACHED_JWS","messageAccounting":"LOGICAL_ENDPOINT_SENDS","applicationDuplicationInGuarantee":"NONE","transparentApplicationRetries":false,"redirectsAllowed":false,"sameAttemptRawIdentityRequired":true,"admittedArrivalReplyPolicy":"ONE_CORRELATED_REPLY_UNDER_LIVE_BOUNDED_EXECUTION"}}
+-  }},
+-  "timing":{"type":"object","additionalProperties":false,"required":["protocolRevision","contractKind","phasePlanRawSha256","policyProfileDigest","timeUnit","successRejectPublishBudget","successCommitPublishBudget","failureDispatchBudget","failurePublishBudget","deadlineSafetyMargin"],"properties":{"protocolRevision":{"$ref":"#/$defs/revision"},"contractKind":{"const":"CONDITIONAL_BILATERAL_LOGICAL_AUTHORITY"},"phasePlanRawSha256":{"$ref":"#/$defs/hash"},"policyProfileDigest":{"$ref":"#/$defs/hash"},"timeUnit":{"const":"MILLISECONDS"},"successRejectPublishBudget":{"$ref":"#/$defs/uint"},"successCommitPublishBudget":{"$ref":"#/$defs/uint"},"failureDispatchBudget":{"$ref":"#/$defs/uint"},"failurePublishBudget":{"$ref":"#/$defs/uint"},"deadlineSafetyMargin":{"$ref":"#/$defs/uint"}}}
++ "$schema": "https://json-schema.org/draft/2020-12/schema",
++ "$id": "urn:rdinp:a1:contracts:2",
++ "type": "object",
++ "additionalProperties": false,
++ "required": [
++  "plan",
++  "policy",
++  "timing"
++ ],
++ "properties": {
++  "plan": {
++   "$ref": "#/$defs/plan"
++  },
++  "policy": {
++   "$ref": "#/$defs/policy"
++  },
++  "timing": {
++   "$ref": "#/$defs/timing"
++  }
++ },
++ "$defs": {
++  "uint": {
++   "type": "integer",
++   "minimum": 0,
++   "maximum": 9007199254740991
++  },
++  "pos": {
++   "type": "integer",
++   "minimum": 1,
++   "maximum": 9007199254740991
++  },
++  "hash": {
++   "type": "string",
++   "pattern": "^[0-9a-f]{64}$"
++  },
++  "revision": {
++   "const": "RDINP-A1-CANDIDATE-2"
++  },
++  "phase": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "phase",
++    "requestLossBound",
++    "responseLossBound",
++    "attempts",
++    "retryMs",
++    "cleanMs",
++    "cutoffMs",
++    "transitionMs"
++   ],
++   "properties": {
++    "phase": {
++     "enum": [
++      "INTENT_INITIAL",
++      "INTENT_REPLAY",
++      "COMMIT_INITIAL",
++      "COMMIT_REPLAY"
++     ]
++    },
++    "requestLossBound": {
++     "type": "integer",
++     "minimum": 0,
++     "maximum": 16
++    },
++    "responseLossBound": {
++     "type": "integer",
++     "minimum": 0,
++     "maximum": 16
++    },
++    "attempts": {
++     "type": "integer",
++     "minimum": 1,
++     "maximum": 289
++    },
++    "retryMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "cleanMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "cutoffMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "transitionMs": {
++     "$ref": "#/$defs/uint"
++    }
++   }
++  },
++  "plan": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "revision",
++    "initialBudgetMs",
++    "phases",
++    "rejectDeadlineMs",
++    "terminalDeadlineMs",
++    "leaseNs",
++    "cleanupBudgetMs",
++    "requestDeliveryNs",
++    "serverPrecheckNs",
++    "sendJitterNs"
++   ],
++   "properties": {
++    "revision": {
++     "$ref": "#/$defs/revision"
++    },
++    "phases": {
++     "type": "array",
++     "minItems": 4,
++     "maxItems": 4,
++     "items": {
++      "$ref": "#/$defs/phase"
++     }
++    },
++    "rejectDeadlineMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "terminalDeadlineMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "leaseNs": {
++     "$ref": "#/$defs/pos"
++    },
++    "cleanupBudgetMs": {
++     "$ref": "#/$defs/pos"
++    },
++    "requestDeliveryNs": {
++     "$ref": "#/$defs/uint"
++    },
++    "serverPrecheckNs": {
++     "$ref": "#/$defs/uint"
++    },
++    "sendJitterNs": {
++     "$ref": "#/$defs/uint"
++    },
++    "initialBudgetMs": {
++     "$ref": "#/$defs/pos"
++    }
++   }
++  },
++  "policy": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "revision",
++    "clientRules",
++    "resourceRules",
++    "clockRules",
++    "transportRules"
++   ],
++   "properties": {
++    "revision": {
++     "$ref": "#/$defs/revision"
++    },
++    "clientRules": {
++     "const": {
++      "attemptLifetime": "UNTIL_PHASE_CUTOFF",
++      "completionEvent": "VERIFIED_PHASE_WINNER_LATCH",
++      "deadlineEquality": "FAIL_CLOSED",
++      "commitPossibleWriteAhead": true,
++      "onlineUnknownClosurePromised": false,
++      "firstEffectPhasePrerequisites": true
++     }
++    },
++    "resourceRules": {
++     "type": "object",
++     "additionalProperties": false,
++     "required": [
++      "authorityKind",
++      "leaseEvent",
++      "commitTailBudgetNs",
++      "commitTailMarginNs",
++      "cleanupDispatchBudgetMs",
++      "cleanupCompletionBudgetMs"
++     ],
++     "properties": {
++      "authorityKind": {
++       "const": "SQLITE_LOGICAL_QUOTA"
++      },
++      "leaseEvent": {
++       "const": "DURABLE_COMMIT_RETURN"
++      },
++      "commitTailBudgetNs": {
++       "$ref": "#/$defs/pos"
++      },
++      "commitTailMarginNs": {
++       "$ref": "#/$defs/uint"
++      },
++      "cleanupDispatchBudgetMs": {
++       "$ref": "#/$defs/pos"
++      },
++      "cleanupCompletionBudgetMs": {
++       "$ref": "#/$defs/pos"
++      }
++     }
++    },
++    "clockRules": {
++     "type": "object",
++     "additionalProperties": false,
++     "required": [
++      "clientUnit",
++      "serverUnit",
++      "bootBound",
++      "requireNondecreasing",
++      "maxTimestampNs",
++      "clientRateLowerPpm",
++      "serverRateUpperPpm",
++      "clientObservationErrorNs",
++      "serverObservationErrorNs"
++     ],
++     "properties": {
++      "clientUnit": {
++       "const": "NANOSECONDS"
++      },
++      "serverUnit": {
++       "const": "NANOSECONDS"
++      },
++      "bootBound": {
++       "const": true
++      },
++      "requireNondecreasing": {
++       "const": true
++      },
++      "maxTimestampNs": {
++       "const": 9007199254740991
++      },
++      "clientRateLowerPpm": {
++       "$ref": "#/$defs/pos"
++      },
++      "serverRateUpperPpm": {
++       "$ref": "#/$defs/pos"
++      },
++      "clientObservationErrorNs": {
++       "$ref": "#/$defs/uint"
++      },
++      "serverObservationErrorNs": {
++       "$ref": "#/$defs/uint"
++      }
++     }
++    },
++    "transportRules": {
++     "const": {
++      "binding": "HTTP_JSON_ES256_DETACHED_JWS",
++      "messageAccounting": "LOGICAL_ENDPOINT_SENDS",
++      "applicationDuplicationInGuarantee": "NONE",
++      "transparentApplicationRetries": false,
++      "redirectsAllowed": false,
++      "sameAttemptRawIdentityRequired": true,
++      "admittedArrivalReplyPolicy": "ONE_CORRELATED_REPLY_UNDER_LIVE_BOUNDED_EXECUTION"
++     }
++    }
++   }
++  },
++  "timing": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "protocolRevision",
++    "contractKind",
++    "phasePlanRawSha256",
++    "policyProfileDigest",
++    "timeUnit",
++    "successRejectPublishBudget",
++    "successCommitPublishBudget",
++    "failureDispatchBudget",
++    "failurePublishBudget",
++    "deadlineSafetyMargin"
++   ],
++   "properties": {
++    "protocolRevision": {
++     "$ref": "#/$defs/revision"
++    },
++    "contractKind": {
++     "const": "CONDITIONAL_BILATERAL_LOGICAL_AUTHORITY"
++    },
++    "phasePlanRawSha256": {
++     "$ref": "#/$defs/hash"
++    },
++    "policyProfileDigest": {
++     "$ref": "#/$defs/hash"
++    },
++    "timeUnit": {
++     "const": "MILLISECONDS"
++    },
++    "successRejectPublishBudget": {
++     "$ref": "#/$defs/uint"
++    },
++    "successCommitPublishBudget": {
++     "$ref": "#/$defs/uint"
++    },
++    "failureDispatchBudget": {
++     "$ref": "#/$defs/uint"
++    },
++    "failurePublishBudget": {
++     "$ref": "#/$defs/uint"
++    },
++    "deadlineSafetyMargin": {
++     "$ref": "#/$defs/uint"
++    }
++   }
++  }
+  }
+ }
+--- Candidate-1/crash_initiator.py
++++ Candidate-2/crash_initiator.py
+@@ -20,5 +20,7 @@
+             super().persist()
+             if data["mode"]=="BEFORE_COMMIT_SEND" and self.state["commitPossible"] and not self.state["receipt"]:os._exit(23)
+             if data["mode"]=="AFTER_FIRST_RECEIPT" and self.state["receipt"] and not self.state["terminal"]:os._exit(24)
+-    client=CrashClient(root/"crash-client.sqlite",contract,identity,Trust(data["pins"]),clock,trace)
++    def provisional_exit(request,candidate):
++        if data["mode"]=="PROVISIONAL_COMMIT" and request["phase"]=="COMMIT_INITIAL":os._exit(25)
++    client=CrashClient(root/"crash-client.sqlite",contract,identity,Trust(data["pins"]),clock,trace,after_latch_store=provisional_exit)
+     client.run("127.0.0.1",data["port"],"client-crash","intent-client-crash",10)
+--- Candidate-1/initiator.py
++++ Candidate-2/initiator.py
+@@ -12,11 +12,13 @@
+ 
+ 
+ class Initiator:
+-    def __init__(self,path,contract,identity,trust,clock,trace,authority="authority",before_latch=None,after_latch_store=None):
++    def __init__(self,path,contract,identity,trust,clock,trace,authority="authority",before_latch=None,after_latch_store=None,after_initial_persist=None):
+         if identity.role!="initiator" or trust.pins.get(identity.kid,(None,None))[0]!=identity.pin():raise ValueError("initiator identity/pin")
+         self.path=str(path);self.contract=contract;self.identity=identity;self.trust=trust;self.clock=clock;self.trace=trace;self.authority=authority;self.before_latch=before_latch
+         self.after_latch_store=after_latch_store
++        self.after_initial_persist=after_initial_persist
+         self.cv=threading.Condition(threading.RLock());self.active_phase=None;self.winners={};self.workers=[];self.conflict=False
++        self.controller_fault=None
+         self.publications=queue.Queue(maxsize=1)
+         self.db=sqlite3.connect(self.path,check_same_thread=False,isolation_level=None);self.db.execute("PRAGMA synchronous=FULL");self.db.execute("PRAGMA journal_mode=DELETE")
+         self.db.execute("CREATE TABLE IF NOT EXISTS client(id INTEGER PRIMARY KEY CHECK(id=1), state TEXT)")
+@@ -29,6 +31,16 @@
+     def request(self,phase,attempt,body):
+         m=base_message(self.contract,"INTENT" if phase.startswith("INTENT") else "COMMIT",self.state["negotiationId"],self.state["intentId"],phase,attempt,self.identity.principal,self.authority,body)
+         return self.identity.sign(m)
++    def fail_controller(self,code,request=None):
++        """Sticky local control failure; caller may already hold the serializer."""
++        with self.cv:
++            if self.state is not None and self.state["terminal"] is None:
++                self.controller_fault=self.controller_fault or code
++                self.state["controllerFault"]=self.controller_fault
++                # No provisional winner is ever installed in shared/persistent state.
++                try:self.persist()
++                finally:self.cv.notify_all()
++                self.trace.emit("CONTROLLER_FAULT",request,code=self.controller_fault)
+     def verify_response(self,raw,request,request_raw):
+         m=self.trust.verify(raw,self.contract,self.authority,"responder")
+         for k in ("negotiationId","intentId","phase","attempt","timingContractDigest"):
+@@ -49,10 +61,12 @@
+         from contracts import parse
+         request=parse(raw);phase=request["phase"]
+         try:
+-            now=self.clock.now()
+-            if now>=cutoff:
+-                self.trace.emit("SEND_SKIPPED_CUTOFF",request,ns=now);return
+-            self.trace.emit("SEND_ACTUAL",request,ns=now,rawSha256=sha(raw),rawBase64=b64(raw))
++            with self.cv:
++                if self.controller_fault or self.state["terminal"] is not None:return
++                now=self.clock.now()
++                if now>=cutoff:
++                    self.trace.emit("SEND_SKIPPED_CUTOFF",request,ns=now);return
++                self.trace.emit("SEND_ACTUAL",request,ns=now,rawSha256=sha(raw),rawBase64=b64(raw))
+             status,answer=post(host,port,"/rdinp/intent" if request["kind"]=="INTENT" else "/rdinp/commit",raw,max(0.05,(cutoff-now)/1000000000))
+             received=self.clock.now();self.trace.emit("RECEIVE",request,ns=received,rawSha256=sha(answer),requestRawSha256=sha(raw),rawBase64=b64(answer),httpStatus=status)
+             candidate=self.verify_response(answer,request,raw)
+@@ -72,28 +86,41 @@
+                 if candidate["kind"]=="RECEIPT":
+                     self.state["receipt"]=candidate["body"]
+                     self.state["effectKnowledge"]="COMMITTED" if candidate["body"]["status"]=="COMMITTED" else "NOT_APPLIED"
++                    # Retain authenticated effect knowledge BEFORE any latch failure.
++                    self.persist()
++                if self.controller_fault:return
+                 if phase!=self.active_phase or now>=cutoff:
+                     if candidate["kind"]=="RECEIPT":self.persist()
+                     self.trace.emit("LATE_NO_LATCH",request,ns=now,rawSha256=sha(answer));return
+                 if phase in self.winners:
+                     self.trace.emit("LOSING_VALID_REPLY",request,ns=now,rawSha256=sha(answer));return
+                 before=copy.deepcopy(self.state)
++                draft=copy.deepcopy(before)
++                if candidate["kind"]=="DECISION":draft["decision"]=candidate["body"]
++                draft["winners"][phase]={"responseRawSha256":sha(answer),"requestRawSha256":sha(raw),"attempt":request["attempt"],"latchNs":now}
++                try:
++                    if self.after_latch_store:self.after_latch_store(request,candidate)
++                    upper=self.clock.now()
++                except ClockError:
++                    self.trace.emit("PROVISIONAL_DISCARDED",request,reason="CLOCK")
++                    self.fail_controller("CLOCK",request);return
++                except Exception:
++                    self.fail_controller("PROVISIONAL_ERROR",request);raise
++                if upper>=cutoff:
++                    self.trace.emit("LATCH_ROLLED_BACK_CUTOFF",request,ns=upper,rawSha256=sha(answer),cutoffNs=cutoff);self.cv.notify_all();return
++                draft["winners"][phase]["latchNs"]=upper
++                self.trace.emit("PHASE_WINNER_LATCH",request,ns=upper,rawSha256=sha(answer),requestRawSha256=sha(raw),cutoffNs=cutoff)
++                self.state=draft
++                try:self.persist()
++                except Exception:
++                    self.state=before
++                    self.fail_controller("WINNER_PERSIST_ERROR",request);raise
++                # Main loop can consume only a successfully validated, durable winner.
+                 self.winners[phase]=candidate
+-                if candidate["kind"]=="DECISION":self.state["decision"]=candidate["body"]
+-                else:
+-                    self.state["receipt"]=candidate["body"]
+-                    self.state["effectKnowledge"]="COMMITTED" if candidate["body"]["status"]=="COMMITTED" else "NOT_APPLIED"
+-                self.state["winners"][phase]={"responseRawSha256":sha(answer),"requestRawSha256":sha(raw),"attempt":request["attempt"],"latchNs":now}
+-                if self.after_latch_store:self.after_latch_store(request,candidate)
+-                upper=self.clock.now()
+-                if upper>=cutoff:
+-                    del self.winners[phase];self.state=before
+-                    if candidate["kind"]=="RECEIPT":self.persist()
+-                    self.trace.emit("LATCH_ROLLED_BACK_CUTOFF",request,ns=upper,rawSha256=sha(answer),cutoffNs=cutoff);self.cv.notify_all();return
+-                self.state["winners"][phase]["latchNs"]=upper
+-                self.trace.emit("PHASE_WINNER_LATCH",request,ns=upper,rawSha256=sha(answer),requestRawSha256=sha(raw),cutoffNs=cutoff)
+-                self.persist();self.trace.emit("PHASE_WINNER_PERSISTED",request)
++                self.trace.emit("PHASE_WINNER_PERSISTED",request)
+                 self.cv.notify_all()
++        except ClockError:
++            self.fail_controller("CLOCK",request)
+         except Exception as e:
+             self.trace.emit("REQUEST_FAILED",request,detail=type(e).__name__)
+             with self.cv:self.cv.notify_all()
+@@ -129,19 +156,29 @@
+         start=self.clock.now();p=self.contract.plan
+         final=checked(start+p["terminalDeadlineMs"]*1000000)
+         checked(start+p["rejectDeadlineMs"]*1000000)
+-        self.state={"contract":self.contract.digest,"trust":self.trust.digest,"principal":self.identity.principal,"authority":self.authority,"negotiationId":negotiation,"intentId":intent,"units":units,"startNs":start,"boot":self.clock.boot,"clockId":self.clock.clock_id,"commitPossible":False,"effectKnowledge":"NO_COMMIT_SENT","decision":None,"receipt":None,"winners":{},"terminal":None}
+-        self.persist();self.trace.emit("NEGOTIATION_START",ns=start,negotiationId=negotiation,contractDigest=self.contract.digest)
++        self.state={"contract":self.contract.digest,"trust":self.trust.digest,"principal":self.identity.principal,"authority":self.authority,"negotiationId":negotiation,"intentId":intent,"units":units,"startNs":start,"boot":self.clock.boot,"clockId":self.clock.clock_id,"commitPossible":False,"effectKnowledge":"NO_COMMIT_SENT","decision":None,"receipt":None,"winners":{},"terminal":None,"controllerFault":None,"initialReadyNs":None}
++        self.persist()
++        if self.after_initial_persist:self.after_initial_persist()
++        self.trace.emit("NEGOTIATION_START",ns=start,negotiationId=negotiation,contractDigest=self.contract.digest)
+         for i,phase in enumerate(PHASES):
+             cutoff=checked(start+self.contract.cutoff_ms(i)*1000000);spec=p["phases"][i]
+             with self.cv:
++                if self.controller_fault:raise ClockError("sticky controller failure: "+self.controller_fault)
+                 self.active_phase=phase
+                 if i==2:
+                     self.state["commitPossible"]=True;self.state["effectKnowledge"]="UNKNOWN";self.persist();self.trace.emit("COMMIT_POSSIBLE_PERSISTED",negotiationId=negotiation)
+                 phase_start=self.clock.now()
++                if i==0:
++                    self.state["initialReadyNs"]=phase_start
++                    elapsed=phase_start-start;budget=p["initialBudgetMs"]*1000000
++                    self.trace.emit("INITIAL_READY",ns=phase_start,negotiationId=negotiation,startNs=start,initialBudgetNs=budget,initialElapsedNs=elapsed)
++                    if elapsed>budget:
++                        self.trace.emit("PREMISE_VIOLATION",claim="INITIAL_BUDGET",negotiationId=negotiation)
++                        return self.terminal("ASSUMPTION_FAILURE",False,final)
+                 decision=self.state["decision"]
+                 body={"units":units,"decisionDigest":"" if i<2 else decision["decisionDigest"],"epoch":0 if i<2 else decision["epoch"],"token":"" if i<2 else decision["token"]}
+                 sent=0
+-                while phase not in self.winners and not self.conflict:
++                while phase not in self.winners and not self.conflict and not self.controller_fault:
+                     now=self.clock.now()
+                     if now>=cutoff:
+                         self.trace.emit("TIMEOUT_DUE",negotiationId=negotiation,phase=phase,ns=now,dueNs=cutoff)
+@@ -154,6 +191,7 @@
+                     wait_ns=cutoff-self.clock.now()
+                     if sent<spec["attempts"]:wait_ns=min(wait_ns,phase_start+sent*spec["retryMs"]*1000000-self.clock.now())
+                     self.cv.wait(max(0,min(wait_ns/1000000000,0.05)))
++                if self.controller_fault:raise ClockError("sticky controller failure: "+self.controller_fault)
+                 if phase not in self.winners or self.conflict:
+                     status="RECOVERY_REQUIRED" if self.state["commitPossible"] or self.conflict else "ASSUMPTION_FAILURE"
+                     return self.terminal(status,False,final)
+--- Candidate-1/message.schema.json
++++ Candidate-2/message.schema.json
+@@ -1,24 +1,416 @@
+ {
+- "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:rdinp:a1:message:1",
+- "type":"object","additionalProperties":false,
+- "required":["revision","kind","negotiationId","intentId","phase","attempt","messageId","nonce","sender","recipient","timingContractDigest","requestRawSha256","requestJcsSha256","body","signature"],
+- "properties":{
+-  "revision":{"const":"RDINP-A1-CANDIDATE-1"},"kind":{"enum":["INTENT","COMMIT","DECISION","RECEIPT","PROBLEM"]},
+-  "negotiationId":{"$ref":"#/$defs/id"},"intentId":{"$ref":"#/$defs/id"},"phase":{"enum":["INTENT_INITIAL","INTENT_REPLAY","COMMIT_INITIAL","COMMIT_REPLAY"]},
+-  "attempt":{"type":"integer","minimum":0,"maximum":288},"messageId":{"$ref":"#/$defs/id"},"nonce":{"$ref":"#/$defs/id"},"sender":{"$ref":"#/$defs/id"},"recipient":{"$ref":"#/$defs/id"},
+-  "timingContractDigest":{"$ref":"#/$defs/hash"},"requestRawSha256":{"$ref":"#/$defs/optionalHash"},"requestJcsSha256":{"$ref":"#/$defs/optionalHash"},
+-  "body":{"oneOf":[{"$ref":"#/$defs/request"},{"$ref":"#/$defs/outcome"},{"$ref":"#/$defs/problem"}]},
+-  "signature":{"type":"object","additionalProperties":false,"required":["kid","value"],"properties":{"kid":{"$ref":"#/$defs/id"},"value":{"type":"string","minLength":20,"maxLength":2048}}}
++ "$schema": "https://json-schema.org/draft/2020-12/schema",
++ "$id": "urn:rdinp:a1:message:2",
++ "type": "object",
++ "additionalProperties": false,
++ "required": [
++  "revision",
++  "kind",
++  "negotiationId",
++  "intentId",
++  "phase",
++  "attempt",
++  "messageId",
++  "nonce",
++  "sender",
++  "recipient",
++  "timingContractDigest",
++  "requestRawSha256",
++  "requestJcsSha256",
++  "body",
++  "signature"
++ ],
++ "properties": {
++  "revision": {
++   "const": "RDINP-A1-CANDIDATE-2"
++  },
++  "kind": {
++   "enum": [
++    "INTENT",
++    "COMMIT",
++    "DECISION",
++    "RECEIPT",
++    "PROBLEM"
++   ]
++  },
++  "negotiationId": {
++   "$ref": "#/$defs/id"
++  },
++  "intentId": {
++   "$ref": "#/$defs/id"
++  },
++  "phase": {
++   "enum": [
++    "INTENT_INITIAL",
++    "INTENT_REPLAY",
++    "COMMIT_INITIAL",
++    "COMMIT_REPLAY"
++   ]
++  },
++  "attempt": {
++   "type": "integer",
++   "minimum": 0,
++   "maximum": 288
++  },
++  "messageId": {
++   "$ref": "#/$defs/id"
++  },
++  "nonce": {
++   "$ref": "#/$defs/id"
++  },
++  "sender": {
++   "$ref": "#/$defs/id"
++  },
++  "recipient": {
++   "$ref": "#/$defs/id"
++  },
++  "timingContractDigest": {
++   "$ref": "#/$defs/hash"
++  },
++  "requestRawSha256": {
++   "$ref": "#/$defs/optionalHash"
++  },
++  "requestJcsSha256": {
++   "$ref": "#/$defs/optionalHash"
++  },
++  "body": {
++   "oneOf": [
++    {
++     "$ref": "#/$defs/request"
++    },
++    {
++     "$ref": "#/$defs/outcome"
++    },
++    {
++     "$ref": "#/$defs/problem"
++    }
++   ]
++  },
++  "signature": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "kid",
++    "value"
++   ],
++   "properties": {
++    "kid": {
++     "$ref": "#/$defs/id"
++    },
++    "value": {
++     "type": "string",
++     "minLength": 20,
++     "maxLength": 2048
++    }
++   }
++  }
+  },
+- "allOf":[
+-  {"if":{"properties":{"kind":{"enum":["INTENT","COMMIT"]}}},"then":{"properties":{"body":{"$ref":"#/$defs/request"},"requestRawSha256":{"const":""},"requestJcsSha256":{"const":""}}}},
+-  {"if":{"properties":{"kind":{"enum":["DECISION","RECEIPT"]}}},"then":{"properties":{"body":{"$ref":"#/$defs/outcome"},"requestRawSha256":{"$ref":"#/$defs/hash"},"requestJcsSha256":{"$ref":"#/$defs/hash"}}}},
+-  {"if":{"properties":{"kind":{"const":"PROBLEM"}}},"then":{"properties":{"body":{"$ref":"#/$defs/problem"},"requestRawSha256":{"$ref":"#/$defs/hash"},"requestJcsSha256":{"$ref":"#/$defs/hash"}}}}
++ "allOf": [
++  {
++   "if": {
++    "properties": {
++     "kind": {
++      "enum": [
++       "INTENT",
++       "COMMIT"
++      ]
++     }
++    }
++   },
++   "then": {
++    "properties": {
++     "body": {
++      "$ref": "#/$defs/request"
++     },
++     "requestRawSha256": {
++      "const": ""
++     },
++     "requestJcsSha256": {
++      "const": ""
++     }
++    }
++   }
++  },
++  {
++   "if": {
++    "properties": {
++     "kind": {
++      "enum": [
++       "DECISION",
++       "RECEIPT"
++      ]
++     }
++    }
++   },
++   "then": {
++    "properties": {
++     "body": {
++      "$ref": "#/$defs/outcome"
++     },
++     "requestRawSha256": {
++      "$ref": "#/$defs/hash"
++     },
++     "requestJcsSha256": {
++      "$ref": "#/$defs/hash"
++     }
++    }
++   }
++  },
++  {
++   "if": {
++    "properties": {
++     "kind": {
++      "const": "PROBLEM"
++     }
++    }
++   },
++   "then": {
++    "properties": {
++     "body": {
++      "$ref": "#/$defs/problem"
++     },
++     "requestRawSha256": {
++      "$ref": "#/$defs/hash"
++     },
++     "requestJcsSha256": {
++      "$ref": "#/$defs/hash"
++     }
++    }
++   }
++  }
+  ],
+- "$defs":{
+-  "id":{"type":"string","pattern":"^[A-Za-z0-9_.:-]{1,128}$"},"hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},"optionalHash":{"type":"string","pattern":"^([0-9a-f]{64})?$"},"uint":{"type":"integer","minimum":0,"maximum":9007199254740991},
+-  "request":{"type":"object","additionalProperties":false,"required":["units","decisionDigest","epoch","token"],"properties":{"units":{"type":"integer","minimum":1,"maximum":9007199254740991},"decisionDigest":{"$ref":"#/$defs/optionalHash"},"epoch":{"$ref":"#/$defs/uint"},"token":{"type":"string","pattern":"^([A-Za-z0-9_.:-]{1,128})?$"}}},
+-  "outcome":{"type":"object","additionalProperties":false,"required":["status","decisionId","units","epoch","token","leaseUntilNs","reason","decisionDigest","receiptDigest"],"properties":{"status":{"enum":["RESERVED","REJECTED","COMMITTED","NOT_APPLIED"]},"decisionId":{"$ref":"#/$defs/id"},"units":{"type":"integer","minimum":1,"maximum":9007199254740991},"epoch":{"$ref":"#/$defs/uint"},"token":{"type":"string","maxLength":128},"leaseUntilNs":{"$ref":"#/$defs/uint"},"reason":{"type":"string","maxLength":128},"decisionDigest":{"$ref":"#/$defs/hash"},"receiptDigest":{"$ref":"#/$defs/optionalHash"}},"allOf":[{"if":{"properties":{"status":{"enum":["RESERVED","COMMITTED","NOT_APPLIED"]}}},"then":{"properties":{"token":{"$ref":"#/$defs/id"},"leaseUntilNs":{"type":"integer","minimum":1,"maximum":9007199254740991}}}},{"if":{"properties":{"status":{"const":"RESERVED"}}},"then":{"properties":{"reason":{"const":"ADMITTED"},"receiptDigest":{"const":""}}}},{"if":{"properties":{"status":{"const":"REJECTED"}}},"then":{"properties":{"token":{"const":""},"leaseUntilNs":{"const":0},"reason":{"const":"CAPACITY"},"receiptDigest":{"const":""}}}},{"if":{"properties":{"status":{"const":"COMMITTED"}}},"then":{"properties":{"reason":{"const":"APPLIED"},"receiptDigest":{"$ref":"#/$defs/hash"}}}},{"if":{"properties":{"status":{"const":"NOT_APPLIED"}}},"then":{"properties":{"reason":{"const":"EXPIRED"},"receiptDigest":{"$ref":"#/$defs/hash"}}}}]},
+-  "problem":{"type":"object","additionalProperties":false,"required":["code","authoritative"],"properties":{"code":{"enum":["EXPIRED","ORDER","IDENTITY","ATTEMPT_CONFLICT","NONCE_CONFLICT","TAIL_GUARD","CLOCK","INTERNAL_UNKNOWN","CONFIGURATION"]},"authoritative":{"const":false}}}
++ "$defs": {
++  "id": {
++   "type": "string",
++   "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
++  },
++  "hash": {
++   "type": "string",
++   "pattern": "^[0-9a-f]{64}$"
++  },
++  "optionalHash": {
++   "type": "string",
++   "pattern": "^([0-9a-f]{64})?$"
++  },
++  "uint": {
++   "type": "integer",
++   "minimum": 0,
++   "maximum": 9007199254740991
++  },
++  "request": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "units",
++    "decisionDigest",
++    "epoch",
++    "token"
++   ],
++   "properties": {
++    "units": {
++     "type": "integer",
++     "minimum": 1,
++     "maximum": 9007199254740991
++    },
++    "decisionDigest": {
++     "$ref": "#/$defs/optionalHash"
++    },
++    "epoch": {
++     "$ref": "#/$defs/uint"
++    },
++    "token": {
++     "type": "string",
++     "pattern": "^([A-Za-z0-9_.:-]{1,128})?$"
++    }
++   }
++  },
++  "outcome": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "status",
++    "decisionId",
++    "units",
++    "epoch",
++    "token",
++    "leaseUntilNs",
++    "reason",
++    "decisionDigest",
++    "receiptDigest"
++   ],
++   "properties": {
++    "status": {
++     "enum": [
++      "RESERVED",
++      "REJECTED",
++      "COMMITTED",
++      "NOT_APPLIED"
++     ]
++    },
++    "decisionId": {
++     "$ref": "#/$defs/id"
++    },
++    "units": {
++     "type": "integer",
++     "minimum": 1,
++     "maximum": 9007199254740991
++    },
++    "epoch": {
++     "$ref": "#/$defs/uint"
++    },
++    "token": {
++     "type": "string",
++     "maxLength": 128
++    },
++    "leaseUntilNs": {
++     "$ref": "#/$defs/uint"
++    },
++    "reason": {
++     "type": "string",
++     "maxLength": 128
++    },
++    "decisionDigest": {
++     "$ref": "#/$defs/hash"
++    },
++    "receiptDigest": {
++     "$ref": "#/$defs/optionalHash"
++    }
++   },
++   "allOf": [
++    {
++     "if": {
++      "properties": {
++       "status": {
++        "enum": [
++         "RESERVED",
++         "COMMITTED",
++         "NOT_APPLIED"
++        ]
++       }
++      }
++     },
++     "then": {
++      "properties": {
++       "token": {
++        "$ref": "#/$defs/id"
++       },
++       "leaseUntilNs": {
++        "type": "integer",
++        "minimum": 1,
++        "maximum": 9007199254740991
++       }
++      }
++     }
++    },
++    {
++     "if": {
++      "properties": {
++       "status": {
++        "const": "RESERVED"
++       }
++      }
++     },
++     "then": {
++      "properties": {
++       "reason": {
++        "const": "ADMITTED"
++       },
++       "receiptDigest": {
++        "const": ""
++       }
++      }
++     }
++    },
++    {
++     "if": {
++      "properties": {
++       "status": {
++        "const": "REJECTED"
++       }
++      }
++     },
++     "then": {
++      "properties": {
++       "token": {
++        "const": ""
++       },
++       "leaseUntilNs": {
++        "const": 0
++       },
++       "reason": {
++        "const": "CAPACITY"
++       },
++       "receiptDigest": {
++        "const": ""
++       }
++      }
++     }
++    },
++    {
++     "if": {
++      "properties": {
++       "status": {
++        "const": "COMMITTED"
++       }
++      }
++     },
++     "then": {
++      "properties": {
++       "reason": {
++        "const": "APPLIED"
++       },
++       "receiptDigest": {
++        "$ref": "#/$defs/hash"
++       }
++      }
++     }
++    },
++    {
++     "if": {
++      "properties": {
++       "status": {
++        "const": "NOT_APPLIED"
++       }
++      }
++     },
++     "then": {
++      "properties": {
++       "reason": {
++        "const": "EXPIRED"
++       },
++       "receiptDigest": {
++        "$ref": "#/$defs/hash"
++       }
++      }
++     }
++    }
++   ]
++  },
++  "problem": {
++   "type": "object",
++   "additionalProperties": false,
++   "required": [
++    "code",
++    "authoritative"
++   ],
++   "properties": {
++    "code": {
++     "enum": [
++      "EXPIRED",
++      "ORDER",
++      "IDENTITY",
++      "ATTEMPT_CONFLICT",
++      "NONCE_CONFLICT",
++      "TAIL_GUARD",
++      "CLOCK",
++      "INTERNAL_UNKNOWN",
++      "CONFIGURATION"
++     ]
++    },
++    "authoritative": {
++     "const": false
++    }
++   }
++  }
+  }
+ }
+--- Candidate-1/openapi.json
++++ Candidate-2/openapi.json
+@@ -1,5 +1,5 @@
+ {
+- "openapi":"3.1.0","info":{"title":"RDINP A1 bilateral logical-authority candidate","version":"RDINP-A1-CANDIDATE-1"},
++ "openapi":"3.1.0","info":{"title":"RDINP A1 bilateral logical-authority candidate","version":"RDINP-A1-CANDIDATE-2"},
+  "paths":{
+   "/rdinp/intent":{"post":{"operationId":"intent","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Intent"}}}},"responses":{"200":{"description":"Signed DECISION, stable business body","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Decision"}}}},"410":{"$ref":"#/components/responses/Problem"},"409":{"$ref":"#/components/responses/Problem"},"400":{"$ref":"#/components/responses/Untrusted"},"403":{"$ref":"#/components/responses/Untrusted"},"503":{"$ref":"#/components/responses/Problem"}}}},
+   "/rdinp/commit":{"post":{"operationId":"commit","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Commit"}}}},"responses":{"200":{"description":"Signed RECEIPT, stable COMMITTED or permanent NOT_APPLIED","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}},"409":{"$ref":"#/components/responses/Problem"},"400":{"$ref":"#/components/responses/Untrusted"},"403":{"$ref":"#/components/responses/Untrusted"},"503":{"$ref":"#/components/responses/Problem"}}}}
+--- Candidate-1/review_saved_run.py
++++ Candidate-2/review_saved_run.py
+@@ -17,7 +17,7 @@
+ from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+ from jsonschema import Draft202012Validator
+ 
+-REV="RDINP-A1-CANDIDATE-1"
++REV="RDINP-A1-CANDIDATE-2"
+ 
+ 
+ def canonical(x):
+@@ -124,6 +124,12 @@
+             for filename,rows in events.items():
+                 winners=set();terminal=False
+                 for e in rows:
++                    if e["event"]=="INITIAL_READY":
++                        self.check("initial event identity",e["observedNs"]-e["startNs"]==e["initialElapsedNs"] and e["initialBudgetNs"]==data["plan"]["initialBudgetMs"]*1000000)
++                        if e["initialElapsedNs"]>e["initialBudgetNs"]:
++                            self.check("initial overrun sends nothing",not any(v["event"]=="SEND_ACTUAL" for v in rows) and any(v["event"]=="PREMISE_VIOLATION" and v.get("claim")=="INITIAL_BUDGET" for v in rows))
++                    if e["event"]=="CONTROLLER_FAULT":
++                        self.check("controller fault stops sends",not any(v["event"]=="SEND_ACTUAL" and v["ordinal"]>e["ordinal"] for v in rows))
+                     if e["event"]=="PHASE_WINNER_LATCH":
+                         key=(e["negotiationId"],e["phase"]);self.check("unique phase latch",key not in winners and not terminal);winners.add(key)
+                         self.check("strict latch cutoff",e["observedNs"] is not None and e["observedNs"]<e["cutoffNs"])
+@@ -135,6 +141,18 @@
+                 db=self.database(dbpath)
+                 try:
+                     names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
++                    if "client" in names:
++                        for row in db.execute("SELECT state FROM client"):
++                            state=load(row[0].encode())
++                            if state.get("initialReadyNs") is not None:
++                                self.check("immutable initial start",any(e["event"]=="INITIAL_READY" and e["startNs"]==state["startNs"] and e["observedNs"]==state["initialReadyNs"] for e in all_events))
++                            for phase,w in state.get("winners",{}).items():
++                                self.check("persisted winner validated event",any(e["event"]=="PHASE_WINNER_LATCH" and e.get("negotiationId")==state["negotiationId"] and e.get("phase")==phase and e["rawSha256"]==w["responseRawSha256"] and e["observedNs"]==w["latchNs"] and e["observedNs"]<e["cutoffNs"] for e in all_events))
++                            if state.get("controllerFault"):
++                                self.check("persisted fault never confirmed",state["terminal"] is not None and state["terminal"]["confirmationComplete"] is False)
++                                for e in all_events:
++                                    if e["event"]=="CONTROLLER_FAULT" and e.get("negotiationId")==state["negotiationId"]:
++                                        self.check("no ghost winner for failed selection",e["phase"] not in state["winners"])
+                     if "metadata" not in names:continue
+                     meta=dict(db.execute("SELECT * FROM metadata").fetchone());self.check("database contract",meta["config"]==config and meta["revision"]==REV and 0<=meta["admission"]<=meta["capacity"])
+                     negotiations=[dict(r) for r in db.execute("SELECT * FROM negotiations ORDER BY neg")];effects=[dict(r) for r in db.execute("SELECT * FROM effects ORDER BY rowid")];txs={r["id"]:dict(r) for r in db.execute("SELECT * FROM transactions")}
+--- Candidate-1/run_validation.py
++++ Candidate-2/run_validation.py
+@@ -24,7 +24,8 @@
+         entries.append({"path":p.name,"bytes":len(raw),"sha256":sha(raw)})
+     source="sha256:"+sha(jcs(entries))
+     dependencies={name:importlib.metadata.version(name) for name in ("cryptography","jsonschema","referencing","jsonschema-specifications","attrs","rpds-py","cffi","pycparser")}
+-    identity={"revision":REVISION,"sourceSnapshotId":source,"gitHead":None,"runId":run.name,"scope":"LOCAL_LOOPBACK_CONFORMANCE_NOT_B","argv":[sys.executable,"-m","unittest","-v","test_candidate"],"python":sys.version,"pythonExecutableSha256":sha(Path(sys.executable).read_bytes()),"sqlite":sqlite3.sqlite_version,"openssl":ssl.OPENSSL_VERSION,"dependencies":dependencies,"platform":platform.platform(),"qualification":False,"source":entries}
++    modules=["test_minimal_fixes"] if "--targeted" in sys.argv[1:] else ["test_candidate","test_minimal_fixes"]
++    identity={"revision":REVISION,"sourceSnapshotId":source,"gitHead":None,"runId":run.name,"scope":"LOCAL_LOOPBACK_CONFORMANCE_NOT_B","suite":"TARGETED" if len(modules)==1 else "FULL_39_PLUS_MINIMAL_FIXES","argv":[sys.executable,"-m","unittest","-v",*modules],"python":sys.version,"pythonExecutableSha256":sha(Path(sys.executable).read_bytes()),"sqlite":sqlite3.sqlite_version,"openssl":ssl.OPENSSL_VERSION,"dependencies":dependencies,"platform":platform.platform(),"qualification":False,"source":entries}
+     (run/"identity.json").write_bytes(jcs(identity))
+     env=dict(os.environ);env["RDINP_EVIDENCE_DIR"]=str(run/"cases");env["PYTHONDONTWRITEBYTECODE"]="1"
+     # Execute immutable captured source, not live working files.
+--- Candidate-1/RUNBOOK.md
++++ Candidate-2/RUNBOOK.md
+@@ -1,6 +1,6 @@
+ # Minimal local use / evidence recovery
+ 
+-Revision RDINP-A1-CANDIDATE-1. Python 3.13.9 + pinned requirements.txt were used; the default local Python lacked cryptography, so use D:/Anaconda3/python.exe here. No installation/remote access is required or performed. Dependencies/interpreter/SQLite/OpenSSL versions and executable SHA are in each run identity; this is not a hermetic or qualified host image.
++Revision RDINP-A1-CANDIDATE-2. Python 3.13.9 + pinned requirements.txt were used; the default local Python lacked cryptography, so use D:/Anaconda3/python.exe here. No installation/remote access is required or performed. Dependencies/interpreter/SQLite/OpenSSL versions and executable SHA are in each run identity; this is not a hermetic or qualified host image.
+ 
+ Standalone actual bilateral HTTP demo (only 127.0.0.1 ephemeral port, new directory, nonproduction generated keys):
+ 
+@@ -16,7 +16,9 @@
+ D:/Anaconda3/python.exe run_validation.py
+ ```
+ 
+-This is an explicit command for a future approved local check, not an instruction for automation to keep rerunning a completed candidate. All runs/negative witnesses are preserved. Identity and run receipt provide distinct sourceSnapshotId/runArtifactId. Reports must not add their test counts into a single run. Exact final acceptance run is named in PROTOCOL-CONFORMANCE-INDEX-A1-v1.md.
++Candidate-2 first runs `run_validation.py --targeted` (13 repair methods), then the command above (39 original + 13 repair methods). Static source review uses `audit_contract.py <new-json>` and `audit_minimal_static.py <new-directory>`; both must save evidence before test execution. Existing directories and reports must not be overwritten. No changed source may reuse a previous run identity.
++
++This is an explicit command for the Owner-authorized minimal-repair local check, not an instruction for automation to keep rerunning a completed candidate. All runs/negative witnesses are preserved. Identity and run receipt provide distinct sourceSnapshotId/runArtifactId. Reports must not add their test counts into a single run. The final Candidate-2 conformance index will name the exact acceptance run. Candidate-1 is never modified or repackaged as Candidate-2.
+ 
+ Offline review of a saved run, without starting protocol/tests:
+ 
+--- Candidate-1/seal_candidate.py
++++ Candidate-2/seal_candidate.py
+@@ -12,6 +12,10 @@
+     if audit["result"]!="PASS_WITH_EXPLICIT_SCOPE_LIMITS" or audit["runArtifactId"]!=receipt["runArtifactId"] or audit["sourceSnapshotId"]!=receipt["sourceSnapshotId"]:raise ValueError("run/review mismatch")
+     for item in identity["source"]:
+         if sha((ROOT/item["path"]).read_bytes())!=item["sha256"]:raise ValueError("working source changed after regression: "+item["path"])
++    baseline=json.loads((ROOT/"BASELINE-IDENTITY.json").read_bytes())
++    if baseline["sourceSnapshotId"]!="sha256:4183c7e7239be7099adb929593b02bc10d4358f184678582e871a43b046e1ca0":raise ValueError("wrong repair baseline")
++    for item in baseline["source"]:
++        if sha((ROOT/"baseline-source"/item["path"]).read_bytes())!=item["sha256"]:raise ValueError("baseline extraction changed")
+     v30=ROOT.parent/"6g-rdinp-v0.5-reliability-candidate"/"PROTOCOL-CONFORMANCE-INDEX-v30-20261008.md"
+     expected="ce8e007edb822c8fdb6760761c82c3d27a4aa4917aa7b6346e511f79ce226ac6"
+     if sha(v30.read_bytes())!=expected:raise ValueError("historical v30 changed")
+@@ -24,7 +28,7 @@
+         if not dest.exists():
+             with dest.open("xb") as f:f.write(raw)
+         entries.append({"path":p.relative_to(ROOT).as_posix(),"bytes":len(raw),"sha256":h})
+-    manifest={"revision":REVISION,"sourceSnapshotId":receipt["sourceSnapshotId"],"runArtifactId":receipt["runArtifactId"],"reviewSha256":sha(review.read_bytes()),"gitHead":None,"entries":entries,"historicalPins":[{"path":str(v30),"sha256":expected}],"scope":"LOCAL_IMPLEMENTATION_CANDIDATE_FOR_OWNER_ACCEPTANCE","releaseApproved":False,"BQualified":False}
++    manifest={"revision":REVISION,"sourceSnapshotId":receipt["sourceSnapshotId"],"runArtifactId":receipt["runArtifactId"],"reviewSha256":sha(review.read_bytes()),"gitHead":None,"entries":entries,"baselineSourceSnapshotId":baseline["sourceSnapshotId"],"baselineRunArtifactId":"sha256:d7f81937930e854783a6248f514af35c9c89e2759db8377c3c5bca1d4fa35022","baselineArchiveId":"sha256:9f1cbb5c4f6b93a68ae4a9c4fd8e606687f7c65ccf51f492b6a46f81ee610b71","historicalPins":[{"path":str(v30),"sha256":expected}],"scope":"LOCAL_IMPLEMENTATION_CANDIDATE_FOR_OWNER_ACCEPTANCE","releaseApproved":False,"BQualified":False}
+     raw=jcs(manifest)
+     with (archive/"MANIFEST.json").open("xb") as f:f.write(raw)
+     result={"archiveId":"sha256:"+sha(raw),"sourceSnapshotId":receipt["sourceSnapshotId"],"runArtifactId":receipt["runArtifactId"],"gitHead":None,"archive":str(archive),"files":len(entries),"uniqueObjects":len(list(objects.iterdir())),"releaseApproved":False,"BQualified":False}
+--- Candidate-1/SIGNING-AND-PREIMAGES.md
++++ Candidate-2/SIGNING-AND-PREIMAGES.md
+@@ -1,4 +1,4 @@
+-# Exact binding, state and event supplement — RDINP-A1-CANDIDATE-1
++# Exact binding, state and event supplement — RDINP-A1-CANDIDATE-2
+ 
+ This is part of the candidate contract, not a new semantic approval or release.
+ 
+@@ -7,18 +7,20 @@
+ Detached compact JWS value = base64url(JCS(header)) + '..' + base64url(r32||s32). Signing input is protected64 + '.' + base64url(JCS(full message minus signature)). Base64url is unpadded and canonical; public key must be P-256, alg ES256. Header **exactly**:
+ 
+ ```json
+-{"alg":"ES256","crit":["rdinp_canon","rdinp_nonce","rdinp_scope"],"kid":"<pinned kid>","rdinp_canon":"JCS-INTEGER-SCALAR-UNICODE","rdinp_nonce":"<message nonce>","rdinp_scope":"RDINP-A1-CANDIDATE-1","typ":"application/rdinp+jws"}
++{"alg":"ES256","crit":["rdinp_canon","rdinp_nonce","rdinp_scope"],"kid":"<pinned kid>","rdinp_canon":"JCS-INTEGER-SCALAR-UNICODE","rdinp_nonce":"<message nonce>","rdinp_scope":"RDINP-A1-CANDIDATE-2","typ":"application/rdinp+jws"}
+ ```
+ 
+ Signature envelope is exactly {kid,value}; field algorithm/profile are fixed by revision and protected header. There is no freshness inferred from wall time, caller-supplied public key, remote key fetch or hot rotation. Trust contains exactly two distinct principals, one initiator and one responder. Authorization is static and nonproduction. PEM pins and trust digest are provenance, not a PKI qualification claim.
+ 
+-For POLICY/TIMING use exact closed schema objects. For DECISION/RECEIPT, digest preimage object is exactly {revision,negotiationId,intentId,initiator,authority,timingContractDigest,body}. Initiator/authority come from original request sender/recipient. DECISION body omits both decisionDigest and receiptDigest; RECEIPT omits receiptDigest only, retaining decisionDigest. Domain is ASCII('RDINP-A1-CANDIDATE-1:'+kind) || NUL; digest is lowercase SHA256(domain || JCS(preimage)). Decision identity therefore cannot be transplanted between negotiations, authorities or contracts. A receipt retains exact decisionId/units/epoch/token/leaseUntilNs/decisionDigest; only status, reason and receiptDigest differ. Reply envelope additionally binds full request raw/JCS hashes, phase and attempt. signature/messageId/nonce are fresh per response, while authoritative business body remains stable.
++For POLICY/TIMING use exact closed schema objects. For DECISION/RECEIPT, digest preimage object is exactly {revision,negotiationId,intentId,initiator,authority,timingContractDigest,body}. Initiator/authority come from original request sender/recipient. DECISION body omits both decisionDigest and receiptDigest; RECEIPT omits receiptDigest only, retaining decisionDigest. Domain is ASCII('RDINP-A1-CANDIDATE-2:'+kind) || NUL; digest is lowercase SHA256(domain || JCS(preimage)). Decision identity therefore cannot be transplanted between negotiations, authorities or contracts. A receipt retains exact decisionId/units/epoch/token/leaseUntilNs/decisionDigest; only status, reason and receiptDigest differ. Reply envelope additionally binds full request raw/JCS hashes, phase and attempt. signature/messageId/nonce are fresh per response, while authoritative business body remains stable.
+ 
+ State mapping: INTENT_INITIAL proposes units and atomically produces RESERVED or REJECTED. INTENT_REPLAY persists intent_replayed=1 (the server's logical prepared guard), without changing decision/lease. This means processed prerequisite, not proof of client receipt. COMMIT_INITIAL can change RESERVED→CONFIRMED, or EXPIRED→permanent NOT_APPLIED receipt. COMMIT_REPLAY confirms only an existing receipt. The authority may commit after a client's local timeout but before its own lease cutoff: it cannot observe the client's local origin/deadline. Thus client failure is not a remote abort, and UNKNOWN is necessary. No new reject/abort wire messages or online recovery are added.
+ 
+ Trace `ordinal` is **record append order** within one role's trace, not a global event-order oracle. `ns` is the observation at trace recording under its mutex; `observedNs` (when provided) is an earlier separately sampled event boundary (latch, final check, commit return, queue publication etc.). A concurrent record can be appended later than another event's sample. Latch timing checks use observedNs, not record ns. Causal request/response hashes and serialized per-phase selection establish dependencies; never subtract the two role clocks. Null clock sample/error means unusable timing evidence, not a fabricated tick. TIMEOUT_DUE stores actual observation plus dueNs; it is not backdated to the planned cutoff.
+ 
+-Latch is tentatively stored under the operation serializer, then the clock is sampled again **after the store**. If that upper observation reaches cutoff, the tentative selection is rolled back before exposure/persistence; otherwise the observed upper bound is retained. This handles preemption between pre-check and store without pretending clock-read/store is one hardware operation. Valid authenticated receipt knowledge is retained independently even when it cannot win a phase; late evidence after an already immutable terminal remains audit evidence only. A previously known COMMITTED outcome is never reset merely because a subsequent confirmation fails. Conflict flag quarantines incompatible authority evidence.
++Latch selection is stored in a **private draft** under the operation serializer, never in official winners or persistent state before validation. Post-store upper sample >=cutoff discards it; a sampling ClockError also discards it and durably marks a sticky controller fault, not an ordinary REQUEST_FAILED retry. Only a strict upper sample followed by successful winner persistence permits main-loop consumption. PHASE_WINNER_LATCH marks the validated selection; PHASE_WINNER_PERSISTED is separate. A persistence exception restores pre-winner state and stops progress; storage failures that prevent cleanup remain outside retained-storage guarantees. Valid authenticated receipt knowledge is persisted before the draft, preserved through discard/failure, and late evidence after an immutable terminal is audit-only. No provisional state can be revived by another worker after controller fault. This does not pretend sampling/store/durability is one hardware event.
++
++INITIAL_READY.observedNs is the first phase origin; initialElapsedNs=observedNs-startNs. initialBudgetNs is plan.initialBudgetMs converted to client ns. Start is never resampled on overrun; absence of any first send plus ASSUMPTION_FAILURE is safe refusal, not successful liveness. Initial cost ends at this phase origin; trace/remaining setup afterwards belongs to due-to-latch C, transitions d begin only after successful latch, and final V ends at queue publication. A corrected conditional inequality must account for all these disjoint intervals.
+ 
+ Client publication is insertion of its immutable terminal result into `Initiator.publications`, a local thread-safe queue observable independently of the negotiating thread. `observedNs` on TERMINAL_PUBLISHED is sampled after insertion returns and is a conservative upper observation of that publication point; trace I/O and convenience run() return can occur later. Terminal persistence precedes insertion. Caller/consumer scheduling is not part of the local publication promise. Late publication records a premise violation; no deadline claim is inferred from the presence of the event. Restart with persisted terminal returns the saved result but does not invent an old publication timestamp.
+ 
+--- Candidate-1/SOURCE-FILES.json
++++ Candidate-2/SOURCE-FILES.json
+@@ -1 +1,32 @@
+-{"revision":"RDINP-A1-CANDIDATE-1","files":["CONTRACT.md","SIGNING-AND-PREIMAGES.md","CONDITIONAL-PROOF.md","TEST-PLAN.md","RUNBOOK.md","message.schema.json","contracts.schema.json","trust.schema.json","openapi.json","requirements.txt","contracts.py","crypto.py","events.py","authority.py","endpoint.py","initiator.py","audit_contract.py","test_candidate.py","crash_responder.py","crash_initiator.py","local_demo.py","run_validation.py","review_saved_run.py","seal_candidate.py","SOURCE-FILES.json"]}
++{
++ "revision": "RDINP-A1-CANDIDATE-2",
++ "files": [
++  "CONTRACT.md",
++  "SIGNING-AND-PREIMAGES.md",
++  "CONDITIONAL-PROOF.md",
++  "TEST-PLAN.md",
++  "RUNBOOK.md",
++  "message.schema.json",
++  "contracts.schema.json",
++  "trust.schema.json",
++  "openapi.json",
++  "requirements.txt",
++  "contracts.py",
++  "crypto.py",
++  "events.py",
++  "authority.py",
++  "endpoint.py",
++  "initiator.py",
++  "audit_contract.py",
++  "test_candidate.py",
++  "crash_responder.py",
++  "crash_initiator.py",
++  "local_demo.py",
++  "run_validation.py",
++  "review_saved_run.py",
++  "seal_candidate.py",
++  "SOURCE-FILES.json",
++  "test_minimal_fixes.py",
++  "audit_minimal_static.py"
++ ]
++}
+--- Candidate-1/TEST-PLAN.md
++++ Candidate-2/TEST-PLAN.md
+@@ -7,3 +7,9 @@
+ Refinements within the approved scope: schema outcome semantics; timestamp overflow admission; standalone CLI real双端; actual client exit 23 at durable commitPossible before egress and exit 24 after first receipt persistence; post-store latch preemption; late verified receipt knowledge; commit-return exception after real persistence; explicit cleanup/publication overrun; local transport request sink plus server response suppression (not packet injection). Independent offline reviewer verifies same saved signed/SQL/event identities and rejects a hash-consistent latch-equality mutation. No production claim or sample qualification derives from these tests.
+ 
+ Each run first snapshots code/contracts/test plan into an exclusive new run directory and binds sourceSnapshotId. unittest stdout/stderr/exit code, fixtures, per-role traces, public trust, database files and check observations are retained. A separate runArtifactId binds saved evidence after process exit. Every corrected source must obtain a new snapshot/run, never replace an earlier failed run. Historical tests/counts are not summed into this regression.
++
++## Candidate-2 authorized repair validation
++
++Original 39 test method bodies remain unchanged. The additional 13 methods in test_minimal_fixes.py cover A-B01/A-B02 only: transient post-draft ClockError at INTENT, COMMIT_INITIAL and COMMIT_REPLAY; preemption plus fault; competing non-retired attempts; winner persistence exception before/after actual SQLite commit (two fixtures); subprocess exit during private COMMIT draft; I below/equal/above its bound; finite 900 ms initial delay with immutable start; all four cumulative cutoff equalities; closed-schema and digest binding of I. Each clock/persistence case reopens SQLite, checks absence of the failed phase winner and subsequent phase sends, and checks retained authenticated resource knowledge. Equality, late replies, preemption, strict-tail and resource regressions remain in the original 39.
++
++The clock/delay hooks are constructor-only local instrumentation. Manual-clock delay is a mechanism boundary witness, not a measured storage/time bound. No deadline, cutoff, R/C, lease or tail fixture is increased to make these repairs pass. I_budget=100 ms is an explicit unqualified fixture premise, not an observed WCET; a finite I above it must refuse before SEND_ACTUAL and is NOT successful liveness. C covers due-to-validated latch (including receipt persistence), d_i covers that latch-to-next origin (including winner persistence), and V covers final latch-to-publication. Static audit precedes execution; targeted and full runs are separately identified, not added together. Expected full discovery is 39 original + 13 new = 52 methods, subject to actual saved discovery/output.
+--- Candidate-1/test_candidate.py
++++ Candidate-2/test_candidate.py
+@@ -29,15 +29,15 @@
+ 
+ 
+ class Harness:
+-    def __init__(self,root,manual=None,policy=None,tail_hook=None,client_source=None,before_latch=None,after_latch_store=None,capacity=100):
+-        self.root=root;root.mkdir(parents=True,exist_ok=False);self.contract=example_contract();self.manual=manual
++    def __init__(self,root,manual=None,policy=None,tail_hook=None,client_source=None,before_latch=None,after_latch_store=None,after_initial_persist=None,capacity=100,contract=None):
++        self.root=root;root.mkdir(parents=True,exist_ok=False);self.contract=contract or example_contract();self.manual=manual
+         self.i=Identity("initiator","initiator");self.r=Identity("authority","responder");self.pins=[self.i.pin(),self.r.pin()];self.trust=Trust(self.pins)
+         self.clock=Clock("LOCAL-NONPRODUCTION-BOOT","server-monotonic",manual or time.monotonic_ns)
+         self.trace=Trace("responder",self.clock,root/"server.events.jsonl")
+         self.authority=Authority(root/"authority.sqlite",self.contract,self.clock,self.trace,capacity=capacity,tail_hook=tail_hook)
+         self.server=Responder(self.authority,self.r,self.trust,self.trace,policy).start()
+         self.cc=Clock("LOCAL-NONPRODUCTION-BOOT","client-monotonic",client_source or time.monotonic_ns);self.ct=Trace("initiator",self.cc,root/"client.events.jsonl")
+-        self.client=Initiator(root/"client.sqlite",self.contract,self.i,self.trust,self.cc,self.ct,before_latch=before_latch,after_latch_store=after_latch_store)
++        self.client=Initiator(root/"client.sqlite",self.contract,self.i,self.trust,self.cc,self.ct,before_latch=before_latch,after_latch_store=after_latch_store,after_initial_persist=after_initial_persist)
+         (root/"inputs.json").write_bytes(jcs({"plan":self.contract.plan,"policy":self.contract.policy,"timing":self.contract.timing,"trust":self.pins,"scope":"NONPRODUCTION_LOCAL_MECHANISMS_ONLY"}))
+     def make(self,phase="INTENT_INITIAL",attempt=0,neg="n1",units=10,decision=None,**changes):
+         b={"units":units,"decisionDigest":decision["decisionDigest"] if decision else "","epoch":decision["epoch"] if decision else 0,"token":decision["token"] if decision else ""}
+--- Candidate-1/trust.schema.json
++++ Candidate-2/trust.schema.json
+@@ -1 +1,43 @@
+-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:rdinp:a1:trust:1","type":"array","minItems":2,"maxItems":2,"uniqueItems":true,"items":{"type":"object","additionalProperties":false,"required":["principal","role","revision","kid","publicKeyPem"],"properties":{"principal":{"type":"string","pattern":"^[A-Za-z0-9_.:-]{1,128}$"},"role":{"enum":["initiator","responder"]},"revision":{"const":"RDINP-A1-CANDIDATE-1"},"kid":{"type":"string","pattern":"^[A-Za-z0-9_.:-]{1,128}$"},"publicKeyPem":{"type":"string","minLength":50,"maxLength":4096}}}}
++{
++ "$schema": "https://json-schema.org/draft/2020-12/schema",
++ "$id": "urn:rdinp:a1:trust:2",
++ "type": "array",
++ "minItems": 2,
++ "maxItems": 2,
++ "uniqueItems": true,
++ "items": {
++  "type": "object",
++  "additionalProperties": false,
++  "required": [
++   "principal",
++   "role",
++   "revision",
++   "kid",
++   "publicKeyPem"
++  ],
++  "properties": {
++   "principal": {
++    "type": "string",
++    "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
++   },
++   "role": {
++    "enum": [
++     "initiator",
++     "responder"
++    ]
++   },
++   "revision": {
++    "const": "RDINP-A1-CANDIDATE-2"
++   },
++   "kid": {
++    "type": "string",
++    "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
++   },
++   "publicKeyPem": {
++    "type": "string",
++    "minLength": 50,
++    "maxLength": 4096
++   }
++  }
++ }
++}
+--- /dev/null
++++ Candidate-2/test_minimal_fixes.py
+@@ -0,0 +1,138 @@
++"""Only Owner-authorized A-B01/A-B02 local faults and boundary coverage."""
++import copy
++import json
++import sqlite3
++import time
++import unittest
++from contracts import Contract, example_contract, jcs, sha
++from events import ClockError
++import test_candidate as fixtures
++from test_candidate import Manual
++
++
++class OnceFault(Manual):
++    def __init__(self,real=False):
++        super().__init__();self.armed=False;self.real=real;self.failures=0
++    def __call__(self):
++        if self.armed:
++            self.armed=False;self.failures+=1;raise ClockError("one local post-store sample fault")
++        return time.monotonic_ns() if self.real else self.value
++
++
++class MinimalFixTests(unittest.TestCase):
++    # Reuse fixture lifecycle, NOT the 39 original test methods.
++    setUp=fixtures.CandidateTests.setUp
++    h=fixtures.CandidateTests.h
++    tearDown=fixtures.CandidateTests.tearDown
++    client_crash=fixtures.CandidateTests.client_crash
++
++    def saved(self,h,path="client.sqlite"):
++        db=sqlite3.connect(h.root/path)
++        try:return json.loads(db.execute("SELECT state FROM client WHERE id=1").fetchone()[0])
++        finally:db.close()
++
++    def clock_case(self,phase,preempt=False,real=False):
++        clock=OnceFault(real);holder={}
++        def fault(m,candidate):
++            if m["phase"]!=phase:return
++            h=holder["h"]
++            self.assertNotIn(phase,h.client.winners)
++            self.assertNotIn(phase,h.client.state["winners"])
++            if preempt:clock.set(4000000000)
++            clock.armed=True
++        policy=(lambda m,k,b:{"delay":0.09} if m["phase"]==phase else {}) if real else None
++        h=self.h(client_source=clock,after_latch_store=fault,policy=policy);holder["h"]=h
++        result=h.client.run(h.server.host,h.server.port,"fault-case","intent-fault",10)
++        h.client.drain();state=self.saved(h)
++        self.assertEqual(clock.failures,1)
++        self.assertEqual(state["controllerFault"],"CLOCK")
++        self.assertNotIn(phase,h.client.winners);self.assertNotIn(phase,state["winners"])
++        self.assertFalse(result["confirmationComplete"])
++        next_phase={"INTENT_INITIAL":"INTENT_REPLAY","COMMIT_INITIAL":"COMMIT_REPLAY"}.get(phase)
++        if next_phase:self.assertFalse(any(e["event"]=="SEND_ACTUAL" and e.get("phase")==next_phase for e in h.ct.events))
++        self.assertFalse(any(e["event"]=="PHASE_WINNER_LATCH" and e.get("phase")==phase for e in h.ct.events))
++        self.assertTrue(any(e["event"]=="CONTROLLER_FAULT" for e in h.ct.events))
++        expected="COMMITTED" if phase.startswith("COMMIT") else "NO_COMMIT_SENT"
++        self.assertEqual((state["effectKnowledge"],result["effectKnowledge"]),(expected,expected))
++        self.assertEqual(result["status"],"RECOVERY_REQUIRED" if phase.startswith("COMMIT") else "ASSUMPTION_FAILURE")
++        return h
++
++    def test_b01_intent_single_post_store_clock_error_then_recovers(self):
++        self.clock_case("INTENT_INITIAL")
++    def test_b01_commit_single_post_store_clock_error_keeps_receipt(self):
++        self.clock_case("COMMIT_INITIAL")
++    def test_b01_confirm_clock_error_keeps_previous_success(self):
++        h=self.clock_case("COMMIT_REPLAY")
++        self.assertIn("COMMIT_INITIAL",self.saved(h)["winners"])
++    def test_b01_preempted_draft_and_transient_error_no_ghost(self):
++        self.clock_case("INTENT_INITIAL",preempt=True)
++    def test_b01_competing_attempts_cannot_rescue_failed_controller(self):
++        h=self.clock_case("INTENT_INITIAL",real=True)
++        self.assertGreaterEqual(sum(e["event"]=="SEND_ACTUAL" and e.get("phase")=="INTENT_INITIAL" for e in h.ct.events),2)
++    def test_b01_winner_persist_exception_before_and_after_commit(self):
++        for ambiguous in (False,True):
++            h=self.h();original=h.client.persist;failed=[]
++            def persist():
++                if "COMMIT_INITIAL" in h.client.state["winners"] and not failed:
++                    failed.append(True)
++                    if ambiguous:original()
++                    raise RuntimeError("local winner persistence fault")
++                original()
++            h.client.persist=persist
++            r=h.client.run(h.server.host,h.server.port,"persist-fault","intent-persist-fault",10);h.client.drain()
++            s=self.saved(h)
++            self.assertEqual(len(failed),1);self.assertEqual(s["controllerFault"],"WINNER_PERSIST_ERROR")
++            self.assertNotIn("COMMIT_INITIAL",s["winners"]);self.assertNotIn("COMMIT_INITIAL",h.client.winners)
++            self.assertEqual((r["status"],r["effectKnowledge"]),("RECOVERY_REQUIRED","COMMITTED"))
++            self.assertFalse(any(e["event"]=="SEND_ACTUAL" and e.get("phase")=="COMMIT_REPLAY" for e in h.ct.events))
++    def test_b01_process_exit_during_provisional_commit(self):
++        h,r=self.client_crash("PROVISIONAL_COMMIT",25)
++        state=self.saved(h,"crash-client.sqlite")
++        self.assertNotIn("COMMIT_INITIAL",state["winners"])
++        self.assertEqual((r["status"],r["effectKnowledge"]),("RECOVERY_REQUIRED","COMMITTED"))
++        self.assertEqual(h.authority.snapshot()["negotiations"][0]["state"],"CONFIRMED")
++
++    def initial_case(self,elapsed,accepted):
++        clock=Manual();start=clock.value
++        h=self.h(client_source=clock,after_initial_persist=lambda:clock.set(start+elapsed))
++        result=h.client.run(h.server.host,h.server.port,"initial","intent-initial",10);h.client.drain()
++        state=self.saved(h)
++        self.assertEqual(state["startNs"],start)
++        self.assertEqual(state["initialReadyNs"]-start,elapsed)
++        self.assertEqual(h.contract.plan["terminalDeadlineMs"],5000)
++        if accepted:
++            self.assertEqual(result["status"],"COMMITTED");self.assertTrue(result["beforeDeadline"])
++        else:
++            self.assertEqual((result["status"],result["effectKnowledge"]),("ASSUMPTION_FAILURE","NO_COMMIT_SENT"))
++            self.assertFalse(result["confirmationComplete"])
++            self.assertFalse(state["winners"])
++            self.assertFalse(any(e["event"]=="SEND_ACTUAL" for e in h.ct.events))
++            self.assertFalse(h.authority.snapshot()["negotiations"])
++        return h
++    def test_b02_initial_budget_sufficient(self):
++        self.initial_case(99999999,True)
++    def test_b02_initial_budget_equality_with_global_strict_slack(self):
++        self.initial_case(100000000,True)
++    def test_b02_initial_budget_exceeded_by_one(self):
++        self.initial_case(100000001,False)
++    def test_b02_finite_900ms_initial_persistence_no_sliding_deadline(self):
++        self.initial_case(900000000,False)
++    def test_b02_cumulative_budget_and_first_cutoff_strict_equality(self):
++        c=example_contract()
++        for i in (0,1,2,3):
++            plan=copy.deepcopy(c.plan)
++            prefix=plan["initialBudgetMs"]+sum(c.H[:i+1])+sum(p["transitionMs"] for p in plan["phases"][:i])
++            plan["phases"][i]["cutoffMs"]=prefix
++            t=copy.deepcopy(c.timing);t["phasePlanRawSha256"]=sha(jcs(plan))
++            with self.assertRaisesRegex(ValueError,"budget infeasible"):Contract(jcs(plan),c.policy,t)
++    def test_b02_initial_budget_closed_schema_and_bound_digest(self):
++        c=example_contract();plan=copy.deepcopy(c.plan);plan.pop("initialBudgetMs")
++        t=copy.deepcopy(c.timing);t["phasePlanRawSha256"]=sha(jcs(plan))
++        with self.assertRaises(Exception):Contract(jcs(plan),c.policy,t)
++        plan=copy.deepcopy(c.plan);plan["initialBudgetMs"]+=1;t["phasePlanRawSha256"]=sha(jcs(plan))
++        c2=Contract(jcs(plan),c.policy,t)
++        self.assertNotEqual(c.digest,c2.digest)
++        self.assertGreater(c2.guard_bound,c.guard_bound)
++
++
++if __name__=="__main__":unittest.main()
+--- /dev/null
++++ Candidate-2/audit_minimal_static.py
+@@ -0,0 +1,52 @@
++"""Static scope review and exact baseline diff; never executes endpoints/tests."""
++import ast
++import difflib
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++ROOT=Path(__file__).resolve().parent
++def sha(raw):return hashlib.sha256(raw).hexdigest()
++def methods(path):
++    tree=ast.parse(path.read_bytes())
++    return {n.name:ast.dump(n,include_attributes=False) for c in tree.body if isinstance(c,ast.ClassDef) and c.name=="CandidateTests" for n in c.body if isinstance(n,ast.FunctionDef) and n.name.startswith("test_")}
++
++
++def audit(out):
++    baseline=json.loads((ROOT/"BASELINE-IDENTITY.json").read_bytes());checks=[]
++    def check(name,condition):
++        checks.append({"name":name,"pass":bool(condition)})
++        if not condition:raise AssertionError(name)
++    check("approved baseline identity",baseline["sourceSnapshotId"]=="sha256:4183c7e7239be7099adb929593b02bc10d4358f184678582e871a43b046e1ca0")
++    diffs=[];changes=[]
++    for p in baseline["source"]:
++        before=ROOT/"baseline-source"/p["path"];after=ROOT/p["path"]
++        check("baseline pin "+p["path"],sha(before.read_bytes())==p["sha256"])
++        if before.read_bytes()!=after.read_bytes():
++            changes.append({"path":p["path"],"beforeSha256":p["sha256"],"afterSha256":sha(after.read_bytes())})
++            diffs.extend(difflib.unified_diff(before.read_text(encoding="utf-8").splitlines(True),after.read_text(encoding="utf-8").splitlines(True),fromfile="Candidate-1/"+p["path"],tofile="Candidate-2/"+p["path"]))
++    original=methods(ROOT/"baseline-source/test_candidate.py");current=methods(ROOT/"test_candidate.py")
++    check("all original 39 methods unchanged AST",original==current and len(original)==39)
++    for name in ("authority.py","endpoint.py","events.py"):
++        check("unchanged core "+name,(ROOT/name).read_bytes()==(ROOT/"baseline-source"/name).read_bytes())
++    src=(ROOT/"initiator.py").read_text(encoding="utf-8")
++    check("formal winner after upper and persist",src.index("upper=self.clock.now()")<src.index("self.state=draft")<src.index("self.winners[phase]=candidate"))
++    check("clock fault distinct from ordinary request failure","except ClockError:\n            self.fail_controller" in src)
++    starts=[n for n in ast.walk(ast.parse(src)) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="start" for t in n.targets)]
++    check("immutable start sampled once",len(starts)==1 and ast.unparse(starts[0].value)=="self.clock.now()")
++    check("initial refusal before network worker","elapsed>budget" in src and src.index("elapsed>budget")<src.index("thread=threading.Thread"))
++    check("cumulative initial budget included","prefix=p[\"initialBudgetMs\"]" in (ROOT/"contracts.py").read_text(encoding="utf-8"))
++    check("receipt knowledge retained separately",src.index("# Retain authenticated effect knowledge")<src.index("draft=copy.deepcopy(before)"))
++    out=Path(out);out.mkdir(exist_ok=False)
++    for name in ("test_minimal_fixes.py","audit_minimal_static.py"):
++        raw=(ROOT/name).read_bytes();changes.append({"path":name,"beforeSha256":None,"afterSha256":sha(raw)})
++        diffs.extend(difflib.unified_diff([],raw.decode().splitlines(True),fromfile="/dev/null",tofile="Candidate-2/"+name))
++    diff="".join(diffs).encode()
++    with (out/"EXACT-SOURCE-DIFF.patch").open("xb") as f:f.write(diff)
++    result={"result":"PASS_STATIC_SCOPE_ONLY","baselineSourceSnapshotId":baseline["sourceSnapshotId"],"checks":checks,"checkCount":len(checks),"changes":changes,"diffSha256":sha(diff),"auditorSha256":sha(Path(__file__).read_bytes()),"limits":"AST/text checks plus manual path review; not proof of full program correctness","OwnerAcceptance":"PENDING","BQualified":False}
++    with (out/"STATIC-SCOPE-REVIEW.json").open("xb") as f:f.write(json.dumps(result,sort_keys=True,separators=(",",":")).encode())
++    print(json.dumps(result,indent=2))
++
++
++if __name__=="__main__":audit(sys.argv[1])

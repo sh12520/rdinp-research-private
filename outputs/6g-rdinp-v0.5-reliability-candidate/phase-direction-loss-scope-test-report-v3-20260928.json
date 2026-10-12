@@ -1,0 +1,24 @@
+{
+  "version": "v3-20260928",
+  "scope": "local synthetic V0.5 phase-direction loss stream diagnostic",
+  "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "redTestObserved": "opposite-direction and other-operation plan-digest drift within the same negotiation passed the v2 diagnostic before this correction",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_loss_stream_scope.py -q",
+  "focusedTestsPassed": 11,
+  "fullCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullCandidateTestsPassed": 172,
+  "testsFailed": 0,
+  "inputs": {
+    "loss_stream_scope.py": "3b2362c086fe0ce17e6bcd178592394338f3d1a92bd94a46379362c41d77a819",
+    "tests/test_loss_stream_scope.py": "81a7c5ceb4ecf7b67a4644c3102b06f8370e3d8079c3ec18610850904042730b",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb"
+  },
+  "sameNegotiationPlanDigestInvariantCheckedAcrossOperationsPhasesDirections": true,
+  "planTrustVerified": false,
+  "captureProvenanceVerified": false,
+  "requestResponseCorrelationVerified": false,
+  "futureLossBoundQualified": false,
+  "hostQualified": false,
+  "productionSchemaOrEnumChanged": false,
+  "remoteExperimentRun": false
+}

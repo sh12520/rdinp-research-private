@@ -1,0 +1,182 @@
+{
+  "propose": {
+    "protocol": "6G-RDINP",
+    "version": "0.3",
+    "messageType": "PROPOSE",
+    "messageId": "11111111-1111-4111-8111-111111111111",
+    "negotiationId": "22222222-2222-4222-8222-222222222222",
+    "intentId": "33333333-3333-4333-8333-333333333333",
+    "sender": {"agentId": "did:example:initiator-01", "role": "INITIATOR"},
+    "recipient": {"agentId": "did:example:resource-01", "role": "RESPONDER"},
+    "senderSequence": 0,
+    "roundNumber": 1,
+    "createdAt": "2026-08-15T02:00:00.000Z",
+    "expiresAt": "2026-08-15T02:00:00.302Z",
+    "deadline": "2026-08-15T02:00:01.000Z",
+    "idempotencyKey": "neg-2222-propose-0001",
+    "previousMessageDigest": null,
+    "payloadDigest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "signature": {
+      "alg": "ES256",
+      "kid": "did:example:initiator-01#key-1",
+      "canonicalization": "JCS-RFC8785",
+      "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+      "nonce": "nonce-20260815-00000001",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "payload": {
+      "proposal": {
+        "proposalId": "44444444-4444-4444-8444-444444444444",
+        "intentVersion": 1,
+        "intent": {
+          "objective": "Complete cooperative perception inference within the execution window.",
+          "executionWindow": {
+            "notBefore": "2026-08-15T02:00:10.000Z",
+            "notAfter": "2026-08-15T02:00:20.000Z"
+          },
+          "hardConstraints": [
+            {
+              "constraintId": "edge-compute",
+              "resourceType": "COMPUTE",
+              "resourceId": "edge-pool-01",
+              "metric": "COMPUTE_CAPACITY",
+              "operator": "GTE",
+              "lowerBound": {"value": 10, "unit": "TOPS"},
+              "hard": true
+            }
+          ]
+        },
+        "validUntil": "2026-08-15T02:00:00.849Z"
+      },
+      "guaranteeProfile": {
+        "timingProfileId": "profile-urllc-01",
+        "initiatorToResponder": {
+          "maxOneWayDelayMs": 20,
+          "maxConsecutiveLosses": 2,
+          "retryIntervalMs": 25,
+          "maxReceiverProcessingTimeMs": 10
+        },
+        "responderToInitiator": {
+          "maxOneWayDelayMs": 25,
+          "maxConsecutiveLosses": 1,
+          "retryIntervalMs": 30,
+          "maxReceiverProcessingTimeMs": 12
+        },
+        "maxClockSkewMs": 1,
+        "maxRounds": 1,
+        "maxRecoveryExchanges": 0,
+        "maxLogicalMessages": 4,
+        "maxTransmissionsIR": 6,
+        "maxTransmissionsRI": 4,
+        "maxTotalTransmissions": 10,
+        "maxMessageBytes": 8192,
+        "securityProfile": "JCS-JWS-AUTHENTICATED-V1",
+        "resourceGuaranteeModel": "LOWER_BOUND_WITH_RESERVATION"
+      },
+      "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  "offer": {
+    "protocol": "6G-RDINP",
+    "version": "0.3",
+    "messageType": "OFFER",
+    "messageId": "55555555-5555-4555-8555-555555555555",
+    "negotiationId": "22222222-2222-4222-8222-222222222222",
+    "intentId": "33333333-3333-4333-8333-333333333333",
+    "sender": {"agentId": "did:example:resource-01", "role": "RESPONDER"},
+    "recipient": {"agentId": "did:example:initiator-01", "role": "INITIATOR"},
+    "senderSequence": 0,
+    "roundNumber": 1,
+    "createdAt": "2026-08-15T02:00:00.200Z",
+    "expiresAt": "2026-08-15T02:00:00.849Z",
+    "deadline": "2026-08-15T02:00:01.000Z",
+    "idempotencyKey": "neg-2222-offer-0001",
+    "previousMessageDigest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "payloadDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "signature": {
+      "alg": "ES256",
+      "kid": "did:example:resource-01#key-1",
+      "canonicalization": "JCS-RFC8785",
+      "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+      "nonce": "nonce-20260815-00000002",
+      "value": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "payload": {
+      "acceptedProposalId": "44444444-4444-4444-8444-444444444444",
+      "intentDigest": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "resourceSnapshot": {
+        "resourceVersion": "rv-100",
+        "observedAt": "2026-08-15T02:00:00.180Z",
+        "validUntil": "2026-08-15T02:00:00.300Z",
+        "guaranteedUntil": "2026-08-15T02:00:00.931Z",
+        "entries": [
+          {
+            "resourceId": "edge-pool-01",
+            "resourceType": "COMPUTE",
+            "metric": "COMPUTE_CAPACITY",
+            "capacity": {"value": 100, "unit": "TOPS"},
+            "committed": {"value": 50, "unit": "TOPS"},
+            "tentative": {"value": 10, "unit": "TOPS"},
+            "guaranteedAvailable": {"value": 40, "unit": "TOPS"}
+          }
+        ]
+      },
+      "reservation": {
+        "reservationId": "66666666-6666-4666-8666-666666666666",
+        "proposalId": "44444444-4444-4444-8444-444444444444",
+        "resourceVersion": "rv-100",
+        "fencingToken": "fence-100-1",
+        "status": "TENTATIVE",
+        "createdAt": "2026-08-15T02:00:00.200Z",
+        "validUntil": "2026-08-15T02:00:00.931Z",
+        "leaseValidUntil": "2026-08-15T02:00:20.000Z",
+        "allocations": [
+          {
+            "resourceId": "edge-pool-01",
+            "resourceType": "COMPUTE",
+            "metric": "COMPUTE_CAPACITY",
+            "amount": {"value": 10, "unit": "TOPS"}
+          }
+        ]
+      },
+      "commitBy": "2026-08-15T02:00:00.849Z",
+      "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    }
+  },
+  "commit": {
+    "protocol": "6G-RDINP",
+    "version": "0.3",
+    "messageType": "COMMIT",
+    "messageId": "77777777-7777-4777-8777-777777777777",
+    "negotiationId": "22222222-2222-4222-8222-222222222222",
+    "intentId": "33333333-3333-4333-8333-333333333333",
+    "sender": {"agentId": "did:example:initiator-01", "role": "INITIATOR"},
+    "recipient": {"agentId": "did:example:resource-01", "role": "RESPONDER"},
+    "senderSequence": 1,
+    "roundNumber": 1,
+    "createdAt": "2026-08-15T02:00:00.800Z",
+    "expiresAt": "2026-08-15T02:00:00.931Z",
+    "deadline": "2026-08-15T02:00:01.000Z",
+    "idempotencyKey": "neg-2222-commit-0001",
+    "previousMessageDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "payloadDigest": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "signature": {
+      "alg": "ES256",
+      "kid": "did:example:initiator-01#key-1",
+      "canonicalization": "JCS-RFC8785",
+      "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+      "nonce": "nonce-20260815-00000003",
+      "value": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+    },
+    "payload": {
+      "offerMessageId": "55555555-5555-4555-8555-555555555555",
+      "offerDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "proposalId": "44444444-4444-4444-8444-444444444444",
+      "reservationId": "66666666-6666-4666-8666-666666666666",
+      "fencingToken": "fence-100-1",
+      "intentDigest": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "signedAt": "2026-08-15T02:00:00.800Z"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-resource-timing-result:0.4-draft",
+  "title": "RDINP replicated-resource timing admission or execution result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "profileId", "profileDigest",
+    "sourceProfileId", "scenario", "bounds", "deadlineMs", "terminalTimeMs",
+    "outcome", "decisionChosen", "prepareSent", "radioState", "bufferState",
+    "guaranteeApplicable", "invariants"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_RESOURCE_TIMING_RESULT"},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceProfileId": {"type": "string", "minLength": 1},
+    "scenario": {"type": "string", "minLength": 1},
+    "bounds": {"$ref": "#/$defs/bounds"},
+    "deadlineMs": {"type": "integer", "minimum": 0},
+    "terminalTimeMs": {"type": "integer", "minimum": 0},
+    "outcome": {"enum": ["COMMIT", "REJECTED_NO_QUORUM", "REJECTED_TIME_BUDGET", "ASSUMPTION_BOUND_EXCEEDED", "PROOF_FRAGMENT_COUNT_MISMATCH"]},
+    "decisionChosen": {"type": "boolean"},
+    "prepareSent": {"type": "boolean"},
+    "radioState": {"enum": ["NONE", "PREPARED", "COMMITTED", "ABORTED"]},
+    "bufferState": {"enum": ["NONE", "PREPARED", "COMMITTED", "ABORTED"]},
+    "guaranteeApplicable": {"type": "boolean"},
+    "invariants": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agreementSafe", "resourceSafe", "terminalAtomic", "terminatedByDeadline", "noFalseCompletion"],
+      "properties": {
+        "agreementSafe": {"const": true}, "resourceSafe": {"const": true},
+        "terminalAtomic": {"type": "boolean"}, "terminatedByDeadline": {"const": true},
+        "noFalseCompletion": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "bounds": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hopBoundMs", "quorumRoundBoundMs", "proofFragments", "oneFragmentBoundMs", "proofDeliveryBoundMs", "normalBoundMs", "coordinatorRecoveryBoundMs", "resourceRecoveryBoundMs", "certifiedDeadlineBoundMs", "noQuorumRejectionBoundMs"],
+      "properties": {
+        "hopBoundMs": {"type": "integer", "minimum": 0},
+        "quorumRoundBoundMs": {"type": "integer", "minimum": 0},
+        "proofFragments": {"type": "integer", "minimum": 1},
+        "oneFragmentBoundMs": {"type": "integer", "minimum": 0},
+        "proofDeliveryBoundMs": {"type": "integer", "minimum": 0},
+        "normalBoundMs": {"type": "integer", "minimum": 0},
+        "coordinatorRecoveryBoundMs": {"type": "integer", "minimum": 0},
+        "resourceRecoveryBoundMs": {"type": "integer", "minimum": 0},
+        "certifiedDeadlineBoundMs": {"type": "integer", "minimum": 0},
+        "noQuorumRejectionBoundMs": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

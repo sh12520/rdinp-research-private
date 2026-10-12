@@ -1,0 +1,74 @@
+{
+  "study": "RDINP Day28 deadline-bounded certified 2PC",
+  "generatedOn": "2026-09-10",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "b6db82467baa4d6b82987d69a554b470477ae4d243ab5a40fa85219e0c968958"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "40dac03873896401b394e59729fe0b51b335d59d769068b1875e42498c056ced"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-blocking-by-case.svg",
+      "sha256": "309a4074daf266890eff83ad0fb16e3b23ffa70693236c03c85597e6521cb9e5"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-durable-conflict-by-case.svg",
+      "sha256": "e01820cc2f9d0a7e6b6a7d75e9e06fb5185797a2325f0196076f289c76625c13"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-certified-verdict-by-case.svg",
+      "sha256": "b501515275611db214f099b2a7e335eaf92b8cbe44c4d0129e0aafd7375ce8c6"
+    },
+    {
+      "path": "analysis-output/figures/figure-04-decision-bound-profile-space.svg",
+      "sha256": "1654d57dfcafd113f7e8f7253df13337f769c4856d2bcbe734119aa4f38d1cea"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "639db62d26b4f70a221b8db7986fe3f109d3ddacb581cf49311520116d28cf14"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "d08c8196e173b98f853b7d14da3c4533249edc9129da9a7dc13ecc410350f280"
+    },
+    {
+      "path": "data/class-summary.csv",
+      "sha256": "957d79024c0bf13b45e1cc3694590071698080544dc77d740f6dd6f5e54d0619"
+    },
+    {
+      "path": "data/finite-executions.csv",
+      "sha256": "6e5ed782c9cfa571721ecac58f59a731972e92f8c55f24e034d55bc71fc5fcd9"
+    },
+    {
+      "path": "data/profile-summary.csv",
+      "sha256": "24dcfc679a5119f3f4767d90b9ccdda073d82c6f37ebd3bdf368eba83459dea2"
+    },
+    {
+      "path": "distributed_commit_simulator.py",
+      "sha256": "e000fff6784a7c5b36345dd02b6f6edd79ddc2ceef4b8144b3ed3a2e003e1076"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c733733e2bd77895b7941ebabd2ae6d45c1dca8c3c24972c54e7052657e298f3"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "65242fcae296bd210348b94e8735efd4db8b60f1d7b6b80bc04486c0a47ea756"
+    },
+    {
+      "path": "run_distributed_commit_study.py",
+      "sha256": "7a9a9a51dead2e816077d64385f4e051ea860f96683a1dfede35a68541534fe4"
+    },
+    {
+      "path": "Test-DistributedCommitStudy.ps1",
+      "sha256": "acb3644db95982c737811f0bde15f415252016fb183b14c3e50475792aa82692"
+    },
+    {
+      "path": "test_distributed_commit_simulator.py",
+      "sha256": "65293295510265905f6effb1abff1124830adffeb4abdf687d14ffe1e9cf0dc4"
+    }
+  ]
+}

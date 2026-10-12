@@ -1,0 +1,16 @@
+{
+  "profileCount": 256,
+  "caseClassCount": 14,
+  "methodCount": 3,
+  "executionCount": 10752,
+  "executionsPerMethod": 3584,
+  "certifiedVerificationFailureCount": 0,
+  "certifiedBlockedAtGuardCount": 0,
+  "certifiedAgreementViolationCount": 0,
+  "certifiedDurableDecisionConflictCount": 0,
+  "certifiedFalseCommitCount": 0,
+  "classicBlockedAtGuardCount": 3072,
+  "timeoutAgreementViolationCount": 256,
+  "timeoutDurableDecisionConflictCount": 2560,
+  "claimBoundary": "Finite model with linearizable durable decision log and bounded recovery; no arbitrary-partition or Byzantine claim."
+}

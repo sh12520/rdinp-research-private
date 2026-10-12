@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "bytes": 2201,
+      "path": "assumption-contract.json",
+      "sha256": "c22542b5c13c064014fe6c80938c76254d43ef780356a2321f2bb9c6e603ff72"
+    },
+    {
+      "bytes": 1467,
+      "path": "build_manifest.py",
+      "sha256": "9ec9e23eea7219268ba6e4a229c8199b3258bbace246e266b1cce4e0f7d3fd69"
+    },
+    {
+      "bytes": 13606,
+      "path": "build_plan.py",
+      "sha256": "0c5ec6c7572290505415c76b680e019f92990e6b0ac80b79494068149acc317c"
+    },
+    {
+      "bytes": 989,
+      "path": "CLAIM-BOUNDARY.md",
+      "sha256": "a6fd1c4011e8a1684a4d74e109ff68a06881d02ad49379fcbdba4a5f70a12426"
+    },
+    {
+      "bytes": 1894,
+      "path": "DEADLINE-DERIVATION.md",
+      "sha256": "84cdcf5ab96e43ea6dad96f5bda9ed381180d596ac94e2b68f436cac332e7105"
+    },
+    {
+      "bytes": 614,
+      "path": "fixtures/clock-v2-rejection-fixture.json",
+      "sha256": "b5114d7315e78289e0f1609b5665b4beed4ec71049be9352e55143d7caa0a7af"
+    },
+    {
+      "bytes": 1823,
+      "path": "FORMAL-RUN-GATE.md",
+      "sha256": "d51c83d1388e55d65582011df6d9679825ced2a929ad491a5f3b13510f138633"
+    },
+    {
+      "bytes": 907,
+      "path": "linux/preflight.sh",
+      "sha256": "2d3911afc269b79c2650e5d6c08522bc14ccebe7007e2f372c6f9900e3cd2d83"
+    },
+    {
+      "bytes": 1764,
+      "path": "PREREGISTRATION.md",
+      "sha256": "eb54fc116d1ef5de0658884307b055fd7b36d286e8155fd842cab697e8db7244"
+    },
+    {
+      "bytes": 1617,
+      "path": "provenance.json",
+      "sha256": "3902cf24e6bd3d904778285307f36766e96b02d4cbafb9173eb357c6237f6869"
+    },
+    {
+      "bytes": 1698,
+      "path": "README.md",
+      "sha256": "d1e47e198751b8afc869bc824df3c0dfa495fe162b659a0a89632076c16071d0"
+    },
+    {
+      "bytes": 2473,
+      "path": "RESEARCH-QUESTION.md",
+      "sha256": "f4ac22b3dc60ba7241706544d6bb844f134a977ba255599b7f59529671d49c33"
+    },
+    {
+      "bytes": 1896,
+      "path": "schemas/certificate-v3.schema.json",
+      "sha256": "29ca6b6dc1b9be6476958da38818a374efe047d4cc460a1eb82eb8c0e9c1778d"
+    },
+    {
+      "bytes": 1485,
+      "path": "schemas/protocol-envelope.schema.json",
+      "sha256": "d5cb86ce43fc615034956bfeee5109423ba7e55105a69d13223a3f5874e76955"
+    },
+    {
+      "bytes": 1399,
+      "path": "schemas/trial-evidence.schema.json",
+      "sha256": "d8abdc591a9f9bde5b300e02ff708df859caa8c41d487dec18cbd2226098c20d"
+    },
+    {
+      "bytes": 491,
+      "path": "SERVER-RUNBOOK.md",
+      "sha256": "82a364e81fa0d9b32cc0dddbd405be09a6f166c73c0f9e8c26bf8c94ac458a46"
+    },
+    {
+      "bytes": 1871,
+      "path": "STATE-MACHINE.md",
+      "sha256": "60a47ca681db92d2ada86475e7bd006133177af40512fef1f96ee99d255f7e4b"
+    },
+    {
+      "bytes": 1977,
+      "path": "SYSTEM-MODEL.md",
+      "sha256": "5ac3921a3f38c5f74ec75cca1c65b496519084b01cc03709e54920e0ef2a3821"
+    },
+    {
+      "bytes": 7653,
+      "path": "tests/test_v3b_package.py",
+      "sha256": "2bb2f17b4e3a24fa2de1162af342776422ed8c535738f814f396533c8f3a3e09"
+    },
+    {
+      "bytes": 64476,
+      "path": "v3b-plan.json",
+      "sha256": "d8b88e16e7a6b3471dbd2ccc116a44c54ed74b2eedc5b85dec8ae18da36abe7c"
+    },
+    {
+      "bytes": 1907,
+      "path": "verify_manifest.py",
+      "sha256": "036f70fb6961a90f3f40f0d5dbc78106ffee43d9e0a03234e525b97d00eebd0a"
+    },
+    {
+      "bytes": 4668,
+      "path": "verify_plan.py",
+      "sha256": "842e46dea19ed3d49212321024e20c8b777940780e1e09f411649d415c8ce9c2"
+    },
+    {
+      "bytes": 1264,
+      "path": "windows/Preflight.ps1",
+      "sha256": "7a5e0811739a4d77817a9a65014611a8dddd2a5484cbbbb33d1affc0c1e286ca"
+    },
+    {
+      "bytes": 424,
+      "path": "WINDOWS-RUNBOOK.md",
+      "sha256": "bfbe442b97d95dc1ea14459f6563db2e5d377177593e5b25b89851f19457f738"
+    }
+  ],
+  "formalRunAuthorized": false,
+  "planSha256": "a98dc75a06dd20082f6ea2d9ee3a4a583974878dff52c189f936e26953c09ae2",
+  "study": "RDINP V3-B clock-loss-resource composition preregistration",
+  "version": "composition-preregistration-v1"
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY. Trial- and matrix-completion request/ack envelopes. Compact ACK correlation uses a fresh client request ID plus responseToAttempt and resolves the remaining identity through the unique pending descriptor. Ordered trial/observation collections are shape-bounded here; their exact equality to the frozen plan is a semantic validator gate.",
+  "title": "RDINP V3-B0 Completion Messages",
+  "oneOf": [
+    {"$ref": "#/$defs/trialFinish"},
+    {"$ref": "#/$defs/trialFinishAck"},
+    {"$ref": "#/$defs/matrixFinish"},
+    {"$ref": "#/$defs/matrixFinishAck"}
+  ],
+  "$defs": {
+    "token64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "randomRequestId": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Fresh cryptographically random 256-bit client-generated request ID, unique for the run/attempt/session."
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bootId": {"$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/bootId"},
+    "challengeNonce": {"$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/challengeNonce"},
+    "reasonCode": {"$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/reasonCode"},
+    "rejectionReason": {"$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/rejectionReason"},
+    "observationId": {
+      "type": "string",
+      "enum": ["ISSUE", "MID", "PRE_EXPIRY", "POST_EXPIRY"],
+      "description": "Four trial age checkpoints. ISSUE is evidenced by candidate activation; only MID/PRE_EXPIRY/POST_EXPIRY are lifecycle RPC evaluations."
+    },
+    "trialIdentity": {
+      "type": "object",
+      "properties": {
+        "studyRunId": {"$ref": "#/$defs/token64"},
+        "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 3},
+        "trialId": {"$ref": "#/$defs/token64"},
+        "probeId": {"$ref": "#/$defs/token64"},
+        "challengeNonce": {"$ref": "#/$defs/challengeNonce"},
+        "clientBootId": {"$ref": "#/$defs/bootId"},
+        "serverBootId": {"$ref": "#/$defs/bootId"}
+      },
+      "required": ["studyRunId", "attemptOrdinal", "trialId", "probeId", "challengeNonce", "clientBootId", "serverBootId"]
+    },
+    "trialFinish": {
+      "allOf": [
+        {"$ref": "#/$defs/trialIdentity"},
+        {
+          "type": "object",
+          "properties": {
+            "protocol": {"const": "6G-RDINP"},
+            "version": {"const": "v3b0q-qualification-v3"},
+            "type": {"const": "B0_TRIAL_FINISH"},
+            "trialFinishRequestId": {"$ref": "#/$defs/randomRequestId"},
+            "candidateCertificateSha256": {"$ref": "#/$defs/sha256"},
+            "observationIds": {
+              "type": "array",
+              "prefixItems": [
+                {"const": "ISSUE"},
+                {"const": "MID"},
+                {"const": "PRE_EXPIRY"},
+                {"const": "POST_EXPIRY"}
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4,
+              "uniqueItems": true
+            },
+            "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9}
+          },
+          "required": [
+            "protocol", "version", "type", "trialFinishRequestId", "candidateCertificateSha256",
+            "observationIds", "messageAttempt"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "trialFinishAck": {
+      "type": "object",
+      "properties": {
+            "protocol": {"const": "6G-RDINP"},
+            "version": {"const": "v3b0q-qualification-v3"},
+            "type": {"const": "B0_TRIAL_FINISH_ACK"},
+            "trialFinishRequestId": {"$ref": "#/$defs/randomRequestId"},
+            "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+            "accepted": {"type": "boolean"},
+            "reason": {"$ref": "#/$defs/reasonCode"},
+            "observedProbeAttempts": {"type": "integer", "minimum": 0, "maximum": 225},
+            "observedLifecycleEvaluations": {"type": "integer", "minimum": 0, "maximum": 3}
+      },
+      "required": [
+        "protocol", "version", "type", "trialFinishRequestId", "responseToAttempt",
+        "accepted", "reason", "observedProbeAttempts", "observedLifecycleEvaluations"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"accepted": {"const": true}}, "required": ["accepted"]},
+          "then": {
+            "properties": {
+              "reason": {"const": "NONE"},
+              "observedLifecycleEvaluations": {"const": 3}
+            }
+          },
+          "else": {"properties": {"reason": {"$ref": "#/$defs/rejectionReason"}}}
+        }
+      ]
+    },
+    "matrixFinish": {
+      "type": "object",
+      "properties": {
+        "protocol": {"const": "6G-RDINP"},
+        "version": {"const": "v3b0q-qualification-v3"},
+        "type": {"const": "B0_MATRIX_FINISH"},
+        "studyRunId": {"$ref": "#/$defs/token64"},
+        "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 3},
+        "matrixFinishRequestId": {"$ref": "#/$defs/randomRequestId"},
+        "planSha256": {"$ref": "#/$defs/sha256"},
+        "targetV3BPlanSha256": {"$ref": "#/$defs/sha256"},
+        "completedTrialIds": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/token64"},
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9}
+      },
+      "required": [
+        "protocol", "version", "type", "studyRunId", "attemptOrdinal", "matrixFinishRequestId",
+        "planSha256", "targetV3BPlanSha256", "completedTrialIds", "messageAttempt"
+      ],
+      "additionalProperties": false
+    },
+    "matrixFinishAck": {
+      "type": "object",
+      "properties": {
+        "protocol": {"const": "6G-RDINP"},
+        "version": {"const": "v3b0q-qualification-v3"},
+        "type": {"const": "B0_MATRIX_FINISH_ACK"},
+        "matrixFinishRequestId": {"$ref": "#/$defs/randomRequestId"},
+        "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "planSha256": {"$ref": "#/$defs/sha256"},
+        "accepted": {"type": "boolean"},
+        "reason": {"$ref": "#/$defs/reasonCode"},
+        "completedTrialCount": {"type": "integer", "minimum": 0, "maximum": 3},
+        "serverAcceptedTrialCount": {"type": "integer", "minimum": 0, "maximum": 3}
+      },
+      "required": [
+        "protocol", "version", "type", "matrixFinishRequestId", "responseToAttempt", "planSha256",
+        "accepted", "reason", "completedTrialCount", "serverAcceptedTrialCount"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"accepted": {"const": true}}, "required": ["accepted"]},
+          "then": {
+            "properties": {
+              "reason": {"const": "NONE"},
+              "completedTrialCount": {"const": 3},
+              "serverAcceptedTrialCount": {"const": 3}
+            }
+          },
+          "else": {"properties": {"reason": {"$ref": "#/$defs/rejectionReason"}}
+          }
+        }
+      ]
+    }
+  }
+}

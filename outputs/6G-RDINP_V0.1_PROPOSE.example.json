@@ -1,0 +1,85 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.1",
+  "messageType": "PROPOSE",
+  "messageId": "msg-0001",
+  "negotiationId": "neg-20260813-0001",
+  "intentId": "intent-0001",
+  "sender": {
+    "agentId": "agent-initiator-01",
+    "role": "INITIATOR",
+    "endpoint": "https://initiator.example.org/a2a"
+  },
+  "recipient": {
+    "agentId": "agent-resource-01",
+    "role": "RESPONDER",
+    "endpoint": "https://resource.example.org/a2a"
+  },
+  "sequenceNumber": 0,
+  "roundNumber": 1,
+  "transmissionAttempt": 0,
+  "sentAt": "2026-08-13T08:00:00Z",
+  "deadline": "2026-08-13T08:00:05Z",
+  "expiresAt": "2026-08-13T08:00:01Z",
+  "idempotencyKey": "idem-neg-20260813-0001-0000",
+  "previousMessageDigest": null,
+  "payloadDigest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:initiator-01#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "nonce": "n-20260813-00000001",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "payload": {
+    "proposal": {
+      "proposalId": "proposal-0001",
+      "intentVersion": 1,
+      "intent": {
+        "objective": "Complete cooperative perception inference within the execution window.",
+        "executionWindow": {
+          "notBefore": "2026-08-13T08:00:10Z",
+          "notAfter": "2026-08-13T08:00:20Z"
+        },
+        "hardConstraints": [
+          {
+            "resourceType": "NETWORK",
+            "resourceId": "slice-urllc-01",
+            "metric": "LATENCY",
+            "unit": "ms",
+            "upperBound": 5,
+            "hard": true
+          },
+          {
+            "resourceType": "COMPUTE",
+            "resourceId": "edge-pool-01",
+            "metric": "COMPUTE",
+            "unit": "TOPS",
+            "lowerBound": 10,
+            "hard": true
+          }
+        ],
+        "preferences": [
+          {
+            "name": "energyCost",
+            "direction": "MINIMIZE",
+            "weight": 1
+          }
+        ]
+      },
+      "validUntil": "2026-08-13T08:00:02Z"
+    },
+    "maxRounds": 2,
+    "maxLogicalMessages": 6,
+    "maxRetransmissionsPerMessage": 2,
+    "maxTotalTransmissions": 18,
+    "networkProfile": {
+      "maxOneWayDelayMs": 100,
+      "maxConsecutiveLosses": 2,
+      "maxProcessingTimeMs": 50,
+      "retrySpacingMs": 120,
+      "maxClockSkewMs": 5
+    },
+    "securityProfile": "JCS-JWS-AUTHENTICATED-V1"
+  }
+}

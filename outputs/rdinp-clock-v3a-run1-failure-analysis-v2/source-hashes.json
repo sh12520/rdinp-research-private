@@ -1,0 +1,12 @@
+{
+  "clientFailureArchive": {
+    "bytes": 99010,
+    "path": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-clock-v3a-client-run1-partial-failure-20260921.tar.gz",
+    "sha256": "608cd301d2018e4164b1ed636b4ba2e7fcf4e1584febdbe14478b06d2ea18911"
+  },
+  "hostFailureArchive": {
+    "bytes": 129448,
+    "path": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-clock-v3a-host-run1-partial-failure-20260921.tar.gz",
+    "sha256": "a175724f355b293289bb77c28a4cdd6eb77d5dd075bc142e05091341bc6015f5"
+  }
+}

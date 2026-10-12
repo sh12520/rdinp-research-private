@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:profile-control:0.4-draft",
+  "title": "6G-RDINP V0.4 draft profile-control message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "messageId", "profileId",
+    "profileVersion", "controlSequence", "sender", "recipient", "createdAt",
+    "effectiveAt", "expiresAt", "idempotencyKey", "previousProfileDigest",
+    "payloadDigest", "payload", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"enum": ["PROFILE_UPDATE", "PROFILE_REVOKE", "PROFILE_ACK"]},
+    "messageId": {"type": "string", "format": "uuid"},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileVersion": {"type": "integer", "minimum": 1},
+    "controlSequence": {"type": "integer", "minimum": 1},
+    "sender": {"$ref": "#/$defs/participant"},
+    "recipient": {"$ref": "#/$defs/participant"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "effectiveAt": {"type": "string", "format": "date-time"},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "idempotencyKey": {"type": "string", "minLength": 1},
+    "previousProfileDigest": {"type": ["string", "null"]},
+    "payloadDigest": {"type": "string", "minLength": 16},
+    "payload": {"type": "object"},
+    "signature": {"$ref": "#/$defs/signature"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"messageType": {"const": "PROFILE_UPDATE"}}},
+      "then": {
+        "properties": {
+          "sender": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_MANAGER"}}}]},
+          "recipient": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_CONSUMER"}}}]},
+          "payload": {"$ref": "#/$defs/updatePayload"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"messageType": {"const": "PROFILE_REVOKE"}}},
+      "then": {
+        "properties": {
+          "sender": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_MANAGER"}}}]},
+          "recipient": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_CONSUMER"}}}]},
+          "payload": {"$ref": "#/$defs/revokePayload"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"messageType": {"const": "PROFILE_ACK"}}},
+      "then": {
+        "properties": {
+          "sender": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_CONSUMER"}}}]},
+          "recipient": {"allOf": [{"$ref": "#/$defs/participant"}, {"properties": {"role": {"const": "PROFILE_MANAGER"}}}]},
+          "payload": {"$ref": "#/$defs/ackPayload"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": {"type": "string", "minLength": 1},
+        "role": {"enum": ["PROFILE_MANAGER", "PROFILE_CONSUMER"]}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "scope": {"const": "RDINP-PROFILE-CONTROL-V0.4-DRAFT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    },
+    "guaranteeProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxConsecutiveLossesIR", "maxConsecutiveLossesRI", "maxOneWayDelayMsIR",
+        "maxOneWayDelayMsRI", "retryIntervalMsIR", "retryIntervalMsRI",
+        "maxReceiverProcessingTimeMsIR", "maxReceiverProcessingTimeMsRI", "maxClockSkewMs",
+        "maxSenderSecurityProcessingTimeMsIR", "maxSenderSecurityProcessingTimeMsRI",
+        "maxCanonicalMessageBytesIR", "maxCanonicalMessageBytesRI", "securityProfileId",
+        "signatureFormat", "signatureAlgorithm", "cryptoTimingEvidenceId", "keyResolutionMode",
+        "assuranceClass", "eligibleForDeterministicAdmission", "validUntil"
+      ],
+      "properties": {
+        "maxConsecutiveLossesIR": {"type": "integer", "minimum": 0},
+        "maxConsecutiveLossesRI": {"type": "integer", "minimum": 0},
+        "maxOneWayDelayMsIR": {"type": "integer", "minimum": 0},
+        "maxOneWayDelayMsRI": {"type": "integer", "minimum": 0},
+        "retryIntervalMsIR": {"type": "integer", "minimum": 1},
+        "retryIntervalMsRI": {"type": "integer", "minimum": 1},
+        "maxReceiverProcessingTimeMsIR": {"type": "integer", "minimum": 0},
+        "maxReceiverProcessingTimeMsRI": {"type": "integer", "minimum": 0},
+        "maxClockSkewMs": {"type": "integer", "minimum": 0},
+        "maxSenderSecurityProcessingTimeMsIR": {"type": "integer", "minimum": 0},
+        "maxSenderSecurityProcessingTimeMsRI": {"type": "integer", "minimum": 0},
+        "maxCanonicalMessageBytesIR": {"type": "integer", "minimum": 1},
+        "maxCanonicalMessageBytesRI": {"type": "integer", "minimum": 1},
+        "securityProfileId": {
+          "enum": [
+            "RDINP-JWS-ES256-JCS-2026A", "RDINP-JWS-ED25519-JCS-2026A",
+            "RDINP-COSE-ES256-JCS-2026A", "RDINP-COSE-ED25519-JCS-2026A"
+          ]
+        },
+        "signatureFormat": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "signatureAlgorithm": {"enum": ["ES256", "Ed25519"]},
+        "cryptoTimingEvidenceId": {"type": "string", "minLength": 1},
+        "keyResolutionMode": {"const": "PRELOADED_OR_BOUNDED"},
+        "assuranceClass": {"enum": ["EMPIRICAL_PROBABILISTIC", "LOWER_LAYER_DETERMINISTIC"]},
+        "eligibleForDeterministicAdmission": {"type": "boolean"},
+        "validUntil": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"securityProfileId": {"const": "RDINP-JWS-ES256-JCS-2026A"}}},
+          "then": {"properties": {"signatureFormat": {"const": "JWS-COMPACT-DETACHED"}, "signatureAlgorithm": {"const": "ES256"}}}
+        },
+        {
+          "if": {"properties": {"securityProfileId": {"const": "RDINP-JWS-ED25519-JCS-2026A"}}},
+          "then": {"properties": {"signatureFormat": {"const": "JWS-COMPACT-DETACHED"}, "signatureAlgorithm": {"const": "Ed25519"}}}
+        },
+        {
+          "if": {"properties": {"securityProfileId": {"const": "RDINP-COSE-ES256-JCS-2026A"}}},
+          "then": {"properties": {"signatureFormat": {"const": "COSE-SIGN1-DETACHED"}, "signatureAlgorithm": {"const": "ES256"}}}
+        },
+        {
+          "if": {"properties": {"securityProfileId": {"const": "RDINP-COSE-ED25519-JCS-2026A"}}},
+          "then": {"properties": {"signatureFormat": {"const": "COSE-SIGN1-DETACHED"}, "signatureAlgorithm": {"const": "Ed25519"}}}
+        }
+      ]
+    },
+    "calibrationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["calibrationEvidenceId", "assuranceClass", "eligibleForDeterministicAdmission", "validUntil", "lowerLayerContractId"],
+      "properties": {
+        "calibrationEvidenceId": {"type": "string", "format": "uuid"},
+        "assuranceClass": {"enum": ["EMPIRICAL_PROBABILISTIC", "LOWER_LAYER_DETERMINISTIC"]},
+        "eligibleForDeterministicAdmission": {"type": "boolean"},
+        "validUntil": {"type": "string", "format": "date-time"},
+        "lowerLayerContractId": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"assuranceClass": {"const": "EMPIRICAL_PROBABILISTIC"}}},
+          "then": {"properties": {"eligibleForDeterministicAdmission": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"assuranceClass": {"const": "LOWER_LAYER_DETERMINISTIC"}}},
+          "then": {
+            "properties": {
+              "eligibleForDeterministicAdmission": {"const": true},
+              "lowerLayerContractId": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ]
+    },
+    "updatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["previousProfileVersion", "profileDigest", "activationPolicy", "guaranteeProfile", "calibrationEvidence"],
+      "properties": {
+        "previousProfileVersion": {"type": ["integer", "null"], "minimum": 1},
+        "profileDigest": {"type": "string", "minLength": 16},
+        "activationPolicy": {"const": "NEW_NEGOTIATIONS_ONLY"},
+        "guaranteeProfile": {"$ref": "#/$defs/guaranteeProfile"},
+        "calibrationEvidence": {"$ref": "#/$defs/calibrationEvidence"}
+      }
+    },
+    "revokePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revokedProfileDigest", "scope", "reasonCode", "observedAt", "driftEvidenceDigest"],
+      "properties": {
+        "revokedProfileDigest": {"type": "string", "minLength": 16},
+        "scope": {"enum": ["NEW_ADMISSIONS_ONLY", "ALL_NON_COMMITTED", "EMERGENCY_ALL"]},
+        "reasonCode": {"enum": ["CHANNEL_MODEL_DRIFT", "LOWER_LAYER_CONTRACT_REVOKED", "SECURITY_INCIDENT", "OPERATOR_ACTION"]},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "driftEvidenceDigest": {"type": "string", "minLength": 16}
+      }
+    },
+    "ackPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requestMessageId", "status", "duplicate", "currentVersion", "currentProfileDigest", "reasonCode"],
+      "properties": {
+        "requestMessageId": {"type": "string", "format": "uuid"},
+        "status": {"enum": ["APPLIED", "REJECTED"]},
+        "duplicate": {"type": "boolean"},
+        "currentVersion": {"type": ["integer", "null"], "minimum": 1},
+        "currentProfileDigest": {"type": ["string", "null"]},
+        "reasonCode": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "canonicalization": "RDINP-CJSON-1",
+  "checks": [
+    {
+      "byteLength": 504,
+      "name": "sampleVector",
+      "sha256": "8e2d0cdd54b00aa2a6b8df9d7398ff3b2089f403c3f9f6fed047a1608d882df2"
+    },
+    {
+      "byteLength": 343,
+      "name": "planIdentity",
+      "sha256": "44118f6f4815f8bc365e0e6d840ccd00e7ecd31018e9fadfbf3d918ce54f3206"
+    },
+    {
+      "byteLength": 502,
+      "name": "finalizeSample",
+      "sha256": "d70cedc9a1864365af859a0584355561f15436163b7a2fe31c11e5916cafc428"
+    },
+    {
+      "byteLength": 765,
+      "name": "finalizeMessage",
+      "sha256": "6e87d30b154da697bd03e0c94ae01b5650dba0af4307b0e388d73f59f5a9f87e"
+    }
+  ],
+  "implementation": "cpython",
+  "inputSha256": {
+    "rdinp-v3b0-clock-qualification-v3-canonical-json-vector.json": "7973e7f91215f2bba48a70f83c9dda714249e3286221170ed4cc655c2e24eb06",
+    "rdinp-v3b0-clock-qualification-v3-finalize-sample-message-vector.json": "98172c1793ab6b33349307a9060f163673109c548cd3b7517cfe386c8d7da76e",
+    "rdinp-v3b0-clock-qualification-v3-plan-identity-vector.json": "67d9c0f7ddc6818087a221b0f4028378c1c259e4fa5c19366b7455bbc52dfa0d"
+  },
+  "limitation": "Local Python-only vector check; server Python runtime, all legal JSON values, schemas, and protocol execution are not covered.",
+  "runtime": "3.14.4",
+  "status": "PASS_PYTHON_STDLIB_CJSON_GOLDEN_VECTORS",
+  "vectorCount": 4
+}

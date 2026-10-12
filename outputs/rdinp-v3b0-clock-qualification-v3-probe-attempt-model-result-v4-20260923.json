@@ -1,0 +1,213 @@
+{
+  "a9SampleConstructionFailures": 0,
+  "a9TracePairs": 10812,
+  "a9UnfulfilledTraceCount": 0,
+  "a9VerifiedSuccessfulTraces": 10812,
+  "assumptions": {
+    "absoluteOperationDeadlineNs": "720000000",
+    "burstBoundPerDirection": 2,
+    "lossDefinition": "separate request-direction and delivered-response-direction loss words; each has no more than B consecutive losses",
+    "maxAttempts": 9,
+    "rtoNs": "80000000",
+    "timelyResponseNsAfterSend": "2000000"
+  },
+  "checkerSha256": "4d0c1610486cdff5280e9e607837480285108ebcd4d0864e43c2dedf77059548",
+  "failures": [],
+  "inputSha256": {
+    "candidateAgeProfile": "fbe10edb6eaa9fb646413b7ba041f66481b54746ead1ac5bf9fbdbc95a0b33c6",
+    "retryModelSource": "ef035cfcbef7d329de5cb7bee3290bcefb95459d72b3eb2ea05e52a2db13bb65"
+  },
+  "limitations": [
+    "This model covers one sequence and the registered loss-word abstraction; it does not combine all protocol phases or implement a real timeout scheduler.",
+    "Response reordering and absolute-deadline edge cases are checked as focused semantic fixtures, not exhaustively combined with every loss trace.",
+    "Server cache persistence, OS/process restart, real sendto timestamps, endpoint byte serialization, and UDP/PCAP behavior are not tested.",
+    "The result depends on the per-direction burst-loss and timely-response assumptions stated above; it does not cover arbitrary partition or unconstrained cross-direction loss."
+  ],
+  "lossEnumeration": [
+    {
+      "attempts": 1,
+      "requestWordCount": 2,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 3,
+      "unfulfilledTraceCount": 2,
+      "verifiedSuccessfulTraces": 1
+    },
+    {
+      "attempts": 2,
+      "requestWordCount": 4,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 9,
+      "unfulfilledTraceCount": 4,
+      "verifiedSuccessfulTraces": 5
+    },
+    {
+      "attempts": 3,
+      "requestWordCount": 7,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 25,
+      "unfulfilledTraceCount": 6,
+      "verifiedSuccessfulTraces": 19
+    },
+    {
+      "attempts": 4,
+      "requestWordCount": 13,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 69,
+      "unfulfilledTraceCount": 8,
+      "verifiedSuccessfulTraces": 61
+    },
+    {
+      "attempts": 5,
+      "requestWordCount": 24,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 189,
+      "unfulfilledTraceCount": 8,
+      "verifiedSuccessfulTraces": 181
+    },
+    {
+      "attempts": 6,
+      "requestWordCount": 44,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 519,
+      "unfulfilledTraceCount": 6,
+      "verifiedSuccessfulTraces": 513
+    },
+    {
+      "attempts": 7,
+      "requestWordCount": 81,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 1428,
+      "unfulfilledTraceCount": 3,
+      "verifiedSuccessfulTraces": 1425
+    },
+    {
+      "attempts": 8,
+      "requestWordCount": 149,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 3930,
+      "unfulfilledTraceCount": 1,
+      "verifiedSuccessfulTraces": 3929
+    },
+    {
+      "attempts": 9,
+      "requestWordCount": 274,
+      "sampleConstructionFailures": 0,
+      "tracePairCount": 10812,
+      "unfulfilledTraceCount": 0,
+      "verifiedSuccessfulTraces": 10812
+    }
+  ],
+  "scope": "finite PROBE fresh-anchor/cache/correlation model combined with per-direction burst-loss words; no endpoint or network",
+  "semanticCaseCount": 10,
+  "semanticCases": [
+    {
+      "actual": {
+        "request1Digest": "fc234078348c8f7692775d30616f21137968fec67a326a33e86b223f6d2195a3",
+        "request2Digest": "e9509a97ddc5a9e64df26b23b3bfd2a90c2e804a05d796a900e173374a4fad9b"
+      },
+      "case": "new-attempt-has-fresh-client-anchors-and-new-bytes",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "firstStatus": "FIRST_EVALUATION",
+        "replayStatus": "CACHED_REPLAY",
+        "serverEvaluations": 1
+      },
+      "case": "same-attempt-byte-identical-replay-uses-one-server-evaluation",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "responseToAttempt": 2,
+        "serverEvaluations": 2,
+        "status": "FIRST_EVALUATION"
+      },
+      "case": "new-attempt-has-distinct-response-anchor-and-request-digest",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "collisionRejected": true,
+        "finishDecision": {
+          "accepted": false,
+          "reason": "PROBE_ATTEMPT_CONTENT_COLLISION"
+        },
+        "postCollisionReplayRejected": true,
+        "serverEvaluations": 2
+      },
+      "case": "collision-latches-trial-invalid-and-finish-rejects",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "sample": null,
+        "status": "RESPONSE_ATTEMPT_MISMATCH"
+      },
+      "case": "wrong-responseToAttempt-cannot-borrow-other-attempt-anchor",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "sample": null,
+        "status": "EVIDENCE_DIGEST_MISMATCH"
+      },
+      "case": "unknown-original-request-digest-fails-closed",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "sample": null,
+        "status": "RESPONSE_IDENTITY_MISMATCH"
+      },
+      "case": "response-from-other-server-boot-is-rejected-before-sample-construction",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "lateStatus": "TERMINAL_SAMPLE_ALREADY_ACCEPTED",
+        "responseReceivedAfterAttempt2Send": true,
+        "sample": {
+          "attempt": 1,
+          "clientSendMonotonicNs": "100",
+          "clientSendWallNs": "1000",
+          "sequence": 4,
+          "serverReceiveMonotonicNs": "900000001000004",
+          "serverReceiveWallNs": "1800000000001000004",
+          "serverSendMonotonicNs": "900000001200004",
+          "serverSendWallNs": "1800000000001200004"
+        }
+      },
+      "case": "accepted-response-uses-matching-attempt-anchor-and-terminal-is-absorbing",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "atDeadline": "DEADLINE_EXCEEDED",
+        "oneNsBefore": "SAMPLE_ACCEPTED"
+      },
+      "case": "absolute-deadline-is-strict-and-predeadline-response-is-accepted",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": {
+        "attempt10Rejected": true,
+        "maxAttempts": 9
+      },
+      "case": "attempt-above-profile-cap-rejected",
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "semanticCasesPassed": 10,
+  "status": "PASS_PROBE_ATTEMPT_REFERENCE_MODEL"
+}

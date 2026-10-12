@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rdinp.example/schemas/day59/commit-request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["messageType", "protocolVersion", "trialId", "negotiationId", "messageId", "idempotencyKey", "reservationId", "resourceEpoch", "fencingToken", "decisionDigest"],
+  "properties": {
+    "messageType": {"const": "COMMIT_REQUEST"},
+    "protocolVersion": {"const": "0.4-draft"},
+    "trialId": {"type": "string"},
+    "negotiationId": {"type": "string"},
+    "messageId": {"type": "string"},
+    "idempotencyKey": {"type": "string"},
+    "reservationId": {"type": "string"},
+    "resourceEpoch": {"type": "integer", "minimum": 1},
+    "fencingToken": {"type": "integer", "minimum": 1},
+    "decisionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

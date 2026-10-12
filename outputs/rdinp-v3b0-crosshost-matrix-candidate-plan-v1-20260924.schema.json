@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-crosshost-matrix-candidate-plan-v1.schema.json",
+  "$comment": "REVIEW-ONLY CANDIDATE. This is the three-trial V3-B0 clock qualification/fault schedule, not the separate V3-B2 finalize-transfer subprotocol or the statistical operation-block plan. It cannot authorize a run. A final plan hash is withheld until owner decisions, implementation evidence, and release approval are complete.",
+  "title": "RDINP V3-B0 Cross-Host Matrix Candidate Plan",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "planVersion": {"const": "rdinp-v3b0-crosshost-matrix-candidate-plan-v1"},
+    "planId": {"const": "RDINP-V3-B0-CROSSHOST-CANDIDATE-20260924"},
+    "planStatus": {"const": "CANDIDATE_NOT_FROZEN"},
+    "frozenPlanSha256": {"type": "null"},
+    "approved": {"const": false},
+    "formalHostRunAllowed": {"const": false},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "study": {"const": "RDINP V3-B0 cross-host composable clock implementation qualification"},
+    "scope": {"type": "string", "minLength": 1, "maxLength": 1200},
+    "sourceBindings": {"$ref": "#/$defs/sourceBindings"},
+    "trialDesign": {"$ref": "#/$defs/trialDesign"},
+    "timingModelCandidate": {"$ref": "#/$defs/timingModelCandidate"},
+    "matrixBudgetCandidate": {"$ref": "#/$defs/matrixBudgetCandidate"},
+    "faultExpansionRule": {"$ref": "#/$defs/faultExpansionRule"},
+    "logicalOperationIdentityRule": {"$ref": "#/$defs/logicalOperationIdentityRule"},
+    "trials": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/trial"}
+    },
+    "aggregateCounts": {"$ref": "#/$defs/aggregateCounts"},
+    "freezeGates": {"$ref": "#/$defs/freezeGates"},
+    "separationRules": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "required": [
+    "$schema", "planVersion", "planId", "planStatus", "frozenPlanSha256", "approved",
+    "formalHostRunAllowed", "protocolVersion", "study", "scope", "sourceBindings",
+    "trialDesign", "timingModelCandidate", "matrixBudgetCandidate", "faultExpansionRule",
+    "logicalOperationIdentityRule", "trials", "aggregateCounts", "freezeGates", "separationRules"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceBindings": {
+      "type": "object",
+      "properties": {
+        "interfaceSha256": {"$ref": "#/$defs/sha256"},
+        "preregistrationSha256": {"$ref": "#/$defs/sha256"},
+        "candidateProfileSha256": {"$ref": "#/$defs/sha256"},
+        "endpointTimingProfileSha256": {"$ref": "#/$defs/sha256"},
+        "attemptReferenceMapSha256": {"$ref": "#/$defs/sha256"},
+        "clockSampleSchemaSha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["interfaceSha256", "preregistrationSha256", "candidateProfileSha256", "endpointTimingProfileSha256", "attemptReferenceMapSha256", "clockSampleSchemaSha256"],
+      "additionalProperties": false
+    },
+    "trialDesign": {
+      "type": "object",
+      "properties": {
+        "expectedTrialCount": {"const": 3},
+        "sampleCountPerTrial": {"const": 25},
+        "sampleSpacingMs": {"const": 5},
+        "maxFreshAttemptOrdinals": {"const": 3},
+        "confirmationSelectionRule": {"const": "FIRST_FULL_RUN_PASSING_ELIGIBILITY_AND_INSTRUMENT_FIDELITY"},
+        "fixedTotalSendCountGate": {"const": false},
+        "denominatorPolicy": {"const": "RETAIN_ALL_PREREGISTERED_TRIALS_AND_LOGICAL_OPERATIONS"}
+      },
+      "required": ["expectedTrialCount", "sampleCountPerTrial", "sampleSpacingMs", "maxFreshAttemptOrdinals", "confirmationSelectionRule", "fixedTotalSendCountGate", "denominatorPolicy"],
+      "additionalProperties": false
+    },
+    "timingModelCandidate": {
+      "type": "object",
+      "properties": {
+        "perDirectionBurstBound": {"const": 2},
+        "maxAttempts": {"const": 9},
+        "ordinaryRtoNs": {"const": "250000000"},
+        "freshnessCriticalLifecycleRtoNs": {"const": "80000000"},
+        "operationDeadlineAnchor": {"const": "FIRST_SUCCESSFUL_SENDTO_RETURN_ON_LOCAL_MONOTONIC_CLOCK"},
+        "operationDeadlineRule": {"const": "operationStartMonoNs + maxAttempts * classRtoNs; immutable"},
+        "attemptRetirementPolicy": {"const": "UNRESOLVED_D11; candidate profile suggests B"},
+        "protocolCompletionEndpoint": {"const": "UNRESOLVED_D11"},
+        "dispatchLagBoundNs": {"type": "null"},
+        "completionLatencyBoundNs": {"type": "null"},
+        "semanticToLatchReserveNs": {"type": "null"},
+        "requiredStrictCondition": {"const": "8*D + Rmax < RTO"},
+        "runtimeBoundStatus": {"const": "UNPROVEN"}
+      },
+      "required": ["perDirectionBurstBound", "maxAttempts", "ordinaryRtoNs", "freshnessCriticalLifecycleRtoNs", "operationDeadlineAnchor", "operationDeadlineRule", "attemptRetirementPolicy", "protocolCompletionEndpoint", "dispatchLagBoundNs", "completionLatencyBoundNs", "semanticToLatchReserveNs", "requiredStrictCondition", "runtimeBoundStatus"],
+      "additionalProperties": false
+    },
+    "matrixBudgetCandidate": {
+      "type": "object",
+      "properties": {
+        "singleTrialDeadlineMs": {"const": 190000},
+        "matrixDeadlineMs": {"const": 630000},
+        "hostSessionTimeoutMs": {"const": 660000},
+        "nominalArithmeticOnly": {"const": true},
+        "runtimeSchedulingAndNetworkBoundsProven": {"const": false}
+      },
+      "required": ["singleTrialDeadlineMs", "matrixDeadlineMs", "hostSessionTimeoutMs", "nominalArithmeticOnly", "runtimeSchedulingAndNetworkBoundsProven"],
+      "additionalProperties": false
+    },
+    "faultExpansionRule": {
+      "type": "object",
+      "properties": {
+        "attemptArrayMeaning": {"const": "ONE_PLANNED_DATAGRAM_DROP_PER_INTEGER_ATTEMPT_REFERENCE"},
+        "keyFields": {
+          "const": ["trialId", "logicalOperationId", "messageType", "direction", "attemptReference"]
+        },
+        "attemptFieldMustMatchPinnedMap": {"const": true},
+        "preserveRawAttemptFieldAndValue": {"const": true},
+        "plannedAndObservedFaultLedgersSeparate": {"const": true},
+        "extraUnplannedLosses": {"const": "COUNT_SEPARATELY_AND_RECOMPUTE_DIRECTIONAL_BURST_BOUND"}
+      },
+      "required": ["attemptArrayMeaning", "keyFields", "attemptFieldMustMatchPinnedMap", "preserveRawAttemptFieldAndValue", "plannedAndObservedFaultLedgersSeparate", "extraUnplannedLosses"],
+      "additionalProperties": false
+    },
+    "logicalOperationIdentityRule": {
+      "type": "object",
+      "properties": {
+        "identityIsOutOfBandLedgerKey": {"const": true},
+        "templateSubstitution": {"const": "Replace each {field} using the corresponding wire field after validating message identity; inherited trialId scopes the key."},
+        "probe": {"const": "PROBE:{probeId}:SEQ:{sequence}"},
+        "finalizeSample": {"const": "FINALIZE_SAMPLE:{transferId}:SEQ:{sequence}"},
+        "finalizeBegin": {"const": "FINALIZE_BEGIN:{transferId}"},
+        "finalizeCommit": {"const": "FINALIZE_COMMIT:{transferId}"},
+        "candidateGet": {"const": "CANDIDATE_GET:{candidateTransferId}"},
+        "transferChunk": {"const": "TRANSFER_CHUNK:{transferId}:CHUNK:{chunkIndex}"},
+        "candidateReceived": {"const": "CANDIDATE_RECEIVED:{candidateTransferId}"},
+        "candidateActivate": {"const": "CANDIDATE_ACTIVATE:{candidateTransferId}"},
+        "actualWireIdsGeneratedAtRuntime": {"const": true}
+      },
+      "required": ["identityIsOutOfBandLedgerKey", "templateSubstitution", "probe", "finalizeSample", "finalizeBegin", "finalizeCommit", "candidateGet", "transferChunk", "candidateReceived", "candidateActivate", "actualWireIdsGeneratedAtRuntime"],
+      "additionalProperties": false
+    },
+    "faultGroup": {
+      "type": "object",
+      "properties": {
+        "faultGroupId": {"type": "string", "minLength": 1, "maxLength": 96},
+        "logicalOperationIdTemplate": {"type": "string", "minLength": 1, "maxLength": 256},
+        "identityFields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 64}},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "sequence": {"type": "integer", "minimum": 1, "maximum": 25},
+            "chunkIndex": {"type": "integer", "minimum": 0, "maximum": 15}
+          },
+          "additionalProperties": false
+        },
+        "messageType": {"enum": ["B0_CERT_START", "B0_CERT_START_ACK", "B0_PROBE_REQUEST", "B0_PROBE_RESPONSE", "B0_LIFECYCLE_OBSERVE", "B0_LIFECYCLE_ACK", "B0_FINALIZE_BEGIN", "B0_FINALIZE_BEGIN_ACK", "B0_FINALIZE_SAMPLE", "B0_FINALIZE_SAMPLE_ACK", "B0_FINALIZE_COMMIT", "B0_FINALIZE_RESULT", "B0_CANDIDATE_GET", "B0_CANDIDATE_GET_ACK", "B0_TRANSFER_CHUNK", "B0_TRANSFER_CHUNK_ACK", "B0_CANDIDATE_RECEIVED", "B0_CANDIDATE_RECEIVED_ACK", "B0_CANDIDATE_ACTIVATE", "B0_CANDIDATE_ACTIVATE_ACK", "B0_TRIAL_FINISH", "B0_TRIAL_FINISH_ACK", "B0_MATRIX_FINISH", "B0_MATRIX_FINISH_ACK"]},
+        "direction": {"enum": ["CLIENT_TO_SERVER", "SERVER_TO_CLIENT"]},
+        "attemptField": {"enum": ["messageAttempt", "responseToAttempt"]},
+        "attemptReferences": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 9}},
+        "attemptReferenceSource": {"const": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"}
+      },
+      "required": ["faultGroupId", "logicalOperationIdTemplate", "identityFields", "scope", "messageType", "direction", "attemptField", "attemptReferences", "attemptReferenceSource"],
+      "additionalProperties": false
+    },
+    "nominalSuccess": {
+      "type": "object",
+      "properties": {
+        "logicalOperationIdTemplate": {"type": "string", "minLength": 1, "maxLength": 256},
+        "scope": {"type": "object", "properties": {"sequence": {"type": "integer", "minimum": 1, "maximum": 25}, "chunkIndex": {"type": "integer", "minimum": 0, "maximum": 15}}, "additionalProperties": false},
+        "nominalFirstSuccessfulAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "rtoClass": {"enum": ["ordinary", "freshnessCriticalLifecycle"]}
+      },
+      "required": ["logicalOperationIdTemplate", "scope", "nominalFirstSuccessfulAttempt", "rtoClass"],
+      "additionalProperties": false
+    },
+    "trial": {
+      "type": "object",
+      "properties": {
+        "trialId": {"enum": ["V3B0Q-NO_LOSS-C1", "V3B0Q-RESPONSE_DROP_2-C2", "V3B0Q-B2_COMPOSED_WORST-C3"]},
+        "scenario": {"enum": ["NO_LOSS", "RESPONSE_DROP_2", "B2_COMPOSED_WORST"]},
+        "ordinalInMatrix": {"type": "integer", "minimum": 1, "maximum": 3},
+        "sampleCount": {"const": 25},
+        "plannedFaultGroups": {"type": "array", "items": {"$ref": "#/$defs/faultGroup"}},
+        "plannedFaultGroupCount": {"type": "integer", "minimum": 0},
+        "plannedFaultEventCount": {"type": "integer", "minimum": 0},
+        "expectedAllSamplesAccepted": {"const": true},
+        "nominalSuccesses": {"type": "array", "items": {"$ref": "#/$defs/nominalSuccess"}},
+        "retryAccounting": {"const": "derive actual sends/retries from client ledger; do not gate fixed total send count"}
+      },
+      "required": ["trialId", "scenario", "ordinalInMatrix", "sampleCount", "plannedFaultGroups", "plannedFaultGroupCount", "plannedFaultEventCount", "expectedAllSamplesAccepted", "nominalSuccesses", "retryAccounting"],
+      "additionalProperties": false
+    },
+    "aggregateCounts": {
+      "type": "object",
+      "properties": {
+        "trialCount": {"const": 3},
+        "plannedFaultGroupCount": {"const": 10},
+        "plannedFaultEventCount": {"const": 24},
+        "plannedFaultEventsExpandedFromAttempts": {"const": true}
+      },
+      "required": ["trialCount", "plannedFaultGroupCount", "plannedFaultEventCount", "plannedFaultEventsExpandedFromAttempts"],
+      "additionalProperties": false
+    },
+    "freezeGates": {
+      "type": "object",
+      "properties": {
+        "ownerD1ThroughD11Approval": {"const": "OPEN"},
+        "d11CompletionEndpoint": {"const": "OPEN"},
+        "serverConsistencyS1OrS2": {"const": "OPEN"},
+        "probeCollisionWireOutcome": {"const": "OPEN"},
+        "runtimeD_Rmax_Q_latchBounds": {"const": "UNPROVEN"},
+        "finalMachinePlanSha256": {"type": "null"},
+        "formalHostRun": {"const": "BLOCKED"}
+      },
+      "required": ["ownerD1ThroughD11Approval", "d11CompletionEndpoint", "serverConsistencyS1OrS2", "probeCollisionWireOutcome", "runtimeD_Rmax_Q_latchBounds", "finalMachinePlanSha256", "formalHostRun"],
+      "additionalProperties": false
+    }
+  }
+}

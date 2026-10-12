@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:feedback-aware-transport-selection-result:0.4-draft",
+  "title": "RDINP feedback-aware proof transport selection result",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "selectionDigest", "status", "selectedMode", "proofWireBytes", "deadlineMs", "controlAckLossBound", "controlRetryIntervalMs", "feedbackRecoveryBoundMs", "alternatives"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"}, "messageType": {"const": "FEEDBACK_AWARE_TRANSPORT_SELECTION_RESULT"},
+    "selectionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "status": {"enum": ["SELECTED", "REJECTED"]},
+    "selectedMode": {"type": ["string", "null"], "enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ", null]},
+    "proofWireBytes": {"type": "integer", "minimum": 1}, "deadlineMs": {"type": "integer", "minimum": 1},
+    "controlAckLossBound": {"type": "integer", "minimum": 0}, "controlRetryIntervalMs": {"type": "integer", "minimum": 1},
+    "feedbackRecoveryBoundMs": {"type": "integer", "minimum": 0}, "errorCode": {"const": "NO_TRANSPORT_MECHANISM_FEASIBLE"},
+    "alternatives": {"type": "array", "minItems": 4, "maxItems": 4, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "dataFragments", "parityFragments", "nominalWireBytes", "worstWireBytes", "baseWorstLatencyMs", "feedbackRecoveryBoundMs", "correctedWorstLatencyMs", "deadlineFeasible", "paretoOptimal"],
+      "properties": {
+        "mode": {"enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ"]},
+        "dataFragments": {"type": "integer", "minimum": 1}, "parityFragments": {"type": "integer", "minimum": 0},
+        "nominalWireBytes": {"type": "integer", "minimum": 1}, "worstWireBytes": {"type": "integer", "minimum": 1},
+        "baseWorstLatencyMs": {"type": "integer", "minimum": 1}, "feedbackRecoveryBoundMs": {"type": "integer", "minimum": 0},
+        "correctedWorstLatencyMs": {"type": "integer", "minimum": 1}, "deadlineFeasible": {"type": "boolean"}, "paretoOptimal": {"type": "boolean"}
+      }
+    }}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "SELECTED"}}}, "then": {"properties": {"selectedMode": {"type": "string"}}, "not": {"required": ["errorCode"]}}},
+    {"if": {"properties": {"status": {"const": "REJECTED"}}}, "then": {"properties": {"selectedMode": {"const": null}}, "required": ["errorCode"]}}
+  ]
+}

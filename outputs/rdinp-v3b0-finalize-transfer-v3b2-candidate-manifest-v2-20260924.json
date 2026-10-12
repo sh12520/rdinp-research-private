@@ -1,0 +1,44 @@
+{
+  "manifestVersion": "2",
+  "study": "RDINP V3-B0 finalize-transfer v3b2",
+  "status": "LOCAL_CANDIDATE_UNFROZEN_NOT_DEPLOYED_NOT_HOST_QUALIFIED",
+  "planSha256": "0805a5d7fac201e070ddda9f91db85222444f6729659db38f6616d8769118ea1",
+  "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+  "wireVectorLedgerSha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b",
+  "artifacts": [
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2.schema.json", "bytes": 12694, "sha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f", "role": "closed schema; ACK status and terminal-state pairings constrained" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-wire-vectors-v1-20260924.json", "bytes": 10405, "sha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b", "role": "schema-bound canonical maximum-size vectors for all 10 message types" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v5-20260924.json", "bytes": 22778, "sha256": "adfe6d2175ef76cfebf3374861779facf099e6458b280f44bd97260ac66d3da2", "role": "machine-readable unfrozen 15-trial plan" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v5-20260924.md", "bytes": 3524, "sha256": "c3cc691efb65159771b9673378ddd4d35b43367781aec5d1a35d2cab5dfff213", "role": "human-readable candidate plan and host gates" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-model-result-v7-20260924.json", "bytes": 9232, "sha256": "4174f73196c3b209b2496c9d784d9ab4b9eb55c2962763bceea46c6c0da51c7d", "role": "finite burst-loss/deadline/resource model based on exact vector sizes" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-draft-v1-20260924.md", "bytes": 10422, "sha256": "476ea82ea1402a1fba0a89d686944ea6a953f4e166096a74fc43cbffe17574ff", "role": "candidate protocol design, state and message semantics" },
+    { "path": "rdinp_v3b2_finalize_transfer_reference.py", "bytes": 23092, "sha256": "e78dc35ad27ccc9d10a566519e5c96a4dce2bb879cf37c3ca21ebc7af90fb7ac", "role": "local reference state machine and wire-envelope allowlist encoder" },
+    { "path": "analyze_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 17745, "sha256": "3c888073a4d7d3fb645831066bf3cef11bfa38e0afe50e7f47d857f0193303a8", "role": "reproducible finite loss and conditional resource/deadline model" },
+    { "path": "build_rdinp_v3b2_wire_vectors.py", "bytes": 7187, "sha256": "cba8e0c79724c8b07096569243288688e7ececb0cff8003a2de5b5c5a9e7ca73", "role": "wire-vector ledger generator" },
+    { "path": "build_rdinp_v3b2_preregistration_candidate.py", "bytes": 18191, "sha256": "72a6e4f7b87351f28e44da4fbabd0679a8861b06195db363673c79fb066e410b", "role": "plan generator with schema/ledger hash and aggregate byte binding" },
+    { "path": "verify_rdinp_v3b2_canonical_runtime.py", "bytes": 2308, "sha256": "c0b37cd711f6eff3b64eb3273e323a878a665c07c130cc694cd6bab346163b3b", "role": "cross-runtime canonical wire and plan digest check" },
+    { "path": "test_rdinp_v3b2_wire_vectors.py", "bytes": 3105, "sha256": "5a6e8e9110567077999d04e94bbb493e229b5c9cedb99631dab856f06aefa274", "role": "wire cap and identifier boundary tests" },
+    { "path": "test_rdinp_v3b0_finalize_transfer_v3b2_schema.py", "bytes": 6985, "sha256": "c9f51389923451f65f525a4ba7146fb6c42c4255dc611db7513c6424ba8cf250", "role": "closed-schema, ACK consistency and terminal-state mapping tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_reference.py", "bytes": 17170, "sha256": "8ea18140ce06146fdf3684cab200682369fc82f6b32d38382fe0f741fc40a794", "role": "state machine and schema-valid response integration tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 4494, "sha256": "7795512eebad2ff7a81304dc50de37f3130b9b6ab12919abb14d4dfc65dfbb14", "role": "burst-loss and exact wire-budget model tests" },
+    { "path": "test_rdinp_v3b2_preregistration_candidate.py", "bytes": 5165, "sha256": "0845ce60b1c5ae6709a1e8977ce2dd080bef48cae03a52c05a12c692b26fe50c", "role": "plan and aggregate byte binding tests" }
+  ],
+  "localVerification": {
+    "date": "2026-09-24",
+    "unitTests": { "passed": 46, "failed": 0 },
+    "canonicalRuntimeChecks": ["Python 3.11.0", "Python 3.13.9", "Python 3.14.4"],
+    "canonicalRuntimeResult": "All 10 maximum vectors, schema/ledger binding hashes, and plan digest matched on all local runtimes."
+  },
+  "notVerified": [
+    "server Python 3.12.4 runtime integration",
+    "actual Windows client and Linux server runner integration",
+    "network one-way delay, throughput, PMTU and endpoint WCET assumptions",
+    "actual relay placement for the registered global per-direction B=2 model",
+    "formal host qualification, real UDP, and PCAP capture gates"
+  ],
+  "authorization": {
+    "remoteCommandsIssued": false,
+    "formalMatrixRun": false,
+    "deploymentAuthorized": false
+  }
+}

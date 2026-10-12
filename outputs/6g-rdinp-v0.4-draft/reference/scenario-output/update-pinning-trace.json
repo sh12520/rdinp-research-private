@@ -1,0 +1,85 @@
+{
+  "heads": [
+    {
+      "profile_id": "urn:rdinp:profile:edge-01",
+      "current_version": 2,
+      "current_digest": "Pv0n5wR9zsyp5HI5SKW9a_UrUtgEAB2OYmy8BcwMc34",
+      "last_control_sequence": 2,
+      "admission_open": 1
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "urn:rdinp:profile:edge-01",
+      "version": 1,
+      "profile_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+      "status": "SUPERSEDED",
+      "assurance_class": "LOWER_LAYER_DETERMINISTIC",
+      "eligible_deterministic": 1
+    },
+    {
+      "profile_id": "urn:rdinp:profile:edge-01",
+      "version": 2,
+      "profile_digest": "Pv0n5wR9zsyp5HI5SKW9a_UrUtgEAB2OYmy8BcwMc34",
+      "status": "ACTIVE",
+      "assurance_class": "LOWER_LAYER_DETERMINISTIC",
+      "eligible_deterministic": 1
+    }
+  ],
+  "negotiations": [
+    {
+      "negotiation_id": "n-new",
+      "pinned_version": 2,
+      "pinned_digest": "Pv0n5wR9zsyp5HI5SKW9a_UrUtgEAB2OYmy8BcwMc34",
+      "deadline": "2026-09-09T00:01:00.000Z",
+      "commit_by": "2026-09-09T00:00:59.709Z",
+      "reservation_until": "2026-09-09T00:00:59.841Z",
+      "pending_revoke_scope": null,
+      "remaining_path_bound_ms": 132,
+      "state": "RESERVED",
+      "commit_persisted": 0,
+      "amount": 10.0
+    },
+    {
+      "negotiation_id": "n-old",
+      "pinned_version": 1,
+      "pinned_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+      "deadline": "2026-09-09T00:01:00.000Z",
+      "commit_by": "2026-09-09T00:00:59.819Z",
+      "reservation_until": "2026-09-09T00:00:59.901Z",
+      "pending_revoke_scope": null,
+      "remaining_path_bound_ms": 82,
+      "state": "RESERVED",
+      "commit_persisted": 0,
+      "amount": 10.0
+    }
+  ],
+  "ledger": {
+    "singleton": 1,
+    "capacity": 100.0,
+    "tentative": 20.0,
+    "committed": 0.0
+  },
+  "audit": [
+    {
+      "audit_id": 1,
+      "event_type": "PROFILE_UPDATE_APPLIED",
+      "event_json": "{\"messageId\": \"a4eff166-23e4-4060-b500-2e4b73e20192\", \"version\": 1}"
+    },
+    {
+      "audit_id": 2,
+      "event_type": "NEGOTIATION_ADMITTED",
+      "event_json": "{\"negotiationId\": \"n-old\", \"profileVersion\": 1}"
+    },
+    {
+      "audit_id": 3,
+      "event_type": "PROFILE_UPDATE_APPLIED",
+      "event_json": "{\"messageId\": \"fca68b8f-694d-4391-a5f9-8dac2833cd46\", \"version\": 2}"
+    },
+    {
+      "audit_id": 4,
+      "event_type": "NEGOTIATION_ADMITTED",
+      "event_json": "{\"negotiationId\": \"n-new\", \"profileVersion\": 2}"
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+{
+  "canonicalization": "RDINP-CJSON-1",
+  "format": "RDINP-V3B0-CJSON-WIRE-BOUND-VECTORS-V1",
+  "inputSha256": {
+    "calculator": "a670151da0402434ad9611b54af4f32644e13f922f53e252292a53fdf3419476",
+    "ledger": "faaa139dcaf32ab5dbbec5923179e273f086f054cac4d2a43cc9d619f95ebf3a",
+    "schemas": {
+      "rdinp-v3b0-clock-qualification-v3-clock-sample.schema.json": "1014861bf736349d98ba5c9280085cd5dedf108472352aa61942295561a59b7b",
+      "rdinp-v3b0-clock-qualification-v3-completion-messages.schema.json": "ede5a9cfed2656f929117fc138d57c33ce3b4b4cf75d12c40a942e8dd10b0287",
+      "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697",
+      "rdinp-v3b0-clock-qualification-v3-finalize-sample-ack.schema.json": "3c838ae68a9df8ed947a253bd7c0617150859f61b49377665abe44cf21147596",
+      "rdinp-v3b0-clock-qualification-v3-finalize-sample-message.schema.json": "949aa3902cccc3df335bf5cfe0d757a56b8f82278829e0a99acbe5e9005d1350",
+      "rdinp-v3b0-clock-qualification-v3-lifecycle-messages.schema.json": "2cd8284ffb5ef4515dff5a7e5aa48647e2ac594c6457d53192ca8780f05451d7",
+      "rdinp-v3b0-clock-qualification-v3-start-probe-messages.schema.json": "93b0f4bbe408e0ff9f9a032039be219ca79581aea578cc68a63fcc681f3f766b",
+      "rdinp-v3b0-clock-qualification-v3-transfer-chunk-ack.schema.json": "8044d0640bfa9dccfed20661d443f4d05dfbe4929f6c075afcda9602cc9c8f8d",
+      "rdinp-v3b0-clock-qualification-v3-transfer-chunk.schema.json": "8faa5ce7d8bf651d784fa039991d65d6a96ed1cae6be45896a677bb7b64bdc66"
+    }
+  },
+  "instanceCount": 35,
+  "instances": [
+    {
+      "branch": "single",
+      "expectedByteLength": 831,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":2147483647,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"objectByteLength\":32768,\"objectSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"objectType\":\"CLOCK_SAMPLE_VECTOR_V1\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"sampleCount\":25,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_BEGIN\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "29bc1d9cef98d112a65f9b6d1bef67686b7d89b437318cf2b02abc97ab37785d",
+      "message": {
+        "attemptOrdinal": 2147483647,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "objectByteLength": 32768,
+        "objectSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "objectType": "CLOCK_SAMPLE_VECTOR_V1",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "sampleCount": 25,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_BEGIN",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_BEGIN"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 708,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"attemptOrdinal\":2147483647,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_BEGIN_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "c96ea0266213d655c98a2d22645709e5b5db646254110e03ff2aba5b7e5fc6d2",
+      "message": {
+        "accepted": true,
+        "attemptOrdinal": 2147483647,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_BEGIN_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_BEGIN_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 740,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"attemptOrdinal\":2147483647,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_BEGIN_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "df2acb1a83480d388311c1693c17005a4a05c8cab6bc22430dee440b9bfa21ea",
+      "message": {
+        "accepted": false,
+        "attemptOrdinal": 2147483647,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_BEGIN_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_BEGIN_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 769,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":2147483647,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"objectSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"sampleCount\":25,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_COMMIT\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "699a2d0896065f57c8bf5727f517ba1e4a0615975ddbe6797a6257543aa739e4",
+      "message": {
+        "attemptOrdinal": 2147483647,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "objectSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "sampleCount": 25,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_COMMIT",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_COMMIT"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 906,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"attemptOrdinal\":2147483647,\"candidateByteLength\":8192,\"candidateChunkCount\":16,\"candidateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_RESULT\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "71347f0f54719e71ef59cdc97743ba5fa1bc263e96c117aaa83dae0b81161014",
+      "message": {
+        "accepted": true,
+        "attemptOrdinal": 2147483647,
+        "candidateByteLength": 8192,
+        "candidateChunkCount": 16,
+        "candidateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_RESULT",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_RESULT"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 737,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"attemptOrdinal\":2147483647,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_RESULT\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "47f931e7368df76d3a99f6ed5e5f9943ee4ef317121e492c8aceca9d62ba67e0",
+      "message": {
+        "accepted": false,
+        "attemptOrdinal": 2147483647,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_RESULT",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_RESULT"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 817,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":2147483647,\"candidateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_GET\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "467185eb453cae37809d32eb7771ce79011e336c0745262fd69139f9041fed4c",
+      "message": {
+        "attemptOrdinal": 2147483647,
+        "candidateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_GET",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_GET"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 787,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"attemptOrdinal\":2147483647,\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"chunkCount\":16,\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_GET_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "124f3e281896f37b6bbf10da5cea1202e67bafd94e99c379a4b6d3a032651cc8",
+      "message": {
+        "accepted": true,
+        "attemptOrdinal": 2147483647,
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "chunkCount": 16,
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_GET_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_GET_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 803,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"attemptOrdinal\":2147483647,\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_GET_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "c7e0ca0d3befe7d4be80883f6c6a31ceb806b80ce85d947e7d9e2f24dc39a735",
+      "message": {
+        "accepted": false,
+        "attemptOrdinal": 2147483647,
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_GET_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_GET_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 822,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":2147483647,\"candidateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_RECEIVED\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "0a097ef82176a7429dfaa3b5fec67c66028043bde066fb7e1d39406f4667592c",
+      "message": {
+        "attemptOrdinal": 2147483647,
+        "candidateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_RECEIVED",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_RECEIVED"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 776,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"attemptOrdinal\":2147483647,\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_RECEIVED_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "a356ecb691ec6656d63a4c4238ff23c11acacc718615cd753c915ff7da78f409",
+      "message": {
+        "accepted": true,
+        "attemptOrdinal": 2147483647,
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_RECEIVED_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_RECEIVED_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 808,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"attemptOrdinal\":2147483647,\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_RECEIVED_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "4561a713648a8187faabb82ea53de23a1dee11ae2ccb2d9ac8a46f25229fc63e",
+      "message": {
+        "accepted": false,
+        "attemptOrdinal": 2147483647,
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_RECEIVED_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_RECEIVED_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 915,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":2147483647,\"candidateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientIssuedMonotonicNs\":\"99999999999999999999\",\"clientIssuedWallNs\":\"99999999999999999999\",\"messageAttempt\":9,\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CANDIDATE_ACTIVATE\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "377139f8984ac584199b75f4900fe5967f8e473816dd3301f2ee4f3b9491197a",
+      "message": {
+        "attemptOrdinal": 2147483647,
+        "candidateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientIssuedMonotonicNs": "99999999999999999999",
+        "clientIssuedWallNs": "99999999999999999999",
+        "messageAttempt": 9,
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CANDIDATE_ACTIVATE",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_ACTIVATE"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 493,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"candidateCertificateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientIssuedMonotonicNs\":\"99999999999999999999\",\"clientIssuedWallNs\":\"99999999999999999999\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverIssuedMonotonicNs\":\"99999999999999999999\",\"serverIssuedWallNs\":\"99999999999999999999\",\"type\":\"B0_CANDIDATE_ACTIVATE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "46ff9c73ff1e09a2c65e09d6890717eab1345122023136146d4b0b512e6a8134",
+      "message": {
+        "accepted": true,
+        "candidateCertificateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientIssuedMonotonicNs": "99999999999999999999",
+        "clientIssuedWallNs": "99999999999999999999",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverIssuedMonotonicNs": "99999999999999999999",
+        "serverIssuedWallNs": "99999999999999999999",
+        "type": "B0_CANDIDATE_ACTIVATE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_ACTIVATE_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 243,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"candidateTransferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"type\":\"B0_CANDIDATE_ACTIVATE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "ee0592177b0b8cb45bc72ab7127f776bfab20751cf778dd658e969a905ee71c2",
+      "message": {
+        "accepted": false,
+        "candidateTransferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "type": "B0_CANDIDATE_ACTIVATE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CANDIDATE_ACTIVATE_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 842,
+      "expectedCanonicalUtf8": "{\"messageAttempt\":9,\"protocol\":\"6G-RDINP\",\"sample\":{\"attempt\":9,\"clientReceiveMonotonicNs\":\"99999999999999999999\",\"clientReceiveWallNs\":\"99999999999999999999\",\"clientSendMonotonicNs\":\"99999999999999999999\",\"clientSendWallNs\":\"99999999999999999999\",\"requestPayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"responsePayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sequence\":25,\"serverReceiveMonotonicNs\":\"99999999999999999999\",\"serverReceiveWallNs\":\"99999999999999999999\",\"serverSendMonotonicNs\":\"99999999999999999999\",\"serverSendWallNs\":\"99999999999999999999\"},\"sampleSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sequence\":25,\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_SAMPLE\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "3cb95da5dadc33ea1cf89b1a363a1e18c7081ee69f3ff570fc346f1ab8eebcfd",
+      "message": {
+        "messageAttempt": 9,
+        "protocol": "6G-RDINP",
+        "sample": {
+          "attempt": 9,
+          "clientReceiveMonotonicNs": "99999999999999999999",
+          "clientReceiveWallNs": "99999999999999999999",
+          "clientSendMonotonicNs": "99999999999999999999",
+          "clientSendWallNs": "99999999999999999999",
+          "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "responsePayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 25,
+          "serverReceiveMonotonicNs": "99999999999999999999",
+          "serverReceiveWallNs": "99999999999999999999",
+          "serverSendMonotonicNs": "99999999999999999999",
+          "serverSendWallNs": "99999999999999999999"
+        },
+        "sampleSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sequence": 25,
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_SAMPLE",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_SAMPLE"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 295,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"sampleSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sequence\":25,\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_SAMPLE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "88475c6cfa6396896a746e3a0ff0b97236b1298f7d4324482a4f060f76ec50ff",
+      "message": {
+        "accepted": true,
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "sampleSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sequence": 25,
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_SAMPLE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_SAMPLE_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 327,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"sampleSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sequence\":25,\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_FINALIZE_SAMPLE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "59e8001aaaaae9413c6baa6a96cc5a03bffe2c16154f1d49f818aa9028d1f01d",
+      "message": {
+        "accepted": false,
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "sampleSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sequence": 25,
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_FINALIZE_SAMPLE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_FINALIZE_SAMPLE_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 972,
+      "expectedCanonicalUtf8": "{\"chunkCount\":16,\"chunkIndex\":15,\"chunkSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dataBase64\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"messageAttempt\":9,\"protocol\":\"6G-RDINP\",\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRANSFER_CHUNK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "1d683afbfe60aff37abb0d4be9e1854d98ce528df967f0ad9159e1947e05565c",
+      "message": {
+        "chunkCount": 16,
+        "chunkIndex": 15,
+        "chunkSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dataBase64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "messageAttempt": 9,
+        "protocol": "6G-RDINP",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRANSFER_CHUNK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRANSFER_CHUNK"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 295,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"chunkIndex\":15,\"chunkSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRANSFER_CHUNK_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "85467d58f8c6a764d24eff0dc68dd1ddf183a3d0e66da7765f5507374c8c4b9e",
+      "message": {
+        "accepted": true,
+        "chunkIndex": 15,
+        "chunkSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRANSFER_CHUNK_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRANSFER_CHUNK_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 327,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"chunkIndex\":15,\"chunkSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"transferId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRANSFER_CHUNK_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "367c5725f2c0792130226140bd89093ac8cc38f1ce87b022e4587c97c4e5638f",
+      "message": {
+        "accepted": false,
+        "chunkIndex": 15,
+        "chunkSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRANSFER_CHUNK_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRANSFER_CHUNK_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 943,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"challengeRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"issuerBuildSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"planSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"targetPlanSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CERT_START\",\"verifierBuildSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "75fb5d5c03e80ae3c2d98e3bf41f03fbb47ec7febff7985d4d96a5be8c0091df",
+      "message": {
+        "attemptOrdinal": 3,
+        "challengeRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "issuerBuildSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "targetPlanSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CERT_START",
+        "verifierBuildSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CERT_START"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 559,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"planIdentitySha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"serverId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CERT_START_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "56ee8e3c4dee2a8a8a9d4ee2d2f8a8e9729f6f533a70c1d509a811aa52567836",
+      "message": {
+        "accepted": true,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "planIdentitySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "serverId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CERT_START_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CERT_START_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 507,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"challengeRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"planIdentitySha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"serverId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_CERT_START_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "f1bf8467b1fc78a522042e8d8fdd2e28d9274c736559a3d82c157102895f6c24",
+      "message": {
+        "accepted": false,
+        "challengeRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "planIdentitySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "serverId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_CERT_START_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_CERT_START_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 707,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientSendMonotonicNs\":\"99999999999999999999\",\"clientSendWallNs\":\"99999999999999999999\",\"messageAttempt\":9,\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"sequence\":25,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_PROBE_REQUEST\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "92813f7c64a9ce53add526744ccfe5bd585e612495a4661796489ed2349e20e4",
+      "message": {
+        "attemptOrdinal": 3,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientSendMonotonicNs": "99999999999999999999",
+        "clientSendWallNs": "99999999999999999999",
+        "messageAttempt": 9,
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "sequence": 25,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_PROBE_REQUEST",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_PROBE_REQUEST"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 896,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"requestPayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"responseToAttempt\":9,\"sequence\":25,\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"serverReceiveMonotonicNs\":\"99999999999999999999\",\"serverReceiveWallNs\":\"99999999999999999999\",\"serverSendMonotonicNs\":\"99999999999999999999\",\"serverSendWallNs\":\"99999999999999999999\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_PROBE_RESPONSE\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "d1def87cc78c71ec20feb0f16520df03fd01846a6aa7491eddc74d16b4f74fdd",
+      "message": {
+        "attemptOrdinal": 3,
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "responseToAttempt": 9,
+        "sequence": 25,
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "serverReceiveMonotonicNs": "99999999999999999999",
+        "serverReceiveWallNs": "99999999999999999999",
+        "serverSendMonotonicNs": "99999999999999999999",
+        "serverSendWallNs": "99999999999999999999",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_PROBE_RESPONSE",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_PROBE_RESPONSE"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 829,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"candidateCertificateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientNowMonotonicNs\":\"99999999999999999999\",\"clientNowWallNs\":\"99999999999999999999\",\"messageAttempt\":9,\"observationId\":\"POST_EXPIRY\",\"observationRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_LIFECYCLE_OBSERVE\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "3028de4bba699c4651e30426da4a108a8630095a0bec4ecd392009998e7f473f",
+      "message": {
+        "attemptOrdinal": 3,
+        "candidateCertificateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientNowMonotonicNs": "99999999999999999999",
+        "clientNowWallNs": "99999999999999999999",
+        "messageAttempt": 9,
+        "observationId": "POST_EXPIRY",
+        "observationRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_LIFECYCLE_OBSERVE",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_LIFECYCLE_OBSERVE"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 452,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"decisionCode\":\"INSUFFICIENT_REMAINING_VALIDITY\",\"observationId\":\"POST_EXPIRY\",\"observationRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"profileAdmissibleIfQualified\":false,\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverNowMonotonicNs\":\"99999999999999999999\",\"serverNowWallNs\":\"99999999999999999999\",\"temporalValid\":true,\"type\":\"B0_LIFECYCLE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "109c6596924aadde5f73b49e1c2a293b57941d9d2818bd9cf4a5162c5549b119",
+      "message": {
+        "accepted": true,
+        "decisionCode": "INSUFFICIENT_REMAINING_VALIDITY",
+        "observationId": "POST_EXPIRY",
+        "observationRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "profileAdmissibleIfQualified": false,
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverNowMonotonicNs": "99999999999999999999",
+        "serverNowWallNs": "99999999999999999999",
+        "temporalValid": true,
+        "type": "B0_LIFECYCLE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_LIFECYCLE_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 290,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"observationId\":\"POST_EXPIRY\",\"observationRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"type\":\"B0_LIFECYCLE_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "6515409a21312efb790f737fb0f47bbec89713130f0bb9386e8221ee046d55c9",
+      "message": {
+        "accepted": false,
+        "observationId": "POST_EXPIRY",
+        "observationRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "type": "B0_LIFECYCLE_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_LIFECYCLE_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 849,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"candidateCertificateSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"challengeNonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"clientBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"observationIds\":[\"ISSUE\",\"MID\",\"PRE_EXPIRY\",\"POST_EXPIRY\"],\"probeId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"serverBootId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRIAL_FINISH\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "c727a54599e66856e943b7bcbd567d8f718d689f962898ee2d022ebffc5a4418",
+      "message": {
+        "attemptOrdinal": 3,
+        "candidateCertificateSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "challengeNonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clientBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "observationIds": [
+          "ISSUE",
+          "MID",
+          "PRE_EXPIRY",
+          "POST_EXPIRY"
+        ],
+        "probeId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "serverBootId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRIAL_FINISH",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRIAL_FINISH"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 292,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"observedLifecycleEvaluations\":4,\"observedProbeAttempts\":225,\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"trialFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRIAL_FINISH_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "c478b779a633aeccdd27fbef680f29e03faf18296c1aa063a41a2f8ea43778c8",
+      "message": {
+        "accepted": true,
+        "observedLifecycleEvaluations": 4,
+        "observedProbeAttempts": 225,
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "trialFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRIAL_FINISH_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRIAL_FINISH_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 324,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"observedLifecycleEvaluations\":4,\"observedProbeAttempts\":225,\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"trialFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRIAL_FINISH_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "5545f66fcf3549399718c14cff95390e30a9465783a2b5170210d5ce5789add3",
+      "message": {
+        "accepted": false,
+        "observedLifecycleEvaluations": 4,
+        "observedProbeAttempts": 225,
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "trialFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_TRIAL_FINISH_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_TRIAL_FINISH_ACK"
+    },
+    {
+      "branch": "single",
+      "expectedByteLength": 685,
+      "expectedCanonicalUtf8": "{\"attemptOrdinal\":3,\"completedTrialIds\":[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1\",\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2\"],\"matrixFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"messageAttempt\":9,\"planSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"targetV3BPlanSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_MATRIX_FINISH\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "584d7625ca797ab8d0d45d154bcd7715e1c8bc74a6a31a3c60c7e44f90300037",
+      "message": {
+        "attemptOrdinal": 3,
+        "completedTrialIds": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0",
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2"
+        ],
+        "matrixFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "messageAttempt": 9,
+        "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "studyRunId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "targetV3BPlanSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "B0_MATRIX_FINISH",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_MATRIX_FINISH"
+    },
+    {
+      "branch": "accepted",
+      "expectedByteLength": 366,
+      "expectedCanonicalUtf8": "{\"accepted\":true,\"completedTrialCount\":3,\"matrixFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"planSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"NONE\",\"responseToAttempt\":9,\"serverAcceptedTrialCount\":3,\"type\":\"B0_MATRIX_FINISH_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "587a3ff5558b79f7d05ddd830a8f74254d5140b0deb225503bc73156f59711ee",
+      "message": {
+        "accepted": true,
+        "completedTrialCount": 3,
+        "matrixFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "NONE",
+        "responseToAttempt": 9,
+        "serverAcceptedTrialCount": 3,
+        "type": "B0_MATRIX_FINISH_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_MATRIX_FINISH_ACK"
+    },
+    {
+      "branch": "rejected",
+      "expectedByteLength": 398,
+      "expectedCanonicalUtf8": "{\"accepted\":false,\"completedTrialCount\":3,\"matrixFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"planSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"protocol\":\"6G-RDINP\",\"reason\":\"AGGREGATE_OFFSET_INTERSECTION_EMPTY\",\"responseToAttempt\":9,\"serverAcceptedTrialCount\":3,\"type\":\"B0_MATRIX_FINISH_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "expectedSha256": "4db86f9f6d100651b54dd73112825585b47e334fd5c3004ecccb6ba926e4f294",
+      "message": {
+        "accepted": false,
+        "completedTrialCount": 3,
+        "matrixFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "planSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protocol": "6G-RDINP",
+        "reason": "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "responseToAttempt": 9,
+        "serverAcceptedTrialCount": 3,
+        "type": "B0_MATRIX_FINISH_ACK",
+        "version": "v3b0q-qualification-v3"
+      },
+      "type": "B0_MATRIX_FINISH_ACK"
+    }
+  ],
+  "limitations": [
+    "Values are synthesized from the current draft schema bounds by one Python calculator.",
+    "A second serializer match proves only these fixed vectors, not all legal JSON values.",
+    "No production endpoint, UDP sendto call, network path, or server runtime was exercised."
+  ],
+  "maxObservedBytes": 972,
+  "maxObservedTypes": [
+    "B0_TRANSFER_CHUNK"
+  ],
+  "messageTypeCount": 24,
+  "status": "DRAFT_SCHEMA_BOUND_MAXIMUM_SHAPES_NOT_RUNTIME_EVIDENCE",
+  "udpPayloadCapBytes": 1000
+}

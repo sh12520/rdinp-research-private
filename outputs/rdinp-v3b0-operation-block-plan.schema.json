@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-operation-block-plan-candidate-v1.schema.json",
+  "$comment": "NON-PRODUCTION CANDIDATE. This plan enumerates expected claim/block keys only. The aggregator requires exact claim equality with an independently hash-pinned frozen claim registry. It does not select statistical p/c/M/N, prove independence, or qualify a host. Exact plan and registry bytes must be externally bound.",
+  "title": "RDINP V3-B0 Frozen Operation Block Key Plan Candidate",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "planVersion": {"const": "rdinp-v3b0-operation-block-plan-v1"},
+    "planStatus": {"const": "FROZEN"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "preregistrationSha256": {"$ref": "#/$defs/sha256"},
+    "claimRegistrySha256": {"$ref": "#/$defs/sha256"},
+    "timingProfileSha256": {"$ref": "#/$defs/sha256"},
+    "operationInventorySha256": {"$ref": "#/$defs/sha256"},
+    "claims": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}}
+  },
+  "required": ["$schema", "planVersion", "planStatus", "protocolVersion", "preregistrationSha256", "claimRegistrySha256", "timingProfileSha256", "operationInventorySha256", "claims"],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decimalNs": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "claim": {
+      "type": "object",
+      "properties": {
+        "claimId": {"type": "string", "minLength": 1, "maxLength": 160},
+        "operationClassId": {"enum": ["certificate_start", "probe", "lifecycle_observe", "trial_finish", "matrix_finish", "finalize_begin", "finalize_sample", "finalize_commit", "candidate_get", "transfer_chunk", "candidate_received", "candidate_activate"]},
+        "runtimeStratumId": {"type": "string", "minLength": 1, "maxLength": 96},
+        "claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG", "SUCCESSFUL_RESPONSE_LATENCY"]},
+        "initiator": {"enum": ["CLIENT", "SERVER"]},
+        "rtoNs": {"$ref": "#/$defs/decimalNs"},
+        "maxRetryDispatchLagNs": {"$ref": "#/$defs/decimalNs"},
+        "maxSuccessfulResponseLatencyNs": {"$ref": "#/$defs/decimalNs"},
+        "strictA9MarginNs": {"$ref": "#/$defs/decimalNs"},
+        "minimumRetryTransitions": {"type": "integer", "minimum": 0, "maximum": 8},
+        "allowedTerminalSemantics": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"}},
+        "independentBlockIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}}
+      },
+      "required": ["claimId", "operationClassId", "runtimeStratumId", "claimMetric", "initiator", "rtoNs", "maxRetryDispatchLagNs", "maxSuccessfulResponseLatencyNs", "strictA9MarginNs", "minimumRetryTransitions", "allowedTerminalSemantics", "independentBlockIds"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG"]}}, "required": ["claimMetric"]},
+          "then": {"properties": {"minimumRetryTransitions": {"type": "integer", "minimum": 1, "maximum": 8}}}
+        }
+      ]
+    }
+  }
+}

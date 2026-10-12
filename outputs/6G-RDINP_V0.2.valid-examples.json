@@ -1,0 +1,680 @@
+{
+  "suiteVersion": "0.2",
+  "description": "One structurally valid example for each message type, with separate REQUEST and DECISION examples for ABORT and EXPIRE.",
+  "cases": [
+    {
+      "caseId": "valid-propose",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "PROPOSE",
+        "messageId": "msg-propose-1",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-I", "role": "INITIATOR", "endpoint": "https://i.example/agent" },
+        "recipient": { "agentId": "agent-R", "role": "RESPONDER", "endpoint": "https://r.example/agent" },
+        "sequenceNumber": 1,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.000Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.082Z",
+        "idempotencyKey": "idem-propose-1",
+        "causedByMessageDigest": null,
+        "payloadDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-I-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-propose-0001",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "payload": {
+          "proposal": {
+            "proposalId": "proposal-1",
+            "intentVersion": 1,
+            "intent": {
+              "objective": "Run latency-bounded edge inference",
+              "executionWindow": {
+                "notBefore": "2026-09-08T02:01:00Z",
+                "notAfter": "2026-09-08T02:05:00Z"
+              },
+              "hardConstraints": [
+                {
+                  "resourceType": "COMPUTE",
+                  "metric": "COMPUTE",
+                  "unit": "TOPS",
+                  "lowerBound": 4,
+                  "hard": true
+                }
+              ],
+              "preferences": [
+                { "name": "minimize-energy", "weight": 0.7, "target": "LOW" }
+              ]
+            },
+            "validUntil": "2026-09-08T02:00:00.700Z"
+          },
+          "maxRounds": 2,
+          "maxRecoveryExchanges": 1,
+          "maxLogicalMessages": 8,
+          "maxTransmissionsIR": 12,
+          "maxTransmissionsRI": 8,
+          "maxTotalTransmissions": 20,
+          "networkProfile": {
+            "initiatorToResponder": {
+              "maxOneWayDelayMs": 20,
+              "maxConsecutiveLosses": 2,
+              "retrySpacingMs": 25,
+              "maxReceiverProcessingTimeMs": 10
+            },
+            "responderToInitiator": {
+              "maxOneWayDelayMs": 25,
+              "maxConsecutiveLosses": 1,
+              "retrySpacingMs": 30,
+              "maxReceiverProcessingTimeMs": 12
+            },
+            "maxClockSkewMs": 1
+          },
+          "securityProfile": "JCS-JWS-AUTHENTICATED-V0.2"
+        }
+      }
+    },
+    {
+      "caseId": "valid-counter",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "COUNTER",
+        "messageId": "msg-counter-1",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 1,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.082Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.233Z",
+        "idempotencyKey": "idem-counter-1",
+        "causedByMessageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payloadDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-counter-0001",
+          "value": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+        },
+        "payload": {
+          "supersedesProposalId": "proposal-1",
+          "suggestedProposal": {
+            "suggestionId": "suggestion-1",
+            "intent": {
+              "objective": "Run latency-bounded edge inference",
+              "executionWindow": {
+                "notBefore": "2026-09-08T02:01:00Z",
+                "notAfter": "2026-09-08T02:05:00Z"
+              },
+              "hardConstraints": [
+                {
+                  "resourceType": "COMPUTE",
+                  "metric": "COMPUTE",
+                  "unit": "TOPS",
+                  "lowerBound": 3,
+                  "hard": true
+                }
+              ]
+            },
+            "validUntil": "2026-09-08T02:00:00.700Z"
+          },
+          "reasonCodes": ["RESOURCE_INFEASIBLE"]
+        }
+      }
+    },
+    {
+      "caseId": "valid-offer",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "OFFER",
+        "messageId": "msg-offer-2",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 2,
+        "roundNumber": 2,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.233Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.849Z",
+        "idempotencyKey": "idem-offer-2",
+        "causedByMessageDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "payloadDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-offer-000002",
+          "value": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+        },
+        "payload": {
+          "proposalId": "proposal-2",
+          "intentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "resourceSnapshot": {
+            "resourceVersion": "resource-version-7",
+            "observedAt": "2026-09-08T02:00:00.220Z",
+            "validUntil": "2026-09-08T02:00:00.300Z",
+            "capacities": [
+              {
+                "resourceType": "COMPUTE",
+                "resourceId": "edge-gpu-7",
+                "metric": "COMPUTE",
+                "available": 8,
+                "guaranteedLowerBound": 6,
+                "maximumDecreaseRate": 0.1,
+                "safetyMargin": 1,
+                "unit": "TOPS"
+              }
+            ]
+          },
+          "reservation": {
+            "reservationId": "reservation-7",
+            "proposalId": "proposal-2",
+            "resourceVersion": "resource-version-7",
+            "status": "TENTATIVE",
+            "createdAt": "2026-09-08T02:00:00.230Z",
+            "validUntil": "2026-09-08T02:00:00.931Z",
+            "leaseValidUntil": "2026-09-08T02:05:00Z",
+            "allocations": [
+              {
+                "resourceType": "COMPUTE",
+                "resourceId": "edge-gpu-7",
+                "metric": "COMPUTE",
+                "amount": 3,
+                "unit": "TOPS"
+              }
+            ]
+          },
+          "commitBy": "2026-09-08T02:00:00.849Z"
+        }
+      }
+    },
+    {
+      "caseId": "valid-commit",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "COMMIT",
+        "messageId": "msg-commit-2",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-I", "role": "INITIATOR" },
+        "recipient": { "agentId": "agent-R", "role": "RESPONDER" },
+        "sequenceNumber": 3,
+        "roundNumber": 2,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.400Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.931Z",
+        "idempotencyKey": "idem-commit-2",
+        "causedByMessageDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "payloadDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-I-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-commit-0002",
+          "value": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+        },
+        "payload": {
+          "proposalId": "proposal-2",
+          "reservationId": "reservation-7",
+          "offerMessageId": "msg-offer-2",
+          "offerDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "intentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      }
+    },
+    {
+      "caseId": "valid-commit-ack",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "COMMIT_ACK",
+        "messageId": "msg-ack-2",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 3,
+        "roundNumber": 2,
+        "transmissionAttempt": 0,
+        "ackFor": "msg-commit-2",
+        "sentAt": "2026-09-08T02:00:00.482Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:01.000Z",
+        "evidenceValidUntil": "2026-10-08T02:00:00Z",
+        "idempotencyKey": "idem-ack-2",
+        "causedByMessageDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "payloadDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-ack-0000002",
+          "value": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+        },
+        "payload": {
+          "commitMessageId": "msg-commit-2",
+          "decision": "CONFIRMED",
+          "reservation": {
+            "reservationId": "reservation-7",
+            "proposalId": "proposal-2",
+            "resourceVersion": "resource-version-7",
+            "status": "COMMITTED",
+            "createdAt": "2026-09-08T02:00:00.230Z",
+            "validUntil": "2026-09-08T02:00:00.931Z",
+            "leaseValidUntil": "2026-09-08T02:05:00Z",
+            "allocations": [
+              {
+                "resourceType": "COMPUTE",
+                "resourceId": "edge-gpu-7",
+                "metric": "COMPUTE",
+                "amount": 3,
+                "unit": "TOPS"
+              }
+            ]
+          },
+          "certificate": {
+            "negotiationId": "neg-success-1",
+            "intentId": "intent-edge-inference-1",
+            "proposalId": "proposal-2",
+            "reservationId": "reservation-7",
+            "intentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "offerDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "commitDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "decisionDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "issuedAt": "2026-09-08T02:00:00.480Z",
+            "participantSignatures": [
+              {
+                "agentId": "agent-I",
+                "role": "INITIATOR",
+                "messageDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                "signature": {
+                  "alg": "EdDSA",
+                  "kid": "did-example-agent-I-key-1",
+                  "canonicalization": "JCS-RFC8785",
+                  "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+                  "nonce": "nonce-cert-I-0001",
+                  "value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+                }
+              },
+              {
+                "agentId": "agent-R",
+                "role": "RESPONDER",
+                "messageDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+                "signature": {
+                  "alg": "EdDSA",
+                  "kid": "did-example-agent-R-key-1",
+                  "canonicalization": "JCS-RFC8785",
+                  "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+                  "nonce": "nonce-cert-R-0001",
+                  "value": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caseId": "valid-reject",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "REJECT",
+        "messageId": "msg-reject-1",
+        "negotiationId": "neg-reject-1",
+        "intentId": "intent-reject-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 1,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.082Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:01.000Z",
+        "evidenceValidUntil": "2026-10-08T02:00:00Z",
+        "idempotencyKey": "idem-reject-1",
+        "causedByMessageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "payloadDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-reject-0001",
+          "value": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+        },
+        "payload": {
+          "rejectedProposalId": "proposal-reject-1",
+          "decision": {
+            "decisionId": "decision-reject-1",
+            "decisionDigest": "4444444444444444444444444444444444444444444444444444444444444444",
+            "decidedBy": "agent-R",
+            "outcome": "REJECTED",
+            "code": "RESOURCE_INFEASIBLE",
+            "retryable": true,
+            "decidedAt": "2026-09-08T02:00:00.080Z",
+            "resourceDisposition": "NONE",
+            "releasedReservationIds": []
+          }
+        }
+      }
+    },
+    {
+      "caseId": "valid-abort-request",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "ABORT",
+        "messageId": "msg-abort-request-1",
+        "negotiationId": "neg-abort-1",
+        "intentId": "intent-abort-1",
+        "sender": { "agentId": "agent-I", "role": "INITIATOR" },
+        "recipient": { "agentId": "agent-R", "role": "RESPONDER" },
+        "sequenceNumber": 2,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.400Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.849Z",
+        "idempotencyKey": "idem-abort-request-1",
+        "causedByMessageDigest": "5555555555555555555555555555555555555555555555555555555555555555",
+        "payloadDigest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-I-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-abort-req01",
+          "value": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+        },
+        "payload": {
+          "mode": "REQUEST",
+          "requestId": "abort-request-1",
+          "reason": "PEER_ABORTED",
+          "detail": "Initiator no longer requires the allocation"
+        }
+      }
+    },
+    {
+      "caseId": "valid-abort-decision",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "ABORT",
+        "messageId": "msg-abort-decision-1",
+        "negotiationId": "neg-abort-1",
+        "intentId": "intent-abort-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 1,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "ackFor": "msg-abort-request-1",
+        "sentAt": "2026-09-08T02:00:00.482Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:01.000Z",
+        "evidenceValidUntil": "2026-10-08T02:00:00Z",
+        "idempotencyKey": "idem-abort-decision-1",
+        "causedByMessageDigest": "6666666666666666666666666666666666666666666666666666666666666666",
+        "payloadDigest": "7777777777777777777777777777777777777777777777777777777777777777",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-abort-dec01",
+          "value": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ"
+        },
+        "payload": {
+          "mode": "DECISION",
+          "requestId": "abort-request-1",
+          "decision": {
+            "decisionId": "decision-abort-1",
+            "decisionDigest": "8888888888888888888888888888888888888888888888888888888888888888",
+            "decidedBy": "agent-R",
+            "outcome": "ABORTED",
+            "code": "PEER_ABORTED",
+            "retryable": true,
+            "decidedAt": "2026-09-08T02:00:00.480Z",
+            "resourceDisposition": "RELEASED",
+            "releasedReservationIds": ["reservation-abort-1"]
+          }
+        }
+      }
+    },
+    {
+      "caseId": "valid-expire-request",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "EXPIRE",
+        "messageId": "msg-expire-request-1",
+        "negotiationId": "neg-expire-1",
+        "intentId": "intent-expire-1",
+        "sender": { "agentId": "agent-I", "role": "INITIATOR" },
+        "recipient": { "agentId": "agent-R", "role": "RESPONDER" },
+        "sequenceNumber": 2,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.849Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.931Z",
+        "idempotencyKey": "idem-expire-request-1",
+        "causedByMessageDigest": "9999999999999999999999999999999999999999999999999999999999999999",
+        "payloadDigest": "abababababababababababababababababababababababababababababababab",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-I-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-expire-req1",
+          "value": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+        },
+        "payload": {
+          "mode": "REQUEST",
+          "requestId": "expire-request-1",
+          "triggeredAt": "2026-09-08T02:00:00.849Z",
+          "lastKnownState": "OFFERED"
+        }
+      }
+    },
+    {
+      "caseId": "valid-expire-decision",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "EXPIRE",
+        "messageId": "msg-expire-decision-1",
+        "negotiationId": "neg-expire-1",
+        "intentId": "intent-expire-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 1,
+        "roundNumber": 1,
+        "transmissionAttempt": 0,
+        "ackFor": "msg-expire-request-1",
+        "sentAt": "2026-09-08T02:00:00.931Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:01.000Z",
+        "evidenceValidUntil": "2026-10-08T02:00:00Z",
+        "idempotencyKey": "idem-expire-decision-1",
+        "causedByMessageDigest": "abababababababababababababababababababababababababababababababab",
+        "payloadDigest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-expire-dec1",
+          "value": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+        },
+        "payload": {
+          "mode": "DECISION",
+          "requestId": "expire-request-1",
+          "expiredAt": "2026-09-08T02:00:00.931Z",
+          "lastResponderState": "RESERVED",
+          "decision": {
+            "decisionId": "decision-expire-1",
+            "decisionDigest": "dededededededededededededededededededededededededededededededede",
+            "decidedBy": "agent-R",
+            "outcome": "EXPIRED",
+            "code": "RESERVATION_EXPIRED",
+            "retryable": true,
+            "decidedAt": "2026-09-08T02:00:00.930Z",
+            "resourceDisposition": "EXPIRED",
+            "releasedReservationIds": ["reservation-expire-1"]
+          }
+        }
+      }
+    },
+    {
+      "caseId": "valid-status-query",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "STATUS_QUERY",
+        "messageId": "msg-status-query-1",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-I", "role": "INITIATOR" },
+        "recipient": { "agentId": "agent-R", "role": "RESPONDER" },
+        "sequenceNumber": 4,
+        "roundNumber": 2,
+        "transmissionAttempt": 0,
+        "sentAt": "2026-09-08T02:00:00.600Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:00.682Z",
+        "idempotencyKey": "idem-status-query-1",
+        "causedByMessageDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "payloadDigest": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-I-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-status-q-001",
+          "value": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+        },
+        "payload": {
+          "lastAcceptedResponderSequenceNumber": 2
+        }
+      }
+    },
+    {
+      "caseId": "valid-status-reply",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.2",
+        "messageType": "STATUS_REPLY",
+        "messageId": "msg-status-reply-1",
+        "negotiationId": "neg-success-1",
+        "intentId": "intent-edge-inference-1",
+        "sender": { "agentId": "agent-R", "role": "RESPONDER" },
+        "recipient": { "agentId": "agent-I", "role": "INITIATOR" },
+        "sequenceNumber": 4,
+        "roundNumber": 2,
+        "transmissionAttempt": 0,
+        "ackFor": "msg-status-query-1",
+        "sentAt": "2026-09-08T02:00:00.682Z",
+        "deadline": "2026-09-08T02:00:01.000Z",
+        "actionableUntil": "2026-09-08T02:00:01.000Z",
+        "evidenceValidUntil": "2026-10-08T02:00:00Z",
+        "idempotencyKey": "idem-status-reply-1",
+        "causedByMessageDigest": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+        "payloadDigest": "1212121212121212121212121212121212121212121212121212121212121212",
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "did-example-agent-R-key-1",
+          "canonicalization": "JCS-RFC8785",
+          "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+          "nonce": "nonce-status-r-001",
+          "value": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+        },
+        "payload": {
+          "state": "CONFIRMED",
+          "latestResponderSequenceNumber": 3,
+          "lastAcceptedInitiatorSequenceNumber": 3,
+          "proposalId": "proposal-2",
+          "resourceDisposition": "COMMITTED",
+          "reservation": {
+            "reservationId": "reservation-7",
+            "proposalId": "proposal-2",
+            "resourceVersion": "resource-version-7",
+            "status": "COMMITTED",
+            "createdAt": "2026-09-08T02:00:00.230Z",
+            "validUntil": "2026-09-08T02:00:00.931Z",
+            "leaseValidUntil": "2026-09-08T02:05:00Z",
+            "allocations": [
+              {
+                "resourceType": "COMPUTE",
+                "resourceId": "edge-gpu-7",
+                "metric": "COMPUTE",
+                "amount": 3,
+                "unit": "TOPS"
+              }
+            ]
+          },
+          "certificate": {
+            "negotiationId": "neg-success-1",
+            "intentId": "intent-edge-inference-1",
+            "proposalId": "proposal-2",
+            "reservationId": "reservation-7",
+            "intentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "offerDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "commitDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "decisionDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "issuedAt": "2026-09-08T02:00:00.480Z",
+            "participantSignatures": [
+              {
+                "agentId": "agent-I",
+                "role": "INITIATOR",
+                "messageDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                "signature": {
+                  "alg": "EdDSA",
+                  "kid": "did-example-agent-I-key-1",
+                  "canonicalization": "JCS-RFC8785",
+                  "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+                  "nonce": "nonce-status-I-001",
+                  "value": "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+                }
+              },
+              {
+                "agentId": "agent-R",
+                "role": "RESPONDER",
+                "messageDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+                "signature": {
+                  "alg": "EdDSA",
+                  "kid": "did-example-agent-R-key-1",
+                  "canonicalization": "JCS-RFC8785",
+                  "scope": "RDINP-LOGICAL-MESSAGE-V0.2",
+                  "nonce": "nonce-status-R-001",
+                  "value": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

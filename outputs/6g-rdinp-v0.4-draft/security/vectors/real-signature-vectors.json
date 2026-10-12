@@ -1,0 +1,257 @@
+{
+  "generatedBy": "Node.js crypto/OpenSSL",
+  "vectors": [
+    {
+      "caseId": "JWS-COMPACT-DETACHED-ES256",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "OFFER",
+        "messageId": "00000000-0000-4000-8000-000000000401",
+        "negotiationId": "negotiation-example-01",
+        "intentId": "intent-example-01",
+        "sender": {
+          "agentId": "did:example:resource-01",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "did:example:initiator-01",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-09T08:00:00.000Z",
+        "expiresAt": "2026-09-09T08:00:01.000Z",
+        "deadline": "2026-09-09T08:00:02.000Z",
+        "payloadDigest": "UIwOCiGV_PQBRZ7xQBdlB0T5c1-WwznHB6DavZToRgg",
+        "payload": {
+          "acceptedProposalId": "proposal-example-01",
+          "intentDigest": "9Wkd1h4pSfqhSuVnAIvIqx5NWiF2INznrn8MnVznJ-4",
+          "profileId": "urn:rdinp:profile:offer-example",
+          "profileVersion": 1,
+          "timingProfileDigest": "i-Q7CGJ3b-mgsG6ud_XPl4lKW3Mfh7l8zSxf-xSgO2Y",
+          "commitBy": "2026-09-09T08:00:01.000Z",
+          "reservationUntil": "2026-09-09T08:00:01.082Z",
+          "remainingPathBound": {
+            "formula": "B_X_R_PLUS_D_PLUS_P_PLUS_2E",
+            "direction": "INITIATOR_TO_RESPONDER",
+            "maxConsecutiveLosses": 2,
+            "retryIntervalMs": 25,
+            "maxOneWayDelayMs": 20,
+            "maxReceiverProcessingTimeMs": 10,
+            "maxClockSkewMs": 1,
+            "calculatedBoundMs": 82,
+            "assuranceClass": "LOWER_LAYER_DETERMINISTIC"
+          },
+          "reservation": {
+            "reservationId": "reservation-negotiation-example-01",
+            "fencingToken": "fence-negotiation-example-01",
+            "status": "TENTATIVE",
+            "validUntil": "2026-09-09T08:00:01.082Z",
+            "resourceId": "edge-gpu-01",
+            "amount": 10,
+            "unit": "TOPS"
+          }
+        }
+      },
+      "envelope": {
+        "alg": "ES256",
+        "canonicalization": "JCS-RFC8785",
+        "format": "JWS-COMPACT-DETACHED",
+        "kid": "did:example:resource-01#day25-es256",
+        "nonce": "day25-JWS-COMPACT-DETACHED-ES256",
+        "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+        "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOnJlc291cmNlLTAxI2RheTI1LWVzMjU2IiwicmRpbnBfY2Fub24iOiJKQ1MtUkZDODc4NSIsInJkaW5wX25vbmNlIjoiZGF5MjUtSldTLUNPTVBBQ1QtREVUQUNIRUQtRVMyNTYiLCJyZGlucF9zY29wZSI6IlJESU5QLUxPR0lDQUwtTUVTU0FHRS1WMC40LURSQUZUIiwidHlwIjoiYXBwbGljYXRpb24vcmRpbnArandzIn0..0bmPDZ9Qls68uFAVvqD7KqVdMxMZ0LA4Af5xi0U6bV4QZiCcJ6IBSVzQpntwqnSlzKzzYL072QWobvA8SwHU6w"
+      },
+      "publicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzBXKModxKuGsGb4O4JOjYPG/YbwT\neNap0rrlXtrgtzpaC5yjmA9FcnUnE8eemdhNKRDAPPWMHzQLR0ta1qkc0Q==\n-----END PUBLIC KEY-----\n",
+      "verified": true
+    },
+    {
+      "caseId": "JWS-COMPACT-DETACHED-Ed25519",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "OFFER",
+        "messageId": "00000000-0000-4000-8000-000000000401",
+        "negotiationId": "negotiation-example-01",
+        "intentId": "intent-example-01",
+        "sender": {
+          "agentId": "did:example:resource-01",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "did:example:initiator-01",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-09T08:00:00.000Z",
+        "expiresAt": "2026-09-09T08:00:01.000Z",
+        "deadline": "2026-09-09T08:00:02.000Z",
+        "payloadDigest": "UIwOCiGV_PQBRZ7xQBdlB0T5c1-WwznHB6DavZToRgg",
+        "payload": {
+          "acceptedProposalId": "proposal-example-01",
+          "intentDigest": "9Wkd1h4pSfqhSuVnAIvIqx5NWiF2INznrn8MnVznJ-4",
+          "profileId": "urn:rdinp:profile:offer-example",
+          "profileVersion": 1,
+          "timingProfileDigest": "i-Q7CGJ3b-mgsG6ud_XPl4lKW3Mfh7l8zSxf-xSgO2Y",
+          "commitBy": "2026-09-09T08:00:01.000Z",
+          "reservationUntil": "2026-09-09T08:00:01.082Z",
+          "remainingPathBound": {
+            "formula": "B_X_R_PLUS_D_PLUS_P_PLUS_2E",
+            "direction": "INITIATOR_TO_RESPONDER",
+            "maxConsecutiveLosses": 2,
+            "retryIntervalMs": 25,
+            "maxOneWayDelayMs": 20,
+            "maxReceiverProcessingTimeMs": 10,
+            "maxClockSkewMs": 1,
+            "calculatedBoundMs": 82,
+            "assuranceClass": "LOWER_LAYER_DETERMINISTIC"
+          },
+          "reservation": {
+            "reservationId": "reservation-negotiation-example-01",
+            "fencingToken": "fence-negotiation-example-01",
+            "status": "TENTATIVE",
+            "validUntil": "2026-09-09T08:00:01.082Z",
+            "resourceId": "edge-gpu-01",
+            "amount": 10,
+            "unit": "TOPS"
+          }
+        }
+      },
+      "envelope": {
+        "alg": "Ed25519",
+        "canonicalization": "JCS-RFC8785",
+        "format": "JWS-COMPACT-DETACHED",
+        "kid": "did:example:resource-01#day25-ed25519",
+        "nonce": "day25-JWS-COMPACT-DETACHED-Ed25519",
+        "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+        "value": "eyJhbGciOiJFZDI1NTE5IiwiY3JpdCI6WyJyZGlucF9jYW5vbiIsInJkaW5wX25vbmNlIiwicmRpbnBfc2NvcGUiXSwia2lkIjoiZGlkOmV4YW1wbGU6cmVzb3VyY2UtMDEjZGF5MjUtZWQyNTUxOSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImRheTI1LUpXUy1DT01QQUNULURFVEFDSEVELUVkMjU1MTkiLCJyZGlucF9zY29wZSI6IlJESU5QLUxPR0lDQUwtTUVTU0FHRS1WMC40LURSQUZUIiwidHlwIjoiYXBwbGljYXRpb24vcmRpbnArandzIn0..P_QNFJgmcIUkW62ExH1uXMIgWnR0yVtGjKVgfbUQEVW6nsMzSTRdestXeWwF6skQunH6UaG5ydzYZWKv0XyKCw"
+      },
+      "publicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqp/wIvxZqnw9VyHHfanbciSwHzMuCoScFKwLVr4Z1Jk=\n-----END PUBLIC KEY-----\n",
+      "verified": true
+    },
+    {
+      "caseId": "COSE-SIGN1-DETACHED-ES256",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "OFFER",
+        "messageId": "00000000-0000-4000-8000-000000000401",
+        "negotiationId": "negotiation-example-01",
+        "intentId": "intent-example-01",
+        "sender": {
+          "agentId": "did:example:resource-01",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "did:example:initiator-01",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-09T08:00:00.000Z",
+        "expiresAt": "2026-09-09T08:00:01.000Z",
+        "deadline": "2026-09-09T08:00:02.000Z",
+        "payloadDigest": "UIwOCiGV_PQBRZ7xQBdlB0T5c1-WwznHB6DavZToRgg",
+        "payload": {
+          "acceptedProposalId": "proposal-example-01",
+          "intentDigest": "9Wkd1h4pSfqhSuVnAIvIqx5NWiF2INznrn8MnVznJ-4",
+          "profileId": "urn:rdinp:profile:offer-example",
+          "profileVersion": 1,
+          "timingProfileDigest": "i-Q7CGJ3b-mgsG6ud_XPl4lKW3Mfh7l8zSxf-xSgO2Y",
+          "commitBy": "2026-09-09T08:00:01.000Z",
+          "reservationUntil": "2026-09-09T08:00:01.082Z",
+          "remainingPathBound": {
+            "formula": "B_X_R_PLUS_D_PLUS_P_PLUS_2E",
+            "direction": "INITIATOR_TO_RESPONDER",
+            "maxConsecutiveLosses": 2,
+            "retryIntervalMs": 25,
+            "maxOneWayDelayMs": 20,
+            "maxReceiverProcessingTimeMs": 10,
+            "maxClockSkewMs": 1,
+            "calculatedBoundMs": 82,
+            "assuranceClass": "LOWER_LAYER_DETERMINISTIC"
+          },
+          "reservation": {
+            "reservationId": "reservation-negotiation-example-01",
+            "fencingToken": "fence-negotiation-example-01",
+            "status": "TENTATIVE",
+            "validUntil": "2026-09-09T08:00:01.082Z",
+            "resourceId": "edge-gpu-01",
+            "amount": 10,
+            "unit": "TOPS"
+          }
+        }
+      },
+      "envelope": {
+        "alg": "ES256",
+        "canonicalization": "JCS-RFC8785",
+        "format": "COSE-SIGN1-DETACHED",
+        "kid": "did:example:resource-01#day25-es256",
+        "nonce": "day25-COSE-SIGN1-DETACHED-ES256",
+        "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+        "value": "0oRYh6UBJgRYI2RpZDpleGFtcGxlOnJlc291cmNlLTAxI2RheTI1LWVzMjU2OgABEW94IFJESU5QLUxPR0lDQUwtTUVTU0FHRS1WMC40LURSQUZUOgABEXB4H2RheTI1LUNPU0UtU0lHTjEtREVUQUNIRUQtRVMyNTY6AAERcWtKQ1MtUkZDODc4NaD2WECAKApHcgvq2ELREaUxwlQrLFKY1cm3R9bTsNEvnpfqZ13kDSXmWOBevJCAwl0uruWvun8rj0Ph511Cv_EXMuy1"
+      },
+      "publicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzBXKModxKuGsGb4O4JOjYPG/YbwT\neNap0rrlXtrgtzpaC5yjmA9FcnUnE8eemdhNKRDAPPWMHzQLR0ta1qkc0Q==\n-----END PUBLIC KEY-----\n",
+      "verified": true
+    },
+    {
+      "caseId": "COSE-SIGN1-DETACHED-Ed25519",
+      "message": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "OFFER",
+        "messageId": "00000000-0000-4000-8000-000000000401",
+        "negotiationId": "negotiation-example-01",
+        "intentId": "intent-example-01",
+        "sender": {
+          "agentId": "did:example:resource-01",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "did:example:initiator-01",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-09T08:00:00.000Z",
+        "expiresAt": "2026-09-09T08:00:01.000Z",
+        "deadline": "2026-09-09T08:00:02.000Z",
+        "payloadDigest": "UIwOCiGV_PQBRZ7xQBdlB0T5c1-WwznHB6DavZToRgg",
+        "payload": {
+          "acceptedProposalId": "proposal-example-01",
+          "intentDigest": "9Wkd1h4pSfqhSuVnAIvIqx5NWiF2INznrn8MnVznJ-4",
+          "profileId": "urn:rdinp:profile:offer-example",
+          "profileVersion": 1,
+          "timingProfileDigest": "i-Q7CGJ3b-mgsG6ud_XPl4lKW3Mfh7l8zSxf-xSgO2Y",
+          "commitBy": "2026-09-09T08:00:01.000Z",
+          "reservationUntil": "2026-09-09T08:00:01.082Z",
+          "remainingPathBound": {
+            "formula": "B_X_R_PLUS_D_PLUS_P_PLUS_2E",
+            "direction": "INITIATOR_TO_RESPONDER",
+            "maxConsecutiveLosses": 2,
+            "retryIntervalMs": 25,
+            "maxOneWayDelayMs": 20,
+            "maxReceiverProcessingTimeMs": 10,
+            "maxClockSkewMs": 1,
+            "calculatedBoundMs": 82,
+            "assuranceClass": "LOWER_LAYER_DETERMINISTIC"
+          },
+          "reservation": {
+            "reservationId": "reservation-negotiation-example-01",
+            "fencingToken": "fence-negotiation-example-01",
+            "status": "TENTATIVE",
+            "validUntil": "2026-09-09T08:00:01.082Z",
+            "resourceId": "edge-gpu-01",
+            "amount": 10,
+            "unit": "TOPS"
+          }
+        }
+      },
+      "envelope": {
+        "alg": "Ed25519",
+        "canonicalization": "JCS-RFC8785",
+        "format": "COSE-SIGN1-DETACHED",
+        "kid": "did:example:resource-01#day25-ed25519",
+        "nonce": "day25-COSE-SIGN1-DETACHED-Ed25519",
+        "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+        "value": "0oRYi6UBMgRYJWRpZDpleGFtcGxlOnJlc291cmNlLTAxI2RheTI1LWVkMjU1MTk6AAERb3ggUkRJTlAtTE9HSUNBTC1NRVNTQUdFLVYwLjQtRFJBRlQ6AAERcHghZGF5MjUtQ09TRS1TSUdOMS1ERVRBQ0hFRC1FZDI1NTE5OgABEXFrSkNTLVJGQzg3ODWg9lhAkqkrDseiUEagtXH1C_SUUbvm9kOfoJzciJBtmIbP3C_2ngr9_tuCLabke2nvAjUt6l9koYXExohE2fKJ4O51Bw"
+      },
+      "publicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqp/wIvxZqnw9VyHHfanbciSwHzMuCoScFKwLVr4Z1Jk=\n-----END PUBLIC KEY-----\n",
+      "verified": true
+    }
+  ]
+}

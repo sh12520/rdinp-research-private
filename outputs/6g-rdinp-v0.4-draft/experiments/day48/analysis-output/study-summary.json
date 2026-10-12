@@ -1,0 +1,104 @@
+{
+  "study": "RDINP Day48 timing mechanism ablation and minimal counterexample search",
+  "generatedOn": "2026-09-14",
+  "evaluations": 3456,
+  "counterexampleRows": 2976,
+  "ablationsWithWitness": 6,
+  "summaries": [
+    {
+      "ablationId": "A01_NORMAL_ONLY_ADMISSION",
+      "evaluations": 576,
+      "counterexampleRows": 576,
+      "profiles": 144,
+      "affectedProfiles": 144,
+      "affectedProfilePct": 100.0,
+      "failureMarginMsMin": 76,
+      "failureMarginMsMean": 219.5,
+      "failureMarginMsPopulationStd": 98.02848225558392,
+      "failureMarginMsMax": 529,
+      "minimalWitnessProfileId": "D46-P009",
+      "minimalWitnessMarginMs": 76
+    },
+    {
+      "ablationId": "A02_DROP_SECOND_PROOF_REPLAY",
+      "evaluations": 576,
+      "counterexampleRows": 576,
+      "profiles": 144,
+      "affectedProfiles": 144,
+      "affectedProfilePct": 100.0,
+      "failureMarginMsMin": 50,
+      "failureMarginMsMean": 170.0,
+      "failureMarginMsPopulationStd": 93.65895579174476,
+      "failureMarginMsMax": 452,
+      "minimalWitnessProfileId": "D46-P009",
+      "minimalWitnessMarginMs": 50
+    },
+    {
+      "ablationId": "A03_DROP_TERMINAL_ACK",
+      "evaluations": 576,
+      "counterexampleRows": 576,
+      "profiles": 144,
+      "affectedProfiles": 144,
+      "affectedProfilePct": 100.0,
+      "failureMarginMsMin": 6,
+      "failureMarginMsMean": 14.5,
+      "failureMarginMsPopulationStd": 5.823801736552049,
+      "failureMarginMsMax": 27,
+      "minimalWitnessProfileId": "D46-P009",
+      "minimalWitnessMarginMs": 6
+    },
+    {
+      "ablationId": "A04_DROP_CLOCK_MARGIN",
+      "evaluations": 576,
+      "counterexampleRows": 288,
+      "profiles": 144,
+      "affectedProfiles": 72,
+      "affectedProfilePct": 50.0,
+      "failureMarginMsMin": 32,
+      "failureMarginMsMean": 48.0,
+      "failureMarginMsPopulationStd": 14.966629547095765,
+      "failureMarginMsMax": 68,
+      "minimalWitnessProfileId": "D46-P011",
+      "minimalWitnessMarginMs": 32
+    },
+    {
+      "ablationId": "A05_OPEN_DEADLINE_BOUNDARY",
+      "evaluations": 576,
+      "counterexampleRows": 576,
+      "profiles": 144,
+      "affectedProfiles": 144,
+      "affectedProfilePct": 100.0,
+      "failureMarginMsMin": 0,
+      "failureMarginMsMean": 0.0,
+      "failureMarginMsPopulationStd": 0.0,
+      "failureMarginMsMax": 0,
+      "minimalWitnessProfileId": "D46-P009",
+      "minimalWitnessMarginMs": 0
+    },
+    {
+      "ablationId": "A06_SPLIT_DATA_ACK_LOSS_BUDGET",
+      "evaluations": 576,
+      "counterexampleRows": 384,
+      "profiles": 144,
+      "affectedProfiles": 96,
+      "affectedProfilePct": 66.66666666666667,
+      "failureMarginMsMin": 64,
+      "failureMarginMsMean": 216.0,
+      "failureMarginMsPopulationStd": 128.62348152650821,
+      "failureMarginMsMax": 544,
+      "minimalWitnessProfileId": "D46-P057",
+      "minimalWitnessMarginMs": 64
+    }
+  ],
+  "unconditionalFailures": [
+    "A01_NORMAL_ONLY_ADMISSION",
+    "A02_DROP_SECOND_PROOF_REPLAY",
+    "A03_DROP_TERMINAL_ACK",
+    "A05_OPEN_DEADLINE_BOUNDARY"
+  ],
+  "conditionalFailures": {
+    "A04_DROP_CLOCK_MARGIN": "epsilon > 0",
+    "A06_SPLIT_DATA_ACK_LOSS_BUDGET": "B > 0"
+  },
+  "claimBoundary": "Constructive counterexamples within a fixed model; no inference that alternative protocols require identical message counts."
+}

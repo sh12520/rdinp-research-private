@@ -1,0 +1,52 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 10,
+  "inputs": {
+    "operationTimingContractDraftSha256": "52f9713d9b1388bfe8c76278778902a410ae75e0a68dced0b426b6dbb3f2b1bd",
+    "parentSnapshotV36Sha256": "ca0d36c3b0ec81acdf6225951e89228f58c4874f6ddfe35c99c3b81ce3602724",
+    "rdinpProtocolSchemaV1Sha256": "11c5113742cfdfd6fc11b3edce4d2c15ba2f30b4e9f0b51ce8ac88382055ea89",
+    "rdinpProtocolSpecV1Sha256": "0b565bcdc68ff8c5ad71392ae478efde7ed7e9f8fec4fef37a73d8a0827e47dd",
+    "snapshotGeneratorV36Sha256": "dd530479687838274e383fda9572d0a4a46d2bf3bbe520bd92a1463ce4480e85",
+    "snapshotGeneratorV37Sha256": "6b88e89c925b20821e475e136f096b0ea393e32fb222e7578e2e8dfa77309b03",
+    "syntheticRetryTimingProfileSha256": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "terminalOutcomeCrosswalkTestsSha256": "098181290984cce2d770dbda8e60f251f387c93f5383b1b2f4469f139fcdc9be",
+    "terminalOutcomeCrosswalkV2Sha256": "72c1ae89200b481060af7539bdd126683c99f9d4924627ebffad76c77694e3b8",
+    "v3b0PreregistrationDraftSha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89"
+  },
+  "parentChain": {
+    "ancestorHashesRevalidated": true,
+    "v33InputHashesRevalidated": true,
+    "v34Sha256": "02a906aaee3e881051c779a065ab98dcd11d2baf2aed9af4022b20b634b3cc4d",
+    "v34TestsRun": 105,
+    "v35Sha256": "4a8cbd06cde20de70aea89e842fe77b34d8947b90f5ef0f8aef146c875e45268",
+    "v35TestsRun": 117,
+    "v36Sha256": "ca0d36c3b0ec81acdf6225951e89228f58c4874f6ddfe35c99c3b81ce3602724",
+    "v36TestsRun": 120
+  },
+  "protocolCrosswalk": {
+    "abortRequestDistinctFromDecision": true,
+    "measurementTerminalDistinctFromWireDecision": true,
+    "postCommitBreachMapsToRecoveryRequired": true,
+    "protocolDraftBaselineAgreementIsMatchingDurableDecision": true,
+    "terminalDecisionOutcomeEnum": [
+      "REJECTED",
+      "ABORTED",
+      "EXPIRED"
+    ],
+    "terminateAckBindsDecisionIdAndDigest": true
+  },
+  "protocolDecisionFrozen": false,
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v36 parent contains endpoint-aware raw-ledger evaluation and a conditional retry-wait budget. This v37 delta audits the existing RDINP v1.0 terminal-decision schema/state rules and clarifies how protocol-level decisions differ from local timing-ledger terminal events. D11, actual failure-path bounds, and formal host qualification remain unresolved.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 protocol and local terminal outcome evidence crosswalk",
+  "testsRun": 125,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v37"
+}

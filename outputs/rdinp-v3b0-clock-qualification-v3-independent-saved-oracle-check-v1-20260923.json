@@ -1,0 +1,136 @@
+{
+  "checkerSha256": "a5d7bc8f7d28bbdb82028a8e132ee31f90ff66901cb637a7d509548f9f0c2adf",
+  "decisionCodeCounts": {
+    "ADMISSIBLE": 6,
+    "CERTIFICATE_EXPIRED": 3,
+    "INSUFFICIENT_REMAINING_VALIDITY": 3
+  },
+  "errors": [],
+  "frozenPlanMatches": 12,
+  "inputSha256": {
+    "archivedV2ClockMathProvenance": "35d2c64a47268dcfdce86c6cd7c51c6a93b74d6a50e0dfb636ea41df2d29aae8",
+    "clientTrials": "07756e846cea6064e056e1faa33897ff018442979ae77ade464c0b5ce88550f9",
+    "plan": "68bbd58a68748c46bccee403442cdfabff8eca3b16510b55a75387535e871ae5"
+  },
+  "limitations": [
+    "The saved V2 log is read-only historical evidence; no experiment or original oracle was rerun.",
+    "This checker is an independently written integer implementation for the saved valid candidate certificates; it does not implement every malformed-input reason path.",
+    "The candidate certificate is checked for plan/ledger/hash consistency, but its raw evidence digest is not independently reconstructed here.",
+    "No V3 client/server ACK, runtime drift bound, endpoint serializer, or network path is qualified."
+  ],
+  "observationCount": 12,
+  "observations": [
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "ISSUE",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-NO_LOSS-C1"
+    },
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "MID",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-NO_LOSS-C1"
+    },
+    {
+      "decisionCode": "INSUFFICIENT_REMAINING_VALIDITY",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "PRE_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": true,
+      "trialId": "V3B0Q-NO_LOSS-C1"
+    },
+    {
+      "decisionCode": "CERTIFICATE_EXPIRED",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "POST_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": false,
+      "trialId": "V3B0Q-NO_LOSS-C1"
+    },
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "ISSUE",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+    },
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "MID",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+    },
+    {
+      "decisionCode": "INSUFFICIENT_REMAINING_VALIDITY",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "PRE_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": true,
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+    },
+    {
+      "decisionCode": "CERTIFICATE_EXPIRED",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "POST_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": false,
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+    },
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "ISSUE",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+    },
+    {
+      "decisionCode": "ADMISSIBLE",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "MID",
+      "profileAdmissibleIfQualified": true,
+      "temporalValid": true,
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+    },
+    {
+      "decisionCode": "INSUFFICIENT_REMAINING_VALIDITY",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "PRE_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": true,
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+    },
+    {
+      "decisionCode": "CERTIFICATE_EXPIRED",
+      "matchedFrozenPlan": true,
+      "matchedSavedFullDecision": true,
+      "observationId": "POST_EXPIRY",
+      "profileAdmissibleIfQualified": false,
+      "temporalValid": false,
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+    }
+  ],
+  "savedDecisionMatches": 12,
+  "scope": "read-only independent integer re-evaluation of saved V2 candidate lifecycle decisions; not a V3 endpoint or network qualification",
+  "status": "PASS_INDEPENDENT_SAVED_ORACLE_RECOMPUTATION",
+  "trialCount": 3
+}

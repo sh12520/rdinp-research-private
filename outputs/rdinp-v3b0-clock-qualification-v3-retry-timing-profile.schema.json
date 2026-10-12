@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-retry-timing-profile.schema.json",
+  "$comment": "Draft profile schema. Numeric feasibility is additionally checked by the semantic validator. SYNTHETIC_ONLY must never be promoted to a host qualification.",
+  "title": "RDINP V3-B0 Retry Timing Profile",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "$id": {"type": "string", "format": "uri"},
+    "profileId": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"},
+    "profileClass": {"enum": ["SYNTHETIC_ONLY", "OBSERVED_HOST_PROFILE", "EXTERNAL_PLATFORM_BOUND"]},
+    "qualificationStatus": {"enum": ["NOT_HOST_QUALIFIED", "CONDITIONAL_OBSERVED_ENVELOPE", "PLATFORM_BOUND_REVIEW_REQUIRED"]},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "burstBoundPerDirection": {"const": 2},
+    "maxAttempts": {"const": 9},
+    "rtoNs": {"$ref": "#/$defs/decimalNs"},
+    "maxRetryDispatchLagNs": {"$ref": "#/$defs/decimalNs"},
+    "maxSuccessfulResponseLatencyNs": {"$ref": "#/$defs/decimalNs"},
+    "operationDeadlineRule": {"const": "operationStartMonoNs + maxAttempts * rtoNs; immutable"},
+    "responseAcceptanceRule": {"const": "completionMonoNs < min(matchedAttemptSendtoReturnMonoNs + rtoNs, operationDeadlineMonoNs)"},
+    "strictA9Condition": {"const": "8 * maxRetryDispatchLagNs + maxSuccessfulResponseLatencyNs < rtoNs"},
+    "derivedA9WorstCaseCompletionNs": {"$ref": "#/$defs/decimalNs"},
+    "derivedA9OperationDeadlineNs": {"$ref": "#/$defs/decimalNs"},
+    "derivedA9DeadlineMarginNs": {"$ref": "#/$defs/decimalNs"},
+    "qualificationSource": {"type": "string", "minLength": 1, "maxLength": 512},
+    "permittedUse": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "required": [
+    "$schema", "$id", "profileId", "profileClass", "qualificationStatus", "protocolVersion",
+    "burstBoundPerDirection", "maxAttempts", "rtoNs", "maxRetryDispatchLagNs",
+    "maxSuccessfulResponseLatencyNs", "operationDeadlineRule", "responseAcceptanceRule",
+    "strictA9Condition", "derivedA9WorstCaseCompletionNs", "derivedA9OperationDeadlineNs",
+    "derivedA9DeadlineMarginNs", "qualificationSource", "permittedUse"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "decimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Unsigned integer nanoseconds encoded as canonical base-10 text; parse without floating point."
+    }
+  }
+}

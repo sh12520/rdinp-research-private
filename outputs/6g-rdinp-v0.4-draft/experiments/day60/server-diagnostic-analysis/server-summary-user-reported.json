@@ -1,0 +1,50 @@
+{
+  "provenance": "User-pasted /home/apple/rdinp-day60-b2-diagnostic/server-udp-run1/summary.json on 2026-09-20; not independently downloaded",
+  "invalidTrials": [],
+  "kernelExperimentRuns": 0,
+  "kind": "REAL_UDP_LOOPBACK_WITH_USERSPACE_RELAY",
+  "maxClientElapsedMs": 170.142707,
+  "maxSendJitterNs": 184702,
+  "oldTimingCounterexamples": [
+    {
+      "B": 0,
+      "candidateDeadlineMs": 300,
+      "commitReplayResponseMs": 160,
+      "commitResponseMs": 130,
+      "firstResponseMs": 70,
+      "intentReplayResponseMs": 100,
+      "oldDeadlineMs": 90,
+      "oldDeadlineViolated": true
+    },
+    {
+      "B": 1,
+      "candidateDeadlineMs": 350,
+      "commitReplayResponseMs": 210,
+      "commitResponseMs": 180,
+      "firstResponseMs": 120,
+      "intentReplayResponseMs": 150,
+      "oldDeadlineMs": 140,
+      "oldDeadlineViolated": true
+    },
+    {
+      "B": 2,
+      "candidateDeadlineMs": 400,
+      "commitReplayResponseMs": 260,
+      "commitResponseMs": 230,
+      "firstResponseMs": 170,
+      "intentReplayResponseMs": 200,
+      "oldDeadlineMs": 190,
+      "oldDeadlineViolated": true
+    }
+  ],
+  "pcapCaptured": null,
+  "relayWireWeightTotal": 648,
+  "terminalDistribution": {
+    "ASSUMPTION_BOUND_EXCEEDED": 36,
+    "RESOURCE_COMMITTED": 18,
+    "RESOURCE_REJECTED": 18
+  },
+  "trials": 72,
+  "valid": true,
+  "validTrials": 72
+}

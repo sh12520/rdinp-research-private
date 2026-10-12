@@ -1,0 +1,38 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "blockBuilderSha256": "9325aed708abbbedea1b997573bf727f5f095b8b27fc6709ca7cb9a46414c4c3",
+    "blockBuilderTestSha256": "c9b0db8b071042ef1d9201f7d88b654573f0b1248e76ed873038bfb3fbc58d51",
+    "blockEvidenceSchemaSha256": "2912d267dc81fd23931901fa2ce56e9f9bf46e5d575e47c1bd4961e11776d787",
+    "blockVerifierSha256": "11caee4dd2f0f87dbe20d8bc91bae811c6b13f0c84e6bbfcfe3d44660280137f",
+    "claimInventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "claimRegistrySchemaSha256": "d63a14ea46f676dfcf9822520c26a9ec91eae3092d3569f2eba5905e64ea7419",
+    "endpointJoinerSha256": "59e6e64e3b563e6b943bd190c9a8b83ebb4132e19a18399737db1344b9697ae2",
+    "eventLedgerSchemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "eventLedgerVerifierSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "evidenceManifestSchemaSha256": "8344dee4529f2cac92638b48e7f72637140a574bd795a3ecfa4c9a692120ba9e",
+    "implementationSha256": "b33f7b643cf1d6a1d8b632eeea1e9d37531110ec3cd2112ff8cfcf6fae23710e",
+    "manifestVerifierSha256": "82726e048a43dca129f02cc6b81a01d611c9c8ad5997b8e86e2af25066fdcc13",
+    "operationReducerSha256": "b75c854a9c33dce3e5e64aa07d7c40987f7a8c775fc5086600e72dc3ec72d0ea",
+    "preregistrationDraftSha256": "1f7274c5d91e56ad384d1e24aadca22430308bfb8d46f380115bbe59ae7e5e67",
+    "schemaSha256": "5be2909eb8df2e2f93131c100841e906af809c9b9179f332c351dcc78c605468",
+    "snapshotGeneratorSha256": "00d1ab06cbce3ff864a356d451b466702f29fe085fc3a1df546990df5ee35629",
+    "testSha256": "0800e7f0b78d9a227587d0d3489ee868ceba10883b8d32f2e10cdb7ce8ef72e9",
+    "timingProfileSchemaSha256": "f7e3dbe618323a94b1672d6ea61f24118268b51311c492e852ee04aa8f72beef",
+    "timingProfileSha256": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2"
+  },
+  "runtime": {
+    "jsonschemaVersion": "4.25.0",
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "Synthetic frozen-registry content-binding, registered-claim builder integration, and exact key-set accounting only; no approved research freeze, statistical claim, or host qualification.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 planned operation/block key-set reconciliation candidate",
+  "testsRun": 33,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v16"
+}

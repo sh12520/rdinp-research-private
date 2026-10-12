@@ -1,0 +1,33 @@
+{
+  "candidateDecisionApproved": false,
+  "errors": [],
+  "formalHostRunAllowed": false,
+  "profileClass": "SYNTHETIC_ONLY",
+  "profileSha256": "7aafb0321acf32f327cc3797369665cc98d0c899148f5ef020b7bea6c7bcbe16",
+  "qualificationEligible": false,
+  "schemaErrors": [],
+  "schemaSha256": "5bfc83ffbcb46e91aec2b0bb6c51b987418944712b905a3779b610fb9d7f03b9",
+  "schemaValid": true,
+  "status": "SYNTHETIC_PROFILE_VALID_D11_BLOCKED",
+  "study": "RDINP V3-B0 endpoint-typed retry timing profile semantic validation",
+  "timing": {
+    "completionAndTimingClaimEndpointsAligned": false,
+    "maxAttempts": 9,
+    "maxRetryDispatchLagNs": 100000,
+    "maxSemanticResponseLatencyNs": 70000000,
+    "maxSemanticToTerminalLatchLatencyNs": null,
+    "protocolCompletionA9Gate": "BLOCKED_D11_ENDPOINT_UNRESOLVED",
+    "protocolCompletionA9MarginNs": null,
+    "protocolCompletionEndpoint": "UNRESOLVED_D11",
+    "protocolCompletionLatencyBoundNs": null,
+    "qualificationInterpretation": "endpoint arithmetic only; no measurement or hard-bound provenance",
+    "rtoNs": 80000000,
+    "semanticTimingClaimA9Gate": "PASS",
+    "semanticTimingClaimA9MarginNs": 9200000,
+    "timingClaimA9Gate": "PASS",
+    "timingClaimA9MarginNs": 9200000,
+    "timingClaimEndpoint": "SEMANTIC_DECISION",
+    "timingClaimLatencyBoundNs": 70000000
+  },
+  "validatorSha256": "4903afc8e1dc15c1a6a65a03288e435e9bae4ea405c67d0464cb66c6fc514d36"
+}

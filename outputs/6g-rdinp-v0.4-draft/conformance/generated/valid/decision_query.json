@@ -1,0 +1,20 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "DECISION_QUERY",
+  "messageId": "00000000-0000-4000-8000-000000000212",
+  "transactionId": "distributed-bundle-01",
+  "requesterId": "did:example:resource-cpu",
+  "bundleDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "participantSetDigest": "f29162a5c8f8df5d001b3d6905c5686d7700a71077a1083c2d4fea03d6e14eb5",
+  "coordinatorEpoch": 1,
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:resource-cpu#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-DECISION-QUERY-V0.4-DRAFT",
+    "nonce": "decision-query-01",
+    "value": "2222222222222222222222222222222222222222222222222222222222222222"
+  }
+}

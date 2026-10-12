@@ -1,0 +1,114 @@
+{
+  "study": "RDINP Day31 distributed formal verification",
+  "generated_on": "2026-09-10",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "168baba821a526869495617a2b054b02ca3943e69dc88b42127aeb6d7444ad85"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "188713051b4fc485dfd1f303a3e9bdd05b0c3706b92dda84da080004a79cb8e7"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-verification-matrix.svg",
+      "sha256": "b45e1214286791e8db5218b132cd4dbf3a0e1236f59f43f68f9d222d441192e0"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-recovery-boundary.svg",
+      "sha256": "1015a01de7040c0f5f53d6a1f4cf35a6d262213a31e478dd98535404029aabef"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "fc49827b16adb682412f0226547fb6f46e9b8b1eb478f5458d2372c408427fc6"
+    },
+    {
+      "path": "RDINP_DBC2PC_abort.cfg",
+      "sha256": "f8056bbf87721a701e52878bb86aa5a70b884beecac880eb227eb017d8275528"
+    },
+    {
+      "path": "RDINP_DBC2PC_no_quorum.cfg",
+      "sha256": "a46222ad2954553986e40730f03b61d1daa71014cf8efa38045d06a20bce367d"
+    },
+    {
+      "path": "RDINP_DBC2PC_one_down.cfg",
+      "sha256": "0507d5e70618b0b9ce54e0209ea481dfabc09668d97621cf1153d6fab16f83d8"
+    },
+    {
+      "path": "RDINP_DBC2PC_unsafe_carry_forward.cfg",
+      "sha256": "b44274c38a1161d5f326ca656b1838f2e2df4c84de373a0e26f14e650d9413cc"
+    },
+    {
+      "path": "RDINP_DBC2PC_unsafe_commit_validity.cfg",
+      "sha256": "22b9a61b63aa184ea0df3004216f4563b8ad0f08d472979e28ee7f25d9644480"
+    },
+    {
+      "path": "RDINP_DBC2PC_unsafe_local_abort.cfg",
+      "sha256": "e7ed1a77da470f272c2ab8a55621b3069bb905f39c5f9a63321c39680b04a0e1"
+    },
+    {
+      "path": "RDINP_DBC2PC_unsafe_stale_accept.cfg",
+      "sha256": "a8843e1cd19a426f8c6afe900faea801d383e5ea4e3dc4dc98d20d337b8ce5ff"
+    },
+    {
+      "path": "RDINP_DBC2PC.cfg",
+      "sha256": "9592ba21870abb02507bed06d04dc0b02f0702c0159f3b5f489d5466999d8e4f"
+    },
+    {
+      "path": "RDINP_DBC2PC.tla",
+      "sha256": "25b818e3b7b8c6ac4213d1dc2f8b508d8cf9e18a76dac807eb810c0f4d7b32b2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9fad5e88873f10c41a3dd8d2342812e3948bb9316253b2f58e46c635061120c7"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "622e4d1b0fed671526440ee768636c62d84ccff58b3276584ed34a9562b04d6b"
+    },
+    {
+      "path": "results/formal-summary.json",
+      "sha256": "7e14e364d0d816da2e37bdb380b7be2ceb2ab0404eeae28421afbc846eb4b146"
+    },
+    {
+      "path": "results/tlc/no-quorum-liveness-boundary.log",
+      "sha256": "45dd8db09c4bbc69f869e89e4949dd0686fb56fd77ee50d00a2c578e1ce57ba8"
+    },
+    {
+      "path": "results/tlc/safe-all-prepared.log",
+      "sha256": "c99580f13243fbd0898458e05e4d33bd6d6eba1df2a43fab25af04e947aa0b06"
+    },
+    {
+      "path": "results/tlc/safe-one-replica-down.log",
+      "sha256": "19874c4e0265e1c4978ba9c79ae5c327ab39006d598e2849c7fa5d18e5cf491e"
+    },
+    {
+      "path": "results/tlc/safe-participant-no.log",
+      "sha256": "1c86e6c576346f5339872cc2b20e79ebc62309e6c57ae4aca5352000e6f0dd02"
+    },
+    {
+      "path": "results/tlc/unsafe-carry-forward.log",
+      "sha256": "ad92dbaafe7aac953967e29442e7646e72c4009461fcbe33e960e26d3363cb87"
+    },
+    {
+      "path": "results/tlc/unsafe-commit-validity.log",
+      "sha256": "c2f1388be637341d85d875ccd9472dd164c84b2ead368e6439d4062d8d194b8e"
+    },
+    {
+      "path": "results/tlc/unsafe-local-timeout-abort.log",
+      "sha256": "c4aa77e6ffc40b44e564863069e884470dcec131a66da0f230ca8b12350dee0b"
+    },
+    {
+      "path": "results/tlc/unsafe-stale-epoch-accept.log",
+      "sha256": "ed83f96dd42c930ae5779a231a1969a104f788780b11e52e13529cfd3f540e32"
+    },
+    {
+      "path": "Run-DistributedTLC.ps1",
+      "sha256": "df7d92b8245b72752d20cd375102ab6e4818cce3b06f7afaaad5e782057af574"
+    },
+    {
+      "path": "Test-DistributedFormal.ps1",
+      "sha256": "2000af5b6bff97ae3c7fd1cfaf466f2e8d5ff948c306574624024668e58bbdfc"
+    }
+  ]
+}

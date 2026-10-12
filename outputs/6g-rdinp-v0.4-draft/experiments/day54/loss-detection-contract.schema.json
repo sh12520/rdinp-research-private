@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:research:loss-detection-contract:day54",
+  "title": "RDINP research candidate for executable retry scheduling",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timerMode", "boundedConsecutiveLosses", "retryIntervalMs",
+    "successfulResponseBoundMs", "maxAttempts", "terminalGuardOffsetMs",
+    "sameTimestampPrecedence", "lateResponsePolicy"
+  ],
+  "properties": {
+    "timerMode": {"const": "ABSOLUTE_RETRY_SCHEDULE"},
+    "boundedConsecutiveLosses": {"type": "integer", "minimum": 0},
+    "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "successfulResponseBoundMs": {"type": "integer", "minimum": 1},
+    "maxAttempts": {"type": "integer", "minimum": 1},
+    "terminalGuardOffsetMs": {"type": "integer", "minimum": 1},
+    "sameTimestampPrecedence": {"const": "VALID_RESPONSE_BEFORE_RETRY_BEFORE_GUARD"},
+    "lateResponsePolicy": {"const": "ACCEPT_MATCHING_RESPONSE_UNTIL_TERMINAL_GUARD"}
+  }
+}

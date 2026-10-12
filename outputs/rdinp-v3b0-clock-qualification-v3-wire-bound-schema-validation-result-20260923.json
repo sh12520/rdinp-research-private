@@ -1,0 +1,36 @@
+{
+  "calculatorSha256": "a670151da0402434ad9611b54af4f32644e13f922f53e252292a53fdf3419476",
+  "jsonschemaVersion": "4.26.0",
+  "ledgerSha256": "faaa139dcaf32ab5dbbec5923179e273f086f054cac4d2a43cc9d619f95ebf3a",
+  "limitations": [
+    "The vectors are generated from draft schema bounds; they are not all legal messages.",
+    "No Linux server runtime, production endpoint, UDP sendto call, or network path was exercised.",
+    "The 1000-byte cap is checked against the canonical UDP payload, not an IP packet or MTU."
+  ],
+  "maxObservedBytes": 972,
+  "maxObservedTypes": [
+    "B0_TRANSFER_CHUNK"
+  ],
+  "messageTypeCount": 24,
+  "missingTypeRejected": 35,
+  "pythonVersion": "3.14.4",
+  "schemaCount": 9,
+  "schemaDialect": "Draft 2020-12",
+  "schemaSha256": {
+    "rdinp-v3b0-clock-qualification-v3-clock-sample.schema.json": "1014861bf736349d98ba5c9280085cd5dedf108472352aa61942295561a59b7b",
+    "rdinp-v3b0-clock-qualification-v3-completion-messages.schema.json": "ede5a9cfed2656f929117fc138d57c33ce3b4b4cf75d12c40a942e8dd10b0287",
+    "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697",
+    "rdinp-v3b0-clock-qualification-v3-finalize-sample-ack.schema.json": "3c838ae68a9df8ed947a253bd7c0617150859f61b49377665abe44cf21147596",
+    "rdinp-v3b0-clock-qualification-v3-finalize-sample-message.schema.json": "949aa3902cccc3df335bf5cfe0d757a56b8f82278829e0a99acbe5e9005d1350",
+    "rdinp-v3b0-clock-qualification-v3-lifecycle-messages.schema.json": "2cd8284ffb5ef4515dff5a7e5aa48647e2ac594c6457d53192ca8780f05451d7",
+    "rdinp-v3b0-clock-qualification-v3-start-probe-messages.schema.json": "93b0f4bbe408e0ff9f9a032039be219ca79581aea578cc68a63fcc681f3f766b",
+    "rdinp-v3b0-clock-qualification-v3-transfer-chunk-ack.schema.json": "8044d0640bfa9dccfed20661d443f4d05dfbe4929f6c075afcda9602cc9c8f8d",
+    "rdinp-v3b0-clock-qualification-v3-transfer-chunk.schema.json": "8faa5ce7d8bf651d784fa039991d65d6a96ed1cae6be45896a677bb7b64bdc66"
+  },
+  "scope": "local fixed maximum-field wire vectors; not endpoint or qualification evidence",
+  "status": "PASS_DRAFT_2020_12_POSITIVE_AND_NEGATIVE",
+  "udpPayloadCapBytes": 1000,
+  "unknownPropertyRejected": 35,
+  "validInstances": 35,
+  "vectorsSha256": "17db4869dbb65fb24cbaf85d07c8df3b8130a112a5823117434fc628f3d29d4b"
+}

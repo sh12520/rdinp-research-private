@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:protocol-registry:0.4-draft",
+  "title": "6G-RDINP V0.4 first-stage frozen protocol registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "freezeDate", "scope", "excluded",
+    "counts", "messageTypes", "endpoints", "schemas", "errorCodes",
+    "outcomeErrorMappings", "stateValues", "signatureScopes",
+    "compactBindings", "extensions", "checks"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "freezeDate": {"const": "2026-09-14"},
+    "scope": {"type": "string", "minLength": 1},
+    "excluded": {"type": "array", "contains": {"const": "DYNAMIC_AGENT_DISCOVERY"}},
+    "counts": {"type": "object"},
+    "messageTypes": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "endpoints": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "schemas": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "errorCodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "outcomeErrorMappings": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "stateValues": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "signatureScopes": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "compactBindings": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "extensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/extension"}
+    },
+    "checks": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "allExternalRefsResolve", "operationIdsUnique", "messageTypeDefinitionsUnique",
+        "allSchemasClassified", "allMappedErrorsRegistered", "versionsConsistent",
+        "acceptReceiptSingleSource", "timingAdmissionHasDedicatedSchema",
+        "dynamicDiscoveryExcluded"
+      ],
+      "properties": {
+        "allExternalRefsResolve": {"const": true},
+        "operationIdsUnique": {"const": true},
+        "messageTypeDefinitionsUnique": {"const": true},
+        "allSchemasClassified": {"const": true},
+        "allMappedErrorsRegistered": {"const": true},
+        "versionsConsistent": {"const": true},
+        "acceptReceiptSingleSource": {"const": true},
+        "timingAdmissionHasDedicatedSchema": {"const": true},
+        "dynamicDiscoveryExcluded": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "extension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extensionId", "version", "freezeDate", "extensionStatus", "scope",
+        "artifactRoot", "manifest", "counts", "messageTypes", "endpoints",
+        "schemas", "errorCodes", "terminalStates", "signatureScopes",
+        "a2aMappings", "evidence", "checks"
+      ],
+      "properties": {
+        "extensionId": {"type": "string", "minLength": 1},
+        "version": {"const": "0.4-draft"},
+        "freezeDate": {"type": "string", "format": "date"},
+        "extensionStatus": {"enum": ["CORE_CANDIDATE", "RELEASE_CANDIDATE", "FINAL"]},
+        "scope": {"type": "string", "minLength": 1},
+        "artifactRoot": {"type": "string", "minLength": 1},
+        "manifest": {"type": "string", "minLength": 1},
+        "counts": {
+          "type": "object", "additionalProperties": false,
+          "required": ["messageTypes", "endpoints", "schemas", "errorCodes", "terminalStates", "signatureScopes", "a2aMappings"],
+          "properties": {
+            "messageTypes": {"type": "integer", "minimum": 1},
+            "endpoints": {"type": "integer", "minimum": 1},
+            "schemas": {"type": "integer", "minimum": 1},
+            "errorCodes": {"type": "integer", "minimum": 1},
+            "terminalStates": {"type": "integer", "minimum": 1},
+            "signatureScopes": {"type": "integer", "minimum": 1},
+            "a2aMappings": {"type": "integer", "minimum": 1}
+          }
+        },
+        "messageTypes": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "endpoints": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "schemas": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "errorCodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "terminalStates": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "signatureScopes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "a2aMappings": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "evidence": {"type": "object"},
+        "checks": {
+          "type": "object",
+          "additionalProperties": {"const": true},
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

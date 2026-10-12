@@ -1,0 +1,102 @@
+{
+  "study": "RDINP Day53 real UDP datagram boundary",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "674fba72e21a29c0a2a3e5d24debb46d725e3d2c8d053d4ecbb634138119f2dd"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "bf7d77a35a8f963cd378e88d345cdf2b8dc1e1fa88b095986dff51ed17e88101"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-udp-contract-outcomes.svg",
+      "sha256": "097193a165d7c3e4b8cce837790aba5ea26ce1b3b25c6583b4b3839349f6d8ec"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-udp-attempts.svg",
+      "sha256": "0b53c216a05aa652a76ecbd0f23cc1918b32041dd673a34c6a35f5b377b32181"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-datagram-size-ceiling.svg",
+      "sha256": "9cd686b08e1859b4cd02866f4e5c166d66229673b06a6b2c040c8716a10fc5ac"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "d6bbfd226d65526bbbeb2d022d6d73548379bd7f1fc16c184c6e36ab69680139"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "42326cc183340b3c2da3e31310d3af25c87a1ea3a5d9bf9ce39f7ea32d9fd3e0"
+    },
+    {
+      "path": "analyze_udp_datagram_study.py",
+      "sha256": "20623f3f88476c75dff2dc68572758ab0959578573c8baf422901f9ce3ffedf4"
+    },
+    {
+      "path": "data/backend-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/environment-capability.json",
+      "sha256": "b6351c07812a0f87c8f7f39e3ed2b6182a9090f8d7015458d7509be212c03d04"
+    },
+    {
+      "path": "data/gateway-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/integration-remediation.json",
+      "sha256": "8b80c2a8fb0daca09ff41d5172984763d3f083172e2b86d2fe7eaaef14861f37"
+    },
+    {
+      "path": "data/proxy-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/udp-datagram-latency-summary.csv",
+      "sha256": "078e2dc2ae2f0a6b3e0c948836b3fc7c2393a9f68addcbe64b57c92f3662dc15"
+    },
+    {
+      "path": "data/udp-datagram-results.jsonl",
+      "sha256": "57bc3b4e7074989449b894de4337e8473cbaf1bcf1fb4707ab48a3bf55d02347"
+    },
+    {
+      "path": "data/udp-datagram-run-summary.json",
+      "sha256": "3f51ef54a4557797ca4276a177bdfe38454a1d54a653af24a400141b1687f9d8"
+    },
+    {
+      "path": "data/udp-study.sqlite",
+      "sha256": "bc4ab0565d6d577e9b0078054b285ff55dd6ac6d09d7ea31674d3a74cf415009"
+    },
+    {
+      "path": "README.md",
+      "sha256": "60e1311682804b417b6831fca836556208edf347f0093066ca722098ef3d8379"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "bb8a589beb37fa4a257c889036b90d04f44045e50fb5ac5acf957ba1b9e584a5"
+    },
+    {
+      "path": "run_udp_datagram_study.mjs",
+      "sha256": "b767e5a261bcd927952e4ad9dbe44aee1201e7067465b4deb5fab66a7d0623cc"
+    },
+    {
+      "path": "Test-UdpDatagramStudy.ps1",
+      "sha256": "0b4113d0e97e5b3dd59dcecaa8b7cabf42a986a053f0e39612b90ed7106bff99"
+    },
+    {
+      "path": "test_udp_datagram_study.py",
+      "sha256": "480b111b5d85111f368add618f27796bc1ff5f0706918dafa418aa4325a8090d"
+    },
+    {
+      "path": "udp_datagram_proxy.py",
+      "sha256": "2df52d6167ce0ac8ba790988ea76ed97fc847ecf0c4c116b7b79a83397f56435"
+    },
+    {
+      "path": "udp_http_gateway.py",
+      "sha256": "b35d721a503be62ff301dc2dee56d2aba318faf25685001af02ae36409d0f792"
+    }
+  ]
+}

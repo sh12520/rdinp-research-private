@@ -1,0 +1,366 @@
+{
+  "aggregateFaultDrops": 108,
+  "aggregatePcapRecords": 648,
+  "byBoundAndContractCase": {
+    "B0:B_PLUS_ONE": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          229.85434232291666,
+          229.87939125833333
+        ],
+        "max": 229.90418499999998,
+        "mean": 229.86610283333331,
+        "median": 229.85608249999999,
+        "min": 229.839685,
+        "n": 12,
+        "q1": 229.8485005,
+        "q3": 229.88942099999997,
+        "sd": 0.023471465317515098
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          70.1206721375,
+          70.14622697083333
+        ],
+        "max": 70.160315,
+        "mean": 70.13389716666667,
+        "median": 70.1439175,
+        "min": 70.095815,
+        "n": 12,
+        "q1": 70.110579,
+        "q3": 70.1514995,
+        "sd": 0.023471465317518106
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          5.544045833333333,
+          7.777116666666666
+        ],
+        "max": 10.092,
+        "mean": 6.6115,
+        "median": 5.5655,
+        "min": 4.722,
+        "n": 12,
+        "q1": 5.0760000000000005,
+        "q3": 8.79075,
+        "sd": 2.0702454619506527
+      }
+    },
+    "B0:IN_BOUND": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          242.80920680208334,
+          259.9590887041667
+        ],
+        "max": 272.236196,
+        "mean": 251.40728325,
+        "median": 248.52679,
+        "min": 224.11357800000002,
+        "n": 12,
+        "q1": 239.730389,
+        "q3": 267.06058525000003,
+        "sd": 16.04418827952897
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          39.985875777083336,
+          57.20631837291667
+        ],
+        "max": 75.886422,
+        "mean": 48.59271675,
+        "median": 51.473209999999995,
+        "min": 27.763804,
+        "n": 12,
+        "q1": 32.939414750000005,
+        "q3": 60.269611000000005,
+        "sd": 16.044188279528974
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          4.960318750000001,
+          6.492854166666667
+        ],
+        "max": 9.57,
+        "mean": 5.593583333333333,
+        "median": 5.0675,
+        "min": 4.702,
+        "n": 12,
+        "q1": 4.7895,
+        "q3": 5.39675,
+        "sd": 1.4476616542381424
+      }
+    },
+    "B1:B_PLUS_ONE": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          229.8501287354167,
+          229.87564190833334
+        ],
+        "max": 229.902248,
+        "mean": 229.86274191666666,
+        "median": 229.857352,
+        "min": 229.823304,
+        "n": 12,
+        "q1": 229.85150225,
+        "q3": 229.87833025,
+        "sd": 0.02366907156245535
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          120.12435225625,
+          120.14969967916669
+        ],
+        "max": 120.176696,
+        "mean": 120.13725808333334,
+        "median": 120.14264800000001,
+        "min": 120.097752,
+        "n": 12,
+        "q1": 120.12166975,
+        "q3": 120.14849774999999,
+        "sd": 0.02366907156245976
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          112.28045416666666,
+          135.69809375
+        ],
+        "max": 170.066,
+        "mean": 124.07316666666668,
+        "median": 123.10300000000001,
+        "min": 80.051,
+        "n": 12,
+        "q1": 117.37325,
+        "q3": 133.04425,
+        "sd": 21.67728538369278
+      }
+    },
+    "B1:IN_BOUND": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          246.40613524375001,
+          266.9186276208333
+        ],
+        "max": 279.39590499999997,
+        "mean": 256.71732,
+        "median": 254.849829,
+        "min": 225.39882,
+        "n": 12,
+        "q1": 242.90578675,
+        "q3": 273.55557775,
+        "sd": 18.78346416285796
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          83.34437510833335,
+          103.517064575
+        ],
+        "max": 124.60118,
+        "mean": 93.28268,
+        "median": 95.150171,
+        "min": 70.604095,
+        "n": 12,
+        "q1": 76.44442225,
+        "q3": 107.09421325,
+        "sd": 18.783464162857964
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          97.35418333333332,
+          124.17674583333334
+        ],
+        "max": 156.761,
+        "mean": 111.12075,
+        "median": 118.707,
+        "min": 66.853,
+        "n": 12,
+        "q1": 103.66475000000001,
+        "q3": 121.27975,
+        "sd": 24.989823092702064
+      }
+    },
+    "B2:B_PLUS_ONE": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          229.84232336875002,
+          229.87062126875
+        ],
+        "max": 229.903255,
+        "mean": 229.85594675,
+        "median": 229.849244,
+        "min": 229.821496,
+        "n": 12,
+        "q1": 229.84416475,
+        "q3": 229.86414975,
+        "sd": 0.026288403102113347
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          170.12899719791668,
+          170.15760685
+        ],
+        "max": 170.178504,
+        "mean": 170.14405325,
+        "median": 170.150756,
+        "min": 170.096745,
+        "n": 12,
+        "q1": 170.13585025,
+        "q3": 170.15583525,
+        "sd": 0.026288403102113347
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          120.78445833333333,
+          147.52227291666668
+        ],
+        "max": 179.71,
+        "mean": 134.71583333333334,
+        "median": 134.1935,
+        "min": 80.133,
+        "n": 12,
+        "q1": 122.47975000000001,
+        "q3": 149.64175,
+        "sd": 24.567684575967725
+      }
+    },
+    "B2:IN_BOUND": {
+      "deadlineSlackMs": {
+        "bootstrapMeanCi95": [
+          246.35379511249997,
+          266.4218536895833
+        ],
+        "max": 279.214202,
+        "mean": 256.6017395,
+        "median": 258.1571075,
+        "min": 227.170761,
+        "n": 12,
+        "q1": 240.87653024999997,
+        "q3": 270.289614,
+        "sd": 18.714854863465327
+      },
+      "elapsedMs": {
+        "bootstrapMeanCi95": [
+          133.3719790520833,
+          153.68708688750002
+        ],
+        "max": 172.829239,
+        "mean": 143.3982605,
+        "median": 141.8428925,
+        "min": 120.785798,
+        "n": 12,
+        "q1": 129.710386,
+        "q3": 159.12346975,
+        "sd": 18.71485486346533
+      },
+      "maxSendJitterUs": {
+        "bootstrapMeanCi95": [
+          114.90638125,
+          124.99940624999999
+        ],
+        "max": 139.775,
+        "mean": 119.60133333333333,
+        "median": 118.983,
+        "min": 105.482,
+        "n": 12,
+        "q1": 116.26050000000001,
+        "q3": 120.16375,
+        "sd": 9.338658248313184
+      }
+    }
+  },
+  "conditionalAllSuccessClopperPearson95Lower": 0.9500559162941453,
+  "descriptivePairedEffects": {
+    "contractCaseElapsedMs": {
+      "contrast": "B_PLUS_ONE - IN_BOUND",
+      "maxDifference": 49.526561,
+      "meanDifference": 25.04718375,
+      "medianDifference": 22.522096999999995,
+      "minDifference": -5.7429209999999955,
+      "nPairs": 36,
+      "pairedStandardizedDifferenceDz": 1.4268983330554708,
+      "sdDifference": 17.55358680415971
+    },
+    "epochPositionElapsedMs": {
+      "contrast": "AFTER_RESERVE - BEFORE_RESERVE",
+      "maxDifference": 46.222449,
+      "meanDifference": 15.482204361111112,
+      "medianDifference": 11.859591499999993,
+      "minDifference": -0.05446100000000342,
+      "nPairs": 36,
+      "pairedStandardizedDifferenceDz": 0.957464677957622,
+      "sdDifference": 16.170000541572318
+    },
+    "lossDirectionElapsedMs": {
+      "contrast": "RESPONSE - REQUEST",
+      "maxDifference": 8.100662000000007,
+      "meanDifference": -5.2572146944444444,
+      "medianDifference": -0.036109500000002015,
+      "minDifference": -24.930566999999996,
+      "nPairs": 36,
+      "pairedStandardizedDifferenceDz": -0.6489246315033315,
+      "sdDifference": 8.101425711434803
+    }
+  },
+  "inferentialStatus": "Blocked for population-level causal claims: one host, fixed execution order, only three repetitions per cell, no randomized independent batches.",
+  "overall": {
+    "deadlineSlackMs": {
+      "bootstrapMeanCi95": [
+        238.39465104791668,
+        246.57217807708332
+      ],
+      "max": 279.39590499999997,
+      "mean": 242.38518904166668,
+      "median": 229.901411,
+      "min": 224.11357800000002,
+      "n": 72,
+      "q1": 229.8533595,
+      "q3": 252.23247675,
+      "sd": 17.634224914405895
+    },
+    "elapsedMs": {
+      "bootstrapMeanCi95": [
+        97.81554170520833,
+        117.58580220312498
+      ],
+      "max": 172.829239,
+      "mean": 107.61481095833334,
+      "median": 120.1018055,
+      "min": 27.763804,
+      "n": 72,
+      "q1": 70.14477425,
+      "q3": 138.81500275000002,
+      "sd": 43.74339674458751
+    },
+    "maxSendJitterUs": {
+      "bootstrapMeanCi95": [
+        70.1423107638889,
+        96.94440902777778
+      ],
+      "max": 179.71,
+      "mean": 83.61936111111112,
+      "median": 116.521,
+      "min": 4.702,
+      "n": 72,
+      "q1": 6.99525,
+      "q3": 122.949,
+      "sd": 58.08039678362932
+    }
+  },
+  "primaryQuestion": "Does the frozen protocol satisfy all transport, deadline, agreement and resource-safety oracles under the registered bounded model?",
+  "resourceStateDistribution": {
+    "AVAILABLE": 18,
+    "CONFIRMED": 18,
+    "EXPIRED": 9,
+    "REJECTED": 27
+  },
+  "tcpdumpTotals": {
+    "captured": 648,
+    "dropped": 0,
+    "received": 648
+  },
+  "terminalDistribution": {
+    "ASSUMPTION_BOUND_EXCEEDED": 36,
+    "RESOURCE_COMMITTED": 18,
+    "RESOURCE_REJECTED": 18
+  },
+  "unitOfAnalysis": "one executed trial; 24 factorial cells with 3 deterministic repetitions each"
+}

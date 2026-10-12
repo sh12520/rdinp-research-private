@@ -1,0 +1,130 @@
+{
+  "artifact": "RDINP V0.5 independent Node both-format signed local evidence join v1 candidate",
+  "dateLocal": "2026-10-06",
+  "verifiedAtUtc": "2026-10-06T09:57:17Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+  "runtimes": {"python": "3.13.9", "node": "v24.15.0"},
+  "verification": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_signed_local_evidence_bundle_node_v1 -q",
+      "testsRun": 16, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 28.429
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "testsRun": 364, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 116.162
+    },
+    {
+      "method": "Wrap the same final TestCase node/compare/cose_checks methods in memory; run unchanged 16 tests, no source edit.",
+      "testsRun": 16, "failures": 0, "errors": 0, "skipped": 0,
+      "durationSeconds": 29.273, "nodeArchiveAuditCalls": 69,
+      "pythonNodeSignedArchiveComparisons": 62,
+      "independentCosePrimitiveVectors": 68,
+      "coseComparisonBatchSizes": [28, 12, 4, 1, 6, 14, 1, 2]
+    }
+  ],
+  "developmentFailuresThisTurn": [
+    {
+      "testsRun": 14, "failures": 1, "errors": 1, "durationSeconds": 20.908,
+      "failure": "New test helper compare used expected both for expected validity and external archive digest; assertion compared a digest string to True.",
+      "error": "New negative fixture used ledgerSnapshot.tables.metadata; the authoritative flat snapshot uses ledgerSnapshot.metadata.",
+      "resolution": "Rename expected-validity helper argument to want, preserve external digest kwargs, and use actual flat snapshot path. Protocol implementation and historical fixtures were not changed."
+    },
+    {
+      "scope": "Read-only hash inventory command",
+      "error": "First Get-FileHash command omitted candidate workdir and looked for three new files at repository root; files were not found.",
+      "resolution": "Repeat read-only inventory with explicit candidate working directory. No file mutation or protocol failure."
+    }
+  ],
+  "intermediateFocusedChecks": [
+    {"testsRun": 14, "failures": 0, "errors": 0, "durationSeconds": 25.914,
+     "scope": "After fixture/helper repair, before additional Unicode kid and Base64url alias tests."}
+  ],
+  "sha256": {
+    "security/verify_cose_es256_node_v1.js": "ecbb01a45d0306234f6c595af20b0ec641ce648a1673347116c42b43e5ddc1d6",
+    "signed_local_evidence_bundle_node_v1.js": "26cc6589eead8b5dc9b9bbadd33f6903ab92635a4b2999f6ba5acb1feba251b4",
+    "tests/test_signed_local_evidence_bundle_node_v1.py": "e35edcbb46a921c788e3fa98af9a391978e6a90279c064fb8856657d6d492a68",
+    "SIGNED-LOCAL-EVIDENCE-NODE-CANDIDATE-v1-20261006.md": "f4beb36346fd0d6963bc0b6163fa2c0713f074016819f22b725d9a44c1c42860",
+    "local_evidence_bundle_node_v4.js": "8a15e98369cfd473ad3ec5d3d14cfa994131fe5a0efa33c976dc752d5e753bce",
+    "local_evidence_bundle_node_v1.js": "4888e751bb4206ec7f86364414d7f10a0b5fa3e7f93903330ab14d4984da4f6f",
+    "security/verify_jws_es256_node_v1.js": "467b9c0ea942d9c0ec13d80d899acc20ee4f3c8405903e24d28a3718ca4bc0ae",
+    "local-message-key-bindings-v1.schema.json": "f08d025a86f897e755c37169c1f9683116de2f090e1426bec94c231e2e56475a",
+    "security/verify_cose_es256.py": "53c76077c6949f59f1901629c0ceb812e30086ecfdd739823900f0cc3055e97f",
+    "signed_local_evidence_bundle_v2.py": "48dd440aef62c81878709cbab385863506ea49ad6326563c6c48a779bd90b07a",
+    "negotiation-message.schema.json": "bbc14702237b51c5bf88c515944266bf6b4b1d3e453808f52b335473b71e3abd",
+    "tests/ephemeral_message_signer_v1.js": "65c52fa479ab33c41052c75e1dcb5835b9e3ac1cb70c0dd62273185e9c7c3bec"
+  },
+  "verifiedLocalScope": {
+    "independentNodeAllMessageSignatureJoinImplemented": true,
+    "jwsAndCoseEs256ArchivesCovered": true,
+    "mixedSignatureFormatsWithExactUsedBindingsCovered": true,
+    "allFourPhaseCommittedAndTwoPhaseRejectedTerminalsCovered": true,
+    "unicodeAndAsciiArchivesCovered": true,
+    "droppedRequestAndNonselectedGeneratedResponseSignaturesRequired": true,
+    "coordinatedWireAndManifestRehashDoesNotBypassCrypto": true,
+    "validSignaturesDoNotBypassLedgerManifestAndPhysicalResourceNegatives": true,
+    "nodeInvokesPythonOrHistoricalNodeSignatureVerifier": false,
+    "fixedCoseSign1ContractIsGeneralCborDecoder": false,
+    "coseProtectedHeadersKidNonceScopeCanonicalizationAndAlgChecked": true,
+    "coseNonminimalInnerAndOuterLengthsAndIndefiniteArraysRejected": true,
+    "coseUnicodeKidAndByteStringLengthBoundariesChecked": true,
+    "callerInputClosedPinnedSchemaAndExactKeyTupleChecked": true,
+    "callerBindingSchemaReadOnceFromSamePinnedBuffer": true,
+    "privatePemAndWrongCurveAndDuplicateMissingUnusedBindingsRejected": true,
+    "directSignatureJoinDependencyPinsChecked": 5,
+    "schemaValidatorIsGenericDraft202012": false,
+    "equivalentJsonSpellingChangesWireHashesButNotLogicalSignatures": true,
+    "unicodeNormalizationPerformed": false,
+    "unusedBase64urlPadBitAliasesStillAccepted": true,
+    "sameDecodedSignatureArtifactImpliesSameWireBytes": false,
+    "newOnlineBase64urlPolicyChosen": false,
+    "nodePerWireBindingAndSpkiSummariesMatchPythonForTestedArchives": true,
+    "nodePerformsFreshSqliteReplay": false,
+    "fullPythonAuditEquivalent": false,
+    "fullInputFormalEquivalenceProof": false,
+    "generalFloatingPointRfc8785Implementation": false,
+    "localMessageByteAndDepthCapsAreMtuOrExecutionQualification": false,
+    "ephemeralPrivateKeysWrittenOrEmitted": false
+  },
+  "historicalPinVerification": {
+    "nodeV4Report": "local-evidence-cross-runtime-test-report-v4-20261006.json",
+    "nodeV4PinEntriesChecked": 8, "nodeV4Mismatches": 0,
+    "pythonSignedV1Report": "signed-local-evidence-binding-test-report-v1-20261006.json",
+    "pythonSignedV1PinEntriesChecked": 8, "pythonSignedV1Mismatches": 0,
+    "unicodeV2Report": "unicode-jws-and-signed-interfaces-test-report-v2-20261006.json",
+    "unicodeV2PinEntriesChecked": 9, "unicodeV2Mismatches": 0,
+    "d7Report": "../rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+    "d7PinEntriesChecked": 7, "d7Mismatches": 0,
+    "d7TestsRerunThisTurn": false, "d7OwnerApprovedOrFrozen": false
+  },
+  "qualification": {
+    "successfulJoinNodeLocalAuditVerified": true,
+    "successfulJoinMessageSignaturesVerified": true,
+    "successfulJoinCallerKeyBindingsMatched": true,
+    "signatureScope": "ALL_REFERENCED_UNIQUE_MESSAGE_WIRES_ONLY",
+    "offlineReplayVerified": false,
+    "legacyNestedSignatureFlagsUpgraded": false,
+    "trustRootQualified": false, "senderKeyOwnershipAuthenticated": false,
+    "keyValidityAndRevocationVerified": false, "noncePersistenceVerified": false,
+    "planTraceLedgerCryptographicallyAuthenticated": false,
+    "archiveSourceAuthenticated": false, "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "deadlineIndependentlyVerified": false, "futureLossBoundQualified": false,
+    "safeToApplyResourceEffect": false, "hostEvidenceQualified": false,
+    "fullProtocolQualified": false, "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  },
+  "ownerDecisionVerification": {
+    "approved": false, "protocolDecisionFrozen": false, "formalHostRunAllowed": false,
+    "D1ThroughD11StillPending": true, "trustedKeyOrNoncePolicyChosen": false
+  },
+  "changeScope": {
+    "productionSchemaChanged": false, "productionEnumsChanged": false,
+    "historicalSnapshotsOrEvidenceOverwritten": false, "ownerDecisionsFilled": false,
+    "remoteExperimentRun": false, "formalExperimentRun": false,
+    "deploymentRun": false, "sudoUsed": false, "networkNamespaceUsed": false
+  },
+  "nextLocalStep": "Reconcile combined Python/Node signature-archive acceptance scopes, API entry points and uncovered cases in a new versioned conformance index. Keep owner-dependent Base64url/trust/nonce policy, D1-D11, real D/Rmax and formal host qualification branches stopped."
+}

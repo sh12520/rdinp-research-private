@@ -1,0 +1,31 @@
+{
+  "recordVersion": "rdinp-v05-request-loss-egress-binding-local-test-v1",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "changeScope": "New isolated candidate-only request egress/loss observation join and seven local tests. Production Schema, enums, endpoints, archived experiments and owner decisions are unchanged.",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_request_loss_egress_binding",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedPython": {"tests": 7, "failures": 0, "errors": 0},
+    "v05Python": {"tests": 183, "failures": 0, "errors": 0}
+  },
+  "runtime": {"python": "3.13.9"},
+  "artifactsSha256": {
+    "request_loss_egress_binding.py": "bdedb7a892f06732090a4b7d86ebf7b7ba20ad29be06deae789f3ec25cd2f591",
+    "tests/test_request_loss_egress_binding.py": "85d83476f2dc1503a06a230cf13bab84b4daaa7d21ff8f8101a0879e93815239"
+  },
+  "qualification": {
+    "requestEgressLossBindingCheckedLocally": true,
+    "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "signatureVerified": false,
+    "responseDirectionLossVerified": false,
+    "futureLossBoundQualified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

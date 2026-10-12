@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-SUPPLEMENT-V3-20260924",
+  "status": "REVIEW_ONLY_BLOCKED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-supplement-capture-v2-20260924.json",
+    "sha256": "6d71a14e5412c5dd2d50c40e601154c916cbe570868ed5f2ee18ac5f33aacc86",
+    "sourcePinCount": 8
+  },
+  "basePinSet": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+    "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5",
+    "sourcePinCount": 52
+  },
+  "scope": "Additive review-only pins for capture supervisor v3. V3 retains v2's exact two-port plus non-initial-fragment BPF and adds fixed per-command subprocess timeouts for synchronous sudo utility calls after review found those calls were otherwise outside the controller's state-machine deadlines. It does not prove a global cleanup bound or alter protocol/qualification semantics.",
+  "sourcePins": [
+    {
+      "role": "capture_supervisor_candidate_v3_not_integrated_or_target_tested",
+      "path": "outputs/rdinp_v3b0_capture_supervisor_v3.py",
+      "sha256": "2dfa858bf1070aa408970c13fb4adcca634da5be0ee081f1f20e2aca25ae6b86"
+    },
+    {
+      "role": "capture_supervisor_v3_fake_backend_and_timeout_contract_tests",
+      "path": "outputs/test_rdinp_v3b0_capture_supervisor_v3.py",
+      "sha256": "340687c1e33a63523961cb819062ad314fc3e33d80399f4f4d77dc9919d285f1"
+    },
+    {
+      "role": "candidate_machine_profile_read_only_dependency",
+      "path": "outputs/rdinp-v3b0-qualification-candidate-profile-v1-20260924.json",
+      "sha256": "9a15f0803a4f71194536d4ab2a406aca1c00ec85e05ca93b8c649cbb6b61c6ca"
+    },
+    {
+      "role": "capture_supervisor_v3_candidate_note",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v3-note-20260924.md",
+      "sha256": "d190a8b3e119dab68d121223cc3605018e37df8044e767a01e0af1c8e8feb576"
+    },
+    {
+      "role": "capture_supervisor_v3_local_test_snapshot_not_host_qualification",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-local-test-check-v3-20260924.json",
+      "sha256": "be9cb0d7a391e57ec72ae9ebb676ee53af2c69224b3839cf9ec4e3b06abf99f1"
+    },
+    {
+      "role": "target_linux_unprivileged_preflight_no_capture_no_sudo",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-v3-target-linux-preflight-20260924.md",
+      "sha256": "c1b5c47dea0a960f1a8b832cbe5f9c9586b78f19ccc2ed67c2d81f6bfdcdaddf"
+    },
+    {
+      "role": "predecessor_v2_review_pin_supplement",
+      "path": "outputs/rdinp-v3b0-review-source-pin-supplement-capture-v2-20260924.json",
+      "sha256": "6d71a14e5412c5dd2d50c40e601154c916cbe570868ed5f2ee18ac5f33aacc86"
+    },
+    {
+      "role": "base_review_pin_set_not_release_authorization",
+      "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+      "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5"
+    }
+  ],
+  "remainingBlockers": [
+    "Research-owner decisions D1-D11 remain unresolved; protocol semantics and the formal plan are not frozen",
+    "Run the bundled target-Linux unprivileged preflight and record actual Python, tcpdump/libpcap versions, 21-test result, and fixed-filter -ddd result",
+    "Exercise real per-command timeout paths, /proc identity checks, sudo stdout/stderr inheritance, tcpdump child exit status, and fragment-complete PCAP behavior on the target before considering integration",
+    "Any canary needs separate explicit authorization; no canary, formal host run, or formal matrix is authorized by this supplement",
+    "Per-command timeout values do not constitute a global cleanup bound; root-helper behavior when the kernel does not reap a killed child must remain explicitly documented"
+  ]
+}

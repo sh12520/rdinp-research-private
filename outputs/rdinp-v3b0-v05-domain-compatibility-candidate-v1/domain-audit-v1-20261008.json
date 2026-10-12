@@ -1,0 +1,85 @@
+{
+  "aliasWouldChangeClaimDomain": true,
+  "commonWireMessageTypes": [],
+  "compatibilityStatus": "BLOCKED_DIRECT_JOIN_NO_MATCHING_OPERATION_DOMAIN",
+  "directJoinSupported": false,
+  "errors": [],
+  "executionAuthenticated": false,
+  "formalHostRunAllowed": false,
+  "fullProtocolQualified": false,
+  "hashJoinCanAttestSamplingOrResourceEffect": false,
+  "hostEvidenceQualified": false,
+  "messageTypePropertyAcceptanceIsNotSemanticFamilyAdmission": true,
+  "messageTypePropertyAllowsTargetNames": true,
+  "operationDomainApproved": false,
+  "ownerDecisionRequired": true,
+  "parametersFrozen": false,
+  "phaseFamilyRows": [
+    {
+      "exactMatchingOperationClasses": [],
+      "hasDirectFamilyMatch": false,
+      "phaseId": "INTENT_INITIAL",
+      "requestType": "INTENT_REQUEST",
+      "responseType": "INTENT_DECISION"
+    },
+    {
+      "exactMatchingOperationClasses": [],
+      "hasDirectFamilyMatch": false,
+      "phaseId": "INTENT_REPLAY",
+      "requestType": "INTENT_REQUEST",
+      "responseType": "INTENT_DECISION"
+    },
+    {
+      "exactMatchingOperationClasses": [],
+      "hasDirectFamilyMatch": false,
+      "phaseId": "COMMIT_INITIAL",
+      "requestType": "COMMIT_REQUEST",
+      "responseType": "COMMIT_RECEIPT"
+    },
+    {
+      "exactMatchingOperationClasses": [],
+      "hasDirectFamilyMatch": false,
+      "phaseId": "COMMIT_REPLAY",
+      "requestType": "COMMIT_REQUEST",
+      "responseType": "COMMIT_RECEIPT"
+    }
+  ],
+  "productionMigrationComplete": false,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "rawHasSeparateWireAndJcsDigestFields": false,
+  "rawMissingRequiredPhaseContext": [
+    "phaseId",
+    "negotiationId",
+    "phasePlanSha256"
+  ],
+  "recordVersion": "RDINP-B0-V05-DOMAIN-COMPATIBILITY-V1-CANDIDATE",
+  "registeredOperationClasses": [
+    "candidate_activate",
+    "candidate_get",
+    "candidate_received",
+    "certificate_start",
+    "finalize_begin",
+    "finalize_commit",
+    "finalize_sample",
+    "lifecycle_observe",
+    "matrix_finish",
+    "probe",
+    "transfer_chunk",
+    "trial_finish"
+  ],
+  "registeredOperationFamilyCount": 12,
+  "registeredWireMessageTypeCount": 24,
+  "sourceAuditValid": true,
+  "sourceBindings": {
+    "eventSchema": "24a2485d2382fd917faa6af068d29a5f741e36a90b661d49a55f3911679909ff",
+    "inventory": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "phasePlan": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb"
+  },
+  "targetPhaseCount": 4,
+  "targetWireMessageTypes": [
+    "COMMIT_RECEIPT",
+    "COMMIT_REQUEST",
+    "INTENT_DECISION",
+    "INTENT_REQUEST"
+  ]
+}

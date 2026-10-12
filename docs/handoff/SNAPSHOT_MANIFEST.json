@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "snapshotDate": "2026-10-12",
+    "historicalRunGitHead": null,
+    "backupGitHeadAtCheck": null,
+    "sourceFilesVerified": 27,
+    "sourceMismatches": [],
+    "savedOriginalTests": 39,
+    "savedNewTests": 13,
+    "savedExitCode": 0,
+    "linksChecked": 76,
+    "brokenLinks": [],
+    "sourceSnapshotId": "sha256:ac7e4de2cf4ff537ae38db1ad3df79863bac1b29274be741f2b59ca662288b0d",
+    "runArtifactId": "sha256:a52bf8d6e10a6dc921455f09ff46b9ac503d82fd7df8aab6451206796b1181e6",
+    "archiveId": "sha256:8e7f56aa7c8acb999d0834e1b046493822a7da358c47bd8bbc239fdf6a0acf79",
+    "deliveryId": "sha256:1b7a0e5cd7bb3348271c91c482b920fc5e6037bc694a4486d6242ba97cd7f7b1",
+    "scope": "FILE_IDENTITY_AND_SAVED_RECORDS_ONLY_NOT_PROTOCOL_TEST_OR_FULL_ARCHIVE_RECHECK"
+  },
+  "pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 161,
+      "sha256": "cfda60794df97c831e636d50748c37e0c63db36104ed5cf885c58fb13e5d6e6e"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 213385,
+      "sha256": "698d8283a28a80f3fd37a8a6f86413f13910fd523f444b094ebc625a55c28ad2"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3065,
+      "sha256": "998b076743252f6685e9028c5d491b92db52c84a7a5cbc86f47344048c9464f1"
+    },
+    {
+      "path": "docs/handoff/audit_backup.py",
+      "bytes": 8909,
+      "sha256": "e384967dce0eb0f87b27c63d36e91f5319d744af9d60279fcd587215a330f4b0"
+    },
+    {
+      "path": "docs/handoff/BACKUP_EXECUTION.md",
+      "bytes": 3084,
+      "sha256": "fdac2ec73666ed0cb697d29d31d51b7346733658548f8149f289d9e04dfbaafa"
+    },
+    {
+      "path": "docs/handoff/backup_scope_review.py",
+      "bytes": 6068,
+      "sha256": "3774fed2b2aa9a3551b6bbb660119bcccc9ca5e4bb4578f2b8ead74518f41978"
+    },
+    {
+      "path": "docs/handoff/EVIDENCE_INDEX.md",
+      "bytes": 7462,
+      "sha256": "a90c51ee7c88938310ed5a9a578489c42c6ed8ebd8df2cc99a27543df6ee569f"
+    },
+    {
+      "path": "docs/handoff/GITHUB_BACKUP_AUDIT.md",
+      "bytes": 6963,
+      "sha256": "47135ec10feedf50aac3d4e2d0c09203514fcf1d55144dc431cd9931b18ddfc9"
+    },
+    {
+      "path": "docs/handoff/HANDOFF_RUN_LOG.md",
+      "bytes": 1916,
+      "sha256": "fe34281a6e2d679f3e171bf5a56a668f63b62f1d1004c7397a670b35811c6846"
+    },
+    {
+      "path": "docs/handoff/NEW_SESSION_START.md",
+      "bytes": 3136,
+      "sha256": "a6b2ec4b1b3b79c793bd3e6ffdfd7fae6efcf5447ccd95d290b1db668bdf8cd4"
+    },
+    {
+      "path": "docs/handoff/NEXT_STEPS.md",
+      "bytes": 3554,
+      "sha256": "aa11e6b2735a9fda382c1c1c8038369d7d983e4a54b25bab9db425110ed45c0b"
+    },
+    {
+      "path": "docs/handoff/OWNER_DECISIONS.md",
+      "bytes": 6514,
+      "sha256": "74d77f85faa1bd92841e1aba5bbcf22df4838d863855ae451a7b49bdbc78d445"
+    },
+    {
+      "path": "docs/handoff/PROJECT_STATE.md",
+      "bytes": 6050,
+      "sha256": "a9d1249f903445bf59bead6139409774cdc3b802e55f34280fa2bedf83945dcf"
+    },
+    {
+      "path": "docs/handoff/PROTOCOL_DESIGN.md",
+      "bytes": 5929,
+      "sha256": "c068b7b5c7a7e5ac9ea1286209c93a6263ab533a850ab6ce30556294b52c1994"
+    },
+    {
+      "path": "docs/handoff/RAW-EVIDENCE-BACKUP-PLAN.md",
+      "bytes": 2460,
+      "sha256": "85f12eb4a05c8ce1a2cb577d9eeca10890b938cfddd6300950569abde964fb70"
+    },
+    {
+      "path": "docs/handoff/stage_reviewed_backup.py",
+      "bytes": 5115,
+      "sha256": "684abd88194d111f0711194fdaf11c463167f1df8df9b5845171dbd74b743c39"
+    },
+    {
+      "path": "docs/handoff/verify_handoff.py",
+      "bytes": 5475,
+      "sha256": "d538b63d61fdc7920f4b85f0a7cc42dc4f03566ac083102f45afa512e3d5df5f"
+    },
+    {
+      "path": "outputs/rdinp-a-local-acceptance-and-paper-review-20261009/A-OWNER-ACCEPTANCE.md",
+      "bytes": 9506,
+      "sha256": "cde86ed3b79ede4916d7160ebcff19eeb2bae3145b282b1bda623a6783f3b539"
+    },
+    {
+      "path": "outputs/rdinp-final-goal-v1-20260924.md",
+      "bytes": 3008,
+      "sha256": "d48658da21471ff21b6058105ca8d1cc774f1e06bc1750dd46cc39f7ca15200e"
+    },
+    {
+      "path": "outputs/rdinp-paper-final-audit-20261009/NOVELTY-FINAL-AUDIT.md",
+      "bytes": 13854,
+      "sha256": "fa76c9e6d0045e7b0622919cce0c3861d993152f1fffba55d432ff4f9f939c4a"
+    },
+    {
+      "path": "outputs/rdinp-paper-final-audit-20261009/OWNER-NEXT-DECISION.md",
+      "bytes": 8471,
+      "sha256": "70d63af99ef3df97e837553551f46deea6d6d987015fc31a6db511a3cc5fc7b0"
+    },
+    {
+      "path": "outputs/rdinp-paper-final-audit-20261009/PAPER-VIABILITY-ASSESSMENT.md",
+      "bytes": 11290,
+      "sha256": "7d14e9728874a1e33cead6f37248028c5e87eebf8a0a1986acfc8fb925edfb20"
+    },
+    {
+      "path": "outputs/rdinp-paper-final-audit-20261009/THEOREM-INDEPENDENT-REVIEW.md",
+      "bytes": 14796,
+      "sha256": "530b44a10c2bdcb8fb60a5628f0e154a960a42e4462f1069b490c55450ccc29c"
+    }
+  ],
+  "selfExcluded": true,
+  "ownerApproval": "NOT_NEW_APPROVAL",
+  "backupPushed": false
+}

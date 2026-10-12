@@ -1,0 +1,174 @@
+{
+  "study": "RDINP Day35 finite replica-proof boundary grid",
+  "profileCount": 2916,
+  "uniqueProfileIds": 2916,
+  "signatureChecks": 810,
+  "verificationFailures": 0,
+  "domain": {
+    "transactionLengths": [
+      8,
+      32,
+      64
+    ],
+    "kidLengths": [
+      16,
+      64,
+      128
+    ],
+    "replicaLengths": [
+      2,
+      16,
+      32
+    ],
+    "quorumSizes": [
+      2,
+      3,
+      5
+    ],
+    "fragmentPayloads": [
+      256,
+      512,
+      1024,
+      1280
+    ],
+    "burstBounds": [
+      0,
+      1,
+      2
+    ],
+    "variants": [
+      "JSON-JWS-ES256",
+      "JSON-COSE-ES256",
+      "CBOR-COSE-ES256"
+    ]
+  },
+  "candidateBudget": {
+    "maxAcceptReceiptWireBytes": 1024,
+    "maxLearnProofWireBytes": 2048,
+    "maxFragmentsPerProof": 4,
+    "maxTransactionIdUtf8Bytes": 64,
+    "maxKidUtf8Bytes": 128,
+    "maxReplicaIdUtf8Bytes": 32,
+    "maxQuorumReceipts": 5
+  },
+  "boundaryAudit": {
+    "equalityCaseCount": 2916,
+    "equalityPassCount": 2916,
+    "plusOneCaseCount": 20412,
+    "plusOneRejectCount": 20412
+  },
+  "candidateAdmission": {
+    "JSON-JWS-ES256": {
+      "profiles": 972,
+      "accepted": 0,
+      "rejected": 972,
+      "acceptRatePercent": 0.0
+    },
+    "JSON-COSE-ES256": {
+      "profiles": 972,
+      "accepted": 0,
+      "rejected": 972,
+      "acceptRatePercent": 0.0
+    },
+    "CBOR-COSE-ES256": {
+      "profiles": 972,
+      "accepted": 498,
+      "rejected": 474,
+      "acceptRatePercent": 51.23456790123457
+    }
+  },
+  "proofSizeSummary": {
+    "JSON-JWS-ES256": {
+      "nUniqueFieldQuorumConfigurations": 81,
+      "minProofBytes": 2529,
+      "medianProofBytes": 4576,
+      "maxProofBytes": 9061
+    },
+    "JSON-COSE-ES256": {
+      "nUniqueFieldQuorumConfigurations": 81,
+      "minProofBytes": 2193,
+      "medianProofBytes": 4081,
+      "maxProofBytes": 8236
+    },
+    "CBOR-COSE-ES256": {
+      "nUniqueFieldQuorumConfigurations": 81,
+      "minProofBytes": 829,
+      "medianProofBytes": 1669,
+      "maxProofBytes": 3511
+    }
+  },
+  "maxProofBytesByQuorum": {
+    "JSON-JWS-ES256": {
+      "2": 3625,
+      "3": 5437,
+      "5": 9061
+    },
+    "JSON-COSE-ES256": {
+      "2": 3295,
+      "3": 4942,
+      "5": 8236
+    },
+    "CBOR-COSE-ES256": {
+      "2": 1405,
+      "3": 2107,
+      "5": 3511
+    }
+  },
+  "compactAdmissionMatrix": {
+    "2": {
+      "256": {
+        "profiles": 81,
+        "accepted": 21
+      },
+      "512": {
+        "profiles": 81,
+        "accepted": 81
+      },
+      "1024": {
+        "profiles": 81,
+        "accepted": 81
+      },
+      "1280": {
+        "profiles": 81,
+        "accepted": 81
+      }
+    },
+    "3": {
+      "256": {
+        "profiles": 81,
+        "accepted": 0
+      },
+      "512": {
+        "profiles": 81,
+        "accepted": 78
+      },
+      "1024": {
+        "profiles": 81,
+        "accepted": 78
+      },
+      "1280": {
+        "profiles": 81,
+        "accepted": 78
+      }
+    },
+    "5": {
+      "256": {
+        "profiles": 81,
+        "accepted": 0
+      },
+      "512": {
+        "profiles": 81,
+        "accepted": 0
+      },
+      "1024": {
+        "profiles": 81,
+        "accepted": 0
+      },
+      "1280": {
+        "profiles": 81,
+        "accepted": 0
+      }
+    }
+  },
+  "claimBoundary": "Complete enumeration only for the declared 2,916-profile finite domain; not an inductive proof for arbitrary strings, quorum sizes, links, or encodings."
+}

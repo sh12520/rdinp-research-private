@@ -1,0 +1,197 @@
+{
+  "study": "RDINP Day34 ACCEPT_RECEIPT encoding and fragmentation",
+  "sampleCountPerVariant": 300,
+  "rowCount": 900,
+  "verificationFailures": 0,
+  "compactTamperRejected": true,
+  "authenticatedLogicalFields": [
+    "protocol",
+    "version",
+    "messageType",
+    "transactionId",
+    "ballot",
+    "certificateDigest",
+    "replicaId",
+    "replicaSetDigest",
+    "acceptedAt"
+  ],
+  "protectedMetadata": [
+    "alg",
+    "canonicalization",
+    "kid",
+    "nonce",
+    "scope"
+  ],
+  "scope": "RDINP-REPLICA-ACCEPT-V0.4-DRAFT",
+  "sizes": {
+    "JSON-JWS-ES256": {
+      "receiptBytes": 1333,
+      "twoReceiptProofBytes": 2669,
+      "receiptReductionVsJwsPercent": 0.0,
+      "proofReductionVsJwsPercent": 0.0,
+      "receiptGate1024": false,
+      "proofGate2048": false
+    },
+    "JSON-COSE-ES256": {
+      "receiptBytes": 1168,
+      "twoReceiptProofBytes": 2339,
+      "receiptReductionVsJwsPercent": 12.378094523630908,
+      "proofReductionVsJwsPercent": 12.36418134132634,
+      "receiptGate1024": false,
+      "proofGate2048": false
+    },
+    "CBOR-COSE-ES256": {
+      "receiptBytes": 454,
+      "twoReceiptProofBytes": 909,
+      "receiptReductionVsJwsPercent": 65.94148537134284,
+      "proofReductionVsJwsPercent": 65.94230048707381,
+      "receiptGate1024": true,
+      "proofGate2048": true
+    }
+  },
+  "timing": {
+    "JSON-JWS-ES256": {
+      "n": 300,
+      "mean": 0.19669613333333333,
+      "sd": 0.0407784829776942,
+      "ci95Low": 0.19208161358096734,
+      "ci95High": 0.20131065308569931,
+      "median": 0.18489499999999998,
+      "p95": 0.2871645,
+      "p99": 0.32455520000000004,
+      "max": 0.33449
+    },
+    "JSON-COSE-ES256": {
+      "n": 300,
+      "mean": 0.2060181,
+      "sd": 0.04981818777817668,
+      "ci95Low": 0.20038064135164316,
+      "ci95High": 0.21165555864835686,
+      "median": 0.190925,
+      "p95": 0.301092,
+      "p99": 0.3785032999999999,
+      "max": 0.44043
+    },
+    "CBOR-COSE-ES256": {
+      "n": 300,
+      "mean": 0.21932743333333332,
+      "sd": 0.05348772287237945,
+      "ci95Low": 0.21327472769838648,
+      "ci95High": 0.22538013896828016,
+      "median": 0.20445000000000002,
+      "p95": 0.3308335,
+      "p99": 0.3814446999999998,
+      "max": 0.5150399999999999
+    }
+  },
+  "pairedTimingContrasts": [
+    {
+      "comparison": "JSON-COSE-ES256 vs JSON-JWS-ES256",
+      "metric": "totalProcessingMs",
+      "nPairs": 300,
+      "meanDifferenceMs": 0.009321966666666667,
+      "bootstrap95Low": 0.002889817499999999,
+      "bootstrap95High": 0.01601095166666667,
+      "rawSignP": 0.0324907539620421,
+      "holmP": 0.0324907539620421
+    },
+    {
+      "comparison": "CBOR-COSE-ES256 vs JSON-JWS-ES256",
+      "metric": "totalProcessingMs",
+      "nPairs": 300,
+      "meanDifferenceMs": 0.022631300000000003,
+      "bootstrap95Low": 0.015061788333333333,
+      "bootstrap95High": 0.030183610833333336,
+      "rawSignP": 3.9322261994694515e-09,
+      "holmP": 7.864452398938903e-09
+    }
+  ],
+  "fragmentation": [
+    {
+      "variant": "JSON-JWS-ES256",
+      "fragmentPayloadBytes": 256,
+      "receiptFragments": 6,
+      "proofFragments": 11,
+      "proofWorstCaseTransmissionsB2": 33
+    },
+    {
+      "variant": "JSON-JWS-ES256",
+      "fragmentPayloadBytes": 512,
+      "receiptFragments": 3,
+      "proofFragments": 6,
+      "proofWorstCaseTransmissionsB2": 18
+    },
+    {
+      "variant": "JSON-JWS-ES256",
+      "fragmentPayloadBytes": 1024,
+      "receiptFragments": 2,
+      "proofFragments": 3,
+      "proofWorstCaseTransmissionsB2": 9
+    },
+    {
+      "variant": "JSON-JWS-ES256",
+      "fragmentPayloadBytes": 1280,
+      "receiptFragments": 2,
+      "proofFragments": 3,
+      "proofWorstCaseTransmissionsB2": 9
+    },
+    {
+      "variant": "JSON-COSE-ES256",
+      "fragmentPayloadBytes": 256,
+      "receiptFragments": 5,
+      "proofFragments": 10,
+      "proofWorstCaseTransmissionsB2": 30
+    },
+    {
+      "variant": "JSON-COSE-ES256",
+      "fragmentPayloadBytes": 512,
+      "receiptFragments": 3,
+      "proofFragments": 5,
+      "proofWorstCaseTransmissionsB2": 15
+    },
+    {
+      "variant": "JSON-COSE-ES256",
+      "fragmentPayloadBytes": 1024,
+      "receiptFragments": 2,
+      "proofFragments": 3,
+      "proofWorstCaseTransmissionsB2": 9
+    },
+    {
+      "variant": "JSON-COSE-ES256",
+      "fragmentPayloadBytes": 1280,
+      "receiptFragments": 1,
+      "proofFragments": 2,
+      "proofWorstCaseTransmissionsB2": 6
+    },
+    {
+      "variant": "CBOR-COSE-ES256",
+      "fragmentPayloadBytes": 256,
+      "receiptFragments": 2,
+      "proofFragments": 4,
+      "proofWorstCaseTransmissionsB2": 12
+    },
+    {
+      "variant": "CBOR-COSE-ES256",
+      "fragmentPayloadBytes": 512,
+      "receiptFragments": 1,
+      "proofFragments": 2,
+      "proofWorstCaseTransmissionsB2": 6
+    },
+    {
+      "variant": "CBOR-COSE-ES256",
+      "fragmentPayloadBytes": 1024,
+      "receiptFragments": 1,
+      "proofFragments": 1,
+      "proofWorstCaseTransmissionsB2": 3
+    },
+    {
+      "variant": "CBOR-COSE-ES256",
+      "fragmentPayloadBytes": 1280,
+      "receiptFragments": 1,
+      "proofFragments": 1,
+      "proofWorstCaseTransmissionsB2": 3
+    }
+  ],
+  "decision": "Use compact CBOR + detached COSE_Sign1 for constrained replica-proof binding; retain JSON-JWS for Internet compatibility.",
+  "claimBoundary": "Observed byte counts are exact for one fixed logical vector; host timing is empirical and not WCET; payload budgets exclude lower-layer headers and reassembly behavior."
+}

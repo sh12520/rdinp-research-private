@@ -1,0 +1,144 @@
+{
+  "files": [
+    {
+      "bytes": 1427,
+      "path": "BOUND-DERIVATION.md",
+      "sha256": "836e6e9e65d32f038041884bc3bd5e251932e1a2f98fb5030f76d4a9aca7c71f"
+    },
+    {
+      "bytes": 1566,
+      "path": "build_manifest.py",
+      "sha256": "7eb348e3010fcd925b3b6500ce505116674717da6e6a0d8325a68af978162156"
+    },
+    {
+      "bytes": 4097,
+      "path": "build_plan.py",
+      "sha256": "4aa813fb7ad7636933be82541f3a5c66e158e07341dd801a60bcf05d6ebdcc5d"
+    },
+    {
+      "bytes": 2725,
+      "path": "CERTIFICATE-CONTRACT.md",
+      "sha256": "fd4a320bf7ca6d1acfe7dd73f6218ff724f38a0ae776f6cbcac627d74a99bfe1"
+    },
+    {
+      "bytes": 893,
+      "path": "CLAIM-BOUNDARY.md",
+      "sha256": "05e846ec0db55d8a40e9634ec0d759cf3fe232554421da73ee71d21da9027813"
+    },
+    {
+      "bytes": 483,
+      "path": "clock-profile.json",
+      "sha256": "9d6f6e4b5c2cdefb000cc621aaab5caad4489a91b78f9835c02d5da33fc9f349"
+    },
+    {
+      "bytes": 15411,
+      "path": "composable_clock.py",
+      "sha256": "2fb12cb1fd1524c924953194b02d2ea33f09882051d522930106996e65a0ee28"
+    },
+    {
+      "bytes": 647,
+      "path": "fixtures/clock-v2-rejected.json",
+      "sha256": "5e108c2fa3b4d38a7cbfba5f64ff687d171752f69e6842881fc41cddfe285251"
+    },
+    {
+      "bytes": 998,
+      "path": "fixtures/model-consumption-context.json",
+      "sha256": "ca6c4c5893880ededab2d19401a6c4d9aed98c2da9bc605f3184a5d29ee66355"
+    },
+    {
+      "bytes": 2160,
+      "path": "fixtures/model-valid-v3b0-certificate.json",
+      "sha256": "ee6c5b0d8887918cd11caaff8edc8ef85251612fbba4b998de8acc1fbd5ae338"
+    },
+    {
+      "bytes": 1091,
+      "path": "fixtures/qualification-report-template.json",
+      "sha256": "2e275e09cef26294aa8036f2542a4c7a27a5307356fdba3ecb6e524b9174c1fa"
+    },
+    {
+      "bytes": 1526,
+      "path": "FORMAL-RUN-GATE.md",
+      "sha256": "a33a2fb619a5111bda1123c8493cba8fe982730ac4115f0526a91abf24e4a147"
+    },
+    {
+      "bytes": 964,
+      "path": "linux/preflight.sh",
+      "sha256": "7529d5c4521a5f9dd200e5a4be1f2c0e96b114325aadcac7849433d4931aab85"
+    },
+    {
+      "bytes": 1793,
+      "path": "PREREGISTRATION.md",
+      "sha256": "a9f087c3833a1ba8b430639c80bd71d9d4a3facee3e0920b5d0dea2c583739a6"
+    },
+    {
+      "bytes": 1248,
+      "path": "provenance.json",
+      "sha256": "1892474ee0ee8b4495fb31aa5eb09c79a0846b793b1a035207a5108ff8c5c79a"
+    },
+    {
+      "bytes": 2270,
+      "path": "README.md",
+      "sha256": "f526ea0adb29b8ba7a1d8e39e3a273c18b48b5c0c2fe7e691685604fafd99640"
+    },
+    {
+      "bytes": 1623,
+      "path": "RESEARCH-QUESTION.md",
+      "sha256": "885fe20a5a60f68ee5dcb40297c58b47bf7a57191ca77674bd6b90b5ff936272"
+    },
+    {
+      "bytes": 3789,
+      "path": "schemas/composable-clock-certificate.schema.json",
+      "sha256": "74e171739ad1049387b99294c1ed25a0eda8f948115507322bfd1cc406d044a9"
+    },
+    {
+      "bytes": 1575,
+      "path": "schemas/consumption-context.schema.json",
+      "sha256": "8160a9612617e384bae30e1b967986a0a88c7ad69e528c6648f7c0b859f8498e"
+    },
+    {
+      "bytes": 1876,
+      "path": "schemas/implementation-qualification-report.schema.json",
+      "sha256": "53c0b7684b2e61fef56b39877af8836f34b3b5805fc419cad3f151d7a43553b1"
+    },
+    {
+      "bytes": 323,
+      "path": "SERVER-RUNBOOK.md",
+      "sha256": "f3149c58706289752f07f450f7eba3b2008f95c00cd2c8bced603e2c3e6ca1fa"
+    },
+    {
+      "bytes": 15090,
+      "path": "tests/test_v3b0_clock.py",
+      "sha256": "27c068946879b8b2d5a4495cabec88fafe31595b307c7f716a682bb911d5fd9e"
+    },
+    {
+      "bytes": 23898,
+      "path": "v3b0-clock-plan.json",
+      "sha256": "75f9dca88b1ba13447edd3246388db89a73b2f21cf7257976a837c8a490dafd6"
+    },
+    {
+      "bytes": 2157,
+      "path": "verify_manifest.py",
+      "sha256": "46278dc9458f87446c7065f4dd16c5a1a1a5e9fe48a463f933f7b34e8c773e42"
+    },
+    {
+      "bytes": 2204,
+      "path": "verify_plan.py",
+      "sha256": "229793317b60ce7af6ccb9dcc814522a3b4774e74f9bd38369ed6237649c8fed"
+    },
+    {
+      "bytes": 1330,
+      "path": "windows/Preflight.ps1",
+      "sha256": "c93d80e8f7b6dbf338ea2a8ed3bf29805aaba293ce499be5bec1bffa8f093001"
+    },
+    {
+      "bytes": 270,
+      "path": "WINDOWS-RUNBOOK.md",
+      "sha256": "292fecb61ff2109a741e0993f9dcf6bfa06bdf890ee0edf40064dbf168917e46"
+    }
+  ],
+  "formalNetworkRunAuthorized": false,
+  "planSha256": "f34642e2cbd5192831efb09ea62024c09f51bdedde956e551a191ff21d64860e",
+  "study": "RDINP V3-B0 composable clock certificate lifecycle qualification",
+  "v3bCompositionRunAuthorized": false,
+  "version": "clock-preregistration-v1"
+}

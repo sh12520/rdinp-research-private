@@ -1,0 +1,22 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-candidate",
+  "planId": "B2-FOUR-PHASE-SHARED-CLOCK-SYNTHETIC",
+  "status": "CANDIDATE",
+  "timingDomain": "SHARED_MONOTONIC_CANDIDATE",
+  "phases": [
+    {"phaseId": "INTENT_INITIAL", "requestType": "INTENT_REQUEST", "responseType": "INTENT_DECISION", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70, "completionGuardMs": 470, "phaseDeadlineMs": 480, "transitionBudgetMs": 10},
+    {"phaseId": "INTENT_REPLAY", "requestType": "INTENT_REQUEST", "responseType": "INTENT_DECISION", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70, "completionGuardMs": 470, "phaseDeadlineMs": 480, "transitionBudgetMs": 10},
+    {"phaseId": "COMMIT_INITIAL", "requestType": "COMMIT_REQUEST", "responseType": "COMMIT_RECEIPT", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70, "completionGuardMs": 470, "phaseDeadlineMs": 480, "transitionBudgetMs": 10},
+    {"phaseId": "COMMIT_REPLAY", "requestType": "COMMIT_REQUEST", "responseType": "COMMIT_RECEIPT", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70, "completionGuardMs": 470, "phaseDeadlineMs": 480, "transitionBudgetMs": 0}
+  ],
+  "rejectTerminalDeadlineMs": 1000,
+  "rejectMaxWireDatagrams": 36,
+  "terminalDeadlineMs": 2000,
+  "maxWireDatagrams": 72,
+  "resourceLeaseMs": 2100,
+  "resourceReleaseBudgetMs": 50,
+  "resourceReleaseDeadlineMs": 2150,
+  "resourceLeaseProofStatus": "OPEN",
+  "qualificationStatus": "SYNTHETIC_ONLY"
+}

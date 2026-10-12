@@ -1,0 +1,174 @@
+openapi: 3.1.0
+info:
+  title: RDINP V0.5 candidate negotiation HTTP binding
+  version: 0.5.0-candidate
+  description: >-
+    UNFROZEN HTTP binding between already-known agents. This document does not
+    qualify HTTP, a wireless bearer, A2A compatibility, signatures, clocks, or
+    resource lease safety. See NEGOTIATION-WIRE-INTERFACE.md.
+servers:
+  - url: https://agent.example.invalid
+paths:
+  /rdinp/v0.5/plans/{planId}:
+    get:
+      operationId: getBoundPhasePlan
+      summary: Fetch the immutable candidate phase plan before negotiating
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+      responses:
+        '200':
+          description: Candidate phase plan; verify exact raw bytes and trusted binding
+          content:
+            application/json:
+              schema:
+                $ref: './negotiation-phase-plan.schema.json'
+        '404':
+          $ref: '#/components/responses/TransportProblem'
+  /rdinp/v0.5/negotiations/{negotiationId}/intents/{phaseId}:
+    post:
+      operationId: exchangeIntentDecision
+      summary: Send a signed INTENT request attempt and correlate a signed decision
+      description: >-
+        The decoded route negotiationId and phaseId MUST equal the corresponding
+        fields inside both signed messages. A mismatch fails closed before any
+        resource effect; an HTTP error is not an authoritative decision.
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+        - name: phaseId
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [INTENT_INITIAL, INTENT_REPLAY]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: './negotiation-message.schema.json'
+                - type: object
+                  properties:
+                    messageType:
+                      const: INTENT_REQUEST
+      responses:
+        '200':
+          description: Signed, attempt-correlated authoritative decision
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: './negotiation-message.schema.json'
+                  - type: object
+                    properties:
+                      messageType:
+                        const: INTENT_DECISION
+        '400':
+          $ref: '#/components/responses/TransportProblem'
+        '409':
+          $ref: '#/components/responses/TransportProblem'
+        '422':
+          $ref: '#/components/responses/TransportProblem'
+  /rdinp/v0.5/negotiations/{negotiationId}/commits/{phaseId}:
+    post:
+      operationId: exchangeCommitReceipt
+      summary: Send a signed COMMIT request attempt and correlate a signed receipt
+      description: >-
+        The decoded route negotiationId and phaseId MUST equal the corresponding
+        fields inside both signed messages. A mismatch fails closed before any
+        resource effect; an HTTP error does not prove COMMIT was not applied.
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+        - name: phaseId
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [COMMIT_INITIAL, COMMIT_REPLAY]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: './negotiation-message.schema.json'
+                - type: object
+                  properties:
+                    messageType:
+                      const: COMMIT_REQUEST
+      responses:
+        '200':
+          description: >-
+            Signed, attempt-correlated receipt: either a durable RESOURCE_COMMITTED
+            effect or a durable COMMIT_NOT_APPLIED proof for an expired reservation.
+            The latter is recovery evidence, not a timely four-phase success.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: './negotiation-message.schema.json'
+                  - type: object
+                    properties:
+                      messageType:
+                        const: COMMIT_RECEIPT
+        '400':
+          $ref: '#/components/responses/TransportProblem'
+        '409':
+          $ref: '#/components/responses/TransportProblem'
+        '410':
+          $ref: '#/components/responses/TransportProblem'
+  /rdinp/v0.5/negotiations/{negotiationId}/terminal:
+    get:
+      operationId: getLocalTerminalEvidence
+      summary: Query local terminal evidence; it is not a remote-state consensus oracle
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+      responses:
+        '200':
+          description: Local candidate trace with explicit evidence limits
+          content:
+            application/json:
+              schema:
+                $ref: './negotiation-terminal-trace.schema.json'
+        '404':
+          $ref: '#/components/responses/TransportProblem'
+components:
+  parameters:
+    PlanId:
+      name: planId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+    NegotiationId:
+      name: negotiationId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+  responses:
+    TransportProblem:
+      description: >-
+        Transport/protocol problem; never interpretable as RESOURCE_REJECTED or
+        proof that COMMIT did not take effect.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [type, title, status]
+            properties:
+              type:
+                type: string
+                format: uri
+              title:
+                type: string
+                minLength: 1
+              status:
+                type: integer
+                minimum: 400
+                maximum: 599

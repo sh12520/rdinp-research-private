@@ -1,0 +1,24 @@
+{
+  "crossEndpointJoinVerified": false,
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "parserSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "reducerSha256": "de688a8d6dca6f91d238508aff746d95561c90bbff21a981552e5c346dc1e1b7",
+    "schemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "testSha256": "4618397ff9c23ef539d54781ad285817735bdd4907ba20cee7c967e46315dc26"
+  },
+  "rawEventContentCrossChecked": true,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic endpoint ledgers only; validates local retry/RTO linkage and derives D/semantic R; no peer/PCAP join, preregistration binding, or host qualification.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 one-endpoint operation timing reducer candidate",
+  "testsRun": 12,
+  "valid": true,
+  "version": "operation-ledger-reducer-check-v1"
+}

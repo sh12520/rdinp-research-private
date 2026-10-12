@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:negotiation-phase-plan:0.5-candidate",
+  "$comment": "Review candidate for four sequential request-response phases in one monotonic timing domain. Resource, clock and host qualification remain open.",
+  "title": "RDINP V0.5 four-phase negotiation timing candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "planId", "status", "timingDomain", "phases", "rejectTerminalDeadlineMs", "rejectMaxWireDatagrams", "terminalDeadlineMs", "maxWireDatagrams", "resourceLeaseMs", "resourceReleaseBudgetMs", "resourceReleaseDeadlineMs", "resourceLeaseProofStatus", "qualificationStatus"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-candidate"},
+    "planId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "status": {"const": "CANDIDATE"},
+    "timingDomain": {"const": "SHARED_MONOTONIC_CANDIDATE"},
+    "phases": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/phase"}},
+    "rejectTerminalDeadlineMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "rejectMaxWireDatagrams": {"type": "integer", "minimum": 4, "maximum": 9007199254740991},
+    "terminalDeadlineMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "maxWireDatagrams": {"type": "integer", "minimum": 8, "maximum": 9007199254740991},
+    "resourceLeaseMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "resourceReleaseBudgetMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "resourceReleaseDeadlineMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "resourceLeaseProofStatus": {"const": "OPEN"},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY"}
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phaseId", "requestType", "responseType", "requestLossBurstBound", "responseLossBurstBound", "maxAttempts", "retryIntervalMs", "cleanExchangeBudgetMs", "completionGuardMs", "phaseDeadlineMs", "transitionBudgetMs"],
+      "properties": {
+        "phaseId": {"enum": ["INTENT_INITIAL", "INTENT_REPLAY", "COMMIT_INITIAL", "COMMIT_REPLAY"]},
+        "requestType": {"enum": ["INTENT_REQUEST", "COMMIT_REQUEST"]},
+        "responseType": {"enum": ["INTENT_DECISION", "COMMIT_RECEIPT"]},
+        "requestLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+        "responseLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+        "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 289},
+        "retryIntervalMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "cleanExchangeBudgetMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "completionGuardMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "phaseDeadlineMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "transitionBudgetMs": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}
+      }
+    }
+  }
+}

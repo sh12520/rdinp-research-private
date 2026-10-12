@@ -1,0 +1,22 @@
+{
+  "vectorStatus": "DRAFT_LOCAL_PYTHON_3_14_AND_WINDOWS_POWERSHELL_5_1_MATCH_SERVER_RUNTIME_NOT_TESTED_NOT_FROZEN",
+  "sampleVector": [
+    {
+      "attempt": 1,
+      "clientReceiveMonotonicNs": "100",
+      "clientReceiveWallNs": "1700000000000000100",
+      "clientSendMonotonicNs": "50",
+      "clientSendWallNs": "1700000000000000050",
+      "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "responsePayloadSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sequence": 1,
+      "serverReceiveMonotonicNs": "200",
+      "serverReceiveWallNs": "1700000000000000200",
+      "serverSendMonotonicNs": "210",
+      "serverSendWallNs": "1700000000000000210"
+    }
+  ],
+  "canonicalUtf8": "[{\"attempt\":1,\"clientReceiveMonotonicNs\":\"100\",\"clientReceiveWallNs\":\"1700000000000000100\",\"clientSendMonotonicNs\":\"50\",\"clientSendWallNs\":\"1700000000000000050\",\"requestPayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"responsePayloadSha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sequence\":1,\"serverReceiveMonotonicNs\":\"200\",\"serverReceiveWallNs\":\"1700000000000000200\",\"serverSendMonotonicNs\":\"210\",\"serverSendWallNs\":\"1700000000000000210\"}]",
+  "byteLength": 504,
+  "sha256": "8e2d0cdd54b00aa2a6b8df9d7398ff3b2089f403c3f9f6fed047a1608d882df2"
+}

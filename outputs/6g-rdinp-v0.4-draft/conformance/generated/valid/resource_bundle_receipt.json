@@ -1,0 +1,33 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "BUNDLE_RESERVED",
+  "negotiationId": "negotiation-bundle-01",
+  "inResponseTo": "00000000-0000-4000-8000-000000000201",
+  "resourceBundle": {
+    "reservationId": "6f63e1ef-0d4d-4657-9c58-d7521f2b85a7",
+    "fencingToken": "b794e1dd-22d4-4399-b929-7f52a2ec466d",
+    "status": "TENTATIVE",
+    "validUntil": "2026-09-09T08:00:01.000Z",
+    "resourceSnapshotDigest": "d4856dd38f6102b2bc8edcee476717fba58b6a5116f5f57fac035754154b797c",
+    "bundleDigest": "a29a56f9bc2adcc446814e2140efd44a68256c879edf9e3f2dd942571c1fd844",
+    "atomicity": "ALL_OR_NOTHING",
+    "lockOrder": "LEXICOGRAPHIC_RESOURCE_ID",
+    "items": [
+      {
+        "resourceId": "cpu",
+        "resourceVersion": 3,
+        "amount": 30.0,
+        "unit": "core",
+        "capacityLowerBound": 100.0
+      },
+      {
+        "resourceId": "gpu",
+        "resourceVersion": 7,
+        "amount": 40.0,
+        "unit": "TOPS",
+        "capacityLowerBound": 100.0
+      }
+    ]
+  }
+}

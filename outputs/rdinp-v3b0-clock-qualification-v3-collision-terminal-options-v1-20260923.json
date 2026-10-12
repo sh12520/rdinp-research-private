@@ -1,0 +1,99 @@
+{
+  "analysisValid": true,
+  "candidateSequentialFailureBudget": {
+    "assumption": "candidate values from the draft profile; not frozen and not a runtime guarantee",
+    "combinedMsBeforeLocalProcessingGuards": 2970,
+    "maxAttempts": 9,
+    "probeOperationMs": 720,
+    "probeRtoMs": 80,
+    "trialFinishOperationMs": 2250,
+    "trialFinishRtoMs": 250
+  },
+  "candidateSizes": {
+    "canonicalization": "RDINP-CJSON-1 candidate: UTF-8 JSON, Unicode-code-point key order, no insignificant whitespace, ASCII protocol string values, no BOM or trailing newline",
+    "probeReject": {
+      "bytes": 860,
+      "canonicalUtf8": "{\"attemptOrdinal\":3,\"cachedRequestPayloadSha256\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"challengeNonce\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"clientBootId\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"conflictingRequestPayloadSha256\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"probeId\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"protocol\":\"6G-RDINP\",\"reason\":\"PROBE_ATTEMPT_CONTENT_COLLISION\",\"responseToAttempt\":9,\"sequence\":25,\"serverBootId\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"studyRunId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"trialId\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"type\":\"B0_PROBE_REJECT\",\"version\":\"v3b0q-qualification-v3\"}",
+      "headroomAgainstPayloadCapBytes": 140
+    },
+    "trialFinishAck": {
+      "bytes": 320,
+      "canonicalUtf8": "{\"accepted\":false,\"observedLifecycleEvaluations\":3,\"observedProbeAttempts\":225,\"protocol\":\"6G-RDINP\",\"reason\":\"PROBE_ATTEMPT_CONTENT_COLLISION\",\"responseToAttempt\":9,\"trialFinishRequestId\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\"B0_TRIAL_FINISH_ACK\",\"version\":\"v3b0q-qualification-v3\"}",
+      "currentLedgerMaxBytes": 324,
+      "headroomAgainstCurrentMaxBytes": 4
+    },
+    "udpPayloadCapBytes": 1000
+  },
+  "checks": [
+    {
+      "check": "collision_reason_absent_from_current_reasonCode",
+      "details": {
+        "reasonPresent": false
+      },
+      "passed": true
+    },
+    {
+      "check": "collision_reason_absent_from_current_rejectionReason",
+      "details": {
+        "reasonPresent": false
+      },
+      "passed": true
+    },
+    {
+      "check": "probe_reject_type_absent_from_current_probe_schema",
+      "details": {
+        "currentProbeTypes": [
+          "B0_CERT_START",
+          "B0_CERT_START_ACK",
+          "B0_PROBE_REQUEST",
+          "B0_PROBE_RESPONSE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "candidate_finish_ack_fits_existing_ledger_bound",
+      "details": {
+        "candidateBytes": 320,
+        "currentMaxBytes": 324
+      },
+      "passed": true
+    },
+    {
+      "check": "candidate_probe_reject_fits_payload_cap",
+      "details": {
+        "candidateBytes": 860,
+        "payloadCapBytes": 1000
+      },
+      "passed": true
+    }
+  ],
+  "constraints": {
+    "endpointBehaviorTested": false,
+    "networkRun": false,
+    "productionSchemasModified": false,
+    "schemaValidationOfCandidateMessages": false
+  },
+  "currentDraftGap": {
+    "collisionReasonInReasonCode": false,
+    "collisionReasonInRejectionReason": false,
+    "probeRejectTypePresent": false
+  },
+  "inputs": {
+    "rdinp-v3b0-clock-qualification-v3-completion-messages.schema.json": "6a238067a8e250cd3079a484e0f2ddb03850314259f5f3b88b259a03aa13a0e8",
+    "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697",
+    "rdinp-v3b0-clock-qualification-v3-start-probe-messages.schema.json": "93b0f4bbe408e0ff9f9a032039be219ca79581aea578cc68a63fcc681f3f766b",
+    "rdinp-v3b0-clock-qualification-v3-wire-size-estimates.json": "faaa139dcaf32ab5dbbec5923179e273f086f054cac4d2a43cc9d619f95ebf3a"
+  },
+  "reviewRecommendation": "B0_TRIAL_FINISH_ACK unless immediate peer notification is an explicit requirement",
+  "selectedOption": null,
+  "status": "NON_BINDING_ANALYSIS_DECISION_REQUIRED",
+  "study": "RDINP V3-B0.1 PROBE collision terminal option analysis",
+  "terminalSemanticsStillRequired": [
+    "The server must prioritize a previously latched probe collision over secondary incomplete-sample errors when evaluating the unique TRIAL_FINISH request.",
+    "The client must stop issuing new probes after its probe operation fails and use one immutable TRIAL_FINISH request ID to learn the server terminal reason.",
+    "If the matching rejected ACK is not received by the fixed finish deadline, record PEER_OUTCOME_UNCONFIRMED rather than claiming common agreement.",
+    "A late datagram after a terminal ACK must never rewrite that ACK; contradictory late evidence invalidates qualification at the host/evidence layer."
+  ],
+  "version": "collision-terminal-options-v1"
+}

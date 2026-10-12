@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "day55DerivedMetricsMatchSavedSummaries": true,
+    "day55ManifestEntriesAllMatch": true,
+    "day55RawExecutionsMatchSummaries": true,
+    "extraReserveThresholdIsMaximalAtNanosecondResolution": true,
+    "v3b0MidFreshnessRecomputedExactly": true
+  },
+  "day55Interpretation": {
+    "claimBoundary": "Real user-space localhost UDP execution. It is not a hard-real-time scheduler certificate, kernel netem test, cross-host network test, or wireless WCET measurement.",
+    "deterministicTimingGate": "BLOCKED_LOCAL_SCHEDULER_BOUND",
+    "environment": "Windows localhost, Node.js UDP client, Python user-space UDP proxy and gateway, Python HTTP/SQLite backend",
+    "observedMaximaAreCertifiedBounds": false
+  },
+  "day55Recomputed": {
+    "absoluteSchedule": 176,
+    "executions": 176,
+    "expectedOutcomePassed": 168,
+    "guardCallbacks": 76,
+    "guardDispatchWithin20Ms": 71,
+    "lateSends": 0,
+    "maxObservedGuardDispatchJitterMs": 76.85000000000002,
+    "maxObservedSendJitterMs": 46.515,
+    "noUnprofiledWait": 176,
+    "outcomes": {
+      "ASSUMPTION_BOUND_EXCEEDED": 71,
+      "LOCAL_SCHEDULER_OVERRUN": 5,
+      "REJECTED_TIME_BUDGET": 12,
+      "RESPONSE_ACCEPTED": 88
+    },
+    "safetyPassed": 176,
+    "sendDiagnosticWithin20Ms": 170,
+    "stateSafe": 176
+  },
+  "generatedOn": "2026-09-23",
+  "inputs": {
+    "day55ManifestEntriesVerified": 22,
+    "day55ManifestSha256": "33cf9e23131e554fb824719d84d408c0ac772227bdeb8a30862fdfaefb8c99a5",
+    "day55RawRowsSha256": "35b744c7d15b7fa1c519b254e0cbf23db1252b9dd6ecf4cba9f2d7c98094f11d",
+    "day55RunSummarySha256": "f86f43330b10d3c2206e943bfe7dd34a20a06231ab93c0f55c7245db75aad0f0",
+    "day55Study": "outputs/6g-rdinp-v0.4-draft/experiments/day55",
+    "day55StudySummarySha256": "b44bbc9282bcd56df10946ba1eae45a519f2823973b40675b710c64e174ca997",
+    "v3b0TimingModel": "outputs/rdinp-v3b0-clock-qualification-v3-observation-window-model-result-v3-20260923.json",
+    "v3b0TimingModelSha256": "d4a4d49c5dd933465998e3ab3c3179629b8f0356af141e6fb55a8752a6e42e91"
+  },
+  "limitations": [
+    "Day55 is a Windows localhost Node/Python user-space UDP study, not a cross-host, wireless, kernel-loss, or hard-real-time qualification.",
+    "Its maxima are finite-sample observations, not WCET bounds or certified scheduling reserves.",
+    "Send-callback jitter and final-guard dispatch jitter are different measurements; examples apply each separately once only to illustrate V3-B0 arithmetic sensitivity.",
+    "This reconciliation does not validate V3-B0 endpoints, RTO=80ms, the B=2 loss premise, timer dispatch, clock drift, or any remote run."
+  ],
+  "scope": "Saved Day55 localhost scheduler evidence reconciled with V3-B0 candidate MID freshness arithmetic; no runtime or remote experiment executed.",
+  "status": "PASS_READ_ONLY_RECONCILIATION",
+  "v3b0CandidateMidArithmetic": {
+    "baseClientCompletionAgeNs": 1745000000,
+    "candidateRtoMs": 80,
+    "certificateValidityNs": 10000000000,
+    "freshnessGuardNs": 200000000,
+    "largestOneTimeAdditionalAgeReserveNsThatStillPasses": 54820017,
+    "largestReserveRemainingNs": 8000000000,
+    "marginOverMinimumRemainingNs": 54825500,
+    "maxAttempts": 9,
+    "minimumRemainingValidityNs": 8000000000,
+    "oneNanosecondMoreRemainingNs": 7999999999,
+    "operationStartWindowReserveNs": 25000000,
+    "relativeDriftPpb": 100000,
+    "remainingValidityAfterGuardNs": 8054825500,
+    "retryBudgetNs": 720000000,
+    "sensitivityExamplesNotBounds": [
+      {
+        "hypotheticalAdditionalReserveNs": 46515000,
+        "hypotheticalMarginOverMinimumRemainingNs": 8305848,
+        "hypotheticalRemainingValidityAfterGuardNs": 8008305848,
+        "isCertifiedBound": false,
+        "label": "Day55 max observed send-callback jitter, applied once as hypothetical reserve",
+        "observedValueMs": 46.515,
+        "passesArithmeticIfAppliedOnce": true
+      },
+      {
+        "hypotheticalAdditionalReserveNs": 76850000,
+        "hypotheticalMarginOverMinimumRemainingNs": -22032185,
+        "hypotheticalRemainingValidityAfterGuardNs": 7977967815,
+        "isCertifiedBound": false,
+        "label": "Day55 max observed final-guard dispatch jitter, applied once as hypothetical reserve",
+        "observedValueMs": 76.85,
+        "passesArithmeticIfAppliedOnce": false
+      }
+    ],
+    "targetAgeNs": 1000000000
+  }
+}

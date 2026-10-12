@@ -1,0 +1,35 @@
+{
+  "policyRuns": 27000,
+  "pairedSeedsPerProfile": 1000,
+  "profiles": 3,
+  "policies": 9,
+  "analyticalSlackMs": 65,
+  "allProfilesFullCoverageAtAnalyticalSlack": true,
+  "figures": 3,
+  "recommendations": {
+    "mild": {
+      "empiricalMinimumFor99PercentPointCoverageMs": 30,
+      "pointCoverage": 1.0,
+      "coverageCI95Low": 0.9936382989862994,
+      "coverageCI95High": 1.0,
+      "meanPendingCostAll": 196.545,
+      "analyticalGuaranteedSlackMs": 65
+    },
+    "moderate": {
+      "empiricalMinimumFor99PercentPointCoverageMs": 50,
+      "pointCoverage": 0.9909255898366606,
+      "coverageCI95Low": 0.978935405451317,
+      "coverageCI95High": 0.9961179028394623,
+      "meanPendingCostAll": 262.312,
+      "analyticalGuaranteedSlackMs": 65
+    },
+    "severe": {
+      "empiricalMinimumFor99PercentPointCoverageMs": 65,
+      "pointCoverage": 1.0,
+      "coverageCI95Low": 0.9891435592835921,
+      "coverageCI95High": 0.9999999999999999,
+      "meanPendingCostAll": 305.563,
+      "analyticalGuaranteedSlackMs": 65
+    }
+  }
+}

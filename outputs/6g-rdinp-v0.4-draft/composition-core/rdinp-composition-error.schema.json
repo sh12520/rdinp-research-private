@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:composition-error:0.4-draft",
+  "title": "RDINP V0.4 composition error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "error"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "error": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "detail", "negotiationId", "requestId", "retryable"],
+      "properties": {
+        "code": {
+          "enum": [
+            "SCHEMA_VALIDATION_FAILED", "SECURITY_VALIDATION_FAILED", "PROFILE_MISMATCH",
+            "IDEMPOTENCY_CONFLICT", "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+            "RESERVATION_EXPIRED", "COMMIT_BINDING_MISMATCH",
+            "LOCAL_SCHEDULER_OVERRUN", "ASSUMPTION_BOUND_EXCEEDED",
+            "DEADLINE_EXPIRED", "MESSAGE_SIZE_LIMIT_EXCEEDED"
+          ]
+        },
+        "detail": {"type": "string", "minLength": 1},
+        "negotiationId": {"type": "string", "minLength": 1},
+        "requestId": {"type": ["string", "null"]},
+        "retryable": {"type": "boolean"}
+      }
+    }
+  }
+}

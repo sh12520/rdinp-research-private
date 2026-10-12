@@ -1,0 +1,80 @@
+{
+  "extensionId": "urn:6g-rdinp:composition:0.4-draft",
+  "version": "0.4-draft",
+  "freezeDate": "2026-09-20",
+  "extensionStatus": "CORE_CANDIDATE",
+  "scope": "Deterministic intent and resource composition under bounded delay, bounded consecutive loss and dynamic resource epochs",
+  "artifactRoot": "composition-core",
+  "manifest": "composition-core/composition-core-manifest.json",
+  "counts": {
+    "messageTypes": 4,
+    "endpoints": 4,
+    "schemas": 5,
+    "errorCodes": 11,
+    "terminalStates": 4,
+    "signatureScopes": 1,
+    "a2aMappings": 4
+  },
+  "messageTypes": [
+    {"messageType": "INTENT_REQUEST", "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/intentRequest"},
+    {"messageType": "INTENT_DECISION", "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/intentDecision"},
+    {"messageType": "COMMIT_REQUEST", "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/commitRequest"},
+    {"messageType": "COMMIT_RECEIPT", "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/commitReceipt"}
+  ],
+  "endpoints": [
+    {"method": "GET", "path": "/rdinp/v0.4/profiles/{profileId}", "operationId": "getCompositionProfile"},
+    {"method": "POST", "path": "/rdinp/v0.4/negotiations/{negotiationId}/intents", "operationId": "submitIntentRequest"},
+    {"method": "POST", "path": "/rdinp/v0.4/negotiations/{negotiationId}/commits", "operationId": "submitCommitRequest"},
+    {"method": "GET", "path": "/rdinp/v0.4/negotiations/{negotiationId}/terminal", "operationId": "getNegotiationTerminalRecord"}
+  ],
+  "schemas": [
+    "composition-core/rdinp-composition-profile.schema.json",
+    "composition-core/rdinp-composition-message.schema.json",
+    "composition-core/rdinp-terminal-record.schema.json",
+    "composition-core/rdinp-composition-error.schema.json",
+    "composition-core/a2a-composition-extension.schema.json"
+  ],
+  "errorCodes": [
+    "SCHEMA_VALIDATION_FAILED",
+    "SECURITY_VALIDATION_FAILED",
+    "PROFILE_MISMATCH",
+    "IDEMPOTENCY_CONFLICT",
+    "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+    "RESERVATION_EXPIRED",
+    "COMMIT_BINDING_MISMATCH",
+    "LOCAL_SCHEDULER_OVERRUN",
+    "ASSUMPTION_BOUND_EXCEEDED",
+    "DEADLINE_EXPIRED",
+    "MESSAGE_SIZE_LIMIT_EXCEEDED"
+  ],
+  "terminalStates": [
+    "RESOURCE_COMMITTED",
+    "RESOURCE_REJECTED",
+    "ASSUMPTION_BOUND_EXCEEDED",
+    "RECOVERY_REQUIRED"
+  ],
+  "signatureScopes": ["RDINP-COMPOSITION-V0.4-DRAFT"],
+  "a2aMappings": [
+    {"rdinpTerminalState": "RESOURCE_COMMITTED", "mappedA2aState": "COMPLETED"},
+    {"rdinpTerminalState": "RESOURCE_REJECTED", "mappedA2aState": "REJECTED"},
+    {"rdinpTerminalState": "ASSUMPTION_BOUND_EXCEEDED", "mappedA2aState": "FAILED"},
+    {"rdinpTerminalState": "RECOVERY_REQUIRED", "mappedA2aState": "WORKING_OR_FAILED"}
+  ],
+  "evidence": {
+    "study": "Day60 kernel composition matrix",
+    "validTrials": 72,
+    "aggregatePcapRecords": 648,
+    "aggregateFaultDrops": 108,
+    "evidenceTreeSha256": "101f1d506426db75645b1288617eb8917d179953cd8cdd2afcee89dd667b70ce"
+  },
+  "checks": {
+    "artifactsResolve": true,
+    "inventoryCountsMatch": true,
+    "operationIdsUnique": true,
+    "messageTypesUnique": true,
+    "errorsClosed": true,
+    "terminalStatesClosed": true,
+    "a2aUnknownIsNotRejection": true,
+    "dynamicDiscoveryStillExcluded": true
+  }
+}

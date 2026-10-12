@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:terminal-publication-budget:0.5-candidate",
+  "$comment": "Additive review sidecar only. Numeric bounds are unqualified claims; passing arithmetic does not prove them or qualify the protocol.",
+  "title": "RDINP V0.5 terminal publication budget sidecar candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "sourcePhasePlanSha256", "rejectTerminalPublishBoundMs", "commitTerminalPublishBoundMs", "publicationBoundsStatus", "qualificationStatus"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-terminal-publication-budget-candidate"},
+    "sourcePhasePlanSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "rejectTerminalPublishBoundMs": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "commitTerminalPublishBoundMs": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "publicationBoundsStatus": {"const": "OPEN"},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY"}
+  }
+}

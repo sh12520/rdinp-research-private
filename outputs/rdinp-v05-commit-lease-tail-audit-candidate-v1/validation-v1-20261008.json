@@ -1,0 +1,93 @@
+{
+  "artifactsAndIndexSha256": {
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v23-20261008.md": "dc3c58354841a8aa7c2e48471f16a8124115334a9b89ce86cd67d613b69e0066",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/README.md": "159185b7d05b8c2324c6c663a5ad9e30d97056f3bc44336dd8ac49e9f93f13d6",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/commit_tail_audit_v1.py": "b6e6f95ee93a8a5feea3b5f6f8e742f844d21a9b156b3502f61432a37c70585d",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v1-20261008.json": "9e26a15793cac2bd282341c63fb853dcb7836c06bf512b24a2f20539d04bfdcd",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json": "b9be4f01341556d78b36a8e9c220c27636becbd168e5aecb282797ebeacfeab0",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/run_local_tail_audit_v1.py": "1412822a852ad45edd8d30973a3efe6596fbec18e4f89c735d5596b06e73085b",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/source-snapshots/test_commit_tail_v1-before-db-capture.py": "fc9c506a6d522c9b264dad012118b2a9f62c0c04c80264d92a743c1884794ebe",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test-report-v1-20261008.json": "04e4d6074d11f53bcf0d566aba3622c0985fc4a8aeef9687639dc0b88f78c93b",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test_commit_tail_v1.py": "7ecd9da7cd5476dc72fa267d9295db25af4c4d34fbb97520885138984e860f4e",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/validate_saved_tail_v1.py": "54ed21c30f65561940ddd5d9f1d6a3e6f1b892195ce2a0b6cc76f8467327da76"
+  },
+  "checkpointPinsVerifiedWithOriginalTestSnapshot": 192,
+  "completeSqliteSnapshotsVerified": 8,
+  "counterexamples": 4,
+  "distinctTimingWitnesses": 5,
+  "durableOnlyBoundaryOrLate": 2,
+  "errors": [],
+  "exactExpiryCases": 2,
+  "fullGoalComplete": false,
+  "historicalPreservationChecks": [
+    {
+      "path": "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json",
+      "pins": 12,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/test-report-v1-20261007.json",
+      "pins": 16,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+      "pins": 42,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "pins": 132,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+      "pins": 7,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    }
+  ],
+  "hostTimingQualified": false,
+  "markdownReferences": [
+    "outputs/6g-rdinp-v0.5-reliability-candidate/resource_ledger.py",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test_commit_tail_v1.py",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v1-20261008.json",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/source-snapshots/test_commit_tail_v1-before-db-capture.py",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/commit_tail_audit_v1.py",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/RESOURCE-LEDGER-CONTRACT.md",
+    "outputs/rdinp-v05-lease-expiry-scheduler-candidate-v1.md",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md",
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v22-20261008.md",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/README.md",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md"
+  ],
+  "owner": {
+    "approved": false,
+    "formalHostRunAllowed": false,
+    "protocolDecisionFrozen": false
+  },
+  "passed": true,
+  "previousDomainArtifactsVerified": 14,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "recordVersion": "RDINP-V05-COMMIT-TAIL-POSTSAVE-VALIDATION-V1",
+  "remoteOrEndpointRun": false,
+  "resourceLeaseProven": false,
+  "sourcePinsVerified": 192,
+  "stateWriteBoundaryOrLate": 2,
+  "testAstMethods": 7,
+  "validatedAtUtc": "2026-10-08T01:54:21.415532+00:00"
+}

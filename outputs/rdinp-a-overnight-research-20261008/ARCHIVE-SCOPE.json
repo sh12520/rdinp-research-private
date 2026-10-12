@@ -1,0 +1,41 @@
+{
+  "recordVersion": "RDINP-A-OFFLINE-RESEARCH-ARCHIVE-SCOPE-V1",
+  "kind": "SCOPED_MULTI_GENERATION_RESEARCH_NOT_A_RELEASE",
+  "historicalReview": "outputs/rdinp-a-overnight-research-20261008/evidence-review-v2.json",
+  "metadataPinSets": [
+    {
+      "path": "outputs/2026-10-08--rdinp-a-first--r00--source-and-scope-snapshot.json",
+      "key": "sourcesSha256"
+    },
+    {
+      "path": "outputs/2026-10-08--rdinp-owner-audit--r00--source-snapshot.json",
+      "key": "sourceSha256"
+    }
+  ],
+  "additionalPaths": [
+    "outputs/2026-10-08--rdinp-a-first--r00--completion-and-archive-plan.md",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/NEGOTIATION-STATE-MACHINE.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/NEGOTIATION-OPERATION-ERROR-MATRIX.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/NEGOTIATION-WIRE-INTERFACE.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/negotiation.openapi.yaml",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/timing-contract-b-candidate/timing_contract.py",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/timing-contract-b-candidate/timing-contract.schema.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/security/README.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/known-terminal-ledger-co-record-test-report-v3-20261006.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/signed-http-request-interop-test-report-v3-20261007.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/signed-trace-resource-evidence-test-report-v2-20261007.json",
+    "outputs/rdinp-v05-trace-event-time-candidate-v1/README.md",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json",
+    "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/test-report-v1-20261008.json"
+  ],
+  "researchFiles": "All top-level files in this isolated directory at sealing time; no recursion into sealed archive",
+  "sizeCapBytes": 536870912,
+  "exclusions": [
+    "Not a recursive archive of every Markdown link, entire repository, V2 archive or B qualification dataset",
+    "No runtime binaries, machine/process attestation, external approval signatures or new Git history",
+    "No new protocol execution or generated protocol vectors",
+    "Post-seal verification receipts are outside the immutable manifest to avoid self-reference",
+    "The sourceSnapshot descriptor is a selected multi-generation source set, not one executable release baseline"
+  ]
+}

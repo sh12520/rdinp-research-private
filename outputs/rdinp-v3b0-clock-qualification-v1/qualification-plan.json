@@ -1,0 +1,192 @@
+{
+  "attemptBudgetDerivation": "(B+1)^2",
+  "attemptTimeoutMs": 250,
+  "backendUdpPort": 46072,
+  "burstBound": 2,
+  "controlAttempts": 9,
+  "evidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_CLOCK_IMPLEMENTATION_QUALIFICATION_NOT_UTC_OR_KERNEL_LOSS",
+  "externalUdpPort": 46071,
+  "hostSessionTimeoutMs": 120000,
+  "instrumentBuildSha256": "3c5e3166b158809d9c522dd9ddc0028bd51892681f097ce6910f0691926ddb0c",
+  "interSampleSpacingMs": 5,
+  "issuerBuildSha256": "cec939f52aab3253df5b83e5792482dc2931a89b5419dc2debc7ade012fd742f",
+  "liveObservationCount": 12,
+  "matrixDeadlineMs": 60000,
+  "maxAttemptsPerRoundTrip": 9,
+  "maximumFreshRunAttempts": 3,
+  "perCertificateDeadlineMs": 15000,
+  "planSha256": "0de36c78b6f00bee32310fbb2d8dcab8145f500d163942486ef6505ff1aeae1a",
+  "profile": {
+    "certificateValidityNs": 10000000000,
+    "maximumOneWayDelayNs": 100000000,
+    "maximumRelativeDriftPpb": 100000,
+    "maximumTimestampErrorNs": 2000000,
+    "maximumWallMonotonicDivergenceNs": 2000000,
+    "minimumRemainingValidityNsAtV3BStart": 8000000000,
+    "profileId": "RDINP-V3B-CLOCK-100MS-10S-8S",
+    "profileMaximumAbsoluteOffsetNs": 100000000
+  },
+  "protocol": "6G-RDINP",
+  "relayFinalLingerMs": 4000,
+  "runSelectionRule": "FIRST_FULL_RUN_PASSING_ALL_ELIGIBILITY_AND_INSTRUMENT_FIDELITY_GATES",
+  "serverFinalLingerMs": 3500,
+  "serverReadyTimeoutMs": 600000,
+  "study": "RDINP V3-B0 cross-host composable clock implementation qualification",
+  "trialCount": 3,
+  "trials": [
+    {
+      "expectedClientProbeResponses": 25,
+      "expectedClientProbeSends": 25,
+      "expectedRequestDrops": 0,
+      "expectedResponseDrops": 0,
+      "expectedServerProbeReceives": 25,
+      "expectedServerProbeResponses": 25,
+      "expectedSuccessfulTargetAttempt": 1,
+      "observations": [
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "ISSUE",
+          "targetAgeMs": 0
+        },
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "MID",
+          "targetAgeMs": 1000
+        },
+        {
+          "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": true,
+          "name": "PRE_EXPIRY",
+          "targetAgeMs": 9200
+        },
+        {
+          "expectedPrimaryReason": "CERTIFICATE_EXPIRED",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": false,
+          "name": "POST_EXPIRY",
+          "targetAgeMs": 10200
+        }
+      ],
+      "order": 1,
+      "requestDropAttempts": [],
+      "responseDropAttempts": [],
+      "sampleTarget": 25,
+      "scenario": "NO_LOSS",
+      "targetSequence": 13,
+      "trialId": "V3B0Q-NO_LOSS-C1"
+    },
+    {
+      "expectedClientProbeResponses": 25,
+      "expectedClientProbeSends": 27,
+      "expectedRequestDrops": 0,
+      "expectedResponseDrops": 2,
+      "expectedServerProbeReceives": 27,
+      "expectedServerProbeResponses": 27,
+      "expectedSuccessfulTargetAttempt": 3,
+      "observations": [
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "ISSUE",
+          "targetAgeMs": 0
+        },
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "MID",
+          "targetAgeMs": 1000
+        },
+        {
+          "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": true,
+          "name": "PRE_EXPIRY",
+          "targetAgeMs": 9200
+        },
+        {
+          "expectedPrimaryReason": "CERTIFICATE_EXPIRED",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": false,
+          "name": "POST_EXPIRY",
+          "targetAgeMs": 10200
+        }
+      ],
+      "order": 2,
+      "requestDropAttempts": [],
+      "responseDropAttempts": [
+        1,
+        2
+      ],
+      "sampleTarget": 25,
+      "scenario": "RESPONSE_DROP_2",
+      "targetSequence": 13,
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+    },
+    {
+      "expectedClientProbeResponses": 25,
+      "expectedClientProbeSends": 33,
+      "expectedRequestDrops": 6,
+      "expectedResponseDrops": 2,
+      "expectedServerProbeReceives": 27,
+      "expectedServerProbeResponses": 27,
+      "expectedSuccessfulTargetAttempt": 9,
+      "observations": [
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "ISSUE",
+          "targetAgeMs": 0
+        },
+        {
+          "expectedPrimaryReason": "ACCEPT",
+          "expectedProfileAdmissibleIfQualified": true,
+          "expectedTemporalValid": true,
+          "name": "MID",
+          "targetAgeMs": 1000
+        },
+        {
+          "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": true,
+          "name": "PRE_EXPIRY",
+          "targetAgeMs": 9200
+        },
+        {
+          "expectedPrimaryReason": "CERTIFICATE_EXPIRED",
+          "expectedProfileAdmissibleIfQualified": false,
+          "expectedTemporalValid": false,
+          "name": "POST_EXPIRY",
+          "targetAgeMs": 10200
+        }
+      ],
+      "order": 3,
+      "requestDropAttempts": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "responseDropAttempts": [
+        3,
+        6
+      ],
+      "sampleTarget": 25,
+      "scenario": "B2_COMPOSED_WORST",
+      "targetSequence": 13,
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+    }
+  ],
+  "v3bCompositionPlanSha256": "a98dc75a06dd20082f6ea2d9ee3a4a583974878dff52c189f936e26953c09ae2",
+  "verifierBuildSha256": "93774278aa38574b8b8c945417fa18d48cd97f00240ce2227e938e33eb562e33",
+  "version": "clock-implementation-qualification-v3b0"
+}

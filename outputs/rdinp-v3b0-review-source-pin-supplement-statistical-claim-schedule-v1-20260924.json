@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-STATISTICAL-CLAIM-SCHEDULE-SUPPLEMENT-V1-20260924",
+  "status": "REVIEW_ONLY_D7_OPEN",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-supplement-owner-intake-v2-20260924.json",
+    "sha256": "720ece1100451cad5650464c148729218b04dc711bc3a740b6412b1fcceba728"
+  },
+  "scope": "Additive local-only D7 statistical claim inventory and sample-size consistency tooling. It leaves the pinned owner form, decision register, protocol interface, and original experiment evidence unchanged; it does not select an owner option or authorize a host run.",
+  "sourcePins": [
+    {
+      "role": "owner_intake_v2_blank_unmodified",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "sha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a"
+    },
+    {
+      "role": "authoritative_decision_register_unmodified",
+      "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+      "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+    },
+    {
+      "role": "timing_operation_family_inventory",
+      "path": "outputs/rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json",
+      "sha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a"
+    },
+    {
+      "role": "integer_sample_size_math_unchanged",
+      "path": "outputs/rdinp_v3b0_statistical_math.py",
+      "sha256": "fdae79e3a5b2cfb9efc18ffaa26c3bffc2634865f64cd2b2232d4b10e6ef023d"
+    },
+    {
+      "role": "blank_closed_claim_schedule",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.json",
+      "sha256": "7ece2f2641011f17377668f3f3d3f5dd59b9e90e1f729966d46a2edf5c1bf781"
+    },
+    {
+      "role": "closed_claim_schedule_schema",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json",
+      "sha256": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d"
+    },
+    {
+      "role": "read_only_claim_and_sample_size_auditor",
+      "path": "outputs/audit_rdinp_v3b0_statistical_claim_schedule_v1.py",
+      "sha256": "dfdc42e5ab950ab73b7950b2bccd73c5ff6c30e4331097a44c3d454a9c4d2a8a"
+    },
+    {
+      "role": "fifteen_synthetic_regression_tests",
+      "path": "outputs/test_rdinp_v3b0_statistical_claim_schedule_v1.py",
+      "sha256": "1e0e5ff9273d46efe886396bf32a379a6acd1e6b4457cc89cb4a8eedb08d7800"
+    },
+    {
+      "role": "owner_input_and_limitations_guide",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-guide-v1-20260924.md",
+      "sha256": "3b78b22c24972ef56d58745368caf7270cd5e93aee7827bf3ee72d9b9dfc6944"
+    },
+    {
+      "role": "read_only_audit_snapshot",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-audit-v1-20260924.json",
+      "sha256": "e48b27a6ad5aab8af083b52500fe277393e710b6ab8a1ddcd703655c8294c1be"
+    }
+  ],
+  "verification": {
+    "syntheticTestsPassed": 15,
+    "syntheticTestsFailed": 0,
+    "blankOwnerScheduleSchemaValid": true,
+    "blankOwnerScheduleReadyForIndependentReview": false,
+    "zeroViolationSampleSizeExamplesRecomputed": [546, 615, 5478, 6171],
+    "sampleSizeMethodSelectedByOwner": false
+  },
+  "limitations": [
+    "D1 is still unselected, so D7 applicability remains PENDING_D1 and no claim rows or sample-size method are selected.",
+    "The 12/24 operation-family examples and zero-violation sample-size calculations are planning arithmetic only, not a formal statistical design or qualification result.",
+    "An OTHER_PREREGISTERED_METHOD reference is not machine-validated by this tool and remains subject to independent review.",
+    "The pre-existing broader checker was not runnable in this local Python environment because SciPy is absent; the pre-existing owner-intake auditor tests were not runnable because jsonschema is absent. Neither package was installed, and neither existing tool was modified.",
+    "No remote command, sudo operation, network namespace, capture, experiment, formal host run, or original-evidence modification occurred."
+  ],
+  "nextOwnerAction": "Select D1 in the owner intake. If a statistical route is selected, complete D7 and this companion with an explicit statistical method, claim construction, runtime/fault strata, coverage policy, and evidence; no choice is inferred here."
+}

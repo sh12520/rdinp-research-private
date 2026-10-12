@@ -1,0 +1,52 @@
+{
+  "study": "RDINP bidirectional retry bound — tight initial-state audit",
+  "version": "bidirectional-retry-bound-v2-candidate-v1",
+  "status": "SYNTHETIC_DISCRETE_MODEL_ONLY_NOT_NETWORK_QUALIFICATION",
+  "valid": true,
+  "formulaForKnownInitialRuns": "(Bq-q0+1)+(Br-r0)*(Bq+1)",
+  "worstCaseFormula": "(Bq+1)*(Br+1)",
+  "checks": {
+    "unitTestsPassed": 4,
+    "unitTestsTotal": 4,
+    "boundPairsChecked": 36,
+    "maximumBoundEnumerated": 5,
+    "legalInitialCounterStatesChecked": 441,
+    "failureAtOneBelowMinimumWitnessesChecked": 441,
+    "noFailureAtStateSpecificMinimumChecks": 441,
+    "zeroInitialRunsRecoverProductBound": true,
+    "invalidStateCountersFailClosed": true
+  },
+  "ownerDecision": {
+    "status": "NOT_APPROVED_OR_FROZEN",
+    "productionChanges": false,
+    "formalNetworkEvidence": false
+  },
+  "inputs": {
+    "v2Checker": {
+      "path": "outputs/check_rdinp_bidirectional_retry_bound_v2.py",
+      "sha256": "AEA4E403B628BECF5E627B928F54452BE5DAE09B0B6A56113B573977D2ED66E6"
+    },
+    "v2Tests": {
+      "path": "outputs/test_rdinp_bidirectional_retry_bound_v2.py",
+      "sha256": "94542F1F71B49893173CA065C09ED07705B0D5B84D48C0C0400541BA2FE2D650"
+    },
+    "retainedV1Checker": {
+      "path": "outputs/check_rdinp_bidirectional_retry_bound.py",
+      "sha256": "D490DEC56EF675189B21D399DAD88F40D228236611C4682733F0622A598B5951"
+    },
+    "retainedV1Tests": {
+      "path": "outputs/test_rdinp_bidirectional_retry_bound.py",
+      "sha256": "15C8BCD260BF1AA2891C6169DF098233373298F0B88DF9E0EC265DE0A959A170"
+    },
+    "candidateNote": {
+      "path": "outputs/rdinp-v04-bidirectional-bound-v2-candidate-v1-20260926.md",
+      "sha256": "FA440F8A225B9A00C691EDA5FC1F2A5F89952B12BCCD175552854D3EE7C867B4"
+    }
+  },
+  "assumptionsAndLimitations": [
+    "Each delivered request produces exactly one corresponding response.",
+    "Directional loss-run counters are carried correctly into the operation; if not, use the zero-counter worst-case budget.",
+    "The finite model excludes reordering, duplication, response processing, timing, resources, signatures, and full negotiation composition.",
+    "No defensible host D/Rmax bounds or real cross-host qualification are established."
+  ]
+}

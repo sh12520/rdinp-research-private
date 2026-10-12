@@ -1,0 +1,191 @@
+{
+  "recordVersion": "RDINP-D7-LOCAL-REGRESSION-TEST-REPORT-V1-20261008",
+  "status": "PASS_SCOPED_LOCAL_SYNTHETIC_ONLY",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRegression": {
+    "command": "D:\\Anaconda3\\python.exe -B run_regression_v1.py",
+    "cwd": "outputs/rdinp-v3b0-d7-local-regression-candidate-v1",
+    "toolSessionId": 89369,
+    "exitCode": 0,
+    "durationSeconds": 135.666677,
+    "liveHandleTerminalObserved": true,
+    "sourceChangedDuringRun": false,
+    "restartedWhileLive": false,
+    "suites": [
+      {
+        "suiteId": "raw",
+        "testsRun": 11,
+        "durationSeconds": 12.458953,
+        "exitCode": 0,
+        "status": "PASS_LOCAL_UNIT_ONLY",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "stdoutSha256": "c0c724f4d98576dc1619ee0f80c34ceda2de348d762be007dce4ef1de0b57886",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualTopLevelNodeCounts": null
+      },
+      {
+        "suiteId": "block",
+        "testsRun": 13,
+        "durationSeconds": 10.243499,
+        "exitCode": 0,
+        "status": "PASS_LOCAL_UNIT_ONLY",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "stdoutSha256": "3366d269ea0ab09eade98f25a14f7fdb5266ebb9e1bdce21b17e6562c6fac970",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualTopLevelNodeCounts": null
+      },
+      {
+        "suiteId": "node",
+        "testsRun": 17,
+        "durationSeconds": 52.508198,
+        "exitCode": 0,
+        "status": "PASS_LOCAL_UNIT_ONLY",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "stdoutSha256": "0c03c3957f1a4d713186d596d2cfe05757681635f120815b5f934cf57ca28127",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualTopLevelNodeCounts": {
+          "byteIdenticalComparedBlocks": 22,
+          "inlineControls": 2,
+          "missingEvidenceRejections": 4,
+          "rawBlockCli": 89,
+          "rejectedInputs": 66,
+          "syntheticMetricFail": 5,
+          "syntheticMetricPass": 18,
+          "validBlocks": 23
+        }
+      },
+      {
+        "suiteId": "evaluation",
+        "testsRun": 21,
+        "durationSeconds": 57.127246,
+        "exitCode": 0,
+        "status": "PASS_LOCAL_UNIT_ONLY",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "stdoutSha256": "8a3646667e5e15b963de199cc5cbc91706933b0479db66fc33979f0e57b03b0f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualTopLevelNodeCounts": {
+          "evaluationsWithIncompleteBundles": 3,
+          "inlineControls": 1,
+          "rawEvaluationCli": 45,
+          "rejectedNodeInputs": 26,
+          "validEvaluations": 19
+        }
+      }
+    ],
+    "runPinsChecked": 191,
+    "historyManifestPinsChecked": 188,
+    "savedActualSubprocessEvidence": "local-run-v1-20261008.json",
+    "testCountsCombined": false,
+    "observationsAreScientificSamples": false,
+    "historical513Registry22Executor10Rerun": false
+  },
+  "controlTests": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest test_regression_v1 -q",
+    "testsRun": 14,
+    "durationSeconds": 7.994,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "terminalText": "Ran 14 tests in 7.994s\nOK",
+    "scope": "Injected subprocess controls marked CONTROL_NOT_EVIDENCE, never actual suite or host evidence."
+  },
+  "proofBoundaryChecks": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest test_proof_bridge_v1 -q",
+    "testsRun": 5,
+    "durationSeconds": 0.19,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "terminalText": "Ran 5 tests in 0.190s\nOK",
+    "readOnlyAuditCommand": "D:\\Anaconda3\\python.exe -B audit_proof_bridge_v1.py",
+    "readOnlyAuditExitCode": 0,
+    "sourcePinsChecked": 16,
+    "scope": "Pinned existing example arithmetic and structural gap; eight open obligations, not four-stage execution or qualified protocol proof."
+  },
+  "developmentFailure": {
+    "record": "development-failure-v1-20261008.json",
+    "testsRun": 14,
+    "durationSeconds": 8.375,
+    "exitCode": 1,
+    "errors": 1,
+    "completeSourceSnapshots": 2,
+    "isPassingEvidence": false,
+    "repair": "Choose actual CLI row rather than first inline row; fixed coverage assertion unchanged."
+  },
+  "sha256": {
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/audit_proof_bridge_v1.py": "ad28dde67783118e9b5092ee94718100a21f66048da591b6ed5792783b46a447",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/README.md": "4eb5850bd938676bb4330ac5202c36fda81cda432495db086f9e4eea6cc7eae8",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_proof_bridge_v1.py": "840f03595899885d3e358a1e9db4107b9cf04f93ef3f522203e58a398cb378ef",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/development-failure-v1-20261008.json": "46723bf3d5b465d4e9c4f36ac9a08b038545bfae64fcf76ba19e399bf372560f",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/local-run-v1-20261008.json": "f7fb5983a39a6c05066ffabfaf768a58fdff72d3c68292c3d2f4bfafe06db07f",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v21-20261008.md": "4b5967700ed3d4288b11afb1202ae61afcc33a358b7e50c1e21cd14ffb3b6376",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/proof-bridge-audit-v1-20261008.json": "162f27dbbd3d9d26cc1cf4ab60e988bcbf0c712a738b1ff4aa8474f52f063047",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_regression_v1.py": "9045bf43f2450a4beafb906ccf6ab77a3975cdb5879f88c58b795c2224cd091a",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/run_regression_v1.py": "368215339977b174925327e12ae87b4939095bda42a972ac9da66e74d72e662f",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/PROOF-BRIDGE-v1-20261008.md": "9614b31a3c7cdbb87a2909eeb988c119a2396e7474852923d0641822008a40a9",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/source-manifest-v1-20261008.json": "6ca46ee795fbc4f1aeef20c72e5d8f8fe3a04240e180b5921b7e0f4e3aa6a7d1"
+  },
+  "historicalPreservationOnly": [
+    {
+      "path": "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json",
+      "sha256": "0e82225fafcac4f7278d8c659c8c3cfa16f3c5ea1f005f38193e9efd78b11e8e",
+      "sourcePinCount": 12
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/test-report-v1-20261007.json",
+      "sha256": "e791a3693c1a33b2823e191261a2eacfa3197208e04fd153b2973eadc324b390",
+      "sourcePinCount": 16
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/test-report-v1-20261007.json",
+      "sha256": "221b77be9b123541f2cb5141bb7b1151952e881a068faef71e3f0df947695fff",
+      "sourcePinCount": 34
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+      "sha256": "686e73b716ded57989838855914931bb69777ed192709eee8fe79264d57ea33c",
+      "sourcePinCount": 42
+    },
+    {
+      "path": "outputs/6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "sha256": "9365fc836fe832323877ff586aef43516d796d429b312d812ca0f4e096617797",
+      "sourcePinCount": 132
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+      "sha256": "e38424b3f8dd42e3f57ec1f520d046c1adc86517d3e4b96cfe12dcd4e9088dae",
+      "sourcePinCount": 7
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json",
+      "sha256": "d37ac0c452796fee950e101ce8038d656738b625135e63c9a83ff45cdb5ed078",
+      "sourcePinCount": 34
+    }
+  ],
+  "qualification": {
+    "qualified": false,
+    "fullProtocolQualified": false,
+    "protocolProofComplete": false,
+    "approved": false,
+    "protocolDecisionFrozen": false,
+    "formalHostRunAllowed": false,
+    "productionMigrationComplete": false,
+    "d11LatchPolicyQualified": false,
+    "realBoundsQualified": false,
+    "parametersFrozen": false,
+    "remoteOrEndpointRun": false,
+    "productionSchemasOrEnumsChanged": false,
+    "originalEvidenceOverwritten": false
+  },
+  "nextAction": "Isolated signed V0.5 phase-plan/message to D7 raw source/identity binding contract and negative tests. Do not infer timing/atomic-resource/host qualification or owner decisions from local valid."
+}

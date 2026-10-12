@@ -1,0 +1,26 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.6-option-b-candidate",
+  "status": "CANDIDATE",
+  "planId": "THREE-MEMBER-B2-SYNTHETIC",
+  "members": ["agent-a", "agent-b", "agent-c"],
+  "prepareByMember": {
+    "agent-a": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70},
+    "agent-b": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70},
+    "agent-c": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70}
+  },
+  "decisionByMember": {
+    "agent-a": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70},
+    "agent-b": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70},
+    "agent-c": {"requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9, "retryIntervalMs": 50, "cleanExchangeBudgetMs": 70}
+  },
+  "prepareFanoutMs": 5,
+  "prepareCutoffMs": 500,
+  "decisionTransactionMs": 20,
+  "decisionFanoutMs": 5,
+  "terminalPublishMs": 30,
+  "terminalDeadlineMs": 1100,
+  "resourceLeaseMs": 600,
+  "maxWireDatagrams": 108,
+  "qualificationStatus": "SYNTHETIC_ONLY"
+}

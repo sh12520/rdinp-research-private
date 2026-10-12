@@ -1,0 +1,9 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:6g-rdinp:agent-persistent-state:0.4-draft","type":"object","additionalProperties":false,
+ "required":["protocol","version","agentRole","clockOffsetMs","negotiation","events"],
+ "properties":{
+  "protocol":{"const":"6G-RDINP"},"version":{"const":"0.4-draft"},"agentRole":{"enum":["INITIATOR","RESPONDER"]},"clockOffsetMs":{"type":"integer"},
+  "negotiation":{"type":["object","null"],"additionalProperties":false,"required":["negotiation_id","state","decision","fencing_token","selection_digest","selected_mode","profile_version","amount","capacity","deadline_ms","terminal_true_time_ms"],"properties":{"negotiation_id":{"type":"string","minLength":1},"state":{"enum":["PROPOSED","OFFERED","COMMIT_SENT","COMMITTED","CONFIRMED","TERMINATED"]},"decision":{"enum":["COMMIT","NONE"]},"fencing_token":{"type":["string","null"]},"selection_digest":{"type":["string","null"]},"selected_mode":{"type":["string","null"]},"profile_version":{"type":"integer","minimum":1},"amount":{"type":"number","minimum":0},"capacity":{"type":"number","minimum":0},"deadline_ms":{"type":"integer","minimum":0},"terminal_true_time_ms":{"type":["integer","null"],"minimum":0}}},
+  "events":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["event_id","negotiation_id","message_id","message_type","true_time_ms","state_after"],"properties":{"event_id":{"type":"integer","minimum":1},"negotiation_id":{"type":"string"},"message_id":{"type":"string"},"message_type":{"type":"string"},"true_time_ms":{"type":"integer","minimum":0},"state_after":{"type":"string"}}}}
+ }
+}

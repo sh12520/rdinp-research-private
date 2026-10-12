@@ -1,0 +1,49 @@
+{
+  "recordVersion": "rdinp-v06-member-reply-journal-test-report-v1",
+  "recordedAtUtc": "2026-09-26T14:46:36Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_member_reply_journal.py -v",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedMemberReplyJournalTests": 9,
+    "focusedFailures": 0,
+    "fullCandidateTests": 72,
+    "fullCandidateFailures": 0,
+    "fullCandidateErrors": 0,
+    "fullCandidateSkipped": 0
+  },
+  "runtime": {
+    "python": "3.13.9",
+    "jsonschema": "4.25.0",
+    "node": "v24.15.0"
+  },
+  "propertiesExercised": [
+    "semantic member vote and unsigned reply bytes commit in one local SQLite transaction before bytes are returned",
+    "a committed same-attempt reply is byte-identical after process-level close and reopen without rechoosing the vote",
+    "a fresh attempt after reopen preserves vote or decision semantics while changing the correlated attempt ordinal",
+    "COMMIT ACK requires this member's prior durable ACCEPT; a new PREPARE after the decision is refused",
+    "injected pre-commit failure rolls back vote and reply together",
+    "same-attempt changed content or conflicting claimed-authority decision latches the outbox closed across reopen",
+    "outbox context mismatch and unverified caller-supplied authority assertion are rejected"
+  ],
+  "limitations": {
+    "candidateOnly": true,
+    "productionSchemaModified": false,
+    "wireEnumChanged": false,
+    "endpointOrNetworkTested": false,
+    "cryptographicAuthenticationOrSigningTested": false,
+    "replyContainsFinalAuthenticatedWireBytes": false,
+    "targetFilesystemPowerLossPersistenceProved": false,
+    "realRequestResponseLatencyBoundProved": false,
+    "formalCrossHostQualification": false
+  },
+  "artifacts": {
+    "member_reply_journal.py": "121ea0327bea655b385e11beb3584da9e8aa386fbdf8df398ca2b84ba87afb4e",
+    "tests/test_member_reply_journal.py": "48c8fb545a647cd884f4f2bbb8384d602cf59e2f4e43e7003742ee5ba37c397d",
+    "member_reply_cache.py": "0ec246d91a0986256a2dbec213fc56dcac2a9c15ae000f8fe0aff1eb711861ca",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "README.md": "18c4976f087fb609a80bb99a1e3baa1cee3146ada290d203f549eda97e30d8e9"
+  }
+}

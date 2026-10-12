@@ -1,0 +1,171 @@
+{
+  "afterRevoke": {
+    "heads": [
+      {
+        "profile_id": "urn:rdinp:profile:edge-01",
+        "current_version": 1,
+        "current_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "last_control_sequence": 2,
+        "admission_open": 0
+      }
+    ],
+    "profiles": [
+      {
+        "profile_id": "urn:rdinp:profile:edge-01",
+        "version": 1,
+        "profile_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "status": "REVOKED",
+        "assurance_class": "LOWER_LAYER_DETERMINISTIC",
+        "eligible_deterministic": 1
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "n-committed",
+        "pinned_version": 1,
+        "pinned_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "deadline": "2026-09-09T00:01:00.000Z",
+        "commit_by": "2026-09-09T00:00:59.819Z",
+        "reservation_until": "2026-09-09T00:00:59.901Z",
+        "pending_revoke_scope": null,
+        "remaining_path_bound_ms": 82,
+        "state": "RECOVERY_REQUIRED",
+        "commit_persisted": 1,
+        "amount": 10.0
+      },
+      {
+        "negotiation_id": "n-reserved",
+        "pinned_version": 1,
+        "pinned_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "deadline": "2026-09-09T00:01:00.000Z",
+        "commit_by": "2026-09-09T00:00:59.819Z",
+        "reservation_until": "2026-09-09T00:00:59.901Z",
+        "pending_revoke_scope": "EMERGENCY_ALL",
+        "remaining_path_bound_ms": 82,
+        "state": "REVOKE_PENDING",
+        "commit_persisted": 0,
+        "amount": 20.0
+      }
+    ],
+    "ledger": {
+      "singleton": 1,
+      "capacity": 100.0,
+      "tentative": 20.0,
+      "committed": 10.0
+    },
+    "audit": [
+      {
+        "audit_id": 1,
+        "event_type": "PROFILE_UPDATE_APPLIED",
+        "event_json": "{\"messageId\": \"d0a3bbe6-a6c5-4045-a511-9fcb11b5386f\", \"version\": 1}"
+      },
+      {
+        "audit_id": 2,
+        "event_type": "NEGOTIATION_ADMITTED",
+        "event_json": "{\"negotiationId\": \"n-committed\", \"profileVersion\": 1}"
+      },
+      {
+        "audit_id": 3,
+        "event_type": "NEGOTIATION_COMMITTED",
+        "event_json": "{\"negotiationId\": \"n-committed\", \"state\": \"CONFIRMED\"}"
+      },
+      {
+        "audit_id": 4,
+        "event_type": "NEGOTIATION_ADMITTED",
+        "event_json": "{\"negotiationId\": \"n-reserved\", \"profileVersion\": 1}"
+      },
+      {
+        "audit_id": 5,
+        "event_type": "PROFILE_REVOKE_APPLIED",
+        "event_json": "{\"messageId\": \"80f1a5b3-6f0c-4894-bda7-4ecaf8cbeae7\", \"scope\": \"EMERGENCY_ALL\"}"
+      }
+    ]
+  },
+  "afterWindowExpiry": {
+    "heads": [
+      {
+        "profile_id": "urn:rdinp:profile:edge-01",
+        "current_version": 1,
+        "current_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "last_control_sequence": 2,
+        "admission_open": 0
+      }
+    ],
+    "profiles": [
+      {
+        "profile_id": "urn:rdinp:profile:edge-01",
+        "version": 1,
+        "profile_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "status": "REVOKED",
+        "assurance_class": "LOWER_LAYER_DETERMINISTIC",
+        "eligible_deterministic": 1
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "n-committed",
+        "pinned_version": 1,
+        "pinned_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "deadline": "2026-09-09T00:01:00.000Z",
+        "commit_by": "2026-09-09T00:00:59.819Z",
+        "reservation_until": "2026-09-09T00:00:59.901Z",
+        "pending_revoke_scope": null,
+        "remaining_path_bound_ms": 82,
+        "state": "RECOVERY_REQUIRED",
+        "commit_persisted": 1,
+        "amount": 10.0
+      },
+      {
+        "negotiation_id": "n-reserved",
+        "pinned_version": 1,
+        "pinned_digest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+        "deadline": "2026-09-09T00:01:00.000Z",
+        "commit_by": "2026-09-09T00:00:59.819Z",
+        "reservation_until": "2026-09-09T00:00:59.901Z",
+        "pending_revoke_scope": "EMERGENCY_ALL",
+        "remaining_path_bound_ms": 82,
+        "state": "REJECTED",
+        "commit_persisted": 0,
+        "amount": 20.0
+      }
+    ],
+    "ledger": {
+      "singleton": 1,
+      "capacity": 100.0,
+      "tentative": 0.0,
+      "committed": 10.0
+    },
+    "audit": [
+      {
+        "audit_id": 1,
+        "event_type": "PROFILE_UPDATE_APPLIED",
+        "event_json": "{\"messageId\": \"d0a3bbe6-a6c5-4045-a511-9fcb11b5386f\", \"version\": 1}"
+      },
+      {
+        "audit_id": 2,
+        "event_type": "NEGOTIATION_ADMITTED",
+        "event_json": "{\"negotiationId\": \"n-committed\", \"profileVersion\": 1}"
+      },
+      {
+        "audit_id": 3,
+        "event_type": "NEGOTIATION_COMMITTED",
+        "event_json": "{\"negotiationId\": \"n-committed\", \"state\": \"CONFIRMED\"}"
+      },
+      {
+        "audit_id": 4,
+        "event_type": "NEGOTIATION_ADMITTED",
+        "event_json": "{\"negotiationId\": \"n-reserved\", \"profileVersion\": 1}"
+      },
+      {
+        "audit_id": 5,
+        "event_type": "PROFILE_REVOKE_APPLIED",
+        "event_json": "{\"messageId\": \"80f1a5b3-6f0c-4894-bda7-4ecaf8cbeae7\", \"scope\": \"EMERGENCY_ALL\"}"
+      },
+      {
+        "audit_id": 6,
+        "event_type": "REVOKE_PENDING_EXPIRED",
+        "event_json": "{\"expiredAt\": \"2026-09-09T00:02:00.000Z\", \"negotiationIds\": [\"n-reserved\"], \"released\": 20.0}"
+      }
+    ]
+  }
+}

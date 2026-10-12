@@ -1,0 +1,71 @@
+{
+  "cases": {
+    "I_ABORT_THEN_R_TERMINATE": {
+      "assumption": "each logical delivery can incur up to B consecutive drops before a delivered retry; each retry interval is bounded by RTO + D",
+      "conditionalFeasible": true,
+      "logicalDeliveryLegs": [
+        "ABORT_REQUEST",
+        "TERMINATE",
+        "TERMINATE_ACK"
+      ],
+      "missingTerms": [
+        "elapsed operation time before finalization starts",
+        "successful one-way delivery bound for every leg",
+        "initial send dispatch and local worker scheduling reserves",
+        "decision computation, signature, validation, and durable persistence bounds",
+        "endpoint deadline/clock-calibration uncertainty allowance"
+      ],
+      "operationBudgetNs": "720000000",
+      "residualForAllUnmodeledTermsNs": "239400000",
+      "retryWaitAndDispatchComponentNs": "480600000"
+    },
+    "R_AUTHORITATIVE_REJECT": {
+      "assumption": "each logical delivery can incur up to B consecutive drops before a delivered retry; each retry interval is bounded by RTO + D",
+      "conditionalFeasible": true,
+      "logicalDeliveryLegs": [
+        "TERMINATE",
+        "TERMINATE_ACK"
+      ],
+      "missingTerms": [
+        "elapsed operation time before finalization starts",
+        "successful one-way delivery bound for every leg",
+        "initial send dispatch and local worker scheduling reserves",
+        "decision computation, signature, validation, and durable persistence bounds",
+        "endpoint deadline/clock-calibration uncertainty allowance"
+      ],
+      "operationBudgetNs": "720000000",
+      "residualForAllUnmodeledTermsNs": "399600000",
+      "retryWaitAndDispatchComponentNs": "320400000"
+    }
+  },
+  "claimBoundary": {
+    "computed": "conditional lower-bound budget consumed only by B retry waits and retry-dispatch allowance",
+    "formalHostRunAllowed": false,
+    "hostQualified": false,
+    "notComputed": [
+      "network one-way latency",
+      "failure detection",
+      "sign/verify",
+      "persistence",
+      "scheduler reserve",
+      "cross-host deadline uncertainty"
+    ],
+    "notEvidenceOfDeterministicTermination": true,
+    "protocolDecisionFrozen": false
+  },
+  "inputs": {
+    "burstBoundPerDirection": 2,
+    "maxAttempts": 9,
+    "maxRetryDispatchLagNs": "100000",
+    "operationDeadlineBudgetNs": "720000000",
+    "rtoNs": "80000000"
+  },
+  "profileClass": "SYNTHETIC_ONLY",
+  "retryWaitOnly": {
+    "excludesFinalSuccessfulOneWayDeliveryAndAllLocalExecution": true,
+    "perLogicalDeliveryNs": "160200000"
+  },
+  "sourceProfile": "V3B0Q-SYNTHETIC-INTERIOR-80MS-100US-70MS",
+  "study": "RDINP V3-B0 failure-terminalization retry-wait envelope candidate",
+  "version": "failure-terminalization-budget-candidate-v1"
+}

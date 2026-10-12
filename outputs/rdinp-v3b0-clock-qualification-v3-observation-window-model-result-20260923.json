@@ -1,0 +1,137 @@
+{
+  "assumptions": {
+    "activationAndLifecycleRtoAreCandidateOnly": 80,
+    "burstBound": 2,
+    "candidateBlueprintTransferDoesNotStartCertificateValidity": true,
+    "lateBeyondAttemptTimeout": "counts as timeout/retry; deadline overflow fails closed",
+    "maxAttempts": 9,
+    "perAttemptTimeoutIncludesSuccessfulResponse": true
+  },
+  "baseLogicalOperationBoundMs": 2250,
+  "baseOperationRtoMs": 250,
+  "candidateLifecycleSchedule": {
+    "clientSendWindowRule": "[targetAgeMs, targetAgeMs + maxObservationSendJitterMs]",
+    "issueObservation": "local endpoint checks at activation; no serialized RPC",
+    "maximumServerActivationAnchorLagMs": 720,
+    "observations": [
+      {
+        "clientCompletionAgeUpperBoundNs": 1745000000,
+        "clientSendAgeWindowMaxMs": 1025,
+        "clientSendAgeWindowMaxNs": 1025000000,
+        "clientSendAgeWindowMinMs": 1000,
+        "clientSendAgeWindowMinNs": 1000000000,
+        "expiredBeyond200msGuardLowerBoundNs": -9920100000,
+        "maxClientSendJitterMs": 25,
+        "remainingAfter200msGuardLowerBoundNs": 8054825500,
+        "responseCompleteAgeUpperBoundMs": 1745,
+        "serialScheduleEarliestSendMs": 1000,
+        "serialScheduleFitsWindow": true,
+        "serverDecisionAgeLowerBoundMs": 279,
+        "serverDecisionAgeLowerBoundNs": 279900000,
+        "serverDecisionAgeUpperBoundMs": 1746,
+        "serverDecisionAgeUpperBoundNs": 1745174500,
+        "targetMs": 1000
+      },
+      {
+        "clientCompletionAgeUpperBoundNs": 7745000000,
+        "clientSendAgeWindowMaxMs": 7025,
+        "clientSendAgeWindowMaxNs": 7025000000,
+        "clientSendAgeWindowMinMs": 7000,
+        "clientSendAgeWindowMinNs": 7000000000,
+        "expiredBeyond200msGuardLowerBoundNs": -3920700000,
+        "maxClientSendJitterMs": 25,
+        "remainingAfter200msGuardLowerBoundNs": 2054225500,
+        "responseCompleteAgeUpperBoundMs": 7745,
+        "serialScheduleEarliestSendMs": 7000,
+        "serialScheduleFitsWindow": true,
+        "serverDecisionAgeLowerBoundMs": 6279,
+        "serverDecisionAgeLowerBoundNs": 6279300000,
+        "serverDecisionAgeUpperBoundMs": 7746,
+        "serverDecisionAgeUpperBoundNs": 7745774500,
+        "targetMs": 7000
+      },
+      {
+        "clientCompletionAgeUpperBoundNs": 11745000000,
+        "clientSendAgeWindowMaxMs": 11025,
+        "clientSendAgeWindowMaxNs": 11025000000,
+        "clientSendAgeWindowMinMs": 11000,
+        "clientSendAgeWindowMinNs": 11000000000,
+        "expiredBeyond200msGuardLowerBoundNs": 78900000,
+        "maxClientSendJitterMs": 25,
+        "remainingAfter200msGuardLowerBoundNs": -1946174500,
+        "responseCompleteAgeUpperBoundMs": 11745,
+        "serialScheduleEarliestSendMs": 11000,
+        "serialScheduleFitsWindow": true,
+        "serverDecisionAgeLowerBoundMs": 10278,
+        "serverDecisionAgeLowerBoundNs": 10278900000,
+        "serverDecisionAgeUpperBoundMs": 11747,
+        "serverDecisionAgeUpperBoundNs": 11746174500,
+        "targetMs": 11000
+      }
+    ]
+  },
+  "candidateTimingChecks": {
+    "activationAdmissionAfterGuard": true,
+    "candidateStateRetentionFits": true,
+    "midAdmissionAfterGuard": true,
+    "postExpiryGuaranteedPastExpiryGuard": true,
+    "preExpiryRemainsValidAfterGuard": true,
+    "serialObservationWindowsFeasible": true,
+    "trialBudgetFitsCandidateDeadline": true
+  },
+  "freshness": {
+    "activationAckBoundMs": 720,
+    "activationRemainingAfter200msGuardMs": 9079,
+    "availableAgeBudgetMs": 2000,
+    "certificateValidityMs": 10000,
+    "maxObservationSendJitterMs": 25,
+    "maximumRelativeDriftPpb": 100000,
+    "midAdmissionMarginOver8000msNs": 54825500,
+    "midRemainingAfter200msGuardMs": 8054,
+    "midRemainingAfter200msGuardNs": 8054825500,
+    "midServerDecisionAgeBoundMsRoundedUp": 1746,
+    "midServerDecisionAgeBoundNs": 1745174500,
+    "oldPostExpiryGuaranteedExpired": false,
+    "oldPostExpiryMinimumServerDecisionAgeNs": 9478980000,
+    "oldPostExpiryTargetAgeMs": 10200,
+    "postExpiryGuaranteedExpiredWithGuard": true,
+    "postExpiryMinimumServerDecisionAgeNs": 10278900000,
+    "postExpiryRequiredServerAgeWithGuardNs": 10200000000,
+    "postExpiryTargetAgeMs": 11000,
+    "preRemainingAfter200msGuardMs": 2054,
+    "preServerDecisionAgeBoundMsRoundedUp": 7746,
+    "preServerDecisionAgeBoundNs": 7745774500,
+    "v3bMinimumRemainingMs": 8000
+  },
+  "legacyScheduleCounterexample": {
+    "postExpiryGuaranteedExpiredAt80msRto": false,
+    "postExpiryMinimumServerAgeAt80msRtoNs": 9478980000,
+    "postExpiryTargetMs": 10200,
+    "preExpiryTargetMs": 9200,
+    "serverDecisionAgeUpperBoundAt250msRto": 11452,
+    "wouldCross10sExpiryUnderBound": true
+  },
+  "matrixBudgetMs": {
+    "candidateHostSessionTimeout": 660000,
+    "candidateMatrixDeadline": 630000,
+    "threeTrialsAndFinishAndStartupTeardown": 602250
+  },
+  "status": "DRAFT_ARITHMETIC_ONLY_NOT_FROZEN_NOT_TESTED",
+  "transferTtlMs": {
+    "candidateLowerBoundPlus1000msGuard": 41500,
+    "candidateStateRetentionFromCommitLowerBound": 57747,
+    "candidateStateRetentionProposedMs": 60000,
+    "candidateTtlRoundedTo1sMs": 42000,
+    "evidenceLowerBoundPlus1000msGuard": 61750,
+    "evidenceTtlRoundedTo1sMs": 62000
+  },
+  "trialBudgetMs": {
+    "candidatePerCertificateDeadline": 190000,
+    "lastLifecycleCompletionAge": 11745,
+    "preActivationStages": 159870,
+    "remainingMargin": 15135,
+    "stateCommitGuard": 1000,
+    "totalCandidateBound": 174865,
+    "trialFinishBound": 2250
+  }
+}

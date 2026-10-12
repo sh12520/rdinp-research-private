@@ -1,0 +1,40 @@
+{
+  "recordVersion": "rdinp-v05-loss-scope-contract-candidate-test-report-v1",
+  "recordedAtUtc": "2026-09-26T15:32:39Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "focusedTests": 6,
+  "v05RegressionCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "v05RegressionTests": 162,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "sourcePhasePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "candidateChecks": [
+    "closed Draft 2020-12 sidecar and source phase-plan schemas",
+    "exact source plan byte pin and four phase parameter/order correspondence",
+    "INTENT pair shares one operation ID, COMMIT pair shares another, and both participants differ",
+    "unknown fields, false approval, false hard-bound claim, policy substitution, duplicate JSON key and rehashed invalid source plan reject"
+  ],
+  "qualification": {
+    "approved": false,
+    "hardBoundQualified": false,
+    "networkDuplicationQualified": false,
+    "captureProvenanceVerified": false,
+    "productionSchemaModified": false,
+    "productionEnumModified": false
+  },
+  "artifacts": {
+    "loss-scope-contract-v1-candidate.schema.json": "149f02998c4eb548e19ead7c86a7193d7a43b4bcef9d22509b6e1de64d2ac0ca",
+    "loss_scope_contract.py": "b6246e460731f67653d032e8a13b48ab7a1b5f83082d2e70f54ca741c0807f2b",
+    "example-b2-loss-scope-candidate.json": "134e5721926e0a3deb45ae52d235c5173847a15b876c33aad3b3112d81ef8e8c",
+    "test_loss_scope_contract.py": "34f7c3cd0b7dd83119d12eb6ff0543e8f74a0a49148f86484a697a3ec7577de6",
+    "README.md": "33d5a88dd0d3086fb700fdea9d2020643e70b9ec9554703c9eb6703fb12dc778",
+    "../6g-rdinp-v0.5-reliability-candidate/README.md": "39e45a6cf569e50c6368841c26656961d29c8542681119a28a7aa7110d42497b"
+  },
+  "nonClaims": [
+    "a compatible sidecar does not prove that any endpoint emits or captures a complete eligible stream",
+    "no real response generation, loss-run hard bound, clock, signature, storage, resource effect or cross-host qualification is established",
+    "network duplication policy remains OPEN_UNQUALIFIED and the candidate cannot release a physical datagram bound"
+  ]
+}

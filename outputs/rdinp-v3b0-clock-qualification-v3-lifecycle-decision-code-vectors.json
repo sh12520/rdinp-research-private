@@ -1,0 +1,79 @@
+{
+  "status": "DRAFT_EXPECTED_VECTORS_NOT_EXECUTED",
+  "purpose": "Specify the deterministic compact B0_LIFECYCLE_ACK decisionCode projection. These vectors do not exercise evaluate_lifecycle, a server/client implementation, or JSON Schema validation.",
+  "projectionOrder": [
+    "If temporalValid is false and temporalReasons contains CERTIFICATE_EXPIRED, choose CERTIFICATE_EXPIRED.",
+    "Otherwise, if temporalValid is false and temporalReasons contains CERTIFICATE_NOT_YET_VALID, choose CERTIFICATE_NOT_YET_VALID.",
+    "Otherwise, if temporalValid is false, choose TEMPORAL_INVALID_OTHER.",
+    "Otherwise, if profileAdmissibleIfQualified is false and admissionReasons contains INSUFFICIENT_REMAINING_VALIDITY, choose INSUFFICIENT_REMAINING_VALIDITY.",
+    "Otherwise choose ADMISSIBLE; inconsistent flags/reason sets are protocol-oracle errors and must fail closed."
+  ],
+  "cases": [
+    {
+      "caseId": "issue-admissible",
+      "temporalValid": true,
+      "profileAdmissibleIfQualified": true,
+      "temporalReasons": [],
+      "admissionReasons": [],
+      "expectedDecisionCode": "ADMISSIBLE"
+    },
+    {
+      "caseId": "pre-expiry-freshness-insufficient",
+      "temporalValid": true,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": [],
+      "admissionReasons": ["INSUFFICIENT_REMAINING_VALIDITY"],
+      "expectedDecisionCode": "INSUFFICIENT_REMAINING_VALIDITY"
+    },
+    {
+      "caseId": "post-expiry",
+      "temporalValid": false,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": ["CERTIFICATE_EXPIRED"],
+      "admissionReasons": ["CERTIFICATE_EXPIRED", "INSUFFICIENT_REMAINING_VALIDITY"],
+      "expectedDecisionCode": "CERTIFICATE_EXPIRED"
+    },
+    {
+      "caseId": "not-yet-valid",
+      "temporalValid": false,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": ["CERTIFICATE_NOT_YET_VALID"],
+      "admissionReasons": ["CERTIFICATE_NOT_YET_VALID", "INSUFFICIENT_REMAINING_VALIDITY"],
+      "expectedDecisionCode": "CERTIFICATE_NOT_YET_VALID"
+    },
+    {
+      "caseId": "other-temporal-failure",
+      "temporalValid": false,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": ["SERVER_BOOT_ID_MISMATCH"],
+      "admissionReasons": ["INSUFFICIENT_REMAINING_VALIDITY", "SERVER_BOOT_ID_MISMATCH"],
+      "expectedDecisionCode": "TEMPORAL_INVALID_OTHER"
+    },
+    {
+      "caseId": "expiry-code-priority-if-multiple-temporal-errors",
+      "temporalValid": false,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": ["CERTIFICATE_EXPIRED", "SERVER_BOOT_ID_MISMATCH"],
+      "admissionReasons": ["CERTIFICATE_EXPIRED", "INSUFFICIENT_REMAINING_VALIDITY", "SERVER_BOOT_ID_MISMATCH"],
+      "expectedDecisionCode": "CERTIFICATE_EXPIRED"
+    }
+  ],
+  "failClosedCases": [
+    {
+      "caseId": "admissible-flags-with-temporal-error",
+      "temporalValid": true,
+      "profileAdmissibleIfQualified": true,
+      "temporalReasons": ["SERVER_BOOT_ID_MISMATCH"],
+      "admissionReasons": ["SERVER_BOOT_ID_MISMATCH"],
+      "expected": "ORACLE_INCONSISTENCY_REJECT"
+    },
+    {
+      "caseId": "profile-false-without-admission-reason",
+      "temporalValid": true,
+      "profileAdmissibleIfQualified": false,
+      "temporalReasons": [],
+      "admissionReasons": [],
+      "expected": "ORACLE_INCONSISTENCY_REJECT"
+    }
+  ]
+}

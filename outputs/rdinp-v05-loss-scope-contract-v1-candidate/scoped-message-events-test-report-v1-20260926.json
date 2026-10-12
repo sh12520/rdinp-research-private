@@ -1,0 +1,29 @@
+{
+  "reportVersion": "rdinp-v05-scoped-message-events-local-test-v1",
+  "recordStatus": "CANDIDATE_SYNTHETIC_ONLY",
+  "testedAtLocal": "2026-09-26T23:42:35+08:00",
+  "python": "D:\\Anaconda3\\python.exe -B",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q test_loss_scope_contract test_scoped_message_events",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "sidecarAndMessageEventTests": {"run": 13, "passed": 13, "errors": 0, "failures": 0},
+    "v05RegressionTests": {"run": 162, "passed": 162, "errors": 0, "failures": 0}
+  },
+  "filesSha256": {
+    "scoped_message_events.py": "ccd73cda3100bdf55fa71d61887fdb05e90cb9a4ccdccc04315015d676474ea1",
+    "test_scoped_message_events.py": "6450e0e01dd594d2d90053f8a7313bac6b86b11da21d16c08916642708917ce4",
+    "README.md": "0925e77a1cb391d0563d9ea3d577adf8d8c060dfe8480678715780967291890c"
+  },
+  "claims": {
+    "callerSuppliedMessageClassification": true,
+    "realPacketCaptureAnalyzed": false,
+    "captureProvenanceVerified": false,
+    "signatureVerified": false,
+    "eligibleEgressVerified": false,
+    "hardBoundQualified": false,
+    "fullProtocolQualified": false
+  },
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+}

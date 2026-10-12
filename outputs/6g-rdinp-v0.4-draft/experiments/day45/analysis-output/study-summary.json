@@ -1,0 +1,155 @@
+{
+  "study": "RDINP Day45 replicated decision proof to two resources",
+  "executionUnit": "one fault scenario × one mode transition × one independent key/process workspace",
+  "transitions": 4,
+  "scenarios": 10,
+  "repeats": 3,
+  "executions": 120,
+  "passed": 120,
+  "outcomes": {
+    "COMMIT": 96,
+    "REJECTED_NO_QUORUM": 12,
+    "ABORT": 12
+  },
+  "invariants": {
+    "terminalAtomic": 120,
+    "resourceSafe": 120,
+    "bindingSafe": 120,
+    "quorumProofSafe": 120,
+    "replicaSingleDecision": 120,
+    "faultGatePassed": 120
+  },
+  "faultEvidence": {
+    "coordinatorCrashes": 36,
+    "replicaOutageExecutions": 48,
+    "resourceCrashes": 12,
+    "recoveries": 48,
+    "noQuorumPreAdmissionRejected": 12,
+    "offlineProofAccepted": 12,
+    "duplicateProofRejected": 12,
+    "tamperProofRejected": 12
+  },
+  "scenarioSummary": {
+    "Q01_NO_FAULT": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 3401.131316666667,
+        "std": 143.239313914371,
+        "median": 3367.87695,
+        "min": 3220.4583,
+        "max": 3695.6392
+      }
+    },
+    "Q02_ONE_REPLICA_OFFLINE": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 3662.7402333333334,
+        "std": 250.93265640651057,
+        "median": 3710.22885,
+        "min": 3155.453,
+        "max": 3981.5846
+      }
+    },
+    "Q03_NO_QUORUM_PRE_ADMISSION": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "REJECTED_NO_QUORUM",
+      "wallElapsedMs": {
+        "mean": 3081.8890833333335,
+        "std": 168.92581697617146,
+        "median": 3114.08535,
+        "min": 2723.7419,
+        "max": 3281.6547
+      }
+    },
+    "Q04_CRASH_AFTER_ONE_ACCEPT_INTERSECTS": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 4325.260833333334,
+        "std": 209.49734547184966,
+        "median": 4314.45855,
+        "min": 4014.0715,
+        "max": 4767.3213
+      }
+    },
+    "Q05_CRASH_AFTER_ONE_ACCEPT_LOST": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "ABORT",
+      "wallElapsedMs": {
+        "mean": 4507.034491666666,
+        "std": 149.69494174251017,
+        "median": 4464.96885,
+        "min": 4291.4354,
+        "max": 4740.0337
+      }
+    },
+    "Q06_CRASH_AFTER_ACCEPT_QUORUM": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 4338.983308333333,
+        "std": 207.55465561072833,
+        "median": 4352.5969000000005,
+        "min": 4047.6808,
+        "max": 4709.74
+      }
+    },
+    "Q07_SIGNERS_OFFLINE_PROOF_DELIVERY": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 4638.3504416666665,
+        "std": 231.7675671770377,
+        "median": 4612.2818,
+        "min": 4285.1812,
+        "max": 5074.0284
+      }
+    },
+    "Q08_RESOURCE_CRASH_AFTER_COMMIT": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 6215.349625,
+        "std": 181.68052748545938,
+        "median": 6244.2329,
+        "min": 5966.0698,
+        "max": 6482.138
+      }
+    },
+    "Q09_DUPLICATE_RECEIPT_PROOF": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 3395.575408333333,
+        "std": 197.06488624332232,
+        "median": 3429.4603500000003,
+        "min": 3030.7888,
+        "max": 3742.0271
+      }
+    },
+    "Q10_TAMPERED_RECEIPT_PROOF": {
+      "executions": 12,
+      "passed": 12,
+      "outcome": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 3401.5572833333335,
+        "std": 175.12384092989652,
+        "median": 3387.6121000000003,
+        "min": 3189.4256,
+        "max": 3844.6677
+      }
+    }
+  },
+  "claimBoundary": "Five-process localhost functional evidence with real ES256 receipts; not Byzantine consensus, partition liveness, storage-corruption tolerance, or wireless WCET."
+}

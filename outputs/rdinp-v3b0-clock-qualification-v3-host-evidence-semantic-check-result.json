@@ -1,0 +1,20 @@
+{
+  "checkerSha256": "44f0941f0e28648779d76b2494a4d1a7fcb2323960895b9e8d50eed158fd333b",
+  "result": {
+    "negativeCaseIds": [
+      "success_before_namespace_cleanup",
+      "capture_counter_mismatch",
+      "kernel_drop_nonzero",
+      "tcpdump_pid_changed",
+      "success_marker_with_failure_terminal",
+      "tampered_event_hash"
+    ],
+    "negativeCasesRejected": 6,
+    "scope": "synthetic semantic contract tests only; no host processes or network were run",
+    "successEventCount": 12,
+    "syntheticFailureAccepted": true,
+    "syntheticSuccessAccepted": true
+  },
+  "schemaSha256": "3d631044f4b9bcf55b7d6c35487bb34d86ca3d9d4ee2a32fb93c3e64ec08e877",
+  "status": "PASS_SYNTHETIC_HOST_EVIDENCE_SEMANTIC_TESTS"
+}

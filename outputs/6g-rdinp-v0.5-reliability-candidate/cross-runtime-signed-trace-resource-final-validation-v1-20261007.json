@@ -1,0 +1,17 @@
+{
+  "verifiedSourceAndHistoricalPins": 132,
+  "verifiedDocumentReferences": 29,
+  "errors": [],
+  "report": "cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+  "reportSha256": "9365fc836fe832323877ff586aef43516d796d429b312d812ca0f4e096617797",
+  "index": "PROTOCOL-CONFORMANCE-INDEX-v15-20261007.md",
+  "indexSha256": "8b2e01d40499139822d47e4dc8f66d8e1fa04a0f45ab967e65ddf635b488813b",
+  "fullSuiteTests": 513,
+  "fullSuiteExitCode": 0,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "allPreviousSnapshotsPreserved": true,
+  "artifact": "Post-save verification of final scoped V2 local regression and candidate navigation",
+  "version": "v1-20261007",
+  "status": "PASS_LOCAL_METADATA_ONLY",
+  "isFullGoalCompletion": false
+}

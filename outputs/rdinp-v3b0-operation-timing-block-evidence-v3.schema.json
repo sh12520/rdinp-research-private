@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-operation-timing-block-evidence-v3.schema.json",
+  "$comment": "CANDIDATE-ONLY endpoint-aware block schema. It binds both semantic-decision evidence and the operation-terminal event reference so a future raw-ledger verifier can recompute L1 or L2 timing. It does not itself choose D11, prove that the terminal event is an atomic latch, validate the event reference against bytes, or qualify a host.",
+  "title": "RDINP V3-B0 Endpoint-Aware Operation Timing Block Evidence v3",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "recordType": {"const": "OPERATION_TIMING_BLOCK"},
+    "recordVersion": {"const": "rdinp-v3b0-operation-timing-block-v3"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "studyRunId": {"$ref": "#/$defs/token96"},
+    "attemptOrdinal": {"type": "integer", "minimum": 1},
+    "independentBlockId": {"$ref": "#/$defs/token128"},
+    "runtimeStratumId": {"$ref": "#/$defs/token96"},
+    "claimId": {"$ref": "#/$defs/token160"},
+    "operationClassId": {
+      "enum": ["certificate_start", "probe", "lifecycle_observe", "trial_finish", "matrix_finish", "finalize_begin", "finalize_sample", "finalize_commit", "candidate_get", "transfer_chunk", "candidate_received", "candidate_activate"]
+    },
+    "initiator": {"enum": ["CLIENT", "SERVER"]},
+    "logicalOperationId": {"$ref": "#/$defs/token160"},
+    "claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG", "SUCCESSFUL_RESPONSE_LATENCY"]},
+    "protocolCompletionEndpoint": {"enum": ["UNRESOLVED_D11", "SEMANTIC_DECISION", "TERMINAL_LATCH"]},
+    "timingClaimEndpoint": {"enum": ["SEMANTIC_DECISION", "TERMINAL_LATCH"]},
+    "timingProfileSha256": {"$ref": "#/$defs/sha256"},
+    "preregistrationSha256": {"$ref": "#/$defs/sha256"},
+    "operationInventorySha256": {"$ref": "#/$defs/sha256"},
+    "initiatorClockDomainId": {"$ref": "#/$defs/token160"},
+    "operationStartMonoNs": {
+      "$ref": "#/$defs/decimalNs",
+      "description": "Initiator-local monotonic timestamp equal to the first successful sendto return."
+    },
+    "operationDeadlineMonoNs": {
+      "$ref": "#/$defs/decimalNs",
+      "description": "Immutable deadline derived from the bound profile as operationStartMonoNs + maxAttempts * RTO."
+    },
+    "sourceReferences": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/sourceReference"}
+    },
+    "sendAttempts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 9,
+      "items": {"$ref": "#/$defs/sendAttempt"}
+    },
+    "failureCode": {"type": ["string", "null"], "maxLength": 96},
+    "acceptedResponse": {
+      "oneOf": [
+        {"$ref": "#/$defs/acceptedResponse"},
+        {"type": "null"}
+      ]
+    },
+    "terminalEvent": {"$ref": "#/$defs/terminalEvent"}
+  },
+  "required": [
+    "$schema", "recordType", "recordVersion", "protocolVersion", "studyRunId", "attemptOrdinal",
+    "independentBlockId", "runtimeStratumId", "claimId", "operationClassId", "initiator",
+    "logicalOperationId", "claimMetric", "protocolCompletionEndpoint", "timingClaimEndpoint",
+    "timingProfileSha256", "preregistrationSha256", "operationInventorySha256",
+    "initiatorClockDomainId", "operationStartMonoNs", "operationDeadlineMonoNs",
+    "sourceReferences", "sendAttempts", "failureCode", "acceptedResponse", "terminalEvent"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"terminalEvent": {"properties": {"terminalState": {"const": "COMPLETED"}}}},
+        "required": ["terminalEvent"]
+      },
+      "then": {
+        "properties": {
+          "failureCode": {"type": "null"},
+          "acceptedResponse": {"$ref": "#/$defs/acceptedResponse"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"terminalEvent": {"properties": {"terminalState": {"const": "FAILED"}}}},
+        "required": ["terminalEvent"]
+      },
+      "then": {
+        "properties": {
+          "failureCode": {"type": "string", "minLength": 1},
+          "acceptedResponse": {"type": "null"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decimalNs": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "token96": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"},
+    "token128": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "token160": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$"},
+    "sourceReference": {
+      "type": "object",
+      "properties": {
+        "role": {"enum": ["CLIENT_EVENT_LOG", "SERVER_EVENT_LOG", "RELAY_EVENT_LOG", "PACKET_CAPTURE"]},
+        "path": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "recordIds": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 160}, "uniqueItems": true}
+      },
+      "required": ["role", "path", "sha256", "recordIds"],
+      "additionalProperties": false
+    },
+    "sendAttempt": {
+      "type": "object",
+      "properties": {
+        "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "sendtoReturnMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "initiatorEventRecordId": {"type": "string", "minLength": 1, "maxLength": 160},
+        "initiatorEventSequence": {"type": "integer", "minimum": 0},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "peerRequestEventRecordId": {"type": ["string", "null"], "maxLength": 160}
+      },
+      "required": ["messageAttempt", "sendtoReturnMonoNs", "initiatorEventRecordId", "initiatorEventSequence", "requestPayloadSha256", "peerRequestEventRecordId"],
+      "additionalProperties": false
+    },
+    "acceptedResponse": {
+      "type": "object",
+      "properties": {
+        "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "receiveMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "semanticDecisionMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "initiatorEventRecordId": {"type": "string", "minLength": 1, "maxLength": 160},
+        "initiatorEventSequence": {"type": "integer", "minimum": 0},
+        "peerResponseEventRecordId": {"type": "string", "minLength": 1, "maxLength": 160},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "responsePayloadSha256": {"$ref": "#/$defs/sha256"},
+        "identityMatched": {"const": true},
+        "semanticValidated": {"const": true}
+      },
+      "required": ["responseToAttempt", "receiveMonoNs", "semanticDecisionMonoNs", "initiatorEventRecordId", "initiatorEventSequence", "peerResponseEventRecordId", "requestPayloadSha256", "responsePayloadSha256", "identityMatched", "semanticValidated"],
+      "additionalProperties": false
+    },
+    "terminalEvent": {
+      "type": "object",
+      "description": "Reference to the initiator-ledger OPERATION_TERMINAL event; terminalEventMonoNs is copied from that row's eventMonoNs. Raw bytes and atomic-latch semantics must be verified by a future semantic joiner.",
+      "properties": {
+        "eventType": {"const": "OPERATION_TERMINAL"},
+        "eventRecordId": {"type": "string", "minLength": 1, "maxLength": 160},
+        "eventSequence": {"type": "integer", "minimum": 0},
+        "terminalEventMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "terminalState": {"enum": ["COMPLETED", "FAILED"]},
+        "terminalSemantic": {"$ref": "#/$defs/token96"}
+      },
+      "required": ["eventType", "eventRecordId", "eventSequence", "terminalEventMonoNs", "terminalState", "terminalSemantic"],
+      "additionalProperties": false
+    }
+  }
+}

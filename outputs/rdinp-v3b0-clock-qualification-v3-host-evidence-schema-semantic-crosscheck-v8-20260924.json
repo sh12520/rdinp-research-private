@@ -1,0 +1,205 @@
+{
+  "caseCount": 15,
+  "cases": [
+    {
+      "case": "synthetic-success-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "synthetic-failure-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "counter-mismatch-schema-valid-semantically-rejected",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "HOST_SUCCESS receivedByFilter disagrees with CAPTURE_EXITED"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "fragment-record-prevents-host-success-semantically",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": false,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "PCAP contains an IP fragment record"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "port-only-filter-rejected-by-schema-and-semantics",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "capture filter does not include noninitial IPv4 UDP fragments"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "capture-filter-profile-mismatch-rejected-by-schema-and-semantics",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "capture filter profile is not the registered fragment-inclusive profile"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "observed-tcpdump-argv-filter-mismatch-rejected-semantically",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "observed tcpdump argv filter differs from the registered filter"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "observed-tcpdump-argv-pid-mismatch-rejected-semantically",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "observed tcpdump argv PID does not match the actual tcpdump PID"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "structured-local_scheduler_overrun-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "structured-observation_window_missed-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "client-invalid-timing-cannot-be-host-success",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "client matrix did not complete successfully"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "unknown-top-level-property-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "additionalProperties",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "malformed-decimal-nanoseconds-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "pattern",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unknown-event-type-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unregistered-host-failure-code-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    }
+  ],
+  "checkerSha256": "089bb3cc80d48f048ca48d55d48d0da88429f65236e824c803b029e3aa5876e5",
+  "draft202012SchemaValid": true,
+  "failures": [
+    {
+      "case": "fragment-record-prevents-host-success-semantically",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": false,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "PCAP contains an IP fragment record"
+      ],
+      "semanticValid": false
+    }
+  ],
+  "inputSha256": {
+    "schema": "1178e457954c37c386dc416e10c64a085f1952f42ba2d177816e3d8857ae5759",
+    "semanticChecker": "d52f47cef57b615a3c1eb903253cf84000c058e98c831bbc656250fe6cf2536e"
+  },
+  "limitations": [
+    "Fixtures are synthetic; they do not demonstrate real PID liveness, tcpdump behavior, cleanup, or fragment capture.",
+    "The candidate BPF expression has not been compiled on target tcpdump/libpcap, observed from the running tcpdump argv, or exercised against a fragmented PCAP.",
+    "The argv observation fields are only schema/semantic requirements; no live /proc/<pid>/cmdline record is checked by these fixtures.",
+    "A schema-valid but semantically inconsistent counter record is rejected, but no production runner record is checked.",
+    "The validator is supplied by the selected Python runtime; the checker does not install or modify dependencies."
+  ],
+  "passed": 14,
+  "schemaNegativeCount": 6,
+  "schemaPositiveCount": 9,
+  "scope": "synthetic host-run evidence only; no process, namespace, socket, PCAP or remote runner",
+  "status": "FAIL",
+  "validator": {
+    "engine": "jsonschema Draft 2020-12",
+    "modulePath": "D:\\Anaconda3\\Lib\\site-packages\\jsonschema\\__init__.py"
+  }
+}

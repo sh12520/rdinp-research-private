@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:d7:identity-block:v1-candidate",
+  "$comment": "Isolated byte-derived synthetic block. Consumes full D7 raw rows without old-format projection. Semantic-decision latency only; no D11 latch, fault sampling, execution attestation, manifest or host qualification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordVersion",
+    "qualificationStatus",
+    "identityBindingKind",
+    "rawLedgerBindingMode",
+    "plannedKey",
+    "sourceBindings",
+    "operationContext",
+    "operationStartMonoNs",
+    "operationDeadlineMonoNs",
+    "sendAttempts",
+    "acceptedResponse",
+    "terminal",
+    "peerTerminal",
+    "sourceEventIds",
+    "metrics",
+    "violations",
+    "result",
+    "hostEvidenceQualified",
+    "faultStratumSemanticsVerified",
+    "sourceStratumExecutionVerified",
+    "blockIndependenceVerified",
+    "statisticalClaimQualified",
+    "approvalVerified",
+    "productionMigrationComplete",
+    "d11LatchPolicyQualified",
+    "executionAuthenticated",
+    "rawLedgerSnapshotAtomic",
+    "timestampSamplingPlacementVerified",
+    "lossAttributionVerified",
+    "manifestBoundToRawLedger"
+  ],
+  "properties": {
+    "recordVersion": {
+      "const": "RDINP-D7-IDENTITY-BLOCK-V1-CANDIDATE"
+    },
+    "qualificationStatus": {
+      "const": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+    },
+    "identityBindingKind": {
+      "const": "REGISTERED_DECLARATION_NOT_ATTESTATION"
+    },
+    "rawLedgerBindingMode": {
+      "const": "EXPLICIT_CALLER_DIGESTS_NOT_MANIFEST_ATTESTATION"
+    },
+    "plannedKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "operationClassId",
+        "stratumId",
+        "runtimeStratumId",
+        "faultStratumId",
+        "claimMetric",
+        "independentBlockId"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "operationClassId": {
+          "$ref": "#/$defs/id"
+        },
+        "stratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "runtimeStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "faultStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "claimMetric": {
+          "enum": [
+            "JOINT_D_AND_RMAX",
+            "RETRY_DISPATCH_LAG",
+            "SUCCESSFUL_RESPONSE_LATENCY"
+          ]
+        },
+        "independentBlockId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "sourceBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceScheduleSha256",
+        "sourceRegistrySha256",
+        "sourcePlanSha256",
+        "claimInputSha256",
+        "clientLedgerSha256",
+        "serverLedgerSha256",
+        "timingProfileSha256",
+        "operationInventorySha256",
+        "preregistrationSha256",
+        "timingProfileSourceSchemaSha256",
+        "profileConsumptionSchemaSha256"
+      ],
+      "properties": {
+        "sourceScheduleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourceRegistrySha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourcePlanSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "claimInputSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "clientLedgerSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "serverLedgerSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "timingProfileSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "operationInventorySha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "preregistrationSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "timingProfileSourceSchemaSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "profileConsumptionSchemaSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "operationContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "studyRunId",
+        "attemptOrdinal",
+        "logicalOperationId",
+        "initiator",
+        "clientClockDomainId",
+        "serverClockDomainId"
+      ],
+      "properties": {
+        "studyRunId": {
+          "$ref": "#/$defs/id"
+        },
+        "attemptOrdinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "logicalOperationId": {
+          "$ref": "#/$defs/id"
+        },
+        "initiator": {
+          "enum": [
+            "CLIENT",
+            "SERVER"
+          ]
+        },
+        "clientClockDomainId": {
+          "$ref": "#/$defs/id"
+        },
+        "serverClockDomainId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "operationStartMonoNs": {
+      "$ref": "#/$defs/ns"
+    },
+    "operationDeadlineMonoNs": {
+      "$ref": "#/$defs/ns"
+    },
+    "sendAttempts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "messageAttempt",
+          "initiatorEventId",
+          "peerRequestEventId",
+          "sendtoReturnMonoNs",
+          "requestPayloadSha256",
+          "rtoEventId",
+          "retryDispatchLagNs"
+        ],
+        "properties": {
+          "messageAttempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "initiatorEventId": {
+            "$ref": "#/$defs/eventId"
+          },
+          "peerRequestEventId": {
+            "$ref": "#/$defs/eventId"
+          },
+          "sendtoReturnMonoNs": {
+            "$ref": "#/$defs/ns"
+          },
+          "requestPayloadSha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "rtoEventId": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/eventId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retryDispatchLagNs": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ns"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "acceptedResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "responseToAttempt",
+            "initiatorEventId",
+            "peerResponseEventId",
+            "receiveMonoNs",
+            "semanticDecisionMonoNs",
+            "requestPayloadSha256",
+            "responsePayloadSha256"
+          ],
+          "properties": {
+            "responseToAttempt": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "initiatorEventId": {
+              "$ref": "#/$defs/eventId"
+            },
+            "peerResponseEventId": {
+              "$ref": "#/$defs/eventId"
+            },
+            "receiveMonoNs": {
+              "$ref": "#/$defs/ns"
+            },
+            "semanticDecisionMonoNs": {
+              "$ref": "#/$defs/ns"
+            },
+            "requestPayloadSha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "responsePayloadSha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "terminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "peerTerminal": {
+      "$ref": "#/$defs/terminal"
+    },
+    "sourceEventIds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "CLIENT",
+        "SERVER"
+      ],
+      "properties": {
+        "CLIENT": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/eventId"
+          }
+        },
+        "SERVER": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/eventId"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptCount",
+        "observedRetryDispatchLagNs",
+        "observedSuccessfulResponseLatencyNs"
+      ],
+      "properties": {
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "observedRetryDispatchLagNs": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ns"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedSuccessfulResponseLatencyNs": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ns"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "violations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "MIN_RETRY_TRANSITIONS",
+          "D_CAP",
+          "RMAX_CAP",
+          "ATTEMPT_SEND_CUTOFF",
+          "RESPONSE_SEMANTIC_CUTOFF",
+          "TERMINAL_FAILED",
+          "TERMINAL_SEMANTIC",
+          "LATENCY_NOT_OBSERVED",
+          "RETRY_NOT_OBSERVED"
+        ]
+      }
+    },
+    "result": {
+      "enum": [
+        "SYNTHETIC_PASS",
+        "SYNTHETIC_FAIL"
+      ]
+    },
+    "hostEvidenceQualified": {
+      "const": false
+    },
+    "faultStratumSemanticsVerified": {
+      "const": false
+    },
+    "sourceStratumExecutionVerified": {
+      "const": false
+    },
+    "blockIndependenceVerified": {
+      "const": false
+    },
+    "statisticalClaimQualified": {
+      "const": false
+    },
+    "approvalVerified": {
+      "const": false
+    },
+    "productionMigrationComplete": {
+      "const": false
+    },
+    "d11LatchPolicyQualified": {
+      "const": false
+    },
+    "executionAuthenticated": {
+      "const": false
+    },
+    "rawLedgerSnapshotAtomic": {
+      "const": false
+    },
+    "timestampSamplingPlacementVerified": {
+      "const": false
+    },
+    "lossAttributionVerified": {
+      "const": false
+    },
+    "manifestBoundToRawLedger": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "maxLength": 20
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*):[0-9a-f]{64}$",
+      "maxLength": 80
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "semantic",
+        "eventId",
+        "eventMonoNs"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "semantic": {
+          "$ref": "#/$defs/id"
+        },
+        "eventId": {
+          "$ref": "#/$defs/eventId"
+        },
+        "eventMonoNs": {
+          "$ref": "#/$defs/ns"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "violations": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "violations"
+        ]
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "const": "SYNTHETIC_PASS"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "result": {
+            "const": "SYNTHETIC_FAIL"
+          }
+        }
+      }
+    }
+  ]
+}

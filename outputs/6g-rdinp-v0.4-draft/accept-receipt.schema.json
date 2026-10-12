@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:accept-receipt:0.4-draft",
+  "title": "RDINP signed replica ACCEPT receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "transactionId", "ballot",
+    "certificateDigest", "replicaId", "replicaSetDigest", "acceptedAt", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "ACCEPT_RECEIPT"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "ballot": {"type": "integer", "minimum": 1},
+    "certificateDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "replicaId": {"type": "string", "minLength": 1},
+    "replicaSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "acceptedAt": {"type": "string", "format": "date-time"},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "canonicalization", "format", "kid", "nonce", "scope", "value"],
+      "properties": {
+        "alg": {"const": "ES256"},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "kid": {"type": "string", "minLength": 1},
+        "nonce": {"type": "string", "minLength": 1},
+        "scope": {"const": "RDINP-REPLICA-ACCEPT-V0.4-DRAFT"},
+        "value": {"type": "string", "minLength": 16}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"format": {"const": "JWS-COMPACT-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}}}
+        },
+        {
+          "if": {"properties": {"format": {"const": "COSE-SIGN1-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+$"}}}
+        }
+      ]
+    }
+  }
+}

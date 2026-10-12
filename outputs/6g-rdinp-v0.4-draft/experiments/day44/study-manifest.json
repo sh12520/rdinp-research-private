@@ -1,0 +1,94 @@
+{
+  "study": "RDINP Day44 negotiation-to-two-resource atomic commit",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "989dbba1d080c64b40569afb89b05d8d3929fa69ec333095f495bb19223327e8"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "09562f9cc0c6dc52c66ba421b808fcc7ff8d56eb65b4b065e924a5c48f77d826"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-atomic-gates.svg",
+      "sha256": "11efc92748362fc2bc4a372a5988cc4d76f8794cac8a5541cdb9dae65d3ec635"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-terminal-decisions.svg",
+      "sha256": "a23d1b6fbf3c44ae1d7cf86102b790725c72774f455df2e463c4bdff825ef251"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-wall-clock-diagnostic.svg",
+      "sha256": "34603c2d59492d11f6f55cef01ac51451ef0c7425a974e851ec6cf15d683ae73"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "4553c2e1cfc4e9e71ce90d82b6b40a3c6488b7f2a59274529c858cee50e6fb79"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "2b1b7ca7c522e75c658f58ffdfae1547119a48d536c93f49b0e4d16807b7d2ea"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "86f5bb44b10e9309a9bbce99628e84fb0f626429db1367b259f1765cf03d6f86"
+    },
+    {
+      "path": "analyze_resource_commit_study.py",
+      "sha256": "3e5fade45aa1360ca1fae97eb89ce34b6ca4c20d1f9d488e61dd126131f91828"
+    },
+    {
+      "path": "bundle_coordinator_worker.py",
+      "sha256": "0b923569e9f2c0ace426814fc6a8a53b1cdccbffe3cf028530fe8019e82897fb"
+    },
+    {
+      "path": "data/representative-commit-evidence.json",
+      "sha256": "c06784ce4c0eb92c64e0bba822f27a86a1a9b217baa66e33e803c9e18231d6cd"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "bf086caf31dff3fd7bef73bb2af235ffea4485b776b8fa3b8a8595c508978a80"
+    },
+    {
+      "path": "data/representative-terminal-evidence.json",
+      "sha256": "cd15b2d990949063c75cb1564c2e6e4dc829251132257c63f7e1624c96d65d04"
+    },
+    {
+      "path": "data/resource-commit-results.csv",
+      "sha256": "555e465c0820965aca0c3faea16d6305b6b452ea607e1200f87399949e19e7cc"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "5b9d1b1990e6ad1f245bbe7eaef58f850d13790345d9e8a237926a5e083189be"
+    },
+    {
+      "path": "README.md",
+      "sha256": "da78df2c59813ba7d0f40638d6dfa905f44c7a8b0d68495b545251f4363bfb9e"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "1cc734042bf4f90384c9a4c1148b4b4da7b3b01649cf10a2a961321445eafe05"
+    },
+    {
+      "path": "resource_agent_server.py",
+      "sha256": "68c2412a456cc2842791eff10a1956419a2b3de9d15201e45f1153f69f2b833b"
+    },
+    {
+      "path": "resource_process_harness.py",
+      "sha256": "57e069b20b108e857d09d1e6b6ba6236c621d6151a0dd1f82fc9b22273e35b0a"
+    },
+    {
+      "path": "run_resource_commit_study.py",
+      "sha256": "8b38b10293cef7a84d3bd0aa29f1d39931c78f13398785c08f4226ab6ac5868e"
+    },
+    {
+      "path": "test_resource_commit_study.py",
+      "sha256": "d46cf26460c5ccb7a1818354ffbe4b8fcccb04f06df29c641fa3fde2f3d1f1b2"
+    },
+    {
+      "path": "Test-MultiResourceCommitStudy.ps1",
+      "sha256": "436f023f56d9e4a593d4d6b5651430e33c3a4e6b6f8ff8cb0cc764ddf5b6fdb8"
+    }
+  ]
+}

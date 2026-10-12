@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:roundtrip-reliability:0.5-candidate",
+  "$comment": "CANDIDATE ONLY. All time integers are bounded to the I-JSON/ECMAScript safe integer range. This is a single-operation formula and does not qualify a host or the full resource negotiation protocol.",
+  "title": "RDINP V0.5 candidate request-response reliability profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "profileId", "status", "faultModel",
+    "requestLossBurstBound", "responseLossBurstBound", "maxAttempts",
+    "retryIntervalMs", "cleanExchangeBudgetMs", "firstResponseGuardMs",
+    "operationDeadlineMs", "timingAssumption", "qualificationStatus"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-candidate"},
+    "profileId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "status": {"const": "CANDIDATE"},
+    "faultModel": {"const": "PER_DIRECTION_CONSECUTIVE_LOSS"},
+    "requestLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+    "responseLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+    "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 289},
+    "retryIntervalMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "cleanExchangeBudgetMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "firstResponseGuardMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "operationDeadlineMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "timingAssumption": {"const": "ONE_TIMELY_CORRELATED_RESPONSE_PER_DELIVERED_REQUEST"},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY"}
+  }
+}

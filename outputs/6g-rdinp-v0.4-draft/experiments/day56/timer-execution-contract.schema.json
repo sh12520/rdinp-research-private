@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/6g-rdinp/research/timer-execution-contract.schema.json",
+  "title": "Research-only timer execution contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "contractId", "executionEnvironmentId",
+    "maxSendDispatchMs", "maxReceiveDispatchMs", "maxGuardDispatchMs",
+    "evidenceClass", "evidenceRef", "validFrom", "validUntil", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-research"},
+    "messageType": {"const": "TIMER_EXECUTION_CONTRACT"},
+    "contractId": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "executionEnvironmentId": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$"},
+    "maxSendDispatchMs": {"type": "integer", "minimum": 0, "maximum": 60000},
+    "maxReceiveDispatchMs": {"type": "integer", "minimum": 0, "maximum": 60000},
+    "maxGuardDispatchMs": {"type": "integer", "minimum": 0, "maximum": 60000},
+    "evidenceClass": {"enum": ["STATIC_WCET", "PLATFORM_CERTIFICATE"]},
+    "evidenceRef": {"type": "string", "format": "uri", "maxLength": 2048},
+    "validFrom": {"type": "string", "format": "date-time"},
+    "validUntil": {"type": "string", "format": "date-time"},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"const": "Ed25519"},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"const": "JWS-COMPACT-DETACHED"},
+        "scope": {"const": "TIMER_EXECUTION_CONTRACT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "regimes": 3,
+  "strategies": 4,
+  "calibrationSeedsPerRegime": 200,
+  "seedLevelRows": 2400,
+  "negotiationEvaluations": 600000,
+  "censoredStartBursts": 0,
+  "guardNeverWorse": true
+}

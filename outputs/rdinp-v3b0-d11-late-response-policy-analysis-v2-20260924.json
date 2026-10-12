@@ -1,0 +1,297 @@
+{
+  "analysisCodeSha256": "bd156d5e940b3c462ee073a987e9fcdff33394ec016ad6aeffd3a409358161f4",
+  "cases": [
+    {
+      "caseId": "late_old_attempt_after_retry_send",
+      "description": "Old attempt response arrives after its RTO and after a later attempt was sent, but semantic decision is before the immutable operation deadline.",
+      "inputs": {
+        "caseId": "late_old_attempt_after_retry_send",
+        "description": "Old attempt response arrives after its RTO and after a later attempt was sent, but semantic decision is before the immutable operation deadline.",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "receiveMonoNs": 11500000,
+        "requestDigestMatched": true,
+        "responseIdentityMatched": true,
+        "responseToAttempt": 1,
+        "rtoNs": 10000000,
+        "semanticDecisionMonoNs": 12000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 11000000
+          }
+        ],
+        "validationReserveNs": 1000000
+      },
+      "policyA_nonRetiring": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 12000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyA_withReceiveReserve": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 12000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyB_retireAtRto": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "ATTEMPT_RETIRED_AT_RTO",
+        "responseLatencyNs": 12000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      }
+    },
+    {
+      "caseId": "receive_before_deadline_semantic_after_deadline",
+      "description": "Packet is received before the deadline, but semantic validation finishes after it; validation reserve is insufficient.",
+      "inputs": {
+        "caseId": "receive_before_deadline_semantic_after_deadline",
+        "description": "Packet is received before the deadline, but semantic validation finishes after it; validation reserve is insufficient.",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "receiveMonoNs": 29000000,
+        "requestDigestMatched": true,
+        "responseIdentityMatched": true,
+        "responseToAttempt": 2,
+        "rtoNs": 10000000,
+        "semanticDecisionMonoNs": 31000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 20000000
+          }
+        ],
+        "validationReserveNs": 2000000
+      },
+      "policyA_nonRetiring": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "OPERATION_DEADLINE_EXCEEDED",
+        "responseLatencyNs": 11000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyA_withReceiveReserve": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "INSUFFICIENT_VALIDATION_RESERVE",
+        "responseLatencyNs": 11000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyB_retireAtRto": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "ATTEMPT_RETIRED_AT_RTO",
+        "responseLatencyNs": 11000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      }
+    },
+    {
+      "caseId": "semantic_decision_at_attempt_cutoff",
+      "description": "Semantic validation finishes exactly at the matched attempt RTO cutoff, while the operation deadline is later.",
+      "inputs": {
+        "caseId": "semantic_decision_at_attempt_cutoff",
+        "description": "Semantic validation finishes exactly at the matched attempt RTO cutoff, while the operation deadline is later.",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "receiveMonoNs": 9000000,
+        "requestDigestMatched": true,
+        "responseIdentityMatched": true,
+        "responseToAttempt": 1,
+        "rtoNs": 10000000,
+        "semanticDecisionMonoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          }
+        ],
+        "validationReserveNs": 1000000
+      },
+      "policyA_nonRetiring": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyA_withReceiveReserve": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyB_retireAtRto": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "ATTEMPT_RETIRED_AT_RTO",
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      }
+    },
+    {
+      "caseId": "semantic_decision_at_operation_deadline",
+      "description": "Semantic validation completes exactly at the immutable operation deadline.",
+      "inputs": {
+        "caseId": "semantic_decision_at_operation_deadline",
+        "description": "Semantic validation completes exactly at the immutable operation deadline.",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 40000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "receiveMonoNs": 29000000,
+        "requestDigestMatched": true,
+        "responseIdentityMatched": true,
+        "responseToAttempt": 2,
+        "rtoNs": 10000000,
+        "semanticDecisionMonoNs": 30000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 20000000
+          }
+        ],
+        "validationReserveNs": 2000000
+      },
+      "policyA_nonRetiring": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "OPERATION_DEADLINE_EXCEEDED",
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyA_withReceiveReserve": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "INSUFFICIENT_VALIDATION_RESERVE",
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      },
+      "policyB_retireAtRto": {
+        "matchedAttemptCutoffMonoNs": 30000000,
+        "protocolOutcome": "REJECTED",
+        "reason": "ATTEMPT_RETIRED_AT_RTO",
+        "responseLatencyNs": 10000000,
+        "timingClaim": "VIOLATION",
+        "violations": [
+          "ATTEMPT_OR_OPERATION_CUTOFF"
+        ]
+      }
+    },
+    {
+      "caseId": "on_time_response_all_gates_pass",
+      "description": "Matched response completes comfortably before attempt and operation cutoffs.",
+      "inputs": {
+        "caseId": "on_time_response_all_gates_pass",
+        "description": "Matched response completes comfortably before attempt and operation cutoffs.",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "receiveMonoNs": 4000000,
+        "requestDigestMatched": true,
+        "responseIdentityMatched": true,
+        "responseToAttempt": 1,
+        "rtoNs": 10000000,
+        "semanticDecisionMonoNs": 5000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          }
+        ],
+        "validationReserveNs": 1000000
+      },
+      "policyA_nonRetiring": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 5000000,
+        "timingClaim": "PASS",
+        "violations": []
+      },
+      "policyA_withReceiveReserve": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 5000000,
+        "timingClaim": "PASS",
+        "violations": []
+      },
+      "policyB_retireAtRto": {
+        "matchedAttemptCutoffMonoNs": 10000000,
+        "protocolOutcome": "ACCEPTED",
+        "reason": null,
+        "responseLatencyNs": 5000000,
+        "timingClaim": "PASS",
+        "violations": []
+      }
+    }
+  ],
+  "policies": {
+    "claimRule": "Independent timing claim requires semantic decision strictly before min(matched send-return+RTO, operation deadline) and response latency <= Rmax.",
+    "policyA_nonRetiring": "RTO enables retry but does not retire an already-sent attempt; semantic decision must precede operation deadline.",
+    "policyA_withReceiveReserve": "Policy A plus conservative admission only when receive+registered validation reserve is strictly before operation deadline.",
+    "policyB_retireAtRto": "RTO expiry retires that attempt; a response semantically decided at or after send-return+RTO cannot complete the operation."
+  },
+  "protocolOrHostQualification": false,
+  "scopeBoundary": "Synthetic single-response traces only. Response identity and request-digest matching are explicit inputs; no concurrent-response race, durable replay, host scheduler bound, packet capture, or real network is modeled. This comparison does not select or freeze a protocol rule.",
+  "status": "SYNTHETIC_CANDIDATE_ONLY_NOT_FROZEN",
+  "study": "RDINP V3-B0 D11 late-response policy comparison",
+  "version": "d11-late-response-policy-analysis-v2"
+}

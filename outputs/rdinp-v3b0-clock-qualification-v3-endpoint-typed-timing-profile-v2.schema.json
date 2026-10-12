@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-endpoint-typed-timing-profile-v2.schema.json",
+  "$comment": "Candidate-only profile. The semantic validator computes separate protocol-completion and timing-claim gates. SYNTHETIC_ONLY is never host qualification.",
+  "title": "RDINP V3-B0 Endpoint-Typed Retry Timing Profile v2",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "$id": {"type": "string", "format": "uri"},
+    "profileId": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"},
+    "profileClass": {"const": "SYNTHETIC_ONLY"},
+    "qualificationStatus": {"const": "NOT_HOST_QUALIFIED"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "burstBoundPerDirection": {"const": 2},
+    "maxAttempts": {"const": 9},
+    "rtoNs": {"$ref": "#/$defs/decimalNs"},
+    "maxRetryDispatchLagNs": {"$ref": "#/$defs/decimalNs"},
+    "protocolCompletionEndpoint": {"enum": ["UNRESOLVED_D11", "SEMANTIC_DECISION", "TERMINAL_LATCH"]},
+    "timingClaimEndpoint": {"enum": ["SEMANTIC_DECISION", "TERMINAL_LATCH"]},
+    "maxSemanticResponseLatencyNs": {"$ref": "#/$defs/decimalNs"},
+    "maxSemanticToTerminalLatchLatencyNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "operationDeadlineRule": {"const": "operationStartMonoNs + maxAttempts * rtoNs; immutable"},
+    "attemptCutoffRule": {"const": "completionMonoNs < min(matchedAttemptSendtoReturnMonoNs + rtoNs, operationDeadlineMonoNs); strict"},
+    "protocolCompletionA9Condition": {"const": "(maxAttempts - 1) * maxRetryDispatchLagNs + protocolCompletionLatencyBoundNs < rtoNs"},
+    "timingClaimA9Condition": {"const": "(maxAttempts - 1) * maxRetryDispatchLagNs + timingClaimLatencyBoundNs < rtoNs"},
+    "candidateDecisionApproved": {"const": false},
+    "qualificationEligible": {"const": false},
+    "formalHostRunAllowed": {"const": false},
+    "qualificationSource": {"type": "string", "minLength": 1, "maxLength": 512},
+    "permittedUse": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "required": [
+    "$schema", "$id", "profileId", "profileClass", "qualificationStatus", "protocolVersion",
+    "burstBoundPerDirection", "maxAttempts", "rtoNs", "maxRetryDispatchLagNs",
+    "protocolCompletionEndpoint", "timingClaimEndpoint", "maxSemanticResponseLatencyNs",
+    "maxSemanticToTerminalLatchLatencyNs", "operationDeadlineRule", "attemptCutoffRule",
+    "protocolCompletionA9Condition", "timingClaimA9Condition", "candidateDecisionApproved",
+    "qualificationEligible", "formalHostRunAllowed", "qualificationSource", "permittedUse"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "decimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Unsigned integer nanoseconds encoded as canonical base-10 text; parse without floating point."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "PROFILE_REVOKE",
+  "messageId": "00000000-0000-4000-8000-000000000102",
+  "profileId": "urn:rdinp:profile:conformance-01",
+  "profileVersion": 1,
+  "controlSequence": 2,
+  "sender": {
+    "agentId": "did:example:profile-manager",
+    "role": "PROFILE_MANAGER"
+  },
+  "recipient": {
+    "agentId": "did:example:resource-01",
+    "role": "PROFILE_CONSUMER"
+  },
+  "createdAt": "2026-09-09T08:00:00.000Z",
+  "effectiveAt": "2026-09-09T08:00:00.000Z",
+  "expiresAt": "2026-09-09T08:01:00.000Z",
+  "idempotencyKey": "urn:rdinp:profile:conformance-01:PROFILE_REVOKE:2",
+  "previousProfileDigest": "McNpTk-jTKm6wcRYLWFCno9atOiWOIErD6bEbuhFP7c",
+  "payloadDigest": "WfnCZUhLISkLJmObrtIC0pBctWRTLabCu4GVT_sDCBc",
+  "payload": {
+    "revokedProfileDigest": "McNpTk-jTKm6wcRYLWFCno9atOiWOIErD6bEbuhFP7c",
+    "scope": "ROLLBACK_ALL",
+    "reasonCode": "CHANNEL_MODEL_DRIFT",
+    "observedAt": "2026-09-09T08:00:00.000Z",
+    "driftEvidenceDigest": "PgLlmynA_4eb0FFOfhamHW2U7WPtkBRenakBpP7BBMs"
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:profile-manager#profile-manager-test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-PROFILE-CONTROL-V0.4-DRAFT",
+    "nonce": "nonce-00000000-0000-4000-8000-000000000102",
+    "value": "dLmokLZQWYGBZ2mZxZeN67xT0OaaO_5HVdrHR8ZNzX9qh8vDxJ5r5EJFAtUVOj-Tm5e6IrOXs6O20vTK7tGjtA"
+  }
+}

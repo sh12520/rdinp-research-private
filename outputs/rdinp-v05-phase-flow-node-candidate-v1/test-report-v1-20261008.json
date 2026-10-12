@@ -1,0 +1,65 @@
+{
+  "recordVersion": "RDINP-V05-PHASE-FLOW-NODE-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualLocalRun": {
+    "path": "outputs/rdinp-v05-phase-flow-node-candidate-v1/local-run-v1-20261008.json",
+    "sha256": "e949b7de945d2bc0cfa8487edc248018e0beb057e1c90d651d2e5a0bf0efd87f",
+    "testsRun": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationSeconds": 10.389493,
+    "preservedSourcePinCount": 203,
+    "actualNodeProcessCallCount": 69,
+    "processExitZeroCount": 61,
+    "closedCliParseExitTwoCount": 8,
+    "completeSuccessfulOutputComparisonCount": 11,
+    "rejectedDecisionComparisonCount": 42,
+    "controlledDependencyReadDriftCount": 8,
+    "ordinaryPreservedByteVectorsCompared": 27
+  },
+  "sha256": {
+    "outputs/rdinp-v05-phase-flow-node-candidate-v1/phase_flow_node_v1.js": "4a6be6e8142cbf0a7d5e87e32b1ef181c7bc96b6a572f03d8632502cae3a5b3b",
+    "outputs/rdinp-v05-phase-flow-node-candidate-v1/run_local_node_flow_v1.py": "09643def63c5d35ae201abdf98166399aa1663a850dcfe8f236fbd32fca5735b",
+    "outputs/rdinp-v05-phase-flow-node-candidate-v1/local-run-v1-20261008.json": "e949b7de945d2bc0cfa8487edc248018e0beb057e1c90d651d2e5a0bf0efd87f",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/validation-v1-20261008.json": "a0cc7932b54805cd685d9cd03e9657d7a102764711bb1e113d4cfefbcbe0ea28",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v24-20261008.md": "b614cb5bbd22440384e72292fefd2fa3bf25fa4cd7efee00b4a1cdf06b787b2f"
+  },
+  "comparisonContract": {
+    "successfulOutputs": "complete sorted JSON bytes, including wire digests, scopes, indexed rows and all qualification flags",
+    "rejectedOutputs": "same rejection decision, fixed record version/status and all 13 false gates; diagnostic wording is not compared",
+    "processJournal": "complete stdin/stdout/stderr Base64 and SHA256, command, cwd, exit code for each actual Node process",
+    "independentlyImplemented": ["request attempt history", "request-response identity and stable digest binding", "three-stream wire-byte and event index joins"],
+    "reusedNodeUtilities": ["strict integer JSON parser and JCS", "pinned full message Schema checker", "pinned phase-plan arithmetic checker"],
+    "sharedPythonSourceHashes": "preserved contract references in common semantic output, NOT Python sources executed by Node",
+    "scopeLimit": "finite recorded candidate vectors; not full JSON language or protocol implementation equivalence",
+    "parserDifference": "Node rejects fractional/exponent number spellings and non-scalar Unicode; do not infer all accepted-language equivalence",
+    "priorFivePythonFileReadControls": "preserved but excluded from ordinary Node byte replay; eight separate private child-process dependency-read controls used instead"
+  },
+  "qualification": {
+    "captureProvenanceVerified": false,
+    "captureCompletenessVerified": false,
+    "requestIngressVerified": false,
+    "requestEgressVerified": false,
+    "responseEgressVerified": false,
+    "signatureVerified": false,
+    "deadlineVerified": false,
+    "resourceEffectsVerified": false,
+    "executionAuthenticated": false,
+    "hostTimingQualified": false,
+    "fullProtocolQualified": false,
+    "parametersFrozen": false,
+    "formalHostRunAllowed": false
+  },
+  "boundaries": {
+    "originalProtocolOrProductionSchemaModified": false,
+    "ownerDecisionTaken": false,
+    "D7NewDomainBridgeImplemented": false,
+    "D1ThroughD11Closed": false,
+    "remoteOrEndpointOrFormalRun": false,
+    "historicalUnitSuitesRerun": false,
+    "observationsAreScientificSamples": false,
+    "completeGoalAchieved": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:resource-bundle:0.4-draft",
+  "title": "RDINP atomic multi-resource reservation bundle",
+  "$ref": "#/$defs/resourceBundle",
+  "$defs": {
+    "resourceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "resourceVersion", "amount", "unit"],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "resourceVersion": {"type": "integer", "minimum": 1},
+        "amount": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    },
+    "resourceReservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "resourceVersion", "amount", "unit", "capacityLowerBound"],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "resourceVersion": {"type": "integer", "minimum": 1},
+        "amount": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "capacityLowerBound": {"type": "number", "minimum": 0}
+      }
+    },
+    "resourceBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reservationId", "fencingToken", "status", "validUntil",
+        "resourceSnapshotDigest", "bundleDigest", "atomicity", "lockOrder", "items"
+      ],
+      "properties": {
+        "reservationId": {"type": "string", "minLength": 1},
+        "fencingToken": {"type": "string", "minLength": 1},
+        "status": {"enum": ["TENTATIVE", "COMMITTED", "EXPIRED"]},
+        "validUntil": {"type": "string", "format": "date-time"},
+        "resourceSnapshotDigest": {"type": "string", "minLength": 16},
+        "bundleDigest": {"type": "string", "minLength": 16},
+        "atomicity": {"const": "ALL_OR_NOTHING"},
+        "lockOrder": {"const": "LEXICOGRAPHIC_RESOURCE_ID"},
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": {"$ref": "#/$defs/resourceReservation"}
+        }
+      }
+    }
+  }
+}

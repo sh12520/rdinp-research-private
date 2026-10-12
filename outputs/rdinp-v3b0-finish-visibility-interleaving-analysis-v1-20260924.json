@@ -1,0 +1,58 @@
+{
+  "analysisCodeSha256": "c5c460691397725ec57ca7005127d12157a7fc510e924b622d2cf5b1251c9da7",
+  "conclusion": {
+    "commitBeforeResponseSendEliminatesSendBeforeCommitFalseReject": true,
+    "eventualReplicaCanStillReadStaleState": true,
+    "linearizableFinishReadRequiredForCausalVisibility": true,
+    "researchDecision": "OPEN_D11_AND_SERVER_STORAGE_CONTRACT"
+  },
+  "evidenceClass": "SYNTHETIC_FINITE_EVENT_MODEL_NOT_ENDPOINT_OR_HOST_QUALIFICATION",
+  "model": {
+    "events": [
+      "P_VALIDATE",
+      "P_COMMIT",
+      "P_RESPONSE_SEND",
+      "C_RESPONSE_RECEIVE",
+      "C_FINISH_SEND",
+      "S_FINISH_RECEIVE",
+      "S_FINISH_READ",
+      "S_FINISH_LATCH",
+      "REPLICA_VISIBLE"
+    ],
+    "expectedProbeCount": 1,
+    "finishAcceptsOnlyIfExpectedProbeIsVisibleAtRead": true,
+    "terminalLatchFollowsFinishRead": true
+  },
+  "outputFile": "rdinp-v3b0-finish-visibility-interleaving-analysis-v1-20260924.json",
+  "scenarios": [
+    {
+      "acceptedWithoutVisibleProbeCommitSchedules": 0,
+      "acknowledgedProbeMissingAtFinishReadSchedules": 13,
+      "finishReadVisibility": "LINEARIZABLE_COMMIT",
+      "legalScheduleCount": 27,
+      "responseOrdering": "SEND_BEFORE_COMMIT",
+      "scenarioId": "unsafe_send_then_commit_linearizable",
+      "syntheticInvariantPass": true
+    },
+    {
+      "acceptedWithoutVisibleProbeCommitSchedules": 0,
+      "acknowledgedProbeMissingAtFinishReadSchedules": 0,
+      "finishReadVisibility": "LINEARIZABLE_COMMIT",
+      "legalScheduleCount": 1,
+      "responseOrdering": "COMMIT_BEFORE_SEND",
+      "scenarioId": "commit_before_send_linearizable",
+      "syntheticInvariantPass": true
+    },
+    {
+      "acceptedWithoutVisibleProbeCommitSchedules": 0,
+      "acknowledgedProbeMissingAtFinishReadSchedules": 2,
+      "finishReadVisibility": "EVENTUAL_REPLICA",
+      "legalScheduleCount": 7,
+      "responseOrdering": "COMMIT_BEFORE_SEND",
+      "scenarioId": "commit_before_send_eventual_replica",
+      "syntheticInvariantPass": true
+    }
+  ],
+  "scheduleEnumerator": "exhaustive deterministic topological-order enumeration",
+  "study": "RDINP V3-B0 synthetic PROBE/FINISH visibility interleavings"
+}

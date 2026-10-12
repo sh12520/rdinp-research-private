@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:d7:raw-bound-evaluation:v1-candidate",
+  "$comment": "ISOLATED SYNTHETIC CANDIDATE. Exactly one seven-field result slot per plan key. Complete blocks are recomputed from raw bytes, absent or typed unmatched records retain MISSING_EVIDENCE. No statistical inference or execution/host/fault/latch/approval qualification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordVersion",
+    "qualificationStatus",
+    "identityBindingKind",
+    "qualified",
+    "plannedDenominator",
+    "submittedBundleCount",
+    "resultCounts",
+    "sourceBindings",
+    "entries",
+    "hostEvidenceQualified",
+    "faultStratumSemanticsVerified",
+    "sourceStratumExecutionVerified",
+    "blockIndependenceVerified",
+    "statisticalClaimQualified",
+    "approvalVerified",
+    "productionMigrationComplete",
+    "d11LatchPolicyQualified",
+    "executionAuthenticated",
+    "rawLedgerSnapshotAtomic",
+    "timestampSamplingPlacementVerified",
+    "lossAttributionVerified",
+    "manifestBoundToRawLedger",
+    "statisticalConclusionComputed"
+  ],
+  "properties": {
+    "recordVersion": {
+      "const": "RDINP-D7-RAW-BOUND-EVALUATION-V1-CANDIDATE"
+    },
+    "qualificationStatus": {
+      "const": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+    },
+    "identityBindingKind": {
+      "const": "REGISTERED_DECLARATION_NOT_ATTESTATION"
+    },
+    "qualified": {
+      "const": false
+    },
+    "plannedDenominator": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "submittedBundleCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "resultCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SYNTHETIC_PASS",
+        "SYNTHETIC_FAIL",
+        "MISSING_EVIDENCE"
+      ],
+      "properties": {
+        "SYNTHETIC_PASS": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "SYNTHETIC_FAIL": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "MISSING_EVIDENCE": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        }
+      }
+    },
+    "sourceBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceScheduleSha256",
+        "sourceRegistrySha256",
+        "sourcePlanSha256",
+        "inputBundlesSha256",
+        "preregistrationSha256",
+        "inputBundleSchemaSha256",
+        "evaluationSchemaSha256"
+      ],
+      "properties": {
+        "sourceScheduleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourceRegistrySha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourcePlanSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "inputBundlesSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "preregistrationSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "inputBundleSchemaSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluationSchemaSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "hostEvidenceQualified": {
+      "const": false
+    },
+    "faultStratumSemanticsVerified": {
+      "const": false
+    },
+    "sourceStratumExecutionVerified": {
+      "const": false
+    },
+    "blockIndependenceVerified": {
+      "const": false
+    },
+    "statisticalClaimQualified": {
+      "const": false
+    },
+    "approvalVerified": {
+      "const": false
+    },
+    "productionMigrationComplete": {
+      "const": false
+    },
+    "d11LatchPolicyQualified": {
+      "const": false
+    },
+    "executionAuthenticated": {
+      "const": false
+    },
+    "rawLedgerSnapshotAtomic": {
+      "const": false
+    },
+    "timestampSamplingPlacementVerified": {
+      "const": false
+    },
+    "lossAttributionVerified": {
+      "const": false
+    },
+    "manifestBoundToRawLedger": {
+      "const": false
+    },
+    "statisticalConclusionComputed": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "operationClassId",
+        "stratumId",
+        "runtimeStratumId",
+        "faultStratumId",
+        "claimMetric",
+        "independentBlockId"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "operationClassId": {
+          "$ref": "#/$defs/id"
+        },
+        "stratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "runtimeStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "faultStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "claimMetric": {
+          "enum": [
+            "JOINT_D_AND_RMAX",
+            "RETRY_DISPATCH_LAG",
+            "SUCCESSFUL_RESPONSE_LATENCY"
+          ]
+        },
+        "independentBlockId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plannedKey",
+        "result",
+        "evidenceState",
+        "canonicalInputBundleSha256",
+        "clientLedgerSha256",
+        "serverLedgerSha256",
+        "recomputedBlockSha256",
+        "recordedBlockSha256",
+        "recordedBlockCompared",
+        "blockSourceBindings",
+        "missingEvidenceCause"
+      ],
+      "properties": {
+        "plannedKey": {
+          "$ref": "#/$defs/identity"
+        },
+        "result": {
+          "enum": [
+            "SYNTHETIC_PASS",
+            "SYNTHETIC_FAIL",
+            "MISSING_EVIDENCE"
+          ]
+        },
+        "evidenceState": {
+          "enum": [
+            "ABSENT_BUNDLE",
+            "INCOMPLETE_ENDPOINT_RECORDS",
+            "RECOMPUTED_BLOCK"
+          ]
+        },
+        "canonicalInputBundleSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clientLedgerSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "serverLedgerSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recomputedBlockSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedBlockSha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedBlockCompared": {
+          "type": "boolean"
+        },
+        "blockSourceBindings": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceScheduleSha256",
+                "sourceRegistrySha256",
+                "sourcePlanSha256",
+                "claimInputSha256",
+                "clientLedgerSha256",
+                "serverLedgerSha256",
+                "timingProfileSha256",
+                "operationInventorySha256",
+                "preregistrationSha256",
+                "timingProfileSourceSchemaSha256",
+                "profileConsumptionSchemaSha256"
+              ],
+              "properties": {
+                "sourceScheduleSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "sourceRegistrySha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "sourcePlanSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "claimInputSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "clientLedgerSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "serverLedgerSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "timingProfileSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "operationInventorySha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "preregistrationSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "timingProfileSourceSchemaSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "profileConsumptionSchemaSha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missingEvidenceCause": {
+          "enum": [
+            null,
+            "UNMATCHED_ENDPOINT_RECORDS_CAUSE_UNKNOWN"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidenceState": {
+                "const": "ABSENT_BUNDLE"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "properties": {
+                  "canonicalInputBundleSha256": {
+                    "type": "null"
+                  },
+                  "clientLedgerSha256": {
+                    "type": "null"
+                  },
+                  "serverLedgerSha256": {
+                    "type": "null"
+                  },
+                  "recomputedBlockSha256": {
+                    "type": "null"
+                  },
+                  "recordedBlockSha256": {
+                    "type": "null"
+                  },
+                  "blockSourceBindings": {
+                    "type": "null"
+                  },
+                  "missingEvidenceCause": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "result": {
+                    "const": "MISSING_EVIDENCE"
+                  },
+                  "recordedBlockCompared": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidenceState": {
+                "const": "INCOMPLETE_ENDPOINT_RECORDS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": "MISSING_EVIDENCE"
+              },
+              "canonicalInputBundleSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "clientLedgerSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "serverLedgerSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recomputedBlockSha256": {
+                "type": "null"
+              },
+              "recordedBlockSha256": {
+                "type": "null"
+              },
+              "recordedBlockCompared": {
+                "const": false
+              },
+              "blockSourceBindings": {
+                "type": "null"
+              },
+              "missingEvidenceCause": {
+                "const": "UNMATCHED_ENDPOINT_RECORDS_CAUSE_UNKNOWN"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidenceState": {
+                "const": "RECOMPUTED_BLOCK"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "SYNTHETIC_PASS",
+                  "SYNTHETIC_FAIL"
+                ]
+              },
+              "canonicalInputBundleSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "clientLedgerSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "serverLedgerSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "recomputedBlockSha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "blockSourceBindings": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sourceScheduleSha256",
+                  "sourceRegistrySha256",
+                  "sourcePlanSha256",
+                  "claimInputSha256",
+                  "clientLedgerSha256",
+                  "serverLedgerSha256",
+                  "timingProfileSha256",
+                  "operationInventorySha256",
+                  "preregistrationSha256",
+                  "timingProfileSourceSchemaSha256",
+                  "profileConsumptionSchemaSha256"
+                ],
+                "properties": {
+                  "sourceScheduleSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "sourceRegistrySha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "sourcePlanSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "claimInputSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "clientLedgerSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "serverLedgerSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "timingProfileSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "operationInventorySha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "preregistrationSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "timingProfileSourceSchemaSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "profileConsumptionSchemaSha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                }
+              },
+              "missingEvidenceCause": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recordedBlockCompared": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidenceState": {
+                "const": "RECOMPUTED_BLOCK"
+              },
+              "recordedBlockSha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "recordedBlockSha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

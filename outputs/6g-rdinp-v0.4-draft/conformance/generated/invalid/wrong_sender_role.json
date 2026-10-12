@@ -1,0 +1,67 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "PROFILE_UPDATE",
+  "messageId": "00000000-0000-4000-8000-000000000101",
+  "profileId": "urn:rdinp:profile:conformance-01",
+  "profileVersion": 1,
+  "controlSequence": 1,
+  "sender": {
+    "agentId": "did:example:profile-manager",
+    "role": "PROFILE_CONSUMER"
+  },
+  "recipient": {
+    "agentId": "did:example:resource-01",
+    "role": "PROFILE_CONSUMER"
+  },
+  "createdAt": "2026-09-09T08:00:00.000Z",
+  "effectiveAt": "2026-09-09T08:00:00.000Z",
+  "expiresAt": "2026-09-09T08:10:00.000Z",
+  "idempotencyKey": "urn:rdinp:profile:conformance-01:PROFILE_UPDATE:1",
+  "previousProfileDigest": null,
+  "payloadDigest": "4kiqyte8C73gGXnmIBGdWdNCJNuyM3XGAjIj0NRW5no",
+  "payload": {
+    "previousProfileVersion": null,
+    "profileDigest": "McNpTk-jTKm6wcRYLWFCno9atOiWOIErD6bEbuhFP7c",
+    "activationPolicy": "NEW_NEGOTIATIONS_ONLY",
+    "guaranteeProfile": {
+      "maxConsecutiveLossesIR": 2,
+      "maxConsecutiveLossesRI": 2,
+      "maxOneWayDelayMsIR": 20,
+      "maxOneWayDelayMsRI": 25,
+      "retryIntervalMsIR": 25,
+      "retryIntervalMsRI": 30,
+      "maxReceiverProcessingTimeMsIR": 10,
+      "maxReceiverProcessingTimeMsRI": 12,
+      "maxClockSkewMs": 1,
+      "maxSenderSecurityProcessingTimeMsIR": 2,
+      "maxSenderSecurityProcessingTimeMsRI": 2,
+      "maxCanonicalMessageBytesIR": 4096,
+      "maxCanonicalMessageBytesRI": 4096,
+      "securityProfileId": "RDINP-JWS-ES256-JCS-2026A",
+      "signatureFormat": "JWS-COMPACT-DETACHED",
+      "signatureAlgorithm": "ES256",
+      "cryptoTimingEvidenceId": "day25-local-wcet-envelope-v1",
+      "keyResolutionMode": "PRELOADED_OR_BOUNDED",
+      "assuranceClass": "LOWER_LAYER_DETERMINISTIC",
+      "eligibleForDeterministicAdmission": true,
+      "validUntil": "2026-09-09T08:10:00.000Z"
+    },
+    "calibrationEvidence": {
+      "calibrationEvidenceId": "2590cb3b-51b7-4183-bd27-f89e44e8bde7",
+      "assuranceClass": "LOWER_LAYER_DETERMINISTIC",
+      "eligibleForDeterministicAdmission": true,
+      "validUntil": "2026-09-09T08:10:00.000Z",
+      "lowerLayerContractId": "slice-contract-001"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:profile-manager#profile-manager-test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-PROFILE-CONTROL-V0.4-DRAFT",
+    "nonce": "nonce-00000000-0000-4000-8000-000000000101",
+    "value": "nfb9N5eE1ZK-X1a-8Vp5fXsh2Y7uTthXpa6V14Y8pkGLqIHuN9qMIX6UzfbQ11BHWV1k0WFxcNE5csmcGe0F4A"
+  }
+}

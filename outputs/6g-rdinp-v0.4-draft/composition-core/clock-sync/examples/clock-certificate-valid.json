@@ -1,0 +1,51 @@
+{
+  "certificateId": "clock-positive",
+  "certificateType": "BOUNDED_OFFSET_INTERVAL",
+  "certifiedAbsoluteOffsetAtExpiryNs": 5120000,
+  "driftAllowanceNs": 20000,
+  "errors": [],
+  "initiatorId": "agent-a",
+  "intersectionLowerOffsetNs": 1400000,
+  "intersectionUpperOffsetNs": 5100000,
+  "maxOneWayDelayNs": 5000000,
+  "maxRelativeDriftPpm": 20.0,
+  "profileMaxClockOffsetNs": 10000000,
+  "protocol": "6G-RDINP",
+  "responderId": "agent-b",
+  "samples": [
+    {
+      "clientReceiveNs": 1005200000,
+      "clientSendNs": 1000000000,
+      "intervalValid": true,
+      "lowerOffsetNs": -100000,
+      "sequence": 1,
+      "serverReceiveNs": 1005000000,
+      "serverSendNs": 1005200000,
+      "upperOffsetNs": 5100000
+    },
+    {
+      "clientReceiveNs": 1105200000,
+      "clientSendNs": 1100000000,
+      "intervalValid": true,
+      "lowerOffsetNs": 1400000,
+      "sequence": 2,
+      "serverReceiveNs": 1106500000,
+      "serverSendNs": 1106700000,
+      "upperOffsetNs": 6600000
+    },
+    {
+      "clientReceiveNs": 1205200000,
+      "clientSendNs": 1200000000,
+      "intervalValid": true,
+      "lowerOffsetNs": 400000,
+      "sequence": 3,
+      "serverReceiveNs": 1205500000,
+      "serverSendNs": 1205700000,
+      "upperOffsetNs": 5600000
+    }
+  ],
+  "timestampErrorNs": 100000,
+  "valid": true,
+  "validForNs": 1000000000,
+  "version": "0.4-draft"
+}

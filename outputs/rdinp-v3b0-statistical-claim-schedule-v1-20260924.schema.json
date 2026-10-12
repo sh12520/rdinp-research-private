@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schema/rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json",
+  "title": "RDINP V3-B0 D7 statistical claim schedule",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "recordVersion", "recordId", "recordStatus", "decisionId",
+    "sourceInputs", "sampleSizeMethod", "sampleSizeMethodEvidenceRef",
+    "claimConstruction", "coverageMode", "runtimeDomain",
+    "strata", "claims", "excludedCells", "protocolDecisionFrozen",
+    "approved", "formalHostRunAllowed", "notAReleaseManifest", "notAnApproval"
+  ],
+  "properties": {
+    "$schema": { "const": "https://json-schema.org/draft/2020-12/schema" },
+    "recordVersion": { "const": "rdinp-v3b0-statistical-claim-schedule-v1" },
+    "recordId": { "const": "RDINP-V3-B0-STATISTICAL-CLAIM-SCHEDULE-V1-20260924" },
+    "recordStatus": { "const": "OPEN_FOR_OWNER_INPUT" },
+    "decisionId": { "const": "D7" },
+    "sourceInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intakePath", "intakeSha256", "inventoryPath", "inventorySha256", "statisticalMathPath", "statisticalMathSha256"],
+      "properties": {
+        "intakePath": { "const": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json" },
+        "intakeSha256": { "$ref": "#/$defs/sha256" },
+        "inventoryPath": { "const": "outputs/rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json" },
+        "inventorySha256": { "$ref": "#/$defs/sha256" },
+        "statisticalMathPath": { "const": "outputs/rdinp_v3b0_statistical_math.py" },
+        "statisticalMathSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "sampleSizeMethod": {
+      "anyOf": [
+        { "enum": ["ZERO_VIOLATION_BONFERRONI_FIXED_N", "OTHER_PREREGISTERED_METHOD"] },
+        { "type": "null" }
+      ]
+    },
+    "sampleSizeMethodEvidenceRef": { "$ref": "#/$defs/nullableNonblank" },
+    "claimConstruction": {
+      "anyOf": [
+        { "enum": ["JOINT_D_AND_RMAX", "SEPARATE_D_AND_RMAX"] },
+        { "type": "null" }
+      ]
+    },
+    "coverageMode": {
+      "anyOf": [
+        { "enum": ["FULL_COVERAGE", "EXPLICIT_EXCLUSIONS"] },
+        { "type": "null" }
+      ]
+    },
+    "runtimeDomain": { "$ref": "#/$defs/nullableNonblank" },
+    "strata": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/stratum" }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "excludedCells": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/exclusion" }
+    },
+    "protocolDecisionFrozen": { "const": false },
+    "approved": { "const": false },
+    "formalHostRunAllowed": { "const": false },
+    "notAReleaseManifest": { "const": true },
+    "notAnApproval": { "const": true }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nullableNonblank": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "pattern": "\\S" },
+        { "type": "null" }
+      ]
+    },
+    "identifier": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" },
+    "nonblank": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "stratum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stratumId", "runtimeStratumId", "runtimeDefinition", "faultStratumId", "faultDefinition"],
+      "properties": {
+        "stratumId": { "$ref": "#/$defs/identifier" },
+        "runtimeStratumId": { "$ref": "#/$defs/identifier" },
+        "runtimeDefinition": { "$ref": "#/$defs/nonblank" },
+        "faultStratumId": { "$ref": "#/$defs/identifier" },
+        "faultDefinition": { "$ref": "#/$defs/nonblank" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claimId", "operationClassId", "stratumId", "metric"],
+      "properties": {
+        "claimId": { "$ref": "#/$defs/identifier" },
+        "operationClassId": { "$ref": "#/$defs/identifier" },
+        "stratumId": { "$ref": "#/$defs/identifier" },
+        "metric": { "enum": ["JOINT_D_RMAX", "D", "RMAX"] }
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operationClassId", "stratumId", "metric", "rationale", "evidenceRefs"],
+      "properties": {
+        "operationClassId": { "$ref": "#/$defs/identifier" },
+        "stratumId": { "$ref": "#/$defs/identifier" },
+        "metric": { "enum": ["JOINT_D_RMAX", "D", "RMAX"] },
+        "rationale": { "$ref": "#/$defs/nonblank" },
+        "evidenceRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonblank" }
+        }
+      }
+    }
+  }
+}

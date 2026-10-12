@@ -1,0 +1,115 @@
+{
+  "recordVersion": "RDINP-D7-RAW-BOUND-EVALUATION-POSTSAVE-VALIDATION-V1-20261007",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "validatedAtUtc": "2026-10-07T12:14:28.197206+00:00",
+  "newArtifactsAndIndexSha256": {
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/aggregate_raw_bundles_node_v1.js": "af6cfebe04f3affba76648f106c43bf4de503e358e0af68153fca1a1042eb0ad",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/aggregate_raw_bundles_v1.py": "cb038e8f6a8b01f9a474149da9bb05a711f4e5fe5c0379183b9d4764f90c99a5",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/development-observation-erratum-v1-20261007.json": "58570413d2c592ac7bf36a2acfdf83d61c9f8b23257edcf3d0b81bcfb14d2ea0",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-checkpoint-v1-20261007.json": "0787df00b0b077a1bb185242acc1367299792ac8ab3219115de3171719df898a",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v1-20261007.json": "f5cc4bdfbdca9adde2dc6e5d77079ab74100b86a5955188bc4a126d861f893b7",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v2-20261007.json": "1d3c28f415c0f93c557d38c3ed6b319cf42e47a1b486b7879418ddcfefe8d5a0",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-bound-evaluation-v1-candidate.schema.json": "ee7054b2e7fa90e2fa38cca690e2f69e1234b2d3f3602ae419300123b1029e4f",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-input-bundles-v1-candidate.schema.json": "fb6e51347fbd2fb72b1b26263ed6ad3d55a4b8ffe4dc5a490a7f6f88e553b313",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/README.md": "76922b4041d8efa9ff0c05d61baf2db813059394e09f6597377e8135d957d61a",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/run_local_conformance_v1.py": "2f3cb35d204c445beb0f7a0f3ac185c86494c55ed4e3e4a4468d363a83abf767",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json": "686e73b716ded57989838855914931bb69777ed192709eee8fe79264d57ea33c",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-source-checkpoint-20-v1-20261007.json": "4c7cf3fd661b864953ec092518ad2e4fd3bc558cd1f235f226e998636a2a672c",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test_raw_bound_evaluation_v1.py": "acfe393159b0af75489234aedca36ae83f846ff8331b0532fac896ce95f2738a",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v20-20261007.md": "56547fc707fc6926ee6d9366944c65c0e8796bd1063267206932839215ec746e"
+  },
+  "reportSourcePinsChecked": 42,
+  "markdownReferencesChecked": 31,
+  "markdownReferences": [
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/aggregate_raw_bundles_v1.py",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/aggregate_raw_bundles_node_v1.js",
+    "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-input-bundles-v1-candidate.schema.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-bound-evaluation-v1-candidate.schema.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test_raw_bound_evaluation_v1.py",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/run_local_conformance_v1.py",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v2-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-checkpoint-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/development-observation-erratum-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-source-checkpoint-20-v1-20261007.json",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v19-20261007.md",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-input-bundles-v1-candidate.schema.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/raw-bound-evaluation-v1-candidate.schema.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v2-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/local-run-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-source-checkpoint-20-v1-20261007.json",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/development-observation-erratum-v1-20261007.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md"
+  ],
+  "savedRunJournalCountsRecomputed": true,
+  "bothCandidateSchemasChecked": true,
+  "sourceCheckpointSnapshotsDigestsRechecked": true,
+  "testMethodsMatched": 21,
+  "topLevelActualNodeProcesses": 46,
+  "processCounts": {
+    "rawEvaluationCli": 45,
+    "validEvaluations": 19,
+    "rejectedNodeInputs": 26,
+    "evaluationsWithIncompleteBundles": 3,
+    "inlineControls": 1
+  },
+  "preservationChecks": {
+    "full513": {
+      "pins": 132,
+      "unchanged": true,
+      "errors": []
+    },
+    "d7v3": {
+      "pins": 7,
+      "unchanged": true,
+      "errors": []
+    },
+    "executor10": {
+      "pins": 34,
+      "unchanged": true,
+      "errors": []
+    },
+    "raw11": {
+      "pins": 12,
+      "unchanged": true,
+      "errors": []
+    },
+    "block13": {
+      "pins": 16,
+      "unchanged": true,
+      "errors": []
+    },
+    "node17": {
+      "pins": 34,
+      "unchanged": true,
+      "errors": []
+    },
+    "observerSourceSnapshot": true,
+    "checkpointCounterErratumVerified": true,
+    "owner": {
+      "approved": false,
+      "protocolDecisionFrozen": false,
+      "formalHostRunAllowed": false
+    },
+    "twentyTestSourceSnapshots": {
+      "run_local_conformance_v1.py": true,
+      "test_raw_bound_evaluation_v1.py": true,
+      "aggregate_raw_bundles_v1.py": true,
+      "aggregate_raw_bundles_node_v1.js": true
+    }
+  },
+  "errors": [],
+  "passed": true
+}

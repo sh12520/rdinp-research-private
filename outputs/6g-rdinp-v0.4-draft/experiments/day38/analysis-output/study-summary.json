@@ -1,0 +1,120 @@
+{
+  "study": "RDINP Day38 proof transport mechanism Pareto comparison",
+  "profiles": 1296,
+  "mechanismEvaluations": 5184,
+  "selectedProfiles": 1288,
+  "rejectedProfiles": 8,
+  "paretoMembershipCounts": {
+    "WHOLE_MESSAGE_ARQ": 1254,
+    "SEQUENTIAL_FRAGMENT_ARQ": 189,
+    "BLOCK_FEC": 1188,
+    "HYBRID_FEC_ARQ": 1296
+  },
+  "selectionCounts": {
+    "WHOLE_MESSAGE_ARQ": 1125,
+    "HYBRID_FEC_ARQ": 97,
+    "BLOCK_FEC": 38,
+    "SEQUENTIAL_FRAGMENT_ARQ": 28,
+    "NONE": 8
+  },
+  "deadlineAdmission": {
+    "50": {
+      "selected": 424,
+      "rejected": 8
+    },
+    "100": {
+      "selected": 432,
+      "rejected": 0
+    },
+    "200": {
+      "selected": 432,
+      "rejected": 0
+    }
+  },
+  "selectionByDeadline": {
+    "50": {
+      "WHOLE_MESSAGE_ARQ": 294,
+      "HYBRID_FEC_ARQ": 92,
+      "BLOCK_FEC": 38,
+      "NONE": 8
+    },
+    "100": {
+      "WHOLE_MESSAGE_ARQ": 413,
+      "SEQUENTIAL_FRAGMENT_ARQ": 14,
+      "HYBRID_FEC_ARQ": 5
+    },
+    "200": {
+      "WHOLE_MESSAGE_ARQ": 418,
+      "SEQUENTIAL_FRAGMENT_ARQ": 14
+    }
+  },
+  "byMode": {
+    "WHOLE_MESSAGE_ARQ": {
+      "evaluations": 1296,
+      "paretoMemberships": 1254,
+      "selected": 1125,
+      "worstLatencyMs": {
+        "min": 6,
+        "median": 41.0,
+        "max": 105
+      },
+      "nominalOverheadBytes": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "SEQUENTIAL_FRAGMENT_ARQ": {
+      "evaluations": 1296,
+      "paretoMemberships": 189,
+      "selected": 28,
+      "worstLatencyMs": {
+        "min": 6,
+        "median": 54.0,
+        "max": 190
+      },
+      "nominalOverheadBytes": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "BLOCK_FEC": {
+      "evaluations": 1296,
+      "paretoMemberships": 1188,
+      "selected": 38,
+      "worstLatencyMs": {
+        "min": 6,
+        "median": 21.0,
+        "max": 57
+      },
+      "nominalOverheadBytes": {
+        "min": 0,
+        "median": 512.0,
+        "max": 2048
+      }
+    },
+    "HYBRID_FEC_ARQ": {
+      "evaluations": 1296,
+      "paretoMemberships": 1296,
+      "selected": 97,
+      "worstLatencyMs": {
+        "min": 6,
+        "median": 21.5,
+        "max": 61
+      },
+      "nominalOverheadBytes": {
+        "min": 0,
+        "median": 256.0,
+        "max": 1024
+      }
+    }
+  },
+  "guards": {
+    "eachProfileHasParetoMode": 1296,
+    "selectedModeIsFeasibleAndPareto": 1288,
+    "positiveErasureFecWorstWireNoGreaterThanWhole": 864,
+    "positiveErasureProfiles": 864
+  },
+  "claimBoundary": "Complete deterministic finite-grid comparison under a normalized per-proof-block erasure contract; not a measured wireless-channel distribution."
+}

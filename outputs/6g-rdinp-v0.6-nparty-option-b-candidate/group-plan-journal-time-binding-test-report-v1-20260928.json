@@ -1,0 +1,24 @@
+{
+  "version": "v1-20260928",
+  "scope": "local synthetic V0.6 group plan and durable journal time binding",
+  "status": "DESIGN_OPTION/SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "redTestObserved": "test_durable_cutoff_and_lease_must_match_signed_plan_offsets failed before implementation because no ValueError was raised",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_group_correlated_service.py -q",
+  "focusedTestsPassed": 8,
+  "fullCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullCandidateTestsPassed": 103,
+  "testsFailed": 0,
+  "inputs": {
+    "group_journal.py": "dd7d59894bab97d0a547d6dbceebc0915083ceada498c233eea0b5c0d79ace11",
+    "group_correlated_service.py": "f12b94942f9a1c25835d499b548dd9faa9279e6023d4aae2b856e1037c83bfca",
+    "tests/test_group_correlated_service.py": "f2d4ff06b0b55633b30a665fdf54f84084d4fd947ba8b5f170ef54ba0db39850",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a",
+    "GROUP-PLAN-JOURNAL-TIME-BINDING-CANDIDATE.md": "2bfc96edb38e0d548de1bed59195e681721d8d46bf4c6ae00dea3d746cbb61a1"
+  },
+  "planTimeBindingCheckedAtCorrelatedServiceEntry": true,
+  "lowerLevelJournalBypassStillPossible": true,
+  "clockSourceQualified": false,
+  "hostQualified": false,
+  "productionSchemaOrEnumChanged": false,
+  "remoteExperimentRun": false
+}

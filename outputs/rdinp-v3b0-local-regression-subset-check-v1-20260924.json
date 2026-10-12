@@ -1,0 +1,110 @@
+{
+  "recordVersion": "rdinp-v3b0-local-regression-subset-check-v1",
+  "recordId": "RDINP-V3-B0-LOCAL-REGRESSION-SUBSET-20260924",
+  "createdDate": "2026-09-24",
+  "scope": "Local deterministic unit tests only; no network, host, sudo, packet capture, or formal trial execution.",
+  "runtime": {
+    "python": "3.14.4",
+    "jsonschemaPackageAvailable": false,
+    "alternatePython": "3.13.9",
+    "alternatePythonDistribution": "D:\\Anaconda3\\python.exe",
+    "alternateJsonschemaVersion": "4.25.0"
+  },
+  "subsetRun": {
+    "command": "python -B -m unittest -v test_rdinp_v3b0_attempt_accounting.py test_rdinp_v3b0_d11_late_response_policy.py test_rdinp_v3b0_d11_linearization_races.py test_rdinp_v3b0_message_attempt_reference_map.py test_rdinp_v3b0_terminal_latch_timing_endpoint.py test_rdinp_v3b0_finish_visibility_interleavings_v2.py",
+    "moduleCount": 6,
+    "passedTestCount": 52,
+    "failedTestCount": 0,
+    "exitCode": 0,
+    "status": "PASS_FOR_LISTED_SUBSET"
+  },
+  "additionalPassingSubsetRun": {
+    "command": "python -B -m unittest -v test_rdinp_v3b0_failure_terminalization_budget_candidate_v1.py test_rdinp_v3b0_finish_visibility_interleavings.py test_rdinp_v3b0_timing_envelope_exhaustive_v1.py test_rdinp_v3b0_timing_feasibility_envelope.py",
+    "moduleCount": 4,
+    "passedTestCount": 17,
+    "failedTestCount": 0,
+    "exitCode": 0,
+    "status": "PASS_FOR_LISTED_SUBSET"
+  },
+  "aggregatePassingSubset": {
+    "moduleCount": 10,
+    "passedTestCount": 69,
+    "failedTestCount": 0
+  },
+  "alternateRuntimeSchemaTestRun": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest -v test_rdinp_v3b0_endpoint_typed_timing_profile.py test_rdinp_v3b0_qualification_candidate_profile.py",
+    "moduleCount": 2,
+    "passedTestCount": 18,
+    "failedTestCount": 0,
+    "exitCode": 0,
+    "status": "PASS_FOR_LISTED_SUBSET"
+  },
+  "candidatePlanTestRun": {
+    "command": "python -B -m unittest -v test_rdinp_v3b0_crosshost_matrix_candidate_plan.py",
+    "moduleCount": 1,
+    "passedTestCount": 9,
+    "failedTestCount": 0,
+    "exitCode": 0,
+    "status": "PASS_FOR_LISTED_MODULE"
+  },
+  "consolidatedRun": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest -v test_rdinp_v3b0_attempt_accounting.py test_rdinp_v3b0_d11_late_response_policy.py test_rdinp_v3b0_d11_linearization_races.py test_rdinp_v3b0_message_attempt_reference_map.py test_rdinp_v3b0_terminal_latch_timing_endpoint.py test_rdinp_v3b0_finish_visibility_interleavings_v2.py test_rdinp_v3b0_failure_terminalization_budget_candidate_v1.py test_rdinp_v3b0_finish_visibility_interleavings.py test_rdinp_v3b0_timing_envelope_exhaustive_v1.py test_rdinp_v3b0_timing_feasibility_envelope.py test_rdinp_v3b0_endpoint_typed_timing_profile.py test_rdinp_v3b0_qualification_candidate_profile.py test_rdinp_v3b0_crosshost_matrix_candidate_plan.py",
+    "runtime": "Python 3.13.9 / jsonschema 4.25.0",
+    "moduleCount": 13,
+    "passedTestCount": 96,
+    "failedTestCount": 0,
+    "exitCode": 0,
+    "status": "PASS_FOR_LISTED_TARGETED_MODULES"
+  },
+  "draft202012Validation": {
+    "engine": "jsonschema 4.25.0 / Draft202012Validator",
+    "python": "3.13.9",
+    "schemaMetaValidation": "PASS",
+    "draft202012SchemasChecked": 9,
+    "candidatePlanInstanceValidation": "PASS",
+    "candidatePlanInstanceErrors": 0,
+    "attemptMapSourceSchemaHashes": "MATCH",
+    "candidatePlanSha256": "8af44737d318e6e6c3a37f95c2704f8ca0df74d85a64bad7c9e6f3e7bf5e7215",
+    "candidatePlanSchemaSha256": "41239b05dac0f258592878a6b840c0aacabe8970fefc96cbfafef36e3a9883f5",
+    "attemptReferenceMapSha256": "8409aae8524afb7aa950aedbae89b2a1035285cb901245e4b35588b24dabcf88"
+  },
+  "aggregateTargetedChecks": {
+    "uniqueTestModuleCount": 13,
+    "passedTestCount": 96,
+    "failedTestCount": 0,
+    "executedAcrossMultipleLocalPythonRuntimes": true,
+    "consolidatedSingleRuntimeRun": true,
+    "consolidatedRuntime": "Python 3.13.9 / jsonschema 4.25.0",
+    "fullRepositorySuiteClaimed": false
+  },
+  "primaryInterpreterDependencyResolution": [
+    {
+      "module": "test_rdinp_v3b0_endpoint_typed_timing_profile.py",
+      "python314Result": "IMPORT_BLOCKED: ModuleNotFoundError: No module named 'jsonschema'",
+      "alternatePython313Result": "PASS"
+    },
+    {
+      "module": "test_rdinp_v3b0_qualification_candidate_profile.py",
+      "python314Result": "IMPORT_BLOCKED: ModuleNotFoundError: No module named 'jsonschema'",
+      "alternatePython313Result": "PASS"
+    }
+  ],
+  "overallStatus": "TARGETED_LOCAL_CHECKS_PASS; PRIMARY_PYTHON_3_14_LACKS_JSONSCHEMA",
+  "interpretation": "A consolidated run passed all 96 tests across the thirteen listed modules under the already-installed Anaconda Python 3.13.9/jsonschema 4.25.0. Separate Python 3.14.4 runs also passed 69 dependency-free regression tests and the nine candidate-plan tests, while the two jsonschema-dependent modules could not import on that interpreter. Draft 2020-12 meta-validated the candidate plan schema plus eight message schemas and validated the candidate plan instance with zero errors. This is targeted local verification, not the full repository suite, endpoint qualification, or formal host run; Python 3.14.4 still lacks jsonschema.",
+  "testSourcePins": [
+    {"path": "outputs/test_rdinp_v3b0_attempt_accounting.py", "sha256": "0736ab517ffa151de84286ae9beea62e7ba938dc018dc7fba9f2315f917931d8"},
+    {"path": "outputs/test_rdinp_v3b0_d11_late_response_policy.py", "sha256": "7e895323e4d5a92afcb9bd07472c166efcbcef6843825e71769a1fc062b82e32"},
+    {"path": "outputs/test_rdinp_v3b0_d11_linearization_races.py", "sha256": "f5587d504f795f4992f043cb0d442037427eea495122777d5966466fb972ac9e"},
+    {"path": "outputs/test_rdinp_v3b0_message_attempt_reference_map.py", "sha256": "d0fd80c96560fb13f8501314ffb24c4729a904a4d83e2d8de410462fca285632"},
+    {"path": "outputs/test_rdinp_v3b0_terminal_latch_timing_endpoint.py", "sha256": "01e0dbc18ed9fc60a1737295ed8c1042ef1df1d1113b8ecc5611f5856a9c4811"},
+    {"path": "outputs/test_rdinp_v3b0_finish_visibility_interleavings_v2.py", "sha256": "6fa5c3af7c3fdfe9805351999707b7853a8fda6c807beaa57e5b70aa6a15dbec"},
+    {"path": "outputs/test_rdinp_v3b0_endpoint_typed_timing_profile.py", "sha256": "35ab6206cc4d12243edf0d6d25f99be91e3ea99fced4f9a62ccec72b71904b63"},
+    {"path": "outputs/test_rdinp_v3b0_qualification_candidate_profile.py", "sha256": "c48f87d26dff3b60631ec5fd5a13b6f2d2f08f87215ad2b5aa191c137a72da1a"},
+    {"path": "outputs/test_rdinp_v3b0_failure_terminalization_budget_candidate_v1.py", "sha256": "003bc0e643a1156fa79aefcfbd393278091d08989fa14fa223457b2a436e6990"},
+    {"path": "outputs/test_rdinp_v3b0_finish_visibility_interleavings.py", "sha256": "d7b0b14a9f0bd17c5338fe2e4b0d2fa5da838d76523da9e32b3004a7796c7d7f"},
+    {"path": "outputs/test_rdinp_v3b0_timing_envelope_exhaustive_v1.py", "sha256": "3ea7054fa5bb48818fb816f178b805e7738bc68e474d339e97ef98232cc99ce4"},
+    {"path": "outputs/test_rdinp_v3b0_timing_feasibility_envelope.py", "sha256": "e705710abdb3c4e0a179707da30df40ecab6e6590a0da901699aeafc7d7eb5f1"},
+    {"path": "outputs/test_rdinp_v3b0_crosshost_matrix_candidate_plan.py", "sha256": "d81b79c3fc274627d469e60010714c74bd2e580cce229080339e69bf3f1d04b6"}
+  ],
+  "provenanceLimit": "Pins cover the thirteen listed test-module files; imported implementation modules are not exhaustively bound by this run record. The broader review pin set independently pins selected implementation sources."
+}

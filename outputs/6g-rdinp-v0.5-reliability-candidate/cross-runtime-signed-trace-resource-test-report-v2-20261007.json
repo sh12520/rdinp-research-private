@@ -1,0 +1,433 @@
+{
+  "artifact": "RDINP V0.5 automatic fail-closed same-input signed trace/loss/resource Python-Node composition candidate",
+  "artifactVersionDate": "2026-10-07",
+  "status": "PASS_SCOPED_SNAPSHOT_LOCAL_SYNTHETIC_ONLY",
+  "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+  "localRuntimeVersions": {
+    "python": "3.13.9",
+    "cryptography": "46.0.3",
+    "jsonschema": "4.25.0",
+    "node": "v24.15.0",
+    "isQualifiedRuntimeDomain": false
+  },
+  "verification": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_cross_runtime_signed_trace_resource_v1 tests.test_signed_trace_resource_cross_runtime_v1 -q",
+      "sessionId": 28240,
+      "testsRun": 25,
+      "durationSeconds": 159.537,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "newWrapperMethods": 13,
+      "predecessorMethods": 12,
+      "unifiedAssertions": {
+        "assertedCalls": 239,
+        "acceptedKnown": 22,
+        "acceptedRecovery": 10,
+        "rejected": 207,
+        "mockContractControls": 150,
+        "acceptedRequestBoundFailures": 1,
+        "acceptedResponseBoundFailures": 1
+      },
+      "predecessorComparisons": {
+        "cases": 43,
+        "accepted": 24,
+        "rejected": 19,
+        "sameArchiveCases": 27,
+        "rawRecoveryCases": 16,
+        "acceptedRequestBoundFailures": 1,
+        "acceptedResponseBoundFailures": 1
+      },
+      "scope": "Final 13 automatic wrapper methods plus 12 immutable archive/raw-recovery comparison methods; counts are unit assertions and synthetic comparisons, not independent scientific samples. One accepted known call uses mocked Node output solely to verify process-environment serialization, not independent runtime success."
+    },
+    {
+      "method": "Native API/pin/qualification contract inspection",
+      "parameters": 12,
+      "directDependencyPins": 42,
+      "mandatoryRawChildQualificationFalseFields": 29,
+      "outerQualificationFalseFields": 30
+    },
+    {
+      "method": "Actual closed Node runner process controls in memory, using canonical byte envelopes; private keys stay inside the existing memory-only signer.",
+      "exitCode": 0,
+      "acceptedKnownTupleSerializationRegression": true,
+      "negativeRunnerControls": [
+        {
+          "control": "extra-field",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "missing-field",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "base64-alias",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "selected-cardinality",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "reply-cardinality",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "loss-type",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "expected-type",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "missing-resource",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "history-cap",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "invalid-utf8",
+          "exitCode": 1,
+          "valid": false
+        },
+        {
+          "control": "duplicate-key",
+          "exitCode": 1,
+          "valid": false
+        }
+      ],
+      "isNetworkOrFormalExperiment": false,
+      "privateKeysWrittenOrEmitted": false
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "sessionId": 32932,
+      "ownedProcessId": 67760,
+      "testsRun": 487,
+      "durationSeconds": 823.009,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "liveHandleTerminalObserved": true,
+      "ownedProcessAbsentAfterCompletion": true,
+      "observedTerminalText": "Ran 487 tests in 823.009s\nOK\nRDINP_LOCAL_UNIT_TEST_EXIT_CODE=0\nTranscript stopped",
+      "scope": "Directory snapshot discovered at 09:28:33 UTC before new signed_intent_timeout_evidence_v1.py and tests/test_signed_intent_timeout_evidence_v1.py were added. Does not attest the new timeout module or a current 494-method full suite.",
+      "unifiedAssertions": {
+        "assertedCalls": 239,
+        "acceptedKnown": 22,
+        "acceptedRecovery": 10,
+        "rejected": 207,
+        "mockContractControls": 150,
+        "acceptedRequestBoundFailures": 1,
+        "acceptedResponseBoundFailures": 1
+      },
+      "predecessorComparisons": {
+        "cases": 43,
+        "accepted": 24,
+        "rejected": 19,
+        "sameArchiveCases": 27,
+        "rawRecoveryCases": 16,
+        "acceptedRequestBoundFailures": 1,
+        "acceptedResponseBoundFailures": 1
+      }
+    }
+  ],
+  "verificationPending": [],
+  "developmentEvidence": {
+    "preAdditionalArchiveSourceGatePass": {
+      "testsRun": 13,
+      "durationSeconds": 127.191,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "assertedCalls": 234,
+      "acceptedKnown": 22,
+      "acceptedRecovery": 10,
+      "rejected": 202,
+      "mockContractControls": 145,
+      "scope": "Before final source-authentication guard and missing/nested archive-source controls; not final source attestation."
+    },
+    "initialTupleSerializationProbe": {
+      "processExitCode": 0,
+      "auditValid": false,
+      "errors": [
+        "unsupported JSON value in integer-only profile"
+      ],
+      "pythonAuditPresent": true,
+      "nodeAuditPresent": false,
+      "repair": "Only transport loss tuples are converted to native JSON arrays; private tuple graph remains immutable. Final tests verify serialized request/response label arrays.",
+      "isPassingAuditEvidence": false
+    },
+    "legacyScopeOverAssertionProbe": {
+      "auditValid": false,
+      "errors": [
+        "Node resource projection misrepresented as Python replay"
+      ],
+      "cause": "Wrapper initially required absent legacy v4 offlineReplayVerified field. Mandatory legacy fullPythonAuditEquivalent is false.",
+      "repair": "Require existing equivalence flag false and reject an explicitly raised optional replay flag; do not modify legacy source or invent a missing field requirement."
+    },
+    "singleCommitProbeAfterRepairs": {
+      "processExitCode": 0,
+      "auditValid": true,
+      "crossRuntimeAgreementVerified": true,
+      "localTraceTerminal": "RESOURCE_COMMITTED",
+      "scope": "Development smoke probe, not final suite attestation."
+    },
+    "readOnlyProbeCommandFailure": {
+      "exitCode": 1,
+      "type": "SyntaxError",
+      "cause": "PowerShell native quoting broke an inline Python diagnostic containing nested quotes.",
+      "repair": "Used an in-memory PowerShell here-string; diagnostic printed types/paths only, no key material."
+    },
+    "lostFinalFocusedObservation": {
+      "sessionId": 70719,
+      "state": "HANDLE_MISSING_TERMINAL_OUTPUT_UNAVAILABLE",
+      "lastObservedLiveAtUtc": "2026-10-07 09:08:46 UTC",
+      "handleUnavailableObservedAtUtc": "2026-10-07 09:22:35 UTC",
+      "authoritativeProcessInventoryCount": 0,
+      "verifiedPassingTerminal": false,
+      "restartedLiveProcess": false,
+      "scope": "Fresh local unit verification permitted only after no matching unit process remained; no remote/formal experiment rerun."
+    },
+    "lostRunNotCountedAsPass": true,
+    "newScientificOrOnlineSemanticsChosen": false
+  },
+  "sha256": {
+    "negotiation-phase-plan.schema.json": "15b05275c93b1c7578aa0e1bfeee2cbac094914c2f2d8db78d7aa790b0effa67",
+    "SIGNED-HTTP-PAIR-CANDIDATE-v1-20261007.md": "3b4cdb4b97b7e8a9c2e753be08e2cf18156b5c6591c09e13a9bc4f99f98f5ef7",
+    "COMPLETE-NEGOTIATION-EVIDENCE-CANDIDATE-v1-20261006.md": "041260255e198a6538c7f5e02d400ad49e17a87f901a99569be82e04d835e64f",
+    "signed_trace_resource_node_runner_v1.js": "e63e9d0de8aebb1b452a75807b4815ef6302205c1d94f022f9bc9c1b55d118d9",
+    "PROTOCOL-CONFORMANCE-INDEX-v3-20261006.md": "83128c70f1f95e6aad41cda7c539de95ab2d3524a76be6756b13fb9956c1db5d",
+    "tests/ephemeral_message_signer_v1.js": "65c52fa479ab33c41052c75e1dcb5835b9e3ac1cb70c0dd62273185e9c7c3bec",
+    "tests/test_signed_client_prefix_v1.py": "f0b8f238b71f480cb902a0c169d511c057ae5aa73a6966433a994d8100c637fe",
+    "negotiation.openapi.yaml": "2aa5af68fb5f1002e98f6416925439578a71172c9274a61753e12607669b43bb",
+    "cross_runtime_signed_trace_resource_v1.py": "98f1c8bf027560619c0f06b2806e53d0337ca7bb1551b762856ae3c96c46f5b2",
+    "signed_client_exchanges_v1.py": "b8b0b52ccc5676838a6a24b808f824a66bbcd97f42383700c33ecb176b100363",
+    "known_terminal_ledger_binding_v2.py": "50e87d5f051e126333387bc966e9e788fc642e10e5c6fe235b0ed125f47e0031",
+    "SIGNED-CLIENT-HISTORY-CANDIDATE-v1-20261007.md": "0db2d0d7d4e5f0357752376089f4aade1735454eb19ff99cdef2880b1ed1654e",
+    "signed_http_request_v3.py": "46cec29de60ad22b069781cdb6df948b2eb27e56756cc7aaa3e694562a4d60a6",
+    "signed_trace_resource_evidence_node_v1.js": "e906ab743c61230fc365879092b5732b10616fde5db24790460070522384d659",
+    "PROTOCOL-CONFORMANCE-INDEX-v7-20261007.md": "0ea1b03548cd6c4681b3cf545553ad15ff5488ae574bd3b0671f919397ca5602",
+    "security/verify_cose_es256_node_v1.js": "ecbb01a45d0306234f6c595af20b0ec641ce648a1673347116c42b43e5ddc1d6",
+    "local-message-key-bindings-v1.schema.json": "f08d025a86f897e755c37169c1f9683116de2f090e1426bec94c231e2e56475a",
+    "known_terminal_ledger_binding.py": "f1cc0eced4f447769cf7a2c8eda89aaa373bae472342411dbbe199cc29ed9d0f",
+    "security/verify_cose_es256.py": "53c76077c6949f59f1901629c0ceb812e30086ecfdd739823900f0cc3055e97f",
+    "security/verify_jws_es256_node_v1.js": "467b9c0ea942d9c0ec13d80d899acc20ee4f3c8405903e24d28a3718ca4bc0ae",
+    "PROTOCOL-CONFORMANCE-INDEX-v11-20261007.md": "4495c250208b19fb0f24f03a4e945a21f76a95cc4b3a531f55111c790721e10f",
+    "negotiation_semantics_node_v1.js": "21cf36a8fe904fd03eb60d67e3bdb44bf65d43999dfa3d8b169f7119bbfcfec8",
+    "signed_trace_resource_archive_v1.py": "d9bcad9c67650174450b29fa30d269325993f29587a243954f39197d96a381ea",
+    "tests/test_signed_client_history_v1.py": "9f77426a04f5015fab49c83d99f45bd6f6e1ec30305b6d6f4a635ab5639c4bc9",
+    "signed-http-pair-test-report-v1-20261007.json": "556ad76ccd635674a5370d45c69dd6f6305e48b9fb577093b2f4c3f33a5524b0",
+    "negotiation_trace_transcript.py": "1e1c1e1445cbfaf80727fcef3645cfbc17aab336bc11d8f4d7289a4836234465",
+    "tests/test_signed_trace_resource_cross_runtime_v1.py": "f10c3106e43905ecfb6e40735f8c150ab09f3d7dc44dce21a01b5946c424d6e3",
+    "security/verify_jws_es256_v2.py": "db657fce4ccb7e772a76e491949f3a82f4d54812f7892e24aeb84266af4158f7",
+    "signed-client-prefix-test-report-v1-20261007.json": "bdab89cd3572f51c813c78a3e15326732690201b30be58390ae7b958b7ca944c",
+    "SIGNED-HTTP-REQUEST-INTEROP-CANDIDATE-v3-20261007.md": "7a5b0e662a5d2410fd8407b27e48d1b26b79a48ed2e9ad95b6cf13dc3ed053a4",
+    "tests/test_complete_negotiation_evidence_v1.py": "d97138f8f4bc50bb8c3da54835d221a507afe46f5d85f293a02058a302ec0766",
+    "signed_http_pair_v1.py": "5032acc2d8d5a48ace7746afb21e3270917ffdc36a8f9966bdeb1e0292310f00",
+    "signed-http-request-interop-test-report-v3-20261007.json": "99cb6cbe2fdc042a9caa65f72d6ac6e5669cebc12af3755e789253085197522b",
+    "tests/test_signed_trace_resource_evidence_v1.py": "824a341e7f632898c104eca019888703ca4f00ac5111584100e1f78a56ae761c",
+    "signed_http_request_v2.py": "2e2226c2293b0f46f7d6ef270dad28e0b94bf07eaf37d98cc7116425e2e003ba",
+    "complete-negotiation-evidence-test-report-v1-20261006.json": "f6d70e77889598fa3bb43c968df8a6c4f785e547f303a6988ddfb0e59eb3b89a",
+    "complete_negotiation_evidence_v1.py": "a80b7876f91ce36541c1b6c16035756e3e460973a837bc12c2d800ebc514c32a",
+    "negotiation_message.py": "7434d478e9227af6356af430e1691421094fab0f3a3508be774c17e3ec40c370",
+    "signed_client_prefix_v1.py": "5e3e9cc3032bc8983f7a321090dfff0f923d6c263c8f97ec4459da4f1addd236",
+    "negotiation_phase_plan.py": "dce0a83e3601036bf7d68d4a90822dd20c59fb9893fb79285a5d30552d14ee01",
+    "signed-client-exchanges-test-report-v1-20261007.json": "d0662371e4078ca896f353a34f5d4462f7f5391f774c4796cd3479113ed7dbd7",
+    "tests/test_cross_runtime_signed_trace_resource_v1.py": "b0369275730f4f1914db264946b16b0ada4413ac67e0ce66498d25e77cbee57f",
+    "signed_client_history_node_v1.js": "2e638d7bdede96f9d39025aa4fbc453156f0390ca25fac44edcc0f97fb9892b9",
+    "loss_stream_scope.py": "3b2362c086fe0ce17e6bcd178592394338f3d1a92bd94a46379362c41d77a819",
+    "signed_client_prefix_node_v1.js": "4c09b673565c1a909780aae8ba4d7c7a94d9592a78af5aa941f82e8ad97d2aa2",
+    "SIGNED-TRACE-RESOURCE-CROSS-RUNTIME-TEST-DESIGN-v1-20261007.md": "7f31f9c5d586d2b4ac7ce3827c59d5fec4e7a3eadd43ca7aebdaf449be9e62c9",
+    "signed-client-history-test-report-v1-20261007.json": "7e0fbe9ae034061d34b239e9e52246afed4035f8ee809bcdaf59ddc841cd384f",
+    "NEGOTIATION-OPERATION-ERROR-MATRIX.md": "a05e5a14ba7800cce10aaa443fe52a514837f12fa722756bd80c89716d4b80ad",
+    "UNIFIED-SIGNED-TRACE-RESOURCE-ENTRYPOINT-v1-20261007.md": "02e0a240ea6b543bf471c69407bedb90c2c93ac53a7bdc4af85fa1eced23ec67",
+    "RDINP-PROTOCOL-SPEC-V0.5-CANDIDATE.md": "bf6df69935a54e53e024139515835b9ef55ed989339d1ff1f10cba556dc5f3dc",
+    "negotiation_message_schema_node_v1.js": "d1079c4bcbb8d73f4fe911f42ef19a4d45f54505287da5148efcedf23547dba4",
+    "PROTOCOL-CONFORMANCE-INDEX-v5-20261007.md": "490c90e263b9b12638cedf8db11ef18c819b704c4100daedbcc8488770b6617e",
+    "signed-trace-resource-cross-runtime-test-report-v1-20261007.json": "5c03755d42156d79f5f5f4bda39d7a1da96c94db7fa7c48e1c41af3d507b2037",
+    "negotiation-message.schema.json": "bbc14702237b51c5bf88c515944266bf6b4b1d3e453808f52b335473b71e3abd",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+    "negotiation_terminal_trace.py": "4d4283ac797ab0a33cf7b89f8a77b7daf8dc3834585bd0a5e2b90f71ebc9d2b3",
+    "local_evidence_bundle_node_v1.js": "4888e751bb4206ec7f86364414d7f10a0b5fa3e7f93903330ab14d4984da4f6f",
+    "SIGNED-CLIENT-PREFIX-CANDIDATE-v1-20261007.md": "5484d1c1cbc94c857ceca2cca87e31829a412ca2d773723910dc00a35145df2c",
+    "PROTOCOL-CONFORMANCE-INDEX-v9-20261007.md": "364ccc8c62bf79cde1f7753a07003113af0bfb230fc7fcc64320c9f874a822f3",
+    "jcs_integer_profile.py": "c05fe9f150734213216743e096566fa0ac114034978be52b51d79bc8dce2841f",
+    "NEGOTIATION-WIRE-INTERFACE.md": "1d6d430dfe4475ef5a22704971bf066e7ac7ea4095143f47d8ac8621fbaea3ba",
+    "known_terminal_ledger_binding_v3.py": "77e449a10d331ece76c695249506d84f42cbafdb4c46d142784e565c18d6fa08",
+    "security/README.md": "e75f22222ff61945c36f03a8407c95ec78f9160d659deaba965a712a83dbdd6b",
+    "signed_http_pair_node_v1.js": "626beff383166367a914cc3b538a84552b6b319514e08b87a37236ee97efa0b1",
+    "PROTOCOL-CONFORMANCE-INDEX-v10-20261007.md": "3279e398ce16f948e64fc52d19ba0c5be7a421078e653fe2439ce8874445a7d6",
+    "tests/test_signed_http_pair_v1.py": "81b6b0c3322cd2f24e941a7fb11177301401b3e229884931598b4ce501f585d3",
+    "PROTOCOL-CONFORMANCE-INDEX-v6-20261007.md": "600215dab9acd9654f83bbdabffce7ab0b05a3934d758a297237b412a7d34d96",
+    "signed_client_exchanges_node_v1.js": "642401b17b1d7ae3a489575944c9fd9cc117266bf65135ff81c7b77b3eef7df8",
+    "PROTOCOL-CONFORMANCE-INDEX-v8-20261007.md": "06a89a5bfe3fe0abdff6b0617dd34d40c1c26efffa80da7b8e83a4ce2322fef1",
+    "signed_client_history_v1.py": "b5f83916fd8bc99d6d38493ae76c2cc15f96f55e2510a289a9e3ac4a59a3266f",
+    "tests/test_negotiation_terminal_trace.py": "5dc6d7fa668c1e11507883565252258df90328b71b4cc90faa0c83943208c7b8",
+    "../rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "security/verify_jws_es256.py": "2668a632d9c049771516974d57b8545c3b24366ade478a4b7d14367d62d26546",
+    "request_loss_egress_binding.py": "bdedb7a892f06732090a4b7d86ebf7b7ba20ad29be06deae789f3ec25cd2f591",
+    "roundtrip_reliability.py": "b5afd990f2e3d3f6543332c4b096a82255b36407bb3f7e11e93eb10d3bc9e169",
+    "tests/test_signed_local_evidence_bundle_v1.py": "ea98efcffae3c4a3be7972da085fd1708b86206b0483cddec9e98f47b8d19cb8",
+    "SIGNED-TRACE-RESOURCE-CROSS-RUNTIME-CANDIDATE-v1-20261007.md": "97dab544bbeedcc3b5d50bc0380ecba18036e87fb7232334a10141ae6f16d113",
+    "signed_trace_resource_evidence_v1.py": "d118d37ee92e5decd2592822fbb5a5361decdca1a490942cec7a9c34c4dccaf9",
+    "signed_http_request_node_v1.js": "8a4476f35e05a3c6857923957ab2ff8bc9771109657121c4524f11bacade523d",
+    "resource_ledger.py": "ff0c3be39b73302b8172c702bc3b0e9315040e50ca86e173af1f7e4069170e6c",
+    "signed-trace-resource-evidence-test-report-v2-20261007.json": "c5095881e2227b31669dd6a2babdefaf740ec99140f7999b47bb93e65ceba7cd",
+    "bidirectional_exchange_loss_binding.py": "29ffa3181daf90d5fb75250802e480b366968e21678be78f995dff95b7e1fbd2",
+    "SIGNED-CLIENT-EXCHANGES-CANDIDATE-v1-20261007.md": "9da69f1c224681dc5c322692c73357c065e9300a52a7ece78ebfc650f954197c",
+    "tests/test_signed_http_request_v3.py": "27b1016e487b3dc22fa22e0acc9c9c60a1c07ff77d81554212592030c68f121c",
+    "PROTOCOL-CONFORMANCE-INDEX-v4-20261007.md": "98fe0cbe08078215879f735eb2f9d3d408faaebc02e3c8fb3caef57895b322f0",
+    "SIGNED-TRACE-RESOURCE-EVIDENCE-CANDIDATE-v1-20261007.md": "a839220d02a52238eeb24bdc78de6b94ff13b2da46d11a687cb6e33cc897e158",
+    "tests/test_signed_client_exchanges_v1.py": "f0ee2f9e1f87772f9c5ff719681e9c6b089f67aa5b79e35a62c2caaaf3a81af4",
+    "signed-trace-resource-cross-runtime-test-report-v2-20261007.json": "dae23333a0cf55309c81f4bd57b6ba367331bf3e38f3eccb8fe8cc0054108d11",
+    "cross-runtime-signed-trace-resource-test-report-v1-20261007.json": "a8fb320acc2db8ef191c9c8f5f5c36c3f442d505f35c7109704020bb6c7836de",
+    "cross-runtime-signed-trace-resource-full-suite-v1-20261007.log": "0cc8a9c5a8d0aa8a7ecaf5304d4fbd196b01443b61147749c5412c8a3615b7b9"
+  },
+  "sourcePinsRecordedAtUtc": "2026-10-07 09:31:22 UTC",
+  "verifiedLocalScope": {
+    "acceptanceScope": "PYTHON_NODE_SIGNED_TRACE_RESOURCE_INTERSECTION_V1_CANDIDATE",
+    "knownUsesExactImmutableArchiveAndNoLiveSourceLedger": true,
+    "recoveryRequiresExplicitNoResourceArchive": true,
+    "allSuppliedSelectedDroppedAndNonselectedMessagesSigned": true,
+    "privateNativeInputGraphSharedAcrossAuditsTransportAndManifest": true,
+    "rawCallerGraphManifestRecomputedEvenIfBothChildManifestsAgree": true,
+    "eitherRuntimeFailureOrEvidenceDisagreementHasNoFallback": true,
+    "allFailedResultsRetainNoOuterCandidateManifestOrAgreedEvidence": true,
+    "finiteObservedBurstFailureCanBeInternallyValid": true,
+    "nodeUsesPython": false,
+    "nodeExecutesSQLite": false,
+    "nodeAtomicSnapshotBindingVerifiedAlways": false,
+    "nodeResourceSnapshotReplayEquivalent": false,
+    "fullInputFormalEquivalenceProved": false,
+    "rootQualificationFieldsAlwaysFalse": 30,
+    "archiveSourceAuthenticationIsNotClaimed": true,
+    "remoteResourceOutcomeAlways": "UNKNOWN",
+    "safeToApplyResourceEffect": false,
+    "nodeToolTimeoutSeconds": 30,
+    "postCaptureNodeOutputByteCap": 16777216,
+    "runnerEnvelopeByteCap": 121634816,
+    "toolLimitsAreProtocolBounds": false,
+    "postCaptureOutputCapIsProcessMemoryIsolation": false,
+    "unimplemented": [
+      "ASSUMPTION_BOUND_EXCEEDED full signed finite-evidence composition",
+      "online recovery admission/window",
+      "production trust/nonce authority",
+      "real resource controller effects/time bridge"
+    ],
+    "testCountersAreIndependentScientificSamples": false
+  },
+  "previousPassingDirectorySuite": {
+    "report": "signed-trace-resource-cross-runtime-test-report-v2-20261007.json",
+    "testsRun": 474,
+    "durationSeconds": 984.95,
+    "exitCode": 0,
+    "scope": "Run started before current automatic wrapper and runner/test additions; not current full directory coverage."
+  },
+  "historicalPinVerification": {
+    "priorArtifactPinsChecked": 81,
+    "priorMismatches": [],
+    "d7HistoricalPinsChecked": 7,
+    "d7Mismatches": [],
+    "d7HistoricalTests": 22,
+    "d7RerunThisTurn": false,
+    "d7V2V3ApprovedOrFrozen": false,
+    "currentCheckpointPinsChecked": 88,
+    "currentCheckpointMismatches": []
+  },
+  "qualification": {
+    "trustRootQualified": false,
+    "senderKeyOwnershipAuthenticated": false,
+    "keyValidityAndRevocationVerified": false,
+    "noncePersistenceVerified": false,
+    "captureProvenanceVerified": false,
+    "requestAttemptHistoryVerified": false,
+    "actualRequestEgressVerified": false,
+    "responseArrivalVerified": false,
+    "actualHttpRouteVerified": false,
+    "planSourceAuthenticated": false,
+    "timingContractDigestVerified": false,
+    "compositionProfileQualified": false,
+    "operationPrerequisitesVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "deadlineIndependentlyVerified": false,
+    "futureLossBoundQualified": false,
+    "knownTerminalVerified": false,
+    "recoveryWindowVerified": false,
+    "safeToApplyResourceEffect": false,
+    "publicationEligible": false,
+    "hostEvidenceQualified": false,
+    "fullProtocolQualified": false,
+    "responseEgressVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "snapshotSourceAuthenticated": false,
+    "serverClockQualified": false,
+    "traceToServerTimeBridgeVerified": false,
+    "eventTimestampIsEffectLinearization": false,
+    "planTraceLedgerCryptographicallyAuthenticated": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+    "archiveSourceAuthenticated": false
+  },
+  "ownerDecisionVerification": {
+    "approved": false,
+    "protocolDecisionFrozen": false,
+    "formalHostRunAllowed": false,
+    "D1ThroughD11StillPending": true,
+    "newScientificOrOnlinePolicyDecisionMade": false
+  },
+  "changeScope": {
+    "productionSchemaChanged": false,
+    "productionEnumsChanged": false,
+    "historicalSnapshotsOrOriginalEvidenceOverwritten": false,
+    "ownerSelectionsFilled": false,
+    "remoteExperimentRun": false,
+    "formalExperimentRun": false,
+    "deploymentRun": false,
+    "sudoUsed": false,
+    "networkNamespaceUsed": false,
+    "ephemeralPrivateKeysWrittenOrEmitted": false
+  },
+  "savedArtifactValidation": {
+    "reportJsonParsed": true,
+    "sha256PinEntries": 90,
+    "postSavePinMismatches": [],
+    "isPassingScopedSnapshotSuiteEvidence": true,
+    "isCurrentDirectoryWithTimeoutFullSuiteEvidence": false,
+    "isScientificQualification": false
+  },
+  "reportSavedAtUtc": "2026-10-07 09:46 UTC",
+  "nextAction": "Continue independent versioned Node INTENT timeout same-input evidence join. New Python timeout has separate seven-method evidence, not covered by this earlier full-suite snapshot. Do not rewrite old modules, production schema/enums, original evidence, owner selections or qualification state.",
+  "reportVersion": "v2",
+  "preservedCheckpoint": {
+    "path": "cross-runtime-signed-trace-resource-test-report-v1-20261007.json",
+    "sha256": "a8fb320acc2db8ef191c9c8f5f5c36c3f442d505f35c7109704020bb6c7836de",
+    "overwritten": false
+  },
+  "originalTranscriptFinalization": {
+    "path": "cross-runtime-signed-trace-resource-full-suite-v1-20261007.log",
+    "sha256": "0cc8a9c5a8d0aa8a7ecaf5304d4fbd196b01443b61147749c5412c8a3615b7b9",
+    "noClobberPreserved": true,
+    "numericExitMarkerObserved": 0,
+    "stoppedFooterObserved": true,
+    "nativeUnittestSummaryCaptured": false,
+    "fullNativeStdoutCaptured": false,
+    "logAloneProves487PassingTests": false,
+    "passingProofSource": "Actual completed live handle session 32932, exit 0, 487/823.009/OK. Transcript is supplementary process evidence only.",
+    "limitation": "PowerShell Start-Transcript did not retain native unittest summary/stdout. Header text and numeric exit marker are not test summary evidence."
+  }
+}

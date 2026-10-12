@@ -1,0 +1,838 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "generatedAt": "2026-09-20T11:23:34.382Z",
+  "profiles": [
+    "RDINP-JWS-ES256-JCS-2026A",
+    "RDINP-COSE-ES256-JCS-2026A"
+  ],
+  "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+  "keyUse": "PUBLIC TEST VECTOR ONLY; NOT FOR PRODUCTION",
+  "publicKeySpkiPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgcnR4rNHtgHoaSczCVpdv5U4gW14\nP5KZ7RwcyyhXN/Mizb5MMi1pmKt1Mr25NnSzni4uYXyID8I5WZyeL75NLQ==\n-----END PUBLIC KEY-----\n",
+  "vectors": [
+    {
+      "caseId": "COMPOSITION-INTENT_REQUEST-JWS-ES256",
+      "caseClass": "INTENT_REQUEST",
+      "messageType": "INTENT_REQUEST",
+      "terminalState": null,
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "intent-request.json",
+      "canonicalPayloadBytes": 723,
+      "artifactBytes": 442,
+      "signedWireBytes": 1398,
+      "wireExpansionBytes": 675,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "INTENT_REQUEST",
+        "messageId": "00000000-0000-4000-8000-000000000001",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "intent-neg-example-001",
+        "sender": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "recipient": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "createdAt": "2026-09-20T10:00:00Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "requestedResources": {
+            "cpuMilli": 3000,
+            "bandwidthKbps": 12000
+          },
+          "observedResourceEpoch": 1,
+          "timingContractDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-intent_request-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLWludGVudF9yZXF1ZXN0LWp3cy0wMDEiLCJyZGlucF9zY29wZSI6IlJESU5QLUNPTVBPU0lUSU9OLVYwLjQtRFJBRlQiLCJ0eXAiOiJhcHBsaWNhdGlvbi9yZGlucCtqd3MifQ..ERCc18hnZPEkgzwuYjBqJ6MC3P8U_wkRGUBP_ozg-JrTmLV9z8bKpMBIW1bbtlB-IDSnIAiQtwbojnDka2pRdQ"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-INTENT_REQUEST-COSE-ES256",
+      "caseClass": "INTENT_REQUEST",
+      "messageType": "INTENT_REQUEST",
+      "terminalState": null,
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "intent-request.json",
+      "canonicalPayloadBytes": 723,
+      "artifactBytes": 208,
+      "signedWireBytes": 1234,
+      "wireExpansionBytes": 511,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "INTENT_REQUEST",
+        "messageId": "00000000-0000-4000-8000-000000000001",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "intent-neg-example-001",
+        "sender": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "recipient": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "createdAt": "2026-09-20T10:00:00Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "requestedResources": {
+            "cpuMilli": 3000,
+            "bandwidthKbps": 12000
+          },
+          "observedResourceEpoch": 1,
+          "timingContractDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-intent_request-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYiKUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4I2NvbXBvc2l0aW9uLWludGVudF9yZXF1ZXN0LWNvc2UtMDAxOgABEXFrSkNTLVJGQzg3ODWg9lhA_KeVNQuCmzWBCd9Ih6m__CMoPXixvTpYPTVKM4XheRlU4DfoNSWL9g525FcCIzagvc2GnA-vypl4JDvB45SHXA"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-INTENT_DECISION-JWS-ES256",
+      "caseClass": "INTENT_DECISION",
+      "messageType": "INTENT_DECISION",
+      "terminalState": null,
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "intent-offer.json",
+      "canonicalPayloadBytes": 817,
+      "artifactBytes": 443,
+      "signedWireBytes": 1494,
+      "wireExpansionBytes": 677,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": false,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "INTENT_DECISION",
+        "messageId": "00000000-0000-4000-8000-000000000002",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "intent-neg-example-001",
+        "sender": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-20T10:00:00.020Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "status": "RESOURCE_OFFER",
+          "reason": "RESOURCE_RESERVED",
+          "resourceEpoch": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reservationId": "reservation-example-001",
+          "fencingToken": 1,
+          "reservationExpiresAt": "2026-09-20T10:00:00.310Z"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-intent_decision-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLWludGVudF9kZWNpc2lvbi1qd3MtMDAxIiwicmRpbnBfc2NvcGUiOiJSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUIiwidHlwIjoiYXBwbGljYXRpb24vcmRpbnArandzIn0..ejvI0Ykcd5mEwlNOQE8Q7SyuA9kgTJUo9zSs7A8ouIZ1bgzyK6RhAtoLladuslNTtfBDT2iW20-CHNXPE_IXnQ"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-INTENT_DECISION-COSE-ES256",
+      "caseClass": "INTENT_DECISION",
+      "messageType": "INTENT_DECISION",
+      "terminalState": null,
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "intent-offer.json",
+      "canonicalPayloadBytes": 817,
+      "artifactBytes": 209,
+      "signedWireBytes": 1330,
+      "wireExpansionBytes": 513,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "INTENT_DECISION",
+        "messageId": "00000000-0000-4000-8000-000000000002",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "intent-neg-example-001",
+        "sender": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-20T10:00:00.020Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "status": "RESOURCE_OFFER",
+          "reason": "RESOURCE_RESERVED",
+          "resourceEpoch": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reservationId": "reservation-example-001",
+          "fencingToken": 1,
+          "reservationExpiresAt": "2026-09-20T10:00:00.310Z"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-intent_decision-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYiaUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4JGNvbXBvc2l0aW9uLWludGVudF9kZWNpc2lvbi1jb3NlLTAwMToAARFxa0pDUy1SRkM4Nzg1oPZYQDZvwAyDjbHM4iNh2VfbnqUIolzdzXWuaVXb8vh2-mnh5-rhBTQ0gQtP5_Tr4mNs1uZBq6J0q6cBPAzRzobjAIU"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-COMMIT_REQUEST-JWS-ES256",
+      "caseClass": "COMMIT_REQUEST",
+      "messageType": "COMMIT_REQUEST",
+      "terminalState": null,
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "commit-request.json",
+      "canonicalPayloadBytes": 711,
+      "artifactBytes": 442,
+      "signedWireBytes": 1386,
+      "wireExpansionBytes": 675,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "COMMIT_REQUEST",
+        "messageId": "00000000-0000-4000-8000-000000000003",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "commit-neg-example-001",
+        "sender": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "recipient": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "createdAt": "2026-09-20T10:00:00.100Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "reservationId": "reservation-example-001",
+          "resourceEpoch": 1,
+          "fencingToken": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-commit_request-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLWNvbW1pdF9yZXF1ZXN0LWp3cy0wMDEiLCJyZGlucF9zY29wZSI6IlJESU5QLUNPTVBPU0lUSU9OLVYwLjQtRFJBRlQiLCJ0eXAiOiJhcHBsaWNhdGlvbi9yZGlucCtqd3MifQ..Cw-TqXGeK8mGHGW0RJM0rQm_CUV5xC8SrHsfh9t7pomAG0etbe1qUtrmEzt96dX-DT7rAPQ1aTlMum9mhVUYiA"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-COMMIT_REQUEST-COSE-ES256",
+      "caseClass": "COMMIT_REQUEST",
+      "messageType": "COMMIT_REQUEST",
+      "terminalState": null,
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "commit-request.json",
+      "canonicalPayloadBytes": 711,
+      "artifactBytes": 208,
+      "signedWireBytes": 1222,
+      "wireExpansionBytes": 511,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "COMMIT_REQUEST",
+        "messageId": "00000000-0000-4000-8000-000000000003",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "commit-neg-example-001",
+        "sender": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "recipient": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "createdAt": "2026-09-20T10:00:00.100Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "reservationId": "reservation-example-001",
+          "resourceEpoch": 1,
+          "fencingToken": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-commit_request-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYiKUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4I2NvbXBvc2l0aW9uLWNvbW1pdF9yZXF1ZXN0LWNvc2UtMDAxOgABEXFrSkNTLVJGQzg3ODWg9lhArusgSuyRkSs9ykAxmnYmUM3TPfv5CY1NgOrkJvUud7TWqAB3vOyuPc2mO4_IhT4zPrb9_qfRY_1enOTbr5979Q"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-COMMIT_RECEIPT-JWS-ES256",
+      "caseClass": "COMMIT_RECEIPT",
+      "messageType": "COMMIT_RECEIPT",
+      "terminalState": null,
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "commit-receipt.json",
+      "canonicalPayloadBytes": 800,
+      "artifactBytes": 442,
+      "signedWireBytes": 1475,
+      "wireExpansionBytes": 675,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": false,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "COMMIT_RECEIPT",
+        "messageId": "00000000-0000-4000-8000-000000000004",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "commit-neg-example-001",
+        "sender": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-20T10:00:00.120Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "status": "RESOURCE_COMMITTED",
+          "reason": "COMMIT_APPLIED",
+          "reservationId": "reservation-example-001",
+          "acceptedResourceEpoch": 1,
+          "currentResourceEpoch": 2,
+          "fencingToken": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-commit_receipt-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLWNvbW1pdF9yZWNlaXB0LWp3cy0wMDEiLCJyZGlucF9zY29wZSI6IlJESU5QLUNPTVBPU0lUSU9OLVYwLjQtRFJBRlQiLCJ0eXAiOiJhcHBsaWNhdGlvbi9yZGlucCtqd3MifQ..88XZXROmi-HRvhNrX0hMGmcz78x4pqaurNnRYX86KaY2pZ7fln-iR2fqaxFnmTqy99cx--S22PKP8xRy30efsw"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-COMMIT_RECEIPT-COSE-ES256",
+      "caseClass": "COMMIT_RECEIPT",
+      "messageType": "COMMIT_RECEIPT",
+      "terminalState": null,
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "commit-receipt.json",
+      "canonicalPayloadBytes": 800,
+      "artifactBytes": 208,
+      "signedWireBytes": 1311,
+      "wireExpansionBytes": 511,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "messageType": "COMMIT_RECEIPT",
+        "messageId": "00000000-0000-4000-8000-000000000004",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "requestId": "commit-neg-example-001",
+        "sender": {
+          "agentId": "agent-responder",
+          "role": "RESPONDER"
+        },
+        "recipient": {
+          "agentId": "agent-initiator",
+          "role": "INITIATOR"
+        },
+        "createdAt": "2026-09-20T10:00:00.120Z",
+        "profile": {
+          "profileId": "rdinp-composition-b2-5ms",
+          "profileVersion": 1,
+          "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "body": {
+          "status": "RESOURCE_COMMITTED",
+          "reason": "COMMIT_APPLIED",
+          "reservationId": "reservation-example-001",
+          "acceptedResourceEpoch": 1,
+          "currentResourceEpoch": 2,
+          "fencingToken": 1,
+          "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-commit_receipt-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYiKUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4I2NvbXBvc2l0aW9uLWNvbW1pdF9yZWNlaXB0LWNvc2UtMDAxOgABEXFrSkNTLVJGQzg3ODWg9lhAA5Mloy84rjezt43Z81yMp3W-4vUiP20UqTE62Jw7yjaeeG6cyLldXM4W0r3JuUOPy2MwlvQIKK-I9qX3zzTvzw"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_RESOURCE_COMMITTED-JWS-ES256",
+      "caseClass": "TERMINAL_RESOURCE_COMMITTED",
+      "messageType": null,
+      "terminalState": "RESOURCE_COMMITTED",
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "terminal-committed.json",
+      "canonicalPayloadBytes": 577,
+      "artifactBytes": 459,
+      "signedWireBytes": 1282,
+      "wireExpansionBytes": 705,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "RESOURCE_COMMITTED",
+        "reason": "COMMIT_APPLIED",
+        "resourceDisposition": "CONFIRMED",
+        "remoteEffectKnown": true,
+        "attempts": 3,
+        "elapsedMs": 143.4,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_resource_committed-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLXRlcm1pbmFsX3Jlc291cmNlX2NvbW1pdHRlZC1qd3MtMDAxIiwicmRpbnBfc2NvcGUiOiJSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUIiwidHlwIjoiYXBwbGljYXRpb24vcmRpbnArandzIn0..c-cFKEwaXkaTQ-HWHjpRr9u1Qgk-XPOf8z_9ThLLNUQZxO7vPCcdQpuVJlp7twBr5BI7irQakg2he-y7n4bpPQ"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_RESOURCE_COMMITTED-COSE-ES256",
+      "caseClass": "TERMINAL_RESOURCE_COMMITTED",
+      "messageType": null,
+      "terminalState": "RESOURCE_COMMITTED",
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "terminal-committed.json",
+      "canonicalPayloadBytes": 577,
+      "artifactBytes": 221,
+      "signedWireBytes": 1118,
+      "wireExpansionBytes": 541,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-001",
+        "intentId": "intent-example-001",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "RESOURCE_COMMITTED",
+        "reason": "COMMIT_APPLIED",
+        "resourceDisposition": "CONFIRMED",
+        "remoteEffectKnown": true,
+        "attempts": 3,
+        "elapsedMs": 143.4,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_resource_committed-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYlaUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4MGNvbXBvc2l0aW9uLXRlcm1pbmFsX3Jlc291cmNlX2NvbW1pdHRlZC1jb3NlLTAwMToAARFxa0pDUy1SRkM4Nzg1oPZYQP7Mhv8QC1J8Xpa9TE8DUKZOMNJSS3bGqYlu3DIdqK8TXNO2Qa_I2vI53p26dBbVkG-LytV3htvyJYSWiuqsvkc"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_ASSUMPTION_BOUND_EXCEEDED-JWS-ES256",
+      "caseClass": "TERMINAL_ASSUMPTION_BOUND_EXCEEDED",
+      "messageType": null,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "terminal-assumption-exceeded.json",
+      "canonicalPayloadBytes": 536,
+      "artifactBytes": 468,
+      "signedWireBytes": 1257,
+      "wireExpansionBytes": 721,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-002",
+        "intentId": "intent-example-002",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+        "reason": "NO_CONFIRMED_INTENT_RESPONSE",
+        "resourceDisposition": "UNKNOWN",
+        "remoteEffectKnown": false,
+        "attempts": 3,
+        "elapsedMs": 170.14,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": null,
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_assumption_bound_exceeded-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLXRlcm1pbmFsX2Fzc3VtcHRpb25fYm91bmRfZXhjZWVkZWQtandzLTAwMSIsInJkaW5wX3Njb3BlIjoiUkRJTlAtQ09NUE9TSVRJT04tVjAuNC1EUkFGVCIsInR5cCI6ImFwcGxpY2F0aW9uL3JkaW5wK2p3cyJ9..coHxw-VnDcKXjP_UpO-O5eSLoZj5EUUCDtvnx828LlZdOPWPxEQeEtv8oMRngYzRZSzX1hOJaHe8I_-CCMA2bg"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_ASSUMPTION_BOUND_EXCEEDED-COSE-ES256",
+      "caseClass": "TERMINAL_ASSUMPTION_BOUND_EXCEEDED",
+      "messageType": null,
+      "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "terminal-assumption-exceeded.json",
+      "canonicalPayloadBytes": 536,
+      "artifactBytes": 228,
+      "signedWireBytes": 1093,
+      "wireExpansionBytes": 557,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-002",
+        "intentId": "intent-example-002",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+        "reason": "NO_CONFIRMED_INTENT_RESPONSE",
+        "resourceDisposition": "UNKNOWN",
+        "remoteEffectKnown": false,
+        "attempts": 3,
+        "elapsedMs": 170.14,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": null,
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_assumption_bound_exceeded-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYnKUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4N2NvbXBvc2l0aW9uLXRlcm1pbmFsX2Fzc3VtcHRpb25fYm91bmRfZXhjZWVkZWQtY29zZS0wMDE6AAERcWtKQ1MtUkZDODc4NaD2WEBBG0NdJexQbWlbnPZphJGAuGAJ5dUtL9wyF4Aa_-M-LFDzmPCiQajelNwf8frlXbuML4nx2DUINMXznG-2cEvp"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_RECOVERY_REQUIRED-JWS-ES256",
+      "caseClass": "TERMINAL_RECOVERY_REQUIRED",
+      "messageType": null,
+      "terminalState": "RECOVERY_REQUIRED",
+      "format": "JWS-COMPACT-DETACHED",
+      "binding": "HTTP_JSON",
+      "sourceExample": "terminal-recovery-required.json",
+      "canonicalPayloadBytes": 586,
+      "artifactBytes": 458,
+      "signedWireBytes": 1289,
+      "wireExpansionBytes": 703,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-004",
+        "intentId": "intent-example-004",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "RECOVERY_REQUIRED",
+        "reason": "UNCONFIRMED_COMMIT_EFFECT",
+        "resourceDisposition": "UNKNOWN",
+        "remoteEffectKnown": false,
+        "attempts": 3,
+        "elapsedMs": 399.2,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "JWS-COMPACT-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_recovery_required-jws-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMSIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImNvbXBvc2l0aW9uLXRlcm1pbmFsX3JlY292ZXJ5X3JlcXVpcmVkLWp3cy0wMDEiLCJyZGlucF9zY29wZSI6IlJESU5QLUNPTVBPU0lUSU9OLVYwLjQtRFJBRlQiLCJ0eXAiOiJhcHBsaWNhdGlvbi9yZGlucCtqd3MifQ..rq-TY7ETln1wC0Pq6iAgMprWyW1Ro9l6CjVaNYsThxUz0LUTShDM5cGeXnQ3ql2lbf1NfHFTnwfhlOkEM40S8w"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    },
+    {
+      "caseId": "COMPOSITION-TERMINAL_RECOVERY_REQUIRED-COSE-ES256",
+      "caseClass": "TERMINAL_RECOVERY_REQUIRED",
+      "messageType": null,
+      "terminalState": "RECOVERY_REQUIRED",
+      "format": "COSE-SIGN1-DETACHED",
+      "binding": "UDP_CONSTRAINED",
+      "sourceExample": "terminal-recovery-required.json",
+      "canonicalPayloadBytes": 586,
+      "artifactBytes": 220,
+      "signedWireBytes": 1125,
+      "wireExpansionBytes": 539,
+      "maxDatagramBytes": 1400,
+      "singleDatagram": true,
+      "signatureBytes": 64,
+      "signedMessage": {
+        "protocol": "6G-RDINP",
+        "version": "0.4-draft",
+        "recordType": "NEGOTIATION_TERMINAL_RECORD",
+        "negotiationId": "neg-example-004",
+        "intentId": "intent-example-004",
+        "profileId": "rdinp-composition-b2-5ms",
+        "profileVersion": 1,
+        "terminalState": "RECOVERY_REQUIRED",
+        "reason": "UNCONFIRMED_COMMIT_EFFECT",
+        "resourceDisposition": "UNKNOWN",
+        "remoteEffectKnown": false,
+        "attempts": 3,
+        "elapsedMs": 399.2,
+        "terminalDeadlineMs": 400,
+        "deadlineMet": true,
+        "decisionDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "signature": {
+          "alg": "ES256",
+          "canonicalization": "JCS-RFC8785",
+          "format": "COSE-SIGN1-DETACHED",
+          "kid": "did:example:composition-test#es256-1",
+          "nonce": "composition-terminal_recovery_required-cose-001",
+          "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+          "value": "0oRYlKUBJgRYJGRpZDpleGFtcGxlOmNvbXBvc2l0aW9uLXRlc3QjZXMyNTYtMToAARFveBxSRElOUC1DT01QT1NJVElPTi1WMC40LURSQUZUOgABEXB4L2NvbXBvc2l0aW9uLXRlcm1pbmFsX3JlY292ZXJ5X3JlcXVpcmVkLWNvc2UtMDAxOgABEXFrSkNTLVJGQzg3ODWg9lhAmAdCDqDGLJeiaCZohmeFw5wthCx_13ACeW_ra9RHpuWOSoVB0kgsDurrh-VjfUegEJWFF2z-Rth_OVBrWQGkCg"
+        }
+      },
+      "checks": {
+        "validSignature": true,
+        "reorderedProperties": true,
+        "payloadTamperRejected": true,
+        "wrongScopeRejected": true,
+        "wrongNonceRejected": true,
+        "wrongKeyRejected": true
+      }
+    }
+  ]
+}

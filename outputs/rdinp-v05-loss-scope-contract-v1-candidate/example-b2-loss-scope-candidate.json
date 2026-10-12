@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "recordVersion": "rdinp-v05-loss-scope-contract-v1-candidate",
+  "recordStatus": "CANDIDATE",
+  "sourcePhasePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "negotiationId": "synthetic-negotiation-1",
+  "initiatorId": "synthetic-agent-a",
+  "responderId": "synthetic-resource-authority",
+  "scopeRule": "PER_NEGOTIATION_OPERATION_PHASE_ELIGIBLE_EGRESS",
+  "responseCorrelationRule": "RESPONSE_TO_ATTEMPT_AND_REQUEST_PAYLOAD_SHA256",
+  "otherTrafficPolicy": "EXCLUDE_FROM_TARGET_LOSS_RUN_ACCOUNT_SEPARATELY",
+  "networkDuplicationPolicy": "OPEN_UNQUALIFIED",
+  "phaseScopes": [
+    {"phaseId": "INTENT_INITIAL", "operationId": "synthetic-intent-op-1", "requestType": "INTENT_REQUEST", "responseType": "INTENT_DECISION", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9},
+    {"phaseId": "INTENT_REPLAY", "operationId": "synthetic-intent-op-1", "requestType": "INTENT_REQUEST", "responseType": "INTENT_DECISION", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9},
+    {"phaseId": "COMMIT_INITIAL", "operationId": "synthetic-commit-op-1", "requestType": "COMMIT_REQUEST", "responseType": "COMMIT_RECEIPT", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9},
+    {"phaseId": "COMMIT_REPLAY", "operationId": "synthetic-commit-op-1", "requestType": "COMMIT_REQUEST", "responseType": "COMMIT_RECEIPT", "requestLossBurstBound": 2, "responseLossBurstBound": 2, "maxAttempts": 9}
+  ],
+  "approved": false,
+  "hardBoundQualified": false,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+}

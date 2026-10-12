@@ -1,0 +1,162 @@
+{
+  "study": "RDINP Day57 kernel network environment readiness",
+  "generatedOn": "2026-09-16",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "3c58ea55704c0b8cbc499ca083f1d20891eee52e00505ebfabfd66143c594327"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "e0839dc68560ebfbfbaeb7d3260439a71abf5d74ec739588acb2533e4fcedf79"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-environment-capabilities.svg",
+      "sha256": "f0de56b61770dbaf47ce459ecfa0b3891deef8c1b89d1061af2b27092d21148b"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-package-validation.svg",
+      "sha256": "1c051eee3bceca876a4d12a1975cd1cda700662241fa830da4b14a2eccd09d8c"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-kernel-evidence.svg",
+      "sha256": "e2266c0b90cf332b0ab2de018773cd9ae0ab3f4eec2498020160a0ae66046f26"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "892f102e55383c84da0595904e0ce400752e8707bf732d4ec921a5e3e8285059"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "9331da49d67e1e596b315e303ca86b066dd080c0fec0401d2f1755a35017ab9a"
+    },
+    {
+      "path": "analyze_environment_readiness.py",
+      "sha256": "9c9e72c7b082ed37b528e61f95a604990a446b9a1f3118dce0e36fdb27eac522"
+    },
+    {
+      "path": "data/environment-capability.json",
+      "sha256": "e0ab99a6841538b3ec309092758ff8cd3ad7add84dab437f9b13b46ad1d307c7"
+    },
+    {
+      "path": "data/environment-requirements.csv",
+      "sha256": "35c79d9e0d3c2b57bd93e15ddd1ff18853dcb67c97a3772ab563ae40c2c20008"
+    },
+    {
+      "path": "data/evidence-validation.json",
+      "sha256": "f5021a5a8c3b686d8836a18546daeaeffc788c2ee65e5a00f57c27094706fb02"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.client.jsonl",
+      "sha256": "b30d23599d41583b73e0dfd753f887238c184bd6ede5da34773664a73ead06c4"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.conntrack.txt",
+      "sha256": "19d9cafaf90a9519de116332e30645eca9c4004afc505c990c3ef8643c439b35"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.iptables-stats.txt",
+      "sha256": "5155bebeeeaec0f4c77264f47ab86b1b9bbf1ff08dc2714401514cc8b9fc58fa"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.pcap",
+      "sha256": "defbb04ee46ae33fda3144e6cd6b916537e18a389a186961910a41a522b5c848"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.ping.txt",
+      "sha256": "5437b2ad275a422a40c9349aa151f912f9e18ee7b5036daa909cefade26fa4d6"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.server.jsonl",
+      "sha256": "afeb13ed127f7e6157e69757153d9db552203e59a35729bf86d87e8280c3b318"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.tc-stats.txt",
+      "sha256": "5364732832d27070dca3711c2928e38cbd7f914863029697683c48b80e28d5de"
+    },
+    {
+      "path": "data/kernel-baseline/DAY57-EMPTY-BASELINE.tcpdump.log",
+      "sha256": "02269b0b6968813fc10f938f5a3359a4e9798d272571716623bfb3e1c85b6292"
+    },
+    {
+      "path": "data/package-validation.json",
+      "sha256": "ce4b6653a3fcff32fb6231285b2a524734ae070f7c338dbbf20370701a790dad"
+    },
+    {
+      "path": "data/shell-syntax.json",
+      "sha256": "26fa7badd9f373ae6bd9b5182f969aea689566e17645661f2a9bbdf39eafcfd4"
+    },
+    {
+      "path": "INSTALL-PREREQUISITES.md",
+      "sha256": "e3fe95fa897088413abd48812f8d44bacdc1391004faeb920ae21afda008814f"
+    },
+    {
+      "path": "Invoke-KernelBaseline.ps1",
+      "sha256": "7cd9948021a321f4aaf8da38b58c974198454540bc1e588ab5a91dab1bb7f05a"
+    },
+    {
+      "path": "linux/apply-exact-loss.sh",
+      "sha256": "51a6edc4055461c1a9993089018d6fde45bd0adca329a200eecb54469177e5a4"
+    },
+    {
+      "path": "linux/cleanup-netns.sh",
+      "sha256": "b56db36f4359f3695056b60817c806df0b21b17382da8f6c12c4bf0e52e0b5b2"
+    },
+    {
+      "path": "linux/setup-netns.sh",
+      "sha256": "2256fb23852d8d973c283ed76475149064900db104654e28edccd52e40847643"
+    },
+    {
+      "path": "linux/start-capture.sh",
+      "sha256": "eab3d9fca9bf19cd0462e05f5da495bf6aa654b37869ea5a0b859ffa65b8c10c"
+    },
+    {
+      "path": "linux/stop-capture.sh",
+      "sha256": "2783502e5bb9e907d6b613c137626901fbb0149a06099dd33c6d83d107f7841c"
+    },
+    {
+      "path": "linux/udp_echo_server.py",
+      "sha256": "75fa5b103a5b7d845fe505a163458eeb9e21b72403c9333f784ed45f799a8cac"
+    },
+    {
+      "path": "linux/udp_probe_client.py",
+      "sha256": "9c7d7f6a091c506f403e71b1db4be58a954a8cc2b940450639b06f3fab845270"
+    },
+    {
+      "path": "linux/verify-empty-baseline.sh",
+      "sha256": "15b7e88f0dc623c847b51be609e1129ac53bc4d251111aaafd224c47e7a590c4"
+    },
+    {
+      "path": "probe_environment.ps1",
+      "sha256": "1894e99acb440b3022fbef4b064d761d4720a56579aced9ece03dff8749673ba"
+    },
+    {
+      "path": "README.md",
+      "sha256": "58b999a2cf5a76750d79fc54d6f63dabb343763f6c3df62c0d17a07348dab494"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "50adfdfa70530bd817741a64e9d9f7f8721412237fe26787bfb482da159c8801"
+    },
+    {
+      "path": "Test-EnvironmentReadiness.ps1",
+      "sha256": "e5c598979945357341ded3f51b95e4e9f00175756987590047794f3b7055fa66"
+    },
+    {
+      "path": "test_environment_readiness.py",
+      "sha256": "539dc0e5355de1215d5d2c76c3c1fdff163dc92983f8177ed7dedce3ceff1f37"
+    },
+    {
+      "path": "topology.md",
+      "sha256": "370cd28df9c1f262bf244587385453d8fbd0d22e078b8ff78c1f2a3c34045a73"
+    },
+    {
+      "path": "validate_kernel_evidence.py",
+      "sha256": "9956a75a383305ffb11c2b1adbb226e82a9acc383fc9c5f4719298aff038ec2b"
+    },
+    {
+      "path": "validate_lab_package.py",
+      "sha256": "7710d91cf4c763ef304d659be8fd8a2b355b960fa7b4bbfa76f200c7cc684e41"
+    }
+  ]
+}

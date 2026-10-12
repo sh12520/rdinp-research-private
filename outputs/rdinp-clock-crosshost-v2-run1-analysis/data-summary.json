@@ -1,0 +1,98 @@
+{
+  "analysisErrors": [],
+  "analysisValid": true,
+  "attemptTimeoutCount": 0,
+  "certificateCarriesSampleMonotonicTimestamps": false,
+  "certificateValid": true,
+  "clientDeadlineHeadroomMs": 67510.7638,
+  "clientDeadlineMs": 70000.0,
+  "clientElapsedMs": 2489.2362,
+  "completionProportion": 1.0,
+  "crossLayerAttemptIdentityMatched": true,
+  "crossLayerIdentityComponents": {
+    "certificateSampleCount": 25,
+    "clientReceiveMatchesCertificate": true,
+    "clientResponseCount": 25,
+    "clientSendCount": 25,
+    "clientSendMatchesServerResponse": true,
+    "noDuplicateClientSendIdentity": true,
+    "noDuplicateServerResponseIdentity": true,
+    "probeIdMatchesServerSummary": true,
+    "serverResponseCount": 25,
+    "serverTimestampsMatchCertificate": true
+  },
+  "endpointExitCodes": {
+    "client": 0,
+    "server": 0
+  },
+  "expectedSamples": 25,
+  "expiryAbsoluteBoundMs": 51.548448,
+  "finishAccepted": true,
+  "formalBlockers": [
+    "single natural cross-host run",
+    "cross-host retry path not exercised in this run",
+    "Windows clock reported unsynchronized/free-running",
+    "server synchronization state was not captured",
+    "certificate lacks an explicit issuance/expiry anchor",
+    "sample-age drift is not propagated to a common reference time",
+    "certificate samples lack monotonic timestamps for independent wall-clock-step audit"
+  ],
+  "formalQualification": false,
+  "intersectionOffsetMs": [
+    44.9824,
+    51.448448
+  ],
+  "intersectionWidthMs": 6.466048000000001,
+  "logicalSampleTimeoutIncidenceProportion": 0.0,
+  "logicalSampleTimeoutIncidenceWilson95": [
+    0.0,
+    0.13319225093904846
+  ],
+  "logicalSamplesWithOneOrMoreTimeouts": 0,
+  "maximumAttemptsAllowedPerSample": 9,
+  "maximumAttemptsObservedPerSample": 1,
+  "maximumOffsetChangeAcrossCollectionAtAssumedDriftMs": 0.248537,
+  "observedSamples": 25,
+  "offsetIntervalWidthMs": {
+    "maximum": 7.970303999999999,
+    "mean": 7.055083520000001,
+    "median": 6.994943999999997,
+    "minimum": 6.5602560000000025,
+    "p95": 7.8220287999999965,
+    "q1": 6.867711999999997,
+    "q3": 7.097856,
+    "sampleStdDev": 0.338874457478124
+  },
+  "probeAttempts": 25,
+  "probeId": "clock-v2-66f4d69799134fd481a1989f84f83de8",
+  "profileClockOffsetCeilingMs": 100.0,
+  "profileHeadroomMs": 48.451552,
+  "requestLossLowerBound": 0,
+  "responseLossOpportunities": 0,
+  "retryPathExercisedCrossHost": false,
+  "retryPathExercisedLocalInjectedSmokeReported": true,
+  "retrySamples": [],
+  "rttMs": {
+    "maximum": 3.970304,
+    "mean": 3.05508352,
+    "median": 2.994944,
+    "minimum": 2.560256,
+    "p95": 3.8220287999999982,
+    "q1": 2.867712,
+    "q3": 3.097856,
+    "sampleStdDev": 0.33887445747812467
+  },
+  "sampleCollectionSpanMs": 2485.361664,
+  "serverClockStatus": "UNAVAILABLE_TIMEDATECTL_SHOW_UNSUPPORTED_REPORTED",
+  "serverValid": true,
+  "study": "RDINP cross-host bounded-retry clock calibration V2 run 1",
+  "v1Comparison": {
+    "offsetIntersectionOverlapMs": 1.5754239999999982,
+    "successRateDifferencePercentagePoints": 16.0,
+    "v1Success": 21,
+    "v1Timeouts": 4,
+    "v2Success": 25,
+    "v2Timeouts": 0
+  },
+  "windowsClockStatus": "UNSYNCHRONIZED_FREE_RUNNING_REPORTED"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-resource-timing-profile:0.4-draft",
+  "title": "RDINP replicated-resource deterministic timing profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "profileId",
+    "boundedConsecutiveLosses", "retryIntervalMs", "maxOneWayDelayMs",
+    "fragmentPayloadBytes", "proofWireBytes", "proofFragments",
+    "clockErrorMs", "maxProcessingMs", "maxSecurityProcessingMs",
+    "certifiedEncodeMs", "maxReassemblyMs", "certifiedVerifyMs",
+    "certifiedPersistMs", "restartBoundMs"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_RESOURCE_TIMING_PROFILE"},
+    "profileId": {"type": "string", "minLength": 1},
+    "boundedConsecutiveLosses": {"type": "integer", "minimum": 0},
+    "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "maxOneWayDelayMs": {"type": "integer", "minimum": 0},
+    "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "proofWireBytes": {"type": "integer", "minimum": 1},
+    "proofFragments": {"type": "integer", "minimum": 1},
+    "clockErrorMs": {"type": "integer", "minimum": 0},
+    "maxProcessingMs": {"type": "integer", "minimum": 0},
+    "maxSecurityProcessingMs": {"type": "integer", "minimum": 0},
+    "certifiedEncodeMs": {"type": "integer", "minimum": 0},
+    "maxReassemblyMs": {"type": "integer", "minimum": 0},
+    "certifiedVerifyMs": {"type": "integer", "minimum": 0},
+    "certifiedPersistMs": {"type": "integer", "minimum": 0},
+    "restartBoundMs": {"type": "integer", "minimum": 0}
+  }
+}

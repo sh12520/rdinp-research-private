@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rdinp.example/schemas/day59/intent-request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["messageType", "protocolVersion", "trialId", "negotiationId", "messageId", "idempotencyKey", "clientId", "resourceAgentId", "requestedResources", "knownResourceEpoch", "decisionDeadlineNs"],
+  "properties": {
+    "messageType": {"const": "INTENT_REQUEST"},
+    "protocolVersion": {"const": "0.4-draft"},
+    "trialId": {"type": "string", "pattern": "^D59-RS-[A-Z_]+-R[1-3]$"},
+    "negotiationId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "messageId": {"type": "string", "minLength": 1, "maxLength": 128},
+    "idempotencyKey": {"type": "string", "minLength": 1, "maxLength": 128},
+    "clientId": {"const": "client-agent-1"},
+    "resourceAgentId": {"const": "resource-agent-1"},
+    "requestedResources": {"$ref": "#/definitions/resources"},
+    "knownResourceEpoch": {"type": "integer", "minimum": 1},
+    "decisionDeadlineNs": {"type": "integer", "minimum": 1}
+  },
+  "definitions": {"resources": {"type": "object", "additionalProperties": false, "required": ["cpuMilli", "bandwidthKbps"], "properties": {"cpuMilli": {"type": "integer", "minimum": 1}, "bandwidthKbps": {"type": "integer", "minimum": 1}}}}
+}

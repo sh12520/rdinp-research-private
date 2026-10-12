@@ -1,0 +1,763 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/specs/rdinp/1.0/schema.json",
+  "title": "RDINP Version 1.0 Protocol Schema",
+  "description": "JSON Schema for bilateral resource-aware deterministic intent negotiation messages.",
+  "$ref": "#/$defs/ProtocolMessage",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "Uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,3})?Z$"
+    },
+    "Digest": {
+      "type": "string",
+      "description": "Base64url-encoded SHA-256 digest without padding.",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "AgentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": { "$ref": "#/$defs/Identifier" },
+        "role": { "enum": ["INITIATOR", "RESPONDER"] },
+        "endpoint": { "type": "string", "format": "uri" }
+      }
+    },
+    "ObjectSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Detached JWS over the RFC 8785 canonical form of the complete logical message with the signature property omitted.",
+      "required": ["protected", "signature"],
+      "properties": {
+        "protected": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 512,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    "BaseEnvelope": {
+      "type": "object",
+      "required": [
+        "protocol", "version", "messageType", "messageId", "negotiationId",
+        "intentId", "sender", "recipient", "senderSequence", "roundNumber",
+        "createdAt", "expiresAt", "deadline", "idempotencyKey", "nonce",
+        "previousMessageDigest", "payloadDigest", "signature", "payload"
+      ],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" },
+        "version": { "const": "1.0" },
+        "messageType": {
+          "enum": [
+            "PROPOSE", "COUNTER", "OFFER", "COMMIT", "COMMIT_ACK",
+            "ABORT_REQUEST", "TERMINATE", "TERMINATE_ACK",
+            "STATUS_QUERY", "STATUS_RESPONSE"
+          ]
+        },
+        "messageId": { "$ref": "#/$defs/Uuid" },
+        "negotiationId": { "$ref": "#/$defs/Uuid" },
+        "intentId": { "$ref": "#/$defs/Uuid" },
+        "sender": { "$ref": "#/$defs/AgentRef" },
+        "recipient": { "$ref": "#/$defs/AgentRef" },
+        "senderSequence": { "type": "integer", "minimum": 0 },
+        "roundNumber": { "type": "integer", "minimum": 0 },
+        "createdAt": { "$ref": "#/$defs/Timestamp" },
+        "expiresAt": { "$ref": "#/$defs/Timestamp" },
+        "deadline": { "$ref": "#/$defs/Timestamp" },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "previousMessageDigest": {
+          "oneOf": [
+            { "$ref": "#/$defs/Digest" },
+            { "type": "null" }
+          ]
+        },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "traceContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "traceparent": { "type": "string", "maxLength": 128 },
+            "tracestate": { "type": "string", "maxLength": 512 }
+          }
+        },
+        "signature": { "$ref": "#/$defs/ObjectSignature" },
+        "payload": { "type": "object" }
+      }
+    },
+    "ExecutionWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notBefore", "notAfter"],
+      "properties": {
+        "notBefore": { "$ref": "#/$defs/Timestamp" },
+        "notAfter": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "Quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "ResourceType": {
+      "enum": [
+        "RADIO_SPECTRUM", "NETWORK_SLICE", "COMPUTE", "MEMORY",
+        "STORAGE", "ENERGY", "SENSING"
+      ]
+    },
+    "ResourceConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["constraintId", "resourceType", "metric", "operator", "hard"],
+      "properties": {
+        "constraintId": { "$ref": "#/$defs/Identifier" },
+        "resourceType": { "$ref": "#/$defs/ResourceType" },
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "metric": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "operator": { "enum": ["GTE", "LTE", "EQ", "BETWEEN"] },
+        "lowerBound": { "$ref": "#/$defs/Quantity" },
+        "upperBound": { "$ref": "#/$defs/Quantity" },
+        "hard": { "const": true },
+        "window": { "$ref": "#/$defs/ExecutionWindow" },
+        "location": { "type": "string", "maxLength": 256 }
+      },
+      "anyOf": [
+        { "required": ["lowerBound"] },
+        { "required": ["upperBound"] }
+      ]
+    },
+    "Preference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "direction", "weight"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "direction": { "enum": ["MINIMIZE", "MAXIMIZE"] },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "Intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objective", "executionWindow", "hardConstraints"],
+      "properties": {
+        "objective": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "executionWindow": { "$ref": "#/$defs/ExecutionWindow" },
+        "hardConstraints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/ResourceConstraint" }
+        },
+        "preferences": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/Preference" }
+        },
+        "applicationContext": {
+          "type": "object",
+          "maxProperties": 64
+        }
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposalId", "intentVersion", "intent", "validUntil"],
+      "properties": {
+        "proposalId": { "$ref": "#/$defs/Uuid" },
+        "intentVersion": { "type": "integer", "minimum": 1 },
+        "intent": { "$ref": "#/$defs/Intent" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "GuaranteeProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxOneWayDelayMs", "maxConsecutiveLosses", "maxProcessingTimeMs",
+        "retryIntervalMs", "maxClockSkewMs", "maxRounds", "maxLogicalMessages",
+        "maxPhysicalTransmissions", "maxMessageBytes", "securityProfile",
+        "resourceGuaranteeModel"
+      ],
+      "properties": {
+        "maxOneWayDelayMs": { "type": "integer", "minimum": 1 },
+        "maxConsecutiveLosses": { "type": "integer", "minimum": 0 },
+        "maxProcessingTimeMs": { "type": "integer", "minimum": 0 },
+        "retryIntervalMs": { "type": "integer", "minimum": 1 },
+        "maxClockSkewMs": { "type": "integer", "minimum": 0 },
+        "maxRounds": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "maxLogicalMessages": { "type": "integer", "minimum": 4 },
+        "maxPhysicalTransmissions": { "type": "integer", "minimum": 4 },
+        "maxMessageBytes": { "type": "integer", "minimum": 512 },
+        "securityProfile": { "const": "JCS-JWS-AUTHENTICATED-V1" },
+        "resourceGuaranteeModel": { "enum": ["LOWER_BOUND_WITH_RESERVATION", "DETERMINISTIC_SLICE"] }
+      }
+    },
+    "ResourceSnapshotEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId", "resourceType", "metric", "capacity", "committed",
+        "tentative", "guaranteedAvailable"
+      ],
+      "properties": {
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "resourceType": { "$ref": "#/$defs/ResourceType" },
+        "metric": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "capacity": { "$ref": "#/$defs/Quantity" },
+        "committed": { "$ref": "#/$defs/Quantity" },
+        "tentative": { "$ref": "#/$defs/Quantity" },
+        "guaranteedAvailable": { "$ref": "#/$defs/Quantity" },
+        "maxDecreasePerSecond": { "$ref": "#/$defs/Quantity" },
+        "safetyMargin": { "$ref": "#/$defs/Quantity" }
+      }
+    },
+    "ResourceSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceVersion", "observedAt", "validUntil", "guaranteedUntil", "entries"],
+      "properties": {
+        "resourceVersion": { "$ref": "#/$defs/Identifier" },
+        "observedAt": { "$ref": "#/$defs/Timestamp" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" },
+        "guaranteedUntil": { "$ref": "#/$defs/Timestamp" },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/ResourceSnapshotEntry" }
+        }
+      }
+    },
+    "ResourceAllocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "resourceType", "metric", "amount"],
+      "properties": {
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "resourceType": { "$ref": "#/$defs/ResourceType" },
+        "metric": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "amount": { "$ref": "#/$defs/Quantity" },
+        "schedule": { "$ref": "#/$defs/ExecutionWindow" }
+      }
+    },
+    "Reservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reservationId", "proposalId", "resourceVersion", "fencingToken",
+        "status", "createdAt", "validUntil", "leaseValidUntil", "allocations"
+      ],
+      "properties": {
+        "reservationId": { "$ref": "#/$defs/Uuid" },
+        "proposalId": { "$ref": "#/$defs/Uuid" },
+        "resourceVersion": { "$ref": "#/$defs/Identifier" },
+        "fencingToken": { "$ref": "#/$defs/Identifier" },
+        "status": { "enum": ["TENTATIVE", "COMMITTED", "RELEASED", "EXPIRED"] },
+        "createdAt": { "$ref": "#/$defs/Timestamp" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" },
+        "leaseValidUntil": { "$ref": "#/$defs/Timestamp" },
+        "allocations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/ResourceAllocation" }
+        }
+      }
+    },
+    "FailureCode": {
+      "enum": [
+        "INVALID_MESSAGE", "AUTHENTICATION_FAILED", "AUTHORIZATION_FAILED",
+        "SIGNATURE_INVALID", "REPLAY_DETECTED", "SEQUENCE_GAP", "VERSION_CONFLICT",
+        "PROFILE_MISMATCH", "DEADLINE_UNSATISFIABLE", "ROUND_LIMIT_EXCEEDED",
+        "MESSAGE_BUDGET_EXCEEDED", "RESOURCE_INFEASIBLE", "RESOURCE_STATE_STALE",
+        "RESERVATION_CONFLICT", "RESERVATION_EXPIRED", "COMMIT_CONFLICT",
+        "NETWORK_ASSUMPTION_VIOLATED", "INTERNAL_ERROR"
+      ]
+    },
+    "ResourceDisposition": {
+      "enum": ["NONE", "TENTATIVE", "COMMITTED", "RELEASED", "EXPIRED"]
+    },
+    "TerminalDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId", "outcome", "decisionDigest", "reasonCode", "decidedBy",
+        "decidedAt", "resourceDisposition"
+      ],
+      "properties": {
+        "decisionId": { "$ref": "#/$defs/Uuid" },
+        "outcome": { "enum": ["REJECTED", "ABORTED", "EXPIRED"] },
+        "decisionDigest": { "$ref": "#/$defs/Digest" },
+        "reasonCode": { "$ref": "#/$defs/FailureCode" },
+        "decidedBy": { "$ref": "#/$defs/Identifier" },
+        "decidedAt": { "$ref": "#/$defs/Timestamp" },
+        "proposalId": { "$ref": "#/$defs/Uuid" },
+        "reservationId": { "$ref": "#/$defs/Uuid" },
+        "resourceDisposition": { "$ref": "#/$defs/ResourceDisposition" },
+        "detail": { "type": "string", "maxLength": 2048 }
+      }
+    },
+    "ParticipantSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role", "messageDigest", "signature"],
+      "properties": {
+        "agentId": { "$ref": "#/$defs/Identifier" },
+        "role": { "enum": ["INITIATOR", "RESPONDER"] },
+        "messageDigest": { "$ref": "#/$defs/Digest" },
+        "signature": { "$ref": "#/$defs/ObjectSignature" }
+      }
+    },
+    "CommitCertificate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificateId", "negotiationId", "intentId", "proposalId", "reservationId",
+        "resourceVersion", "intentDigest", "offerDigest", "commitDigest",
+        "decisionDigest", "issuedAt", "participantSignatures"
+      ],
+      "properties": {
+        "certificateId": { "$ref": "#/$defs/Uuid" },
+        "negotiationId": { "$ref": "#/$defs/Uuid" },
+        "intentId": { "$ref": "#/$defs/Uuid" },
+        "proposalId": { "$ref": "#/$defs/Uuid" },
+        "reservationId": { "$ref": "#/$defs/Uuid" },
+        "resourceVersion": { "$ref": "#/$defs/Identifier" },
+        "intentDigest": { "$ref": "#/$defs/Digest" },
+        "offerDigest": { "$ref": "#/$defs/Digest" },
+        "commitDigest": { "$ref": "#/$defs/Digest" },
+        "decisionDigest": { "$ref": "#/$defs/Digest" },
+        "issuedAt": { "$ref": "#/$defs/Timestamp" },
+        "participantSignatures": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/ParticipantSignature" }
+        }
+      }
+    },
+    "NegotiationState": {
+      "enum": [
+        "CREATED", "PROPOSED", "NEGOTIATING", "RESERVED", "COMMITTING",
+        "TERMINATING", "CONFIRMED", "REJECTED", "ABORTED", "EXPIRED",
+        "RECOVERY_REQUIRED"
+      ]
+    },
+    "NegotiationSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "negotiationId", "intentId", "initiator", "responder", "state",
+        "roundNumber", "deadline", "resourceDisposition", "createdAt", "updatedAt"
+      ],
+      "properties": {
+        "negotiationId": { "$ref": "#/$defs/Uuid" },
+        "intentId": { "$ref": "#/$defs/Uuid" },
+        "initiator": { "$ref": "#/$defs/AgentRef" },
+        "responder": { "$ref": "#/$defs/AgentRef" },
+        "state": { "$ref": "#/$defs/NegotiationState" },
+        "roundNumber": { "type": "integer", "minimum": 0 },
+        "latestProposalId": { "$ref": "#/$defs/Uuid" },
+        "deadline": { "$ref": "#/$defs/Timestamp" },
+        "resourceDisposition": { "$ref": "#/$defs/ResourceDisposition" },
+        "reservation": { "$ref": "#/$defs/Reservation" },
+        "terminalDecision": { "$ref": "#/$defs/TerminalDecision" },
+        "commitCertificate": { "$ref": "#/$defs/CommitCertificate" },
+        "latestSenderSequences": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "createdAt": { "$ref": "#/$defs/Timestamp" },
+        "updatedAt": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "ProposePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposal", "guaranteeProfile"],
+      "properties": {
+        "proposal": { "$ref": "#/$defs/Proposal" },
+        "guaranteeProfile": { "$ref": "#/$defs/GuaranteeProfile" }
+      }
+    },
+    "CounterPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supersedesProposalId", "suggestedProposal", "reasonCodes"],
+      "properties": {
+        "supersedesProposalId": { "$ref": "#/$defs/Uuid" },
+        "suggestedProposal": { "$ref": "#/$defs/Proposal" },
+        "reasonCodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/FailureCode" }
+        }
+      }
+    },
+    "OfferPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acceptedProposalId", "intentDigest", "resourceSnapshot", "reservation", "commitBy"],
+      "properties": {
+        "acceptedProposalId": { "$ref": "#/$defs/Uuid" },
+        "intentDigest": { "$ref": "#/$defs/Digest" },
+        "resourceSnapshot": { "$ref": "#/$defs/ResourceSnapshot" },
+        "reservation": { "$ref": "#/$defs/Reservation" },
+        "commitBy": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "CommitPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offerMessageId", "offerDigest", "proposalId", "reservationId",
+        "fencingToken", "intentDigest"
+      ],
+      "properties": {
+        "offerMessageId": { "$ref": "#/$defs/Uuid" },
+        "offerDigest": { "$ref": "#/$defs/Digest" },
+        "proposalId": { "$ref": "#/$defs/Uuid" },
+        "reservationId": { "$ref": "#/$defs/Uuid" },
+        "fencingToken": { "$ref": "#/$defs/Identifier" },
+        "intentDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "CommitAckPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commitMessageId", "decision", "reservation", "certificate"],
+      "properties": {
+        "commitMessageId": { "$ref": "#/$defs/Uuid" },
+        "decision": { "const": "CONFIRMED" },
+        "reservation": { "$ref": "#/$defs/Reservation" },
+        "certificate": { "$ref": "#/$defs/CommitCertificate" }
+      }
+    },
+    "AbortRequestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requestId", "reasonCode"],
+      "properties": {
+        "requestId": { "$ref": "#/$defs/Uuid" },
+        "reasonCode": { "$ref": "#/$defs/FailureCode" },
+        "detail": { "type": "string", "maxLength": 2048 }
+      }
+    },
+    "TerminatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision"],
+      "properties": {
+        "abortRequestId": { "$ref": "#/$defs/Uuid" },
+        "decision": { "$ref": "#/$defs/TerminalDecision" }
+      }
+    },
+    "TerminateAckPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["terminateMessageId", "decisionId", "decisionDigest"],
+      "properties": {
+        "terminateMessageId": { "$ref": "#/$defs/Uuid" },
+        "decisionId": { "$ref": "#/$defs/Uuid" },
+        "decisionDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "StatusQueryPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knownSenderSequences"],
+      "properties": {
+        "knownSenderSequences": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "includeCertificate": { "type": "boolean", "default": true }
+      }
+    },
+    "StatusResponsePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["queryMessageId", "snapshot"],
+      "properties": {
+        "queryMessageId": { "$ref": "#/$defs/Uuid" },
+        "snapshot": { "$ref": "#/$defs/NegotiationSnapshot" }
+      }
+    },
+    "ProposeMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "PROPOSE" },
+            "payload": { "$ref": "#/$defs/ProposePayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CounterMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "COUNTER" },
+            "payload": { "$ref": "#/$defs/CounterPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "OfferMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "OFFER" },
+            "payload": { "$ref": "#/$defs/OfferPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CommitMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "COMMIT" },
+            "payload": { "$ref": "#/$defs/CommitPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CommitAckMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "COMMIT_ACK" },
+            "payload": { "$ref": "#/$defs/CommitAckPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AbortRequestMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "ABORT_REQUEST" },
+            "payload": { "$ref": "#/$defs/AbortRequestPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "TerminateMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "TERMINATE" },
+            "payload": { "$ref": "#/$defs/TerminatePayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "TerminateAckMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "TERMINATE_ACK" },
+            "payload": { "$ref": "#/$defs/TerminateAckPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "StatusQueryMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "STATUS_QUERY" },
+            "payload": { "$ref": "#/$defs/StatusQueryPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "StatusResponseMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "STATUS_RESPONSE" },
+            "payload": { "$ref": "#/$defs/StatusResponsePayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "ProtocolMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/ProposeMessage" },
+        { "$ref": "#/$defs/CounterMessage" },
+        { "$ref": "#/$defs/OfferMessage" },
+        { "$ref": "#/$defs/CommitMessage" },
+        { "$ref": "#/$defs/CommitAckMessage" },
+        { "$ref": "#/$defs/AbortRequestMessage" },
+        { "$ref": "#/$defs/TerminateMessage" },
+        { "$ref": "#/$defs/TerminateAckMessage" },
+        { "$ref": "#/$defs/StatusQueryMessage" },
+        { "$ref": "#/$defs/StatusResponseMessage" }
+      ]
+    },
+    "ProtocolProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol", "version", "extensionUri", "mediaType", "bindings",
+        "messageTypes", "resourceTypes", "securityProfiles", "limits"
+      ],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" },
+        "version": { "const": "1.0" },
+        "extensionUri": { "const": "urn:rdinp:extension:1.0" },
+        "mediaType": { "const": "application/rdinp+json;version=1.0" },
+        "bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["HTTP_JSON", "A2A_PART", "ACP_MESSAGE_PART", "ADP_NEGOTIATE"] },
+          "uniqueItems": true
+        },
+        "messageTypes": {
+          "type": "array",
+          "minItems": 10,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "resourceTypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ResourceType" },
+          "uniqueItems": true
+        },
+        "securityProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "const": "JCS-JWS-AUTHENTICATED-V1" },
+          "uniqueItems": true
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxRounds", "maxMessageBytes", "maxConsecutiveLosses"],
+          "properties": {
+            "maxRounds": { "type": "integer", "minimum": 1 },
+            "maxMessageBytes": { "type": "integer", "minimum": 512 },
+            "maxConsecutiveLosses": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "MessageReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "duplicate", "snapshot"],
+      "properties": {
+        "accepted": { "type": "boolean" },
+        "duplicate": { "type": "boolean" },
+        "snapshot": { "$ref": "#/$defs/NegotiationSnapshot" },
+        "responseMessage": { "$ref": "#/$defs/ProtocolMessage" }
+      }
+    },
+    "NegotiationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "negotiationId", "eventSequence", "eventType", "occurredAt"],
+      "properties": {
+        "eventId": { "$ref": "#/$defs/Uuid" },
+        "negotiationId": { "$ref": "#/$defs/Uuid" },
+        "eventSequence": { "type": "integer", "minimum": 0 },
+        "eventType": { "enum": ["MESSAGE_ACCEPTED", "STATE_CHANGED", "RESOURCE_CHANGED", "TERMINAL"] },
+        "occurredAt": { "$ref": "#/$defs/Timestamp" },
+        "messageId": { "$ref": "#/$defs/Uuid" },
+        "state": { "$ref": "#/$defs/NegotiationState" },
+        "data": { "type": "object" }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "RFC Problem Details-compatible protocol error.",
+      "required": [
+        "type", "title", "status", "detail", "errorId", "code",
+        "retryable", "occurredAt"
+      ],
+      "properties": {
+        "type": { "type": "string", "format": "uri-reference" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "instance": { "type": "string", "format": "uri-reference" },
+        "errorId": { "$ref": "#/$defs/Uuid" },
+        "code": { "$ref": "#/$defs/FailureCode" },
+        "retryable": { "type": "boolean" },
+        "negotiationId": { "$ref": "#/$defs/Uuid" },
+        "details": { "type": "object" },
+        "occurredAt": { "$ref": "#/$defs/Timestamp" }
+      }
+    }
+  }
+}

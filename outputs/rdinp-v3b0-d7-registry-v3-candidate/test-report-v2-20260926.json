@@ -1,0 +1,38 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-identity-chain-v3-candidate-test-report-v2",
+  "recordedAtUtc": "2026-09-26T15:09:41Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "testCount": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newFindings": [
+    "before correction, an extra unknown source schedule field was accepted when its registry SHA-256 pin was recomputed",
+    "Python candidate audit now validates the complete source schedule against the existing closed Draft 2020-12 source schema before identity projection",
+    "rehashed unknown root field, wrong stratum field type and attempted source approval are rejected",
+    "Python audit reports sourceScheduleSchemaValidated=true; independent Node identity verifier reports false rather than implying schema coverage",
+    "neither verifier checks bytes of the schedule's referenced intake, inventory and statistical-math source files"
+  ],
+  "qualification": {
+    "approved": false,
+    "protocolDecisionFrozen": false,
+    "formalHostRunAllowed": false,
+    "hostQualified": false,
+    "statisticalQualification": false,
+    "productionRegistrySchemaModified": false,
+    "sourceScheduleSchemaModified": false
+  },
+  "artifacts": {
+    "d7_identity_chain_v3.py": "9ca343a50ba6aa331436568239de38ed4f5f00950cfdc685eb4fa13dda646afc",
+    "test_d7_identity_chain_v3.py": "a085dbe17a41c8963aaa71a2549f838438cbb358da55584a69ec73bf98386af9",
+    "verify_identity_chain_v3_node.js": "b5bc0c26baadaae8548ee3f5804d580d6011f32f06e9549a1a334c4fbb8ef6d9",
+    "README.md": "b15dd320b16cb326914ba00210da9fe513c2eadf5973373390ccc717c91a222b",
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d"
+  },
+  "nonClaims": [
+    "Node identity check is not source Draft 2020-12 Schema validation",
+    "source input bytes, statistical independence, p/c/M/N and claim eligibility remain unverified",
+    "does not connect v3 candidate to production builders, ledgers, aggregators or a host run"
+  ]
+}

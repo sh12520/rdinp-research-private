@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:nparty-plan:0.6-option-b-candidate",
+  "title": "Unapproved fixed-membership N-party two-wave timing plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "status", "planId", "members", "prepareByMember", "decisionByMember", "prepareFanoutMs", "prepareCutoffMs", "decisionTransactionMs", "decisionFanoutMs", "terminalPublishMs", "terminalDeadlineMs", "resourceLeaseMs", "maxWireDatagrams", "qualificationStatus"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.6-option-b-candidate"},
+    "status": {"const": "CANDIDATE"},
+    "planId": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "members": {"type": "array", "minItems": 3, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/memberId"}},
+    "prepareByMember": {"type": "object", "minProperties": 3, "maxProperties": 16, "propertyNames": {"$ref": "#/$defs/memberId"}, "additionalProperties": {"$ref": "#/$defs/phase"}},
+    "decisionByMember": {"type": "object", "minProperties": 3, "maxProperties": 16, "propertyNames": {"$ref": "#/$defs/memberId"}, "additionalProperties": {"$ref": "#/$defs/phase"}},
+    "prepareFanoutMs": {"$ref": "#/$defs/positiveSafe"},
+    "prepareCutoffMs": {"$ref": "#/$defs/positiveSafe"},
+    "decisionTransactionMs": {"$ref": "#/$defs/positiveSafe"},
+    "decisionFanoutMs": {"$ref": "#/$defs/positiveSafe"},
+    "terminalPublishMs": {"$ref": "#/$defs/positiveSafe"},
+    "terminalDeadlineMs": {"$ref": "#/$defs/positiveSafe"},
+    "resourceLeaseMs": {"$ref": "#/$defs/positiveSafe"},
+    "maxWireDatagrams": {"$ref": "#/$defs/positiveSafe"},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY"}
+  },
+  "$defs": {
+    "memberId": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "positiveSafe": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "burst": {"type": "integer", "minimum": 0, "maximum": 16},
+    "phase": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requestLossBurstBound", "responseLossBurstBound", "maxAttempts", "retryIntervalMs", "cleanExchangeBudgetMs"],
+      "properties": {
+        "requestLossBurstBound": {"$ref": "#/$defs/burst"},
+        "responseLossBurstBound": {"$ref": "#/$defs/burst"},
+        "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 289},
+        "retryIntervalMs": {"$ref": "#/$defs/positiveSafe"},
+        "cleanExchangeBudgetMs": {"$ref": "#/$defs/positiveSafe"}
+      }
+    }
+  }
+}

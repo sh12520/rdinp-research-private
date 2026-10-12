@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:fragment-transport-trace:0.4-draft",
+  "title": "RDINP deterministic fragment-transport execution trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "trajectoryId", "pattern",
+    "inContract", "status", "terminalAtMs", "deadlineMs",
+    "proofDeliveryBoundMs", "totalRecoveryBoundMs", "proofFragments",
+    "uniqueFragments", "attempts", "dataLosses", "ackLosses",
+    "duplicatesIgnored", "reorderEvents", "maxConsecutiveFailures",
+    "eventCount", "learnWrites", "decisionSemantics"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "FRAGMENT_TRANSPORT_TRACE"},
+    "trajectoryId": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "pattern": {"enum": ["clean", "data_loss_max", "ack_loss_max", "mixed_loss_max", "late_duplicate", "jitter_success", "breach_bplus1"]},
+    "inContract": {"type": "boolean"},
+    "status": {"enum": ["LEARNED", "ASSUMPTION_BOUND_EXCEEDED", "DEADLINE_EXPIRED"]},
+    "terminalAtMs": {"type": "integer", "minimum": 0},
+    "deadlineMs": {"type": "integer", "minimum": 0},
+    "proofDeliveryBoundMs": {"type": "integer", "minimum": 0},
+    "totalRecoveryBoundMs": {"type": "integer", "minimum": 0},
+    "proofFragments": {"type": "integer", "minimum": 1},
+    "uniqueFragments": {"type": "integer", "minimum": 0},
+    "attempts": {"type": "integer", "minimum": 0},
+    "dataLosses": {"type": "integer", "minimum": 0},
+    "ackLosses": {"type": "integer", "minimum": 0},
+    "duplicatesIgnored": {"type": "integer", "minimum": 0},
+    "reorderEvents": {"type": "integer", "minimum": 0},
+    "maxConsecutiveFailures": {"type": "integer", "minimum": 0},
+    "eventCount": {"type": "integer", "minimum": 1},
+    "learnWrites": {"type": "integer", "minimum": 0, "maximum": 1},
+    "decisionSemantics": {"enum": ["CERTIFICATE_VERIFIED", "NO_DECISION_INFERRED"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "LEARNED"}}},
+      "then": {"properties": {"learnWrites": {"const": 1}, "decisionSemantics": {"const": "CERTIFICATE_VERIFIED"}}}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["ASSUMPTION_BOUND_EXCEEDED", "DEADLINE_EXPIRED"]}}},
+      "then": {"properties": {"learnWrites": {"const": 0}, "decisionSemantics": {"const": "NO_DECISION_INFERRED"}}}
+    }
+  ]
+}

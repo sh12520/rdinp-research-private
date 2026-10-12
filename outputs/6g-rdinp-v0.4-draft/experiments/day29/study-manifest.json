@@ -1,0 +1,66 @@
+{
+  "study": "RDINP Day29 three-replica decision log",
+  "generatedOn": "2026-09-10",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "4b7428b36b278a86a856f478b60679c6550b16291ec82e7c56fb82a28dd15f79"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "b74814b117625e2a378783d6bf020110a4b1bcc2ee66ef5eeb11c62397175242"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-decision-source-by-fault.svg",
+      "sha256": "5805d0a336441992e00dc09e9a85c2fcade0f93de242612bff8e664c59b0676c"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-quorum-gate.svg",
+      "sha256": "627b176235b4e1a04529957a0768bfcdd851e8770272ab4f80eb2fba57346fa9"
+    },
+    {
+      "path": "analysis-output/matrix-summary.json",
+      "sha256": "88acc0ea2de8e2e7a46203d39c2c5eb87c6885c611b134d50f1f6e7ade5b1dcb"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "d4f23b625461869fc53fb932acc59967d0029e4d5e169316713e8b38f59c9c83"
+    },
+    {
+      "path": "data/invalid-single-accept-record.json",
+      "sha256": "e4d16c1bf414c0ca65046e2a21b105e1c3eab5f3fe1e6633704d7d5f31e585f2"
+    },
+    {
+      "path": "data/no-quorum-cases.csv",
+      "sha256": "82501d6c81bab9dd9a7477bff624cd50d02901b84b12b3f8ad3017e3fd2edf80"
+    },
+    {
+      "path": "data/quorum-fault-matrix.csv",
+      "sha256": "7e3cc0dd07c22715396cc07de004b863350af2aff7135c675a8b19382aee35b7"
+    },
+    {
+      "path": "data/valid-replicated-decision-record.json",
+      "sha256": "035e29eb8b2e128c16a78b7f9a18db2ecb047a64ed3b0a99c208c593f73e5823"
+    },
+    {
+      "path": "fault-model.md",
+      "sha256": "14e487eb460b47874fbe31b659bc9a7024ad60d6018db6f32158689e1a1091de"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7d452d71090ecd856b44fca0ed293ed74f2aef8cab86337c67a4e13057b02e04"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "77ae5fd148d7787d9a8b646eebaf4b60f08b693a345b9ae9baa097c7cf57081c"
+    },
+    {
+      "path": "run_replication_matrix.py",
+      "sha256": "2931548c3c9792426f3bd984d7ca735b7669d4c013fcf6486f5ee75b448286ec"
+    },
+    {
+      "path": "Test-ReplicatedDecisionLog.ps1",
+      "sha256": "62e94bddbc983869eebc15121d27c2aab435876371a625ae8baa91d9b0c6d9e3"
+    }
+  ]
+}

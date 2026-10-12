@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:feedback-aware-transport-selection:0.4-draft",
+  "title": "RDINP feedback-aware proof transport selection request",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "proofWireBytes", "fragmentPayloadBytes", "maxProofBlockErasures", "retryIntervalMs", "successfulBaseRoundTripMs", "clockErrorMs", "linkRateBytesPerMs", "fecEncodeMsPerParity", "fecDecodeMsPerErasure", "controlAckLossBound", "controlRetryIntervalMs", "deadlineMs"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+    "messageType": {"const": "FEEDBACK_AWARE_TRANSPORT_SELECTION"},
+    "proofWireBytes": {"type": "integer", "minimum": 1}, "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "maxProofBlockErasures": {"type": "integer", "minimum": 0}, "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "successfulBaseRoundTripMs": {"type": "integer", "minimum": 1}, "clockErrorMs": {"type": "integer", "minimum": 0},
+    "linkRateBytesPerMs": {"type": "integer", "minimum": 1}, "fecEncodeMsPerParity": {"type": "integer", "minimum": 0},
+    "fecDecodeMsPerErasure": {"type": "integer", "minimum": 0}, "controlAckLossBound": {"type": "integer", "minimum": 0},
+    "controlRetryIntervalMs": {"type": "integer", "minimum": 1}, "deadlineMs": {"type": "integer", "minimum": 1}
+  }
+}

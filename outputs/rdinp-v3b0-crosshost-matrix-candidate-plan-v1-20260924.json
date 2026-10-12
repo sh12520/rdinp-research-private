@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "planVersion": "rdinp-v3b0-crosshost-matrix-candidate-plan-v1",
+  "planId": "RDINP-V3-B0-CROSSHOST-CANDIDATE-20260924",
+  "planStatus": "CANDIDATE_NOT_FROZEN",
+  "frozenPlanSha256": null,
+  "approved": false,
+  "formalHostRunAllowed": false,
+  "protocolVersion": "v3b0q-qualification-v3",
+  "study": "RDINP V3-B0 cross-host composable clock implementation qualification",
+  "scope": "Machine-readable candidate translation of the three V3-B0.1 preregistered cross-host trajectories and their planned relay drops. This is not an executable run authorization, a host qualification, the V3-B2 finalize-transfer 15-trial plan, or the separate statistical operation-block plan.",
+  "sourceBindings": {
+    "interfaceSha256": "1c613d363252d4b0fc650c50fe1bd89cd40a8f961cd7d399e27acc4b191a707a",
+    "preregistrationSha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "candidateProfileSha256": "9a15f0803a4f71194536d4ab2a406aca1c00ec85e05ca93b8c649cbb6b61c6ca",
+    "endpointTimingProfileSha256": "7aafb0321acf32f327cc3797369665cc98d0c899148f5ef020b7bea6c7bcbe16",
+    "attemptReferenceMapSha256": "8409aae8524afb7aa950aedbae89b2a1035285cb901245e4b35588b24dabcf88",
+    "clockSampleSchemaSha256": "1014861bf736349d98ba5c9280085cd5dedf108472352aa61942295561a59b7b"
+  },
+  "trialDesign": {
+    "expectedTrialCount": 3,
+    "sampleCountPerTrial": 25,
+    "sampleSpacingMs": 5,
+    "maxFreshAttemptOrdinals": 3,
+    "confirmationSelectionRule": "FIRST_FULL_RUN_PASSING_ELIGIBILITY_AND_INSTRUMENT_FIDELITY",
+    "fixedTotalSendCountGate": false,
+    "denominatorPolicy": "RETAIN_ALL_PREREGISTERED_TRIALS_AND_LOGICAL_OPERATIONS"
+  },
+  "timingModelCandidate": {
+    "perDirectionBurstBound": 2,
+    "maxAttempts": 9,
+    "ordinaryRtoNs": "250000000",
+    "freshnessCriticalLifecycleRtoNs": "80000000",
+    "operationDeadlineAnchor": "FIRST_SUCCESSFUL_SENDTO_RETURN_ON_LOCAL_MONOTONIC_CLOCK",
+    "operationDeadlineRule": "operationStartMonoNs + maxAttempts * classRtoNs; immutable",
+    "attemptRetirementPolicy": "UNRESOLVED_D11; candidate profile suggests B",
+    "protocolCompletionEndpoint": "UNRESOLVED_D11",
+    "dispatchLagBoundNs": null,
+    "completionLatencyBoundNs": null,
+    "semanticToLatchReserveNs": null,
+    "requiredStrictCondition": "8*D + Rmax < RTO",
+    "runtimeBoundStatus": "UNPROVEN"
+  },
+  "matrixBudgetCandidate": {
+    "singleTrialDeadlineMs": 190000,
+    "matrixDeadlineMs": 630000,
+    "hostSessionTimeoutMs": 660000,
+    "nominalArithmeticOnly": true,
+    "runtimeSchedulingAndNetworkBoundsProven": false
+  },
+  "faultExpansionRule": {
+    "attemptArrayMeaning": "ONE_PLANNED_DATAGRAM_DROP_PER_INTEGER_ATTEMPT_REFERENCE",
+    "keyFields": ["trialId", "logicalOperationId", "messageType", "direction", "attemptReference"],
+    "attemptFieldMustMatchPinnedMap": true,
+    "preserveRawAttemptFieldAndValue": true,
+    "plannedAndObservedFaultLedgersSeparate": true,
+    "extraUnplannedLosses": "COUNT_SEPARATELY_AND_RECOMPUTE_DIRECTIONAL_BURST_BOUND"
+  },
+  "logicalOperationIdentityRule": {
+    "identityIsOutOfBandLedgerKey": true,
+    "templateSubstitution": "Replace each {field} using the corresponding wire field after validating message identity; inherited trialId scopes the key.",
+    "probe": "PROBE:{probeId}:SEQ:{sequence}",
+    "finalizeSample": "FINALIZE_SAMPLE:{transferId}:SEQ:{sequence}",
+    "finalizeBegin": "FINALIZE_BEGIN:{transferId}",
+    "finalizeCommit": "FINALIZE_COMMIT:{transferId}",
+    "candidateGet": "CANDIDATE_GET:{candidateTransferId}",
+    "transferChunk": "TRANSFER_CHUNK:{transferId}:CHUNK:{chunkIndex}",
+    "candidateReceived": "CANDIDATE_RECEIVED:{candidateTransferId}",
+    "candidateActivate": "CANDIDATE_ACTIVATE:{candidateTransferId}",
+    "actualWireIdsGeneratedAtRuntime": true
+  },
+  "trials": [
+    {
+      "trialId": "V3B0Q-NO_LOSS-C1",
+      "scenario": "NO_LOSS",
+      "ordinalInMatrix": 1,
+      "sampleCount": 25,
+      "plannedFaultGroups": [],
+      "plannedFaultGroupCount": 0,
+      "plannedFaultEventCount": 0,
+      "expectedAllSamplesAccepted": true,
+      "nominalSuccesses": [],
+      "retryAccounting": "derive actual sends/retries from client ledger; do not gate fixed total send count"
+    },
+    {
+      "trialId": "V3B0Q-RESPONSE_DROP_2-C2",
+      "scenario": "RESPONSE_DROP_2",
+      "ordinalInMatrix": 2,
+      "sampleCount": 25,
+      "plannedFaultGroups": [
+        {
+          "faultGroupId": "C2-PROBE-RESPONSE-SEQ13-A1A2",
+          "logicalOperationIdTemplate": "PROBE:{probeId}:SEQ:13",
+          "identityFields": ["probeId", "sequence"],
+          "scope": {"sequence": 13},
+          "messageType": "B0_PROBE_RESPONSE",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C2-FINALIZE-SAMPLE-ACK-SEQ25-A1A2",
+          "logicalOperationIdTemplate": "FINALIZE_SAMPLE:{transferId}:SEQ:25",
+          "identityFields": ["transferId", "sequence"],
+          "scope": {"sequence": 25},
+          "messageType": "B0_FINALIZE_SAMPLE_ACK",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        }
+      ],
+      "plannedFaultGroupCount": 2,
+      "plannedFaultEventCount": 4,
+      "expectedAllSamplesAccepted": true,
+      "nominalSuccesses": [
+        {"logicalOperationIdTemplate": "PROBE:{probeId}:SEQ:13", "scope": {"sequence": 13}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "FINALIZE_SAMPLE:{transferId}:SEQ:25", "scope": {"sequence": 25}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"}
+      ],
+      "retryAccounting": "derive actual sends/retries from client ledger; do not gate fixed total send count"
+    },
+    {
+      "trialId": "V3B0Q-B2_COMPOSED_WORST-C3",
+      "scenario": "B2_COMPOSED_WORST",
+      "ordinalInMatrix": 3,
+      "sampleCount": 25,
+      "plannedFaultGroups": [
+        {
+          "faultGroupId": "C3-PROBE-REQUEST-SEQ13-A1A2A4A5A7A8",
+          "logicalOperationIdTemplate": "PROBE:{probeId}:SEQ:13",
+          "identityFields": ["probeId", "sequence"],
+          "scope": {"sequence": 13},
+          "messageType": "B0_PROBE_REQUEST",
+          "direction": "CLIENT_TO_SERVER",
+          "attemptField": "messageAttempt",
+          "attemptReferences": [1, 2, 4, 5, 7, 8],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-PROBE-RESPONSE-SEQ13-A3A6",
+          "logicalOperationIdTemplate": "PROBE:{probeId}:SEQ:13",
+          "identityFields": ["probeId", "sequence"],
+          "scope": {"sequence": 13},
+          "messageType": "B0_PROBE_RESPONSE",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [3, 6],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-FINALIZE-BEGIN-ACK-A1A2",
+          "logicalOperationIdTemplate": "FINALIZE_BEGIN:{transferId}",
+          "identityFields": ["transferId"],
+          "scope": {},
+          "messageType": "B0_FINALIZE_BEGIN_ACK",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-FINALIZE-RESULT-A1A2",
+          "logicalOperationIdTemplate": "FINALIZE_COMMIT:{transferId}",
+          "identityFields": ["transferId"],
+          "scope": {},
+          "messageType": "B0_FINALIZE_RESULT",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-CANDIDATE-GET-ACK-A1A2",
+          "logicalOperationIdTemplate": "CANDIDATE_GET:{candidateTransferId}",
+          "identityFields": ["candidateTransferId"],
+          "scope": {},
+          "messageType": "B0_CANDIDATE_GET_ACK",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-TRANSFER-CHUNK-ACK-INDEX0-A1A2",
+          "logicalOperationIdTemplate": "TRANSFER_CHUNK:{transferId}:CHUNK:0",
+          "identityFields": ["transferId", "chunkIndex"],
+          "scope": {"chunkIndex": 0},
+          "messageType": "B0_TRANSFER_CHUNK_ACK",
+          "direction": "CLIENT_TO_SERVER",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-CANDIDATE-RECEIVED-ACK-A1A2",
+          "logicalOperationIdTemplate": "CANDIDATE_RECEIVED:{candidateTransferId}",
+          "identityFields": ["candidateTransferId"],
+          "scope": {},
+          "messageType": "B0_CANDIDATE_RECEIVED_ACK",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        },
+        {
+          "faultGroupId": "C3-CANDIDATE-ACTIVATE-ACK-A1A2",
+          "logicalOperationIdTemplate": "CANDIDATE_ACTIVATE:{candidateTransferId}",
+          "identityFields": ["candidateTransferId"],
+          "scope": {},
+          "messageType": "B0_CANDIDATE_ACTIVATE_ACK",
+          "direction": "SERVER_TO_CLIENT",
+          "attemptField": "responseToAttempt",
+          "attemptReferences": [1, 2],
+          "attemptReferenceSource": "PINNED_MESSAGE_TYPE_SCHEMA_MAP"
+        }
+      ],
+      "plannedFaultGroupCount": 8,
+      "plannedFaultEventCount": 20,
+      "expectedAllSamplesAccepted": true,
+      "nominalSuccesses": [
+        {"logicalOperationIdTemplate": "PROBE:{probeId}:SEQ:13", "scope": {"sequence": 13}, "nominalFirstSuccessfulAttempt": 9, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "FINALIZE_BEGIN:{transferId}", "scope": {}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "FINALIZE_COMMIT:{transferId}", "scope": {}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "CANDIDATE_GET:{candidateTransferId}", "scope": {}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "TRANSFER_CHUNK:{transferId}:CHUNK:0", "scope": {"chunkIndex": 0}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "CANDIDATE_RECEIVED:{candidateTransferId}", "scope": {}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "ordinary"},
+        {"logicalOperationIdTemplate": "CANDIDATE_ACTIVATE:{candidateTransferId}", "scope": {}, "nominalFirstSuccessfulAttempt": 3, "rtoClass": "freshnessCriticalLifecycle"}
+      ],
+      "retryAccounting": "derive actual sends/retries from client ledger; do not gate fixed total send count"
+    }
+  ],
+  "aggregateCounts": {
+    "trialCount": 3,
+    "plannedFaultGroupCount": 10,
+    "plannedFaultEventCount": 24,
+    "plannedFaultEventsExpandedFromAttempts": true
+  },
+  "freezeGates": {
+    "ownerD1ThroughD11Approval": "OPEN",
+    "d11CompletionEndpoint": "OPEN",
+    "serverConsistencyS1OrS2": "OPEN",
+    "probeCollisionWireOutcome": "OPEN",
+    "runtimeD_Rmax_Q_latchBounds": "UNPROVEN",
+    "finalMachinePlanSha256": null,
+    "formalHostRun": "BLOCKED"
+  },
+  "separationRules": [
+    "This plan schedules three V3-B0 clock qualification trials only; it is not the separate V3-B2 finalize-transfer 15-trial subprotocol plan.",
+    "This plan is not the statistical operation-block claim plan described by rdinp-v3b0-operation-block-plan.schema.json.",
+    "A planned drop means one intended relay datagram drop at the expanded identity; actual observed drops must be logged independently and exactly reconciled.",
+    "Unexpected retries are derived from the send ledger; no fixed total-send-count gate is permitted.",
+    "The candidate timing values and scenario schedule do not override unresolved D11 semantics or qualify Windows/server execution."
+  ]
+}

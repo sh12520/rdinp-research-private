@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:loss-scope-contract:v1-candidate",
+  "title": "Unapproved per-operation-phase loss-stream scope contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "recordVersion", "recordStatus", "sourcePhasePlanSha256",
+    "negotiationId", "initiatorId", "responderId", "scopeRule",
+    "responseCorrelationRule", "otherTrafficPolicy", "networkDuplicationPolicy",
+    "phaseScopes", "approved", "hardBoundQualified", "qualificationStatus"
+  ],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "recordVersion": {"const": "rdinp-v05-loss-scope-contract-v1-candidate"},
+    "recordStatus": {"const": "CANDIDATE"},
+    "sourcePhasePlanSha256": {"$ref": "#/$defs/sha256"},
+    "negotiationId": {"$ref": "#/$defs/id"},
+    "initiatorId": {"$ref": "#/$defs/id"},
+    "responderId": {"$ref": "#/$defs/id"},
+    "scopeRule": {"const": "PER_NEGOTIATION_OPERATION_PHASE_ELIGIBLE_EGRESS"},
+    "responseCorrelationRule": {"const": "RESPONSE_TO_ATTEMPT_AND_REQUEST_PAYLOAD_SHA256"},
+    "otherTrafficPolicy": {"const": "EXCLUDE_FROM_TARGET_LOSS_RUN_ACCOUNT_SEPARATELY"},
+    "networkDuplicationPolicy": {"const": "OPEN_UNQUALIFIED"},
+    "phaseScopes": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"$ref": "#/$defs/phaseScope"}
+    },
+    "approved": {"const": false},
+    "hardBoundQualified": {"const": false},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "phaseScope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["phaseId", "operationId", "requestType", "responseType",
+        "requestLossBurstBound", "responseLossBurstBound", "maxAttempts"],
+      "properties": {
+        "phaseId": {"enum": ["INTENT_INITIAL", "INTENT_REPLAY", "COMMIT_INITIAL", "COMMIT_REPLAY"]},
+        "operationId": {"$ref": "#/$defs/id"},
+        "requestType": {"enum": ["INTENT_REQUEST", "COMMIT_REQUEST"]},
+        "responseType": {"enum": ["INTENT_DECISION", "COMMIT_RECEIPT"]},
+        "requestLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+        "responseLossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+        "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 289}
+      }
+    }
+  }
+}

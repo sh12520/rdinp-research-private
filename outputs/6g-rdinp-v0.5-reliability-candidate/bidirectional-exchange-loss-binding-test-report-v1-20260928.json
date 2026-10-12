@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v05-bidirectional-exchange-loss-binding-local-test-v1",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "changeScope": "New isolated candidate-only exact-byte request-arrival-response and dual-direction finite loss-stream join, with nine local tests; no production Schema/enum/endpoint or archived evidence changed.",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_bidirectional_exchange_loss_binding",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedPython": {"tests": 9, "failures": 0, "errors": 0},
+    "v05Python": {"tests": 192, "failures": 0, "errors": 0}
+  },
+  "runtime": {"python": "3.13.9"},
+  "artifactsSha256": {
+    "bidirectional_exchange_loss_binding.py": "29ffa3181daf90d5fb75250802e480b366968e21678be78f995dff95b7e1fbd2",
+    "tests/test_bidirectional_exchange_loss_binding.py": "1751702286b67f255f2e4b8fd351d00d4a8bdfd9d7867e5b47125125404eb0d0"
+  },
+  "qualification": {
+    "requestArrivalResponseBindingCheckedLocally": true,
+    "bothDirectionFiniteLossListsCheckedLocally": true,
+    "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "signatureVerified": false,
+    "deadlineIndependentlyVerified": false,
+    "futureLossBoundQualified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

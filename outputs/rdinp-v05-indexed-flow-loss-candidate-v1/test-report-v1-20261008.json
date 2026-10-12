@@ -1,0 +1,41 @@
+{
+  "recordVersion": "RDINP-V05-INDEXED-FLOW-LOSS-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRun": {
+    "path": "outputs/rdinp-v05-indexed-flow-loss-candidate-v1/local-run-v1-20261008.json",
+    "sha256": "9f7c4d2a04f5cd973e87a7178887993eface0cd1733ee6b43efb478b2901debd",
+    "toolChunkId": "4f73d8",
+    "testsRun": 8,
+    "durationSeconds": 2.615635,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "sourcePins": 257,
+    "records": 41,
+    "accepted": 8,
+    "rejected": 33,
+    "controlledReadDrifts": 8,
+    "actualHelperCalls": {"audit_negotiation_flow_bytes": 24, "audit_bidirectional_exchange_loss_bytes": 31}
+  },
+  "sha256": {
+    "outputs/rdinp-v05-indexed-flow-loss-candidate-v1/indexed_flow_loss_v1.py": "478b903b4f288b6a1ffaff1ac8a6130fa672ab562e4474e0e9fb1e654dc2c6d4",
+    "outputs/rdinp-v05-indexed-flow-loss-candidate-v1/test_indexed_flow_loss_v1.py": "5aea3af6a17f21b9373ee0de357085f01276c7bb3757db516e4d048935df608d",
+    "outputs/rdinp-v05-indexed-flow-loss-candidate-v1/run_local_indexed_loss_v1.py": "3f60605eeaf787fd71aa8c9c3f70b05237e24a066b3b9fda1d98b9d0dc8c0507"
+  },
+  "oldUnitsOrExperimentsRerun": false,
+  "independentNodeAdapterCompared": false,
+  "productionSchemaOrEnumModified": false,
+  "remoteOrEndpointObserved": false,
+  "completeGoalAchieved": false,
+  "qualification": {
+    "captureProvenanceVerified": false, "captureCompletenessVerified": false,
+    "requestIngressVerified": false, "requestEgressVerified": false, "responseEgressVerified": false,
+    "signatureVerified": false, "deadlineVerified": false, "resourceEffectsVerified": false,
+    "executionAuthenticated": false, "hostTimingQualified": false, "fullProtocolQualified": false,
+    "parametersFrozen": false, "formalHostRunAllowed": false, "terminalKnowledgeVerified": false,
+    "resourceLedgerJoined": false, "networkLossBoundQualified": false,
+    "responseFreshnessAcrossAllMessagesVerified": false,
+    "lossObservationProvenanceVerified": false, "futureLossBoundQualified": false
+  }
+}

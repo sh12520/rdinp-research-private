@@ -1,0 +1,11 @@
+{
+  "profiles": 324,
+  "cases": 15174,
+  "inBoundCases": 13230,
+  "boundaryCases": 1944,
+  "verificationFailures": 0,
+  "deadlineViolations": 0,
+  "falseSuccessesOutsideAssumptions": 0,
+  "profilesWithTheoryObservedGap": 0,
+  "figures": 3
+}

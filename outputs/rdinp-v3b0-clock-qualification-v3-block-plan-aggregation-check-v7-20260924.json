@@ -1,0 +1,20 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "blockBuilderSha256": "3e833ec5fa56048d07b4f3a6735f0b83f7778ce079fe35d677069fa970c4e3ab",
+    "claimRegistrySchemaSha256": "5d72cafc662274e9c4d37b5f7693fa9bf21081dc341e5a40662e1cd40fe2b01f",
+    "implementationSha256": "255547594a39a67e640e2a67e43a640b295fb220e52f79badfa612b59ced74ba",
+    "schemaSha256": "7c8fd02b980273323ac9742dc9a639a99db5537674340433777bd4b822045354",
+    "testSha256": "8184c6e7b781f4f2737d854ca6b2f41f1c517bf11b86239dade633d6514da3c7"
+  },
+  "scope": "Synthetic frozen-registry content-binding and exact key-set accounting only; no approved research freeze, statistical claim, or host qualification.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 planned operation/block key-set reconciliation candidate",
+  "testsRun": 23,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v6"
+}

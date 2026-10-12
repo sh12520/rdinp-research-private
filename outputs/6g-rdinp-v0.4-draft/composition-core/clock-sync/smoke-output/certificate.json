@@ -1,0 +1,51 @@
+{
+  "certificateId": "clock-e8e711b3e3264ce7ab70242f5da0dd97",
+  "certificateType": "BOUNDED_OFFSET_INTERVAL",
+  "certifiedAbsoluteOffsetAtExpiryNs": 4330528,
+  "driftAllowanceNs": 20000,
+  "errors": [],
+  "initiatorId": "clock-client",
+  "intersectionLowerOffsetNs": 1767296,
+  "intersectionUpperOffsetNs": 4310528,
+  "maxOneWayDelayNs": 50000000,
+  "maxRelativeDriftPpm": 20.0,
+  "profileMaxClockOffsetNs": 10000000,
+  "protocol": "6G-RDINP",
+  "responderId": "clock-server",
+  "samples": [
+    {
+      "clientReceiveNs": 1789903417305041408,
+      "clientSendNs": 1789903417303179520,
+      "intervalValid": true,
+      "lowerOffsetNs": 1587328,
+      "sequence": 1,
+      "serverReceiveNs": 1789903417307506624,
+      "serverSendNs": 1789903417307628736,
+      "upperOffsetNs": 5327104
+    },
+    {
+      "clientReceiveNs": 1789903417316145408,
+      "clientSendNs": 1789903417315547648,
+      "intervalValid": true,
+      "lowerOffsetNs": 1767296,
+      "sequence": 2,
+      "serverReceiveNs": 1789903417318858176,
+      "serverSendNs": 1789903417318912704,
+      "upperOffsetNs": 4310528
+    },
+    {
+      "clientReceiveNs": 1789903417328468992,
+      "clientSendNs": 1789903417327206144,
+      "intervalValid": true,
+      "lowerOffsetNs": 1491328,
+      "sequence": 3,
+      "serverReceiveNs": 1789903417330877888,
+      "serverSendNs": 1789903417330960320,
+      "upperOffsetNs": 4671744
+    }
+  ],
+  "timestampErrorNs": 1000000,
+  "valid": true,
+  "validForNs": 1000000000,
+  "version": "0.4-draft"
+}

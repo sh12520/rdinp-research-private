@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:security-envelope:0.4-draft",
+  "title": "6G-RDINP V0.4 detached signature envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["alg", "canonicalization", "format", "kid", "nonce", "scope", "value"],
+  "properties": {
+    "alg": {"enum": ["ES256", "Ed25519"]},
+    "canonicalization": {"const": "JCS-RFC8785"},
+    "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+    "kid": {"type": "string", "minLength": 1},
+    "nonce": {"type": "string", "minLength": 1},
+    "scope": {"enum": ["RDINP-PROFILE-CONTROL-V0.4-DRAFT", "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT", "RDINP-REPLICA-ACCEPT-V0.4-DRAFT"]},
+    "value": {"type": "string", "minLength": 16}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"format": {"const": "JWS-COMPACT-DETACHED"}}},
+      "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}}}
+    },
+    {
+      "if": {"properties": {"format": {"const": "COSE-SIGN1-DETACHED"}}},
+      "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+$"}}}
+    }
+  ]
+}

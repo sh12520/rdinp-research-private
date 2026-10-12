@@ -1,0 +1,98 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-claim-registry-compatibility-audit-v1",
+  "recordId": "RDINP-V3-B0-D7-CLAIM-REGISTRY-COMPATIBILITY-AUDIT-V1-20260924",
+  "createdAtUtc": "2026-09-24T11:55:36Z",
+  "status": "BLOCKED_REGISTRY_V1_CANNOT_REPRESENT_FAULT_STRATUM",
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "formalHostRunAllowed": false,
+  "notAReleaseManifest": true,
+  "notAnApproval": true,
+  "sourcePins": [
+    {
+      "role": "D7_claim_schedule_schema",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json",
+      "sha256": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d"
+    },
+    {
+      "role": "D7_claim_schedule_blank_record",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.json",
+      "sha256": "7ece2f2641011f17377668f3f3d3f5dd59b9e90e1f729966d46a2edf5c1bf781"
+    },
+    {
+      "role": "registered_claim_registry_v1_schema_unmodified",
+      "path": "outputs/rdinp-v3b0-registered-claim-registry.schema.json",
+      "sha256": "d63a14ea46f676dfcf9822520c26a9ec91eae3092d3569f2eba5905e64ea7419"
+    },
+    {
+      "role": "operation_block_plan_aggregation_contract_v2_unmodified",
+      "path": "outputs/rdinp-v3b0-operation-block-plan-aggregation-contract-draft-v2-20260924.md",
+      "sha256": "0e2467c33f0345f67506330cb6dbfb11e9ff3054cb5b20c7fd04304609c4431b"
+    },
+    {
+      "role": "owner_intake_v2_schema_unmodified",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.schema.json",
+      "sha256": "168178e4475361e253812405bf52e29ce2db2d173b181814e595e3ee1c4ac824"
+    },
+    {
+      "role": "current_timing_claim_inventory_v4",
+      "path": "outputs/rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v4-20260924.json",
+      "sha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a"
+    },
+    {
+      "role": "current_preregistration_draft_unmodified",
+      "path": "outputs/rdinp-v3b0-clock-qualification-v3-preregistration-draft.md",
+      "sha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89"
+    },
+    {
+      "role": "compatibility_auditor",
+      "path": "outputs/audit_rdinp_v3b0_d7_claim_registry_compatibility_v1.py",
+      "sha256": "646ce70f220d199d954a3189d9168b04eebe647c03f8e2c980813fdb527759d7"
+    },
+    {
+      "role": "synthetic_schema_mapping_tests",
+      "path": "outputs/test_rdinp_v3b0_d7_claim_registry_compatibility_v1.py",
+      "sha256": "1f5c19a4fba68d12e3ec174ed3fa26f5ed137ffe9a332a4d8b10fd6081057bea"
+    },
+    {
+      "role": "compatibility_review_guide",
+      "path": "outputs/rdinp-v3b0-d7-claim-registry-compatibility-guide-v1-20260924.md",
+      "sha256": "67e7e91c63d844a2e4ccb7180e7573627753680fa9fc27988b02f63e36da9e8e"
+    }
+  ],
+  "checks": {
+    "syntheticTestsPassed": 4,
+    "syntheticTestsFailed": 0,
+    "metricEnumMappings": {
+      "JOINT_D_RMAX": "JOINT_D_AND_RMAX",
+      "D": "RETRY_DISPATCH_LAG",
+      "RMAX": "SUCCESSFUL_RESPONSE_LATENCY"
+    },
+    "directCommonFields": ["claimId", "operationClassId"],
+    "missingRegistryClaimFields": ["faultStratumId"],
+    "registryV1CanPreserveD7FaultStratum": false,
+    "familyWideParametersRemainBoundElsewhere": [
+      "targetSuccessProbability",
+      "familyWiseConfidence",
+      "independentUnitDefinition"
+    ],
+    "aggregateConstraintsNotEnforcedByRegistrySchema": [
+      "registry claims length must equal claimCountM",
+      "each active claim independentBlockIds length must equal plannedBlocksPerClaim",
+      "retryTransitionsPerBlock requires owner-approved expansion to per-claim minimumRetryTransitions"
+    ]
+  },
+  "ownerDecisionsNotMade": [
+    "whether runtime/fault strata form simultaneous claim identity",
+    "whether a fault-stratum field is required in the next registry/plan/evaluation schema version",
+    "D7 p, family-wise confidence, M, N, independent unit, and retry transition rule"
+  ],
+  "externalActions": {
+    "serverCommands": 0,
+    "sudo": false,
+    "networkNamespaces": 0,
+    "formalRuns": 0,
+    "productionSchemasModified": false,
+    "originalEvidenceModified": false
+  }
+}

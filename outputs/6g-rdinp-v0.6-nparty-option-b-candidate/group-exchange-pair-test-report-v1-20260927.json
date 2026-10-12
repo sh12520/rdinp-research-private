@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v06-group-exchange-pair-local-test-v1",
+  "recordedAtLocal": "2026-09-27T23:34:33+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_group_exchange_pair.py -q",
+  "focusedTests": 5,
+  "fullTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 94,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Caller-supplied exact-byte PREPARE/VOTE and DECISION/ACK pair correlation with frozen per-member attempt caps, message Schema, group/resource bindings and decision digest. Unsent-attempt, wrong-member, wrong-digest, wrong-plan-pin, duplicate-key and extra-field negatives included.",
+  "environmentNote": "An initial noncanonical unittest invocation from the tests subdirectory failed to import the candidate root module; the documented discovery commands from the candidate root passed.",
+  "artifactsSha256": {
+    "group_exchange_pair.py": "37ce6a4cc2a81e887becbf3c2f21d9dc5d4774802c8dbc809fb883ceb2c33e5f",
+    "tests/test_group_exchange_pair.py": "20e9d8feec257bd09c43faa572c4655e47b7e2770ed1c4b19bc6a689886898fd",
+    "GROUP-EXCHANGE-PAIR-CANDIDATE.md": "9866d5320384e3ec3b882ae56d85d1e32ef6decf47ee8de9d6619f61c51e9b8e",
+    "README.md": "30920ebd06d6a77146171045c8ca32fa94a5c4f13bfd4e5e4ac5242898a5fba4",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a"
+  },
+  "qualification": {
+    "sourceTransmissionVerified": false,
+    "sourceReceptionVerified": false,
+    "externalAuthenticationVerified": false,
+    "memberDurabilityVerified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

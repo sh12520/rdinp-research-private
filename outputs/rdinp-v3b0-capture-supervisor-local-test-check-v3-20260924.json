@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "rdinp-v3b0-capture-supervisor-local-test-check-v3",
+  "checkId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-LOCAL-CHECK-V3-20260924",
+  "status": "LOCAL_TESTS_PASS_TARGET_LINUX_UNCHECKED",
+  "candidateOnly": true,
+  "formalHostRunAllowed": false,
+  "hostQualificationClaimed": false,
+  "environment": {
+    "os": "Windows local workspace",
+    "python": "Anaconda Python 3.13.9",
+    "command": "python -B -m unittest -v test_rdinp_v3b0_capture_supervisor_v3.py"
+  },
+  "results": {
+    "testsRun": 21,
+    "failures": 0,
+    "errors": 0,
+    "result": "PASS",
+    "sourceCompile": "PASS_IN_MEMORY",
+    "candidateProfileFilterConsistency": "PASS",
+    "allSynchronousPrivilegedUtilityCallsUseThreeSecondTimeout": "PASS_STATIC_AND_WRAPPER_TEST"
+  },
+  "checkedSourceSha256": {
+    "outputs/rdinp_v3b0_capture_supervisor_v3.py": "2dfa858bf1070aa408970c13fb4adcca634da5be0ee081f1f20e2aca25ae6b86",
+    "outputs/test_rdinp_v3b0_capture_supervisor_v3.py": "340687c1e33a63523961cb819062ad314fc3e33d80399f4f4d77dc9919d285f1",
+    "outputs/rdinp-v3b0-qualification-candidate-profile-v1-20260924.json": "9a15f0803a4f71194536d4ab2a406aca1c00ec85e05ca93b8c649cbb6b61c6ca"
+  },
+  "limitations": [
+    "No Linux target execution, /proc identity validation, sudo, tcpdump invocation, packet capture, socket, namespace, or endpoint test was performed.",
+    "The tests use a fake process backend and source-level timeout-contract checks; they do not exercise real subprocess timeout, sudo, Linux process signaling, or tcpdump behavior.",
+    "Per-command timeouts do not establish a global end-to-end cleanup bound; the root parent may remain waiting if the kernel does not reap a killed child.",
+    "The candidate remains unintegrated and is not authorization to run a canary or formal matrix."
+  ]
+}

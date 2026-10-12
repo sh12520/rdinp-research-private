@@ -1,0 +1,86 @@
+{
+  "study": "RDINP Day43 two-agent persistent RPC fault injection",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "agent_process_harness.py",
+      "sha256": "f159c36ecd7b695f65f98c712edb7da4152063a2b766dcf353192ba7d351962a"
+    },
+    {
+      "path": "agent_rpc_server.py",
+      "sha256": "fd574ee5e3d1dbb1c0f081d9aa2182d63336320176e43168f443c3603aebd487"
+    },
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "2a3c6d6d9a10b001db88533e54f5566380ced2ed7140023cb33ae623fcdc72ef"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "ea74f1b67f7eef0924243d31890ba45a705cd0876885f1244ef733a360918953"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-fault-gates.svg",
+      "sha256": "4edb0841b532996182bd8760fa3256553f005d8774a11c120b2795f98eac8ac4"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-cross-agent-decisions.svg",
+      "sha256": "47b9761d690f716d83a74f297629b2909ae0a8dad57cd54ec0d0f3f14abf8866"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-wall-clock-diagnostic.svg",
+      "sha256": "ccd2ae4602994dda0e9256f92a5fea1ccc2702245830842cc70a809c6e98addc"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "4e0ff7c2dc390bd05cac9575bb747f40bcbdb53a05a49922d369029549a861de"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "db52d4e987c193176c67cee4caeb2b61f493bd1e88bdeb465a9ed215795c4189"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "3d7820450ed3b0652b61777108aef8556fb128f588610a8df5fbe04551b00f09"
+    },
+    {
+      "path": "analyze_agent_fault_study.py",
+      "sha256": "faeb8326773b2510f03ab945ab983f60e72cb56ad4aa21197a440698428ea7dd"
+    },
+    {
+      "path": "data/agent-fault-results.csv",
+      "sha256": "16e49548d8370786af4a76a55ed5d29867dd334e61ba63d073cd252531a17b4c"
+    },
+    {
+      "path": "data/representative-recovered-state.json",
+      "sha256": "32b3ede3a402d3ea75bf49ac72743b04c6d3877ee645caafce34c811d70bb9b2"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "8182e301ef96480cd585aa9b652c653d3e44236712c26d325681757641b666d2"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "7bde5250b2baa51fc19a43c26d2f5881970981b82fdca4cf50c9559f11ec1579"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6733558ea4875211013cd5e3b167d8e2f0e1b1f8a1287e92d466c9b5d0b7db9d"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "28cba5e42250c25f6b0566d22c549b3b290212e9338ac5e0a934bb9dd315b212"
+    },
+    {
+      "path": "run_agent_fault_study.py",
+      "sha256": "ec3cfc5d0d748ab53a19ac1e95a8511228313093b356abf40e638c67edb5c3bb"
+    },
+    {
+      "path": "test_agent_fault_study.py",
+      "sha256": "713cc7700a46dda52f4c5aa0bfe07f26ab7725e5915cc47fc0709d96ae0595cf"
+    },
+    {
+      "path": "Test-AgentRpcRecoveryStudy.ps1",
+      "sha256": "89c28c3463c1c2931da6a3b7de59763804468ed30cb67d1e191b89a437d71e79"
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "failures": [],
+  "inputSha256": {
+    "completionSchema": "6a238067a8e250cd3079a484e0f2ddb03850314259f5f3b88b259a03aa13a0e8",
+    "controlSchema": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697"
+  },
+  "limitations": [
+    "Synthetic state and identity fixtures only; the production server cache/ledger is not exercised.",
+    "The latch models process-lifetime immutability only; durable persistence and crash/restart replay are not qualified.",
+    "Local error classes are checked for fail-closed behavior; exact endpoint reason-code mapping remains an implementation gate."
+  ],
+  "matrixCaseCount": 9,
+  "matrixCases": [
+    {
+      "actual": {
+        "accepted": true,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "NONE",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-exact-three-accepted-trials",
+      "expected": "accepted with exact ordered trial IDs and counts=3/3",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": true,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "CACHED_REPLAY",
+        "reason": "NONE",
+        "responseToAttempt": 2
+      },
+      "case": "matrix-finish-same-meaning-replay-is-idempotent",
+      "expected": "cached accepted result, responseToAttempt=2, unchanged counts",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "errorClass": "FINISH_REQUEST_CONTENT_COLLISION"
+      },
+      "case": "matrix-finish-same-id-reordered-trials-fails-without-rewrite",
+      "expected": "mutation rejected; cached accepted terminal result unchanged",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "errorClass": "SECOND_FINISH_ID_AFTER_TERMINAL"
+      },
+      "case": "matrix-finish-second-id-after-terminal-rejected",
+      "expected": "second finish ID rejected; cached terminal result unchanged",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "INVALID_IDENTITY",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-reordered-trial-ids",
+      "expected": "fail closed with COMPLETED_TRIAL_SET_OR_ORDER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "INVALID_IDENTITY",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-duplicate-trial-id",
+      "expected": "fail closed with COMPLETED_TRIAL_SET_OR_ORDER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "INVALID_IDENTITY",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-incomplete-trial-set",
+      "expected": "fail closed with COMPLETED_TRIAL_SET_OR_ORDER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "INVALID_IDENTITY",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-one-trial-not-server-accepted",
+      "expected": "fail closed with SERVER_ACCEPTED_TRIAL_LEDGER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "completedTrialCount": 3,
+          "serverAcceptedTrialCount": 3
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "INVALID_IDENTITY",
+        "responseToAttempt": 1
+      },
+      "case": "matrix-finish-target-plan-hash-mismatch",
+      "expected": "fail closed with PLAN_IDENTITY_MISMATCH and freeze rejected result",
+      "pass": true
+    }
+  ],
+  "matrixPassed": 9,
+  "schemaCaseCount": 12,
+  "schemaCases": [
+    {
+      "case": "trial-finish-request-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "a824c408e6839cde2a177723a07e77dd1374fbb83d4cb0fbe440f2944fade3b2",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "trial-finish-accepted-ack-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "47369a90bcc18c0202d3c4a3a2fb6cdf7bbde2e5e31ba80b50c6e1eff97872f2",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "trial-finish-rejected-ack-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "cebf932f141cac8b06aa4bab41973c6d6c3b8f60c19457e016db653084e6178c",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "matrix-finish-request-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "287b3ed882769978910226e22b8d33e7fe89f9bc167c4de79475f2f7052172ed",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "matrix-finish-accepted-ack-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "953be9024e8f6d355798ffd10e462626fb47391d1b994a0dd9b3b9a7572fd23a",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "matrix-finish-rejected-ack-valid",
+      "errorKeyword": null,
+      "expectedSchemaValid": true,
+      "instanceSha256": "910b762910808796507ad54bf0acbcf294ffb3e4efb14a73c2cadf20d304630e",
+      "pass": true,
+      "schemaValid": true
+    },
+    {
+      "case": "trial-finish-wrong-checkpoint-order-rejected",
+      "errorKeyword": "const",
+      "expectedSchemaValid": false,
+      "instanceSha256": "f87d04d129ee4237670d3223bacf737455bd9f17e9b1f29ad980f8af3b1f5f71",
+      "pass": true,
+      "schemaValid": false
+    },
+    {
+      "case": "trial-finish-duplicate-checkpoint-rejected",
+      "errorKeyword": "const",
+      "expectedSchemaValid": false,
+      "instanceSha256": "ccc8ba16c586837025d8f2687e25305a67e060f926b6369563872b7daa312172",
+      "pass": true,
+      "schemaValid": false
+    },
+    {
+      "case": "trial-finish-accepted-ack-incomplete-lifecycle-count-rejected",
+      "errorKeyword": "const",
+      "expectedSchemaValid": false,
+      "instanceSha256": "2dbe2209b82420b61d1a9e198327cf024f3c53555f8ecdd3595e5cebd35e58aa",
+      "pass": true,
+      "schemaValid": false
+    },
+    {
+      "case": "trial-finish-accepted-ack-non-none-reason-rejected",
+      "errorKeyword": "const",
+      "expectedSchemaValid": false,
+      "instanceSha256": "31be72a2fa7bab198fc032528114a508c2463e5b6a9368a5bc1e19eb52111db3",
+      "pass": true,
+      "schemaValid": false
+    },
+    {
+      "case": "matrix-finish-duplicate-trial-id-rejected",
+      "errorKeyword": "uniqueItems",
+      "expectedSchemaValid": false,
+      "instanceSha256": "cbcf3e6186346ddb9368b330377200045bf92e0a03df8cffae8549f9fc963d61",
+      "pass": true,
+      "schemaValid": false
+    },
+    {
+      "case": "matrix-finish-accepted-ack-incomplete-count-rejected",
+      "errorKeyword": "const",
+      "expectedSchemaValid": false,
+      "instanceSha256": "abc459d58184b8b243452390022b38301e3124ef34e95fbfc46ca32229e4c5ca",
+      "pass": true,
+      "schemaValid": false
+    }
+  ],
+  "schemaPassed": 12,
+  "scope": "synthetic V3-B0 trial/matrix FINISH semantic and Draft 2020-12 instance checks; process-lifetime replay only, no endpoint or durable-restart qualification",
+  "status": "PASS",
+  "trialCaseCount": 12,
+  "trialCases": [
+    {
+      "actual": {
+        "accepted": true,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "NONE",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-accept-four-checkpoints-three-lifecycle-evaluations",
+      "expected": "accepted with four checkpoint outcomes and exactly three lifecycle evaluations",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": true,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "CACHED_REPLAY",
+        "reason": "NONE",
+        "responseToAttempt": 2
+      },
+      "case": "trial-finish-same-meaning-replay-changes-response-attempt-only",
+      "expected": "cached accepted result, responseToAttempt=2, unchanged counts",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "errorClass": "FINISH_REQUEST_CONTENT_COLLISION"
+      },
+      "case": "trial-finish-same-id-reordered-content-fails-without-rewrite",
+      "expected": "mutation rejected; cached accepted terminal result unchanged",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "errorClass": "SECOND_FINISH_ID_AFTER_TERMINAL"
+      },
+      "case": "trial-finish-second-id-after-terminal-rejected",
+      "expected": "second finish ID rejected; cached terminal result unchanged",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-reordered-checkpoints",
+      "expected": "fail closed with OBSERVATION_CHECKPOINT_ORDER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-duplicate-checkpoint",
+      "expected": "fail closed with OBSERVATION_CHECKPOINT_ORDER_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-missing-activation-issue-record",
+      "expected": "fail closed with ACTIVATION_ISSUE_RECORD_MISSING and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-incomplete-lifecycle-ledger",
+      "expected": "fail closed with LIFECYCLE_EVALUATION_SET_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-server-oracle-disagrees-with-plan",
+      "expected": "fail closed with SERVER_ORACLE_PLAN_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-incomplete-probe-sequence-set",
+      "expected": "fail closed with PROBE_SEQUENCE_SET_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-probe-attempt-count-ledger-mismatch",
+      "expected": "fail closed with PROBE_ATTEMPT_COUNT_MISMATCH and freeze rejected result",
+      "pass": true
+    },
+    {
+      "actual": {
+        "accepted": false,
+        "counts": {
+          "observedLifecycleEvaluations": 3,
+          "observedProbeAttempts": 79
+        },
+        "delivery": "FIRST_RESULT",
+        "reason": "SAMPLE_SET_MISMATCH",
+        "responseToAttempt": 1
+      },
+      "case": "trial-finish-candidate-digest-mismatch",
+      "expected": "fail closed with CANDIDATE_DIGEST_MISMATCH and freeze rejected result",
+      "pass": true
+    }
+  ],
+  "trialPassed": 12,
+  "validatorSha256": "f8df451d47e662b63c1c8affec36314ce4539b1c2028b8aa3d110a890208b4f7"
+}

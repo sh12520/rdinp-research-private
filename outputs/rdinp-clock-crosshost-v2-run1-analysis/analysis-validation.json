@@ -1,0 +1,17 @@
+{
+  "analysisBundleValid": true,
+  "errors": [],
+  "formalQualification": false,
+  "gates": {
+    "deadlineMet": true,
+    "endpointCertificatesValid": true,
+    "endpointExitCodesZero": true,
+    "exactSampleCount": true,
+    "finishAccepted": true,
+    "formalQualificationRemainsFalse": true,
+    "inputAnalyzerValid": true,
+    "sourceEvidenceHashed": true,
+    "strongCrossLayerIdentity": true
+  },
+  "sourceEvidenceFileCount": 22
+}

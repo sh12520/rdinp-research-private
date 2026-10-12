@@ -1,0 +1,9 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-terminal-publication-budget-candidate",
+  "sourcePhasePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "rejectTerminalPublishBoundMs": 10,
+  "commitTerminalPublishBoundMs": 10,
+  "publicationBoundsStatus": "OPEN",
+  "qualificationStatus": "SYNTHETIC_ONLY"
+}

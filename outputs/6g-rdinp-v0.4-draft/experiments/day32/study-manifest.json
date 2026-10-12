@@ -1,0 +1,54 @@
+{
+  "study": "RDINP Day32 model-interface-implementation refinement",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "72040a30212ababc23aecae172106318b82e5e7dcd1d82792162a23f7974a87b"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "df32a61a4533bf94a42da12ebf40a5ec80cab7b8fcd75f5536fea33ea0f4c67a"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-evidence-gates.svg",
+      "sha256": "2db549405331d66aea2555e0a71148d5f811901ab523bc32c307e1fbd2f6cdb2"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-learn-refinement.svg",
+      "sha256": "5622564a0188f002c35f57ab04d76f55b8d1aca37202d36327755aecc8c2d4e4"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "e4888977339ef6755f474e9f6983f7546425f308a12d1d258f7c059063f83e4f"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "9cc40d7f88291268773440dfbb02ae06057a9a2526ab1b8cf1e99aae2411dbfa"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fe304f9376e574752909c4f26829de3f9c03c9f06b5d111e501a0544dae07ce8"
+    },
+    {
+      "path": "refinement-map.md",
+      "sha256": "83028deed3ebaa25317dd6e84c1faad17e6a45ae8b388e7f86d01993a9155d71"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "a7fea06168079771158772e847bb6af6f3dd5e5219624b2ffeaed85e230d292d"
+    },
+    {
+      "path": "run_refinement_study.py",
+      "sha256": "519dc19cab84d20002d4f680b93f7f52f694ceac383fdc7f305329dff6175bc2"
+    },
+    {
+      "path": "test_refinement_contract.py",
+      "sha256": "3aa46d8dec2bc8e555476c9a10b03565497540b68c874d5266506c1519df0e0a"
+    },
+    {
+      "path": "Test-RefinementStudy.ps1",
+      "sha256": "5c2b2ddd30b9b71cec7176062e48ec874af6f58440bfaa65044558421a382814"
+    }
+  ]
+}

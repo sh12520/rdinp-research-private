@@ -1,0 +1,30 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "RESERVE_BUNDLE",
+  "messageId": "00000000-0000-4000-8000-000000000202",
+  "negotiationId": "negotiation-bundle-01",
+  "idempotencyKey": "bundle-key-01",
+  "deadline": "2026-09-09T08:00:02.000Z",
+  "reservationUntil": "2026-09-09T08:00:01.000Z",
+  "profileId": "urn:rdinp:profile:conformance-01",
+  "profileVersion": 1,
+  "timingProfileDigest": "McNpTk-jTKm6wcRYLWFCno9atOiWOIErD6bEbuhFP7c",
+  "resourceSnapshotDigest": "d4856dd38f6102b2bc8edcee476717fba58b6a5116f5f57fac035754154b797c",
+  "resources": [
+    {
+      "resourceId": "cpu",
+      "resourceVersion": 3,
+      "amount": 30,
+      "unit": "core"
+    }
+  ],
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:initiator#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "nonce": "bundle-nonce-01",
+    "value": "0123456789abcdef0123456789abcdef"
+  }
+}

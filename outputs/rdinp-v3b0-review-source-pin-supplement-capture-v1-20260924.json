@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-SUPPLEMENT-20260924",
+  "status": "REVIEW_ONLY_BLOCKED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+    "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5",
+    "sourcePinCount": 52
+  },
+  "scope": "Additive review-only pins for the fragment-aware capture supervisor candidate, its local fake-backend tests, candidate note, test result snapshot, and target-Linux unprivileged preflight runbook. Combine with the exact predecessor pin set only for byte-identity review; this supplement is not a release or execution authorization.",
+  "sourcePins": [
+    {
+      "role": "capture_supervisor_candidate_not_integrated_or_target_tested",
+      "path": "outputs/rdinp_v3b0_capture_supervisor.py",
+      "sha256": "dddd9fafe2931bf1b6241d75a43e845216e90632f26c6d449b3e3ed6472514da"
+    },
+    {
+      "role": "capture_supervisor_fake_backend_tests",
+      "path": "outputs/test_rdinp_v3b0_capture_supervisor.py",
+      "sha256": "3f71b3629f1cc5de03141347f3e248e2042bf30a54bee8eba617d585c4e447bb"
+    },
+    {
+      "role": "capture_supervisor_candidate_note",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-candidate-note-v1-20260924.md",
+      "sha256": "e6a32da0b0a640368724ef4dc2ba6369a108426722162bd1f37c9ad341210efe"
+    },
+    {
+      "role": "capture_supervisor_local_test_snapshot_not_host_qualification",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-local-test-check-v1-20260924.json",
+      "sha256": "c14a7b4c51bddce1238f134dcb655de80bf5600b0ce0141a3200d143662e578b"
+    },
+    {
+      "role": "target_linux_unprivileged_preflight_runbook_no_capture_or_install",
+      "path": "outputs/rdinp-v3b0-capture-supervisor-target-linux-preflight-v1-20260924.md",
+      "sha256": "0e1a898e302425f082d6dc3f56859f4c1a9e699485e68af11a46deeae912b07c"
+    }
+  ],
+  "remainingBlockers": [
+    "Install the Python helper and interpreter at reviewed root-owned, non-group/world-writable paths before any sudo invocation",
+    "Integrate this candidate into a new frozen/versioned host runner; do not modify the historical V2 runner or evidence",
+    "Run non-formal target-Linux tests for /proc identity, stdout/stderr inheritance through sudo, exact BPF compilation, tcpdump exit code and fragment-complete PCAP behavior",
+    "Complete independent Windows/Linux host and capture-ledger reconciliation before a qualification run",
+    "Resolve research-owner decisions, endpoint timing bounds and formal plan identity; this supplement authorizes no experiment"
+  ]
+}

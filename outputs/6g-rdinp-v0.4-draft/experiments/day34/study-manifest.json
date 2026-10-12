@@ -1,0 +1,86 @@
+{
+  "study": "RDINP Day34 ACCEPT_RECEIPT encoding and fragmentation",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "0de3750012915a03d04fcebae7918dba6e00d10eb463d8f5d6bb4c625a8834dc"
+    },
+    {
+      "path": "analysis-output/encoding-summary.csv",
+      "sha256": "e91c26501d440521fcd0cb101c20778aed9e79ee8bd2931d82d87f0a8451f36a"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "1fc1159c5fd2b957780f69ffaf6d3de4d90a623bc224cc0f2416cb58608c2f4e"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-receipt-proof-bytes.svg",
+      "sha256": "14ec8343e60a9adb89a14965cc85412451997176502364fd57c353d12ceda003"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-proof-fragments.svg",
+      "sha256": "92504ccd4cd9cced97139c1a79e5a87fe6f57c80743a2c607c9dd4552e0708ae"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-processing-time.svg",
+      "sha256": "70deae34adbcd08ff160727567430336b11765839b382658a873d5a9573130e8"
+    },
+    {
+      "path": "analysis-output/fragmentation-summary.csv",
+      "sha256": "be617e0d26a724f06bd4d318e1efb0cfd492f828141550bf63b1f489ee1321b1"
+    },
+    {
+      "path": "analysis-output/paired-timing-contrasts.csv",
+      "sha256": "46ec2b8d8800fed9d69f89deb27350e6a485d888b3603a238528c02f24e74703"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "017745dadf0693b6d15609eb14ee7df8221246a06652a8295299c77b48189daa"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "1c1ffe810b5a94ab8564a1c289fb68ce0badcef802bfea33fb188cad8f8de46c"
+    },
+    {
+      "path": "analyze_encoding_benchmark.py",
+      "sha256": "59207b1f45281a1d6fc7115cc0ed1aad239866dd767aea1bf3a9dc45ef40f9dc"
+    },
+    {
+      "path": "benchmark_receipt_encodings.js",
+      "sha256": "d69b789530b9d1a0fc57333fc64af8f4662d15801514068569c1c0655ca053ca"
+    },
+    {
+      "path": "data/benchmark-host.json",
+      "sha256": "7ee4844ce1e85f739b5e6ab49be6c4b4d27da725071e34d770a867c45a110912"
+    },
+    {
+      "path": "data/candidate-proof-budget.json",
+      "sha256": "df6d7228df5ecc481dfa69ad1b82e8268a5519657fb93b535d33d7c28f92c58f"
+    },
+    {
+      "path": "data/encoding-benchmark-raw.csv",
+      "sha256": "5c4cb4058f24c1d9f4f104aba6eb649e67c995781b9ad3f2be9defda812496eb"
+    },
+    {
+      "path": "data/encoding-vectors.json",
+      "sha256": "1a6aa375d865b0b537560f069f840d2274dbb383e78277fcec776171deef962a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e97d2ef7a8c72534be2dbca29e7e325d78f3cd5deaedde65fb574495efda2582"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "0361a5a492e0285220164769798288131e6923b51ebc28f908e2b15e12ae2c3e"
+    },
+    {
+      "path": "test_encoding_study.py",
+      "sha256": "c19527b1060bc563dc4a85c378720f008a12dd411e2c17ee570043cc5c1b6f63"
+    },
+    {
+      "path": "Test-ReceiptEncodingStudy.ps1",
+      "sha256": "4a63a71556ab1220ba938782e74b99f2e93ba5d5c64c9b637a3c942181b68232"
+    }
+  ]
+}

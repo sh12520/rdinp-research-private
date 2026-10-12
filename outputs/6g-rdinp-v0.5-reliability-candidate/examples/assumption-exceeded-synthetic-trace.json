@@ -1,0 +1,16 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-candidate",
+  "traceId": "SYNTHETIC-ASSUMPTION-EXCEEDED-1",
+  "traceStatus": "SYNTHETIC_REFERENCE_ONLY",
+  "planId": "B2-FOUR-PHASE-SHARED-CLOCK-SYNTHETIC",
+  "sourcePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "terminal": "ASSUMPTION_BOUND_EXCEEDED",
+  "terminalAtMs": 480,
+  "phases": [
+    {"phaseId": "INTENT_INITIAL", "startMs": 0, "completedAtMs": null, "requestAttemptsSent": 9, "responseToAttempt": null, "responseDigest": null, "resultKind": null, "boundDecisionDigest": null}
+  ],
+  "resourceEffects": {"reserveCount": 0, "rejectCount": 0, "commitCount": 0, "releaseCount": 0, "disposition": "UNKNOWN"},
+  "signatureEvidenceValidated": false,
+  "hostEvidenceQualified": false
+}

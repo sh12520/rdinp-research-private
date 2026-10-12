@@ -1,0 +1,144 @@
+openapi: 3.1.1
+info:
+  title: RDINP replicated decision-log internal RPC binding
+  version: 0.4-draft
+  description: Test/reference binding. Production deployments must authenticate members and keys.
+paths:
+  /promise:
+    post:
+      operationId: promiseBallot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PromiseRequest'}
+      responses:
+        '200':
+          description: Durable promise and optional previously accepted value
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PromiseResponse'}
+        '409': {$ref: '#/components/responses/EpochFenced'}
+  /accept:
+    post:
+      operationId: acceptDecisionValue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AcceptRequest'}
+      responses:
+        '200':
+          description: Value durably accepted; signed receipt is idempotently replayable
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AcceptResponse'}
+        '400': {$ref: '#/components/responses/InvalidCertificate'}
+        '413': {$ref: '#/components/responses/ProofTooLarge'}
+        '409': {$ref: '#/components/responses/EpochFenced'}
+  /learn:
+    post:
+      operationId: learnChosenValue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LearnRequest'}
+      responses:
+        '200':
+          description: Chosen value and receipt bundle durably learned
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [learned]
+                properties:
+                  learned: {const: true}
+        '400': {$ref: '#/components/responses/InvalidCertificate'}
+        '413': {$ref: '#/components/responses/ProofTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedReceiptBinding'}
+components:
+  schemas:
+    TransactionBallot:
+      type: object
+      additionalProperties: false
+      required: [transactionId, ballot]
+      properties:
+        transactionId: {type: string, minLength: 1}
+        ballot: {type: integer, minimum: 1}
+    PromiseRequest:
+      $ref: '#/components/schemas/TransactionBallot'
+    PromiseResponse:
+      type: object
+      additionalProperties: false
+      required: [promised, accepted]
+      properties:
+        promised: {const: true}
+        accepted:
+          oneOf:
+            - {type: 'null'}
+            - type: object
+              additionalProperties: false
+              required: [ballot, certificate]
+              properties:
+                ballot: {type: integer, minimum: 1}
+                certificate: {type: object}
+    AcceptRequest:
+      type: object
+      additionalProperties: false
+      required: [transactionId, ballot, certificate]
+      properties:
+        transactionId: {type: string, minLength: 1}
+        ballot: {type: integer, minimum: 1}
+        certificate: {type: object}
+    AcceptReceipt:
+      $ref: './accept-receipt.schema.json'
+    AcceptResponse:
+      type: object
+      additionalProperties: false
+      required: [accepted, receipt]
+      properties:
+        accepted: {const: true}
+        receipt: {$ref: '#/components/schemas/AcceptReceipt'}
+    LearnRequest:
+      type: object
+      additionalProperties: false
+      required: [transactionId, certificate, acceptedBy, acceptReceipts]
+      properties:
+        transactionId: {type: string, minLength: 1}
+        certificate: {type: object}
+        acceptedBy:
+          type: array
+          minItems: 2
+          uniqueItems: true
+          items: {type: string, minLength: 1}
+        acceptReceipts:
+          type: array
+          minItems: 2
+          items: {$ref: '#/components/schemas/AcceptReceipt'}
+  responses:
+    EpochFenced:
+      description: Ballot is below a durable promise
+      content:
+        application/json:
+          schema:
+            type: object
+    InvalidCertificate:
+      description: Certificate or ACCEPT receipt proof is invalid
+      content:
+        application/json:
+          schema:
+            type: object
+    ProofTooLarge:
+      description: Encoded receipt/proof or its fragment count exceeds the negotiated replica-proof budget
+      content:
+        application/json:
+          schema:
+            type: object
+    UnsupportedReceiptBinding:
+      description: Receipt media type or encoding is not the negotiated binding
+      content:
+        application/json:
+          schema:
+            type: object

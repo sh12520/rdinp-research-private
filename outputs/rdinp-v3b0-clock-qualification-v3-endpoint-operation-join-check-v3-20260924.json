@@ -1,0 +1,25 @@
+{
+  "crossEndpointIdentityContentJoinVerified": true,
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "inventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "joinerSha256": "f2d20a785de1fa06e5637d70a6cf9159250a017a44900f221bb46af58d118291",
+    "parserSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "schemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "testSha256": "7e5493dc990f1e35effd33b78e3cc7a33a70a391190a462a225180c7b2424bfa"
+  },
+  "lossAttributionVerified": false,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic ledgers only; exact identity/content pairing, cause-unknown unmatched packets; no network loss attribution, clock subtraction, PCAP/relay join, or host qualification.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 exact endpoint operation identity/content join candidate",
+  "testsRun": 12,
+  "valid": true,
+  "version": "endpoint-operation-join-check-v1"
+}

@@ -1,0 +1,22 @@
+{
+  "certificateId": "clock-v2-66f4d69799134fd481a1989f84f83de8",
+  "certificateType": "BOUNDED_OFFSET_INTERVAL",
+  "certifiedAbsoluteOffsetAtExpiryNs": 51548448,
+  "formalQualification": false,
+  "missingV3B0Bindings": [
+    "challengeNonce",
+    "clientBootId",
+    "serverBootId",
+    "issuedClientMonotonicNs",
+    "issuedServerMonotonicNs",
+    "expiresClientMonotonicNs",
+    "expiresServerMonotonicNs",
+    "studyRunId",
+    "planSha256",
+    "evidenceSha256"
+  ],
+  "protocol": "6G-RDINP",
+  "sourceEvidenceSha256": "e856489c091e27d5c562d5eceb52d7514fafb8c70854b81aaf31e9842d952b69",
+  "validForNs": 1000000000,
+  "version": "0.4-draft"
+}

@@ -1,0 +1,58 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "OFFER",
+  "messageId": "00000000-0000-4000-8000-000000000401",
+  "negotiationId": "negotiation-example-01",
+  "intentId": "intent-example-01",
+  "sender": {
+    "agentId": "did:example:resource-01",
+    "role": "RESPONDER"
+  },
+  "recipient": {
+    "agentId": "did:example:initiator-01",
+    "role": "INITIATOR"
+  },
+  "createdAt": "2026-09-09T08:00:00.000Z",
+  "expiresAt": "2026-09-09T08:00:01.000Z",
+  "deadline": "2026-09-09T08:00:02.000Z",
+  "payloadDigest": "UIwOCiGV_PQBRZ7xQBdlB0T5c1-WwznHB6DavZToRgg",
+  "payload": {
+    "acceptedProposalId": "proposal-example-01",
+    "intentDigest": "9Wkd1h4pSfqhSuVnAIvIqx5NWiF2INznrn8MnVznJ-4",
+    "profileId": "urn:rdinp:profile:offer-example",
+    "profileVersion": 1,
+    "timingProfileDigest": "i-Q7CGJ3b-mgsG6ud_XPl4lKW3Mfh7l8zSxf-xSgO2Y",
+    "commitBy": "2026-09-09T08:00:01.000Z",
+    "reservationUntil": "2026-09-09T08:00:01.082Z",
+    "remainingPathBound": {
+      "formula": "B_X_R_PLUS_D_PLUS_P_PLUS_2E",
+      "direction": "INITIATOR_TO_RESPONDER",
+      "maxConsecutiveLosses": 2,
+      "retryIntervalMs": 25,
+      "maxOneWayDelayMs": 20,
+      "maxReceiverProcessingTimeMs": 10,
+      "maxClockSkewMs": 1,
+      "calculatedBoundMs": 82,
+      "assuranceClass": "LOWER_LAYER_DETERMINISTIC"
+    },
+    "reservation": {
+      "reservationId": "reservation-negotiation-example-01",
+      "fencingToken": "fence-negotiation-example-01",
+      "status": "TENTATIVE",
+      "validUntil": "2026-09-09T08:00:01.082Z",
+      "resourceId": "edge-gpu-01",
+      "amount": 10,
+      "unit": "TOPS"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:resource-01#negotiation-test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+    "nonce": "nonce-00000000-0000-4000-8000-000000000401",
+    "value": "rX4KpTxNcFsxRA0yzEiUEpqWIAYbyV_uzyW1TUodlONR4yCrSi1Ij-kMKf-3pLlq1UUfLASId0Bl5ZaoH3SDXQ"
+  }
+}

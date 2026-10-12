@@ -1,0 +1,35 @@
+{
+  "caseIds": [
+    "MID_LOWER_WINDOW_EDGE_ACCEPTED",
+    "MID_UPPER_WINDOW_AND_DEADLINE_MINUS_ONE_NS_ACCEPTED",
+    "MID_OPERATION_START_ONE_NS_LATE_REJECTED",
+    "MID_ACK_EXACTLY_AT_ABSOLUTE_DEADLINE_REJECTED",
+    "MID_SERVER_AGE_ONE_NS_BELOW_ENVELOPE_REJECTED",
+    "PRE_EXPIRY_LOWER_SERVER_AGE_EDGE_ACCEPTED",
+    "POST_EXPIRY_LOWER_SERVER_AGE_EDGE_ACCEPTED",
+    "POST_EXPIRY_SERVER_AGE_ONE_NS_BELOW_ENVELOPE_REJECTED",
+    "CLIENT_MONOTONIC_ORDER_REGRESSION_REJECTED",
+    "SERVER_MONOTONIC_ORDER_REGRESSION_REJECTED",
+    "FAILED_FIRST_SENDTO_REJECTED"
+  ],
+  "claimBoundary": "synthetic reference-oracle vectors only; not client/server implementation or network qualification",
+  "failures": [],
+  "passed": 11,
+  "profile": {
+    "certificateValidityNs": "10000000000",
+    "expiryConfirmationGuardNs": "200000000",
+    "freshnessGuardNs": "200000000",
+    "maxActivationSendtoReturnDelayNs": "25000000",
+    "maxAttempts": 9,
+    "maxOperationStartDelayNs": "25000000",
+    "maximumActivationAnchorLagNs": "745000000",
+    "minimumRemainingValidityNs": "8000000000",
+    "relativeDriftPpb": 100000,
+    "rtoNs": "80000000",
+    "wallMonotonicDivergenceNs": "2000000"
+  },
+  "status": "PASS",
+  "validatorSha256": "c1b9cf596b8646e20eb2e2236cc9da773f366c9b2588164a65a6a58e0315bd28",
+  "vectorCount": 11,
+  "vectorsSha256": "fbe10edb6eaa9fb646413b7ba041f66481b54746ead1ac5bf9fbdbc95a0b33c6"
+}

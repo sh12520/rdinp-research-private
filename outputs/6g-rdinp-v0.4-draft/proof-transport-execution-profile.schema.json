@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:proof-transport-execution-profile:0.4-draft",
+  "title": "RDINP certified proof-transport execution profile",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "selectedMode", "proofWireBytes", "fragmentPayloadBytes", "maxProofBlockErasures", "retryIntervalMs", "successfulBaseRoundTripMs", "clockErrorMs", "linkRateBytesPerMs", "fecEncodeMsPerParity", "fecDecodeMsPerErasure", "controlAckLossBound", "controlRetryIntervalMs", "deadlineMs"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PROOF_TRANSPORT_EXECUTION_PROFILE"},
+    "selectedMode": {"enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ"]},
+    "proofWireBytes": {"type": "integer", "minimum": 1}, "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "maxProofBlockErasures": {"type": "integer", "minimum": 0}, "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "successfulBaseRoundTripMs": {"type": "integer", "minimum": 1}, "clockErrorMs": {"type": "integer", "minimum": 0},
+    "linkRateBytesPerMs": {"type": "integer", "minimum": 1}, "fecEncodeMsPerParity": {"type": "integer", "minimum": 0},
+    "fecDecodeMsPerErasure": {"type": "integer", "minimum": 0}, "controlAckLossBound": {"type": "integer", "minimum": 0},
+    "controlRetryIntervalMs": {"type": "integer", "minimum": 1}, "deadlineMs": {"type": "integer", "minimum": 1}
+  }
+}

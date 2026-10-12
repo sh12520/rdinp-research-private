@@ -1,0 +1,122 @@
+{
+  "study": "RDINP Day47 event-level audit of replicated-resource deadline composition",
+  "generatedOn": "2026-09-13",
+  "executions": 5760,
+  "passed": 5760,
+  "inContract": 5184,
+  "assumptionBreaches": 576,
+  "exactPathBoundExecutions": 4032,
+  "closedCertifiedDeadlineExecutions": 576,
+  "eventCount": {
+    "min": 27,
+    "max": 266
+  },
+  "scenarios": [
+    {
+      "scenario": "E01_NORMAL_ZERO_LOSS",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 39.58014645397066,
+      "minCertifiedUtilizationPct": 19.739696312364426,
+      "maxCertifiedUtilizationPct": 58.455882352941174,
+      "meanEventCount": 80.0,
+      "exactPathBound": 192,
+      "passed": 576
+    },
+    {
+      "scenario": "E02_NORMAL_BOUNDARY_LOSS",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 55.20860058093368,
+      "minCertifiedUtilizationPct": 46.464646464646464,
+      "maxCertifiedUtilizationPct": 63.59649122807018,
+      "meanEventCount": 95.0,
+      "exactPathBound": 576,
+      "passed": 576
+    },
+    {
+      "scenario": "E03_COORDINATOR_RECOVERY_ZERO_LOSS",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 56.05558238784882,
+      "minCertifiedUtilizationPct": 25.336322869955158,
+      "maxCertifiedUtilizationPct": 85.21739130434783,
+      "meanEventCount": 98.0,
+      "exactPathBound": 192,
+      "passed": 576
+    },
+    {
+      "scenario": "E04_COORDINATOR_RECOVERY_BOUNDARY",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 76.16746884563194,
+      "minCertifiedUtilizationPct": 63.82575757575758,
+      "maxCertifiedUtilizationPct": 89.7119341563786,
+      "meanEventCount": 117.0,
+      "exactPathBound": 576,
+      "passed": 576
+    },
+    {
+      "scenario": "E05_RESOURCE_RECOVERY_ZERO_LOSS",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 75.46824024230413,
+      "minCertifiedUtilizationPct": 39.01345291479821,
+      "maxCertifiedUtilizationPct": 100.0,
+      "meanEventCount": 138.0,
+      "exactPathBound": 192,
+      "passed": 576
+    },
+    {
+      "scenario": "E06_RESOURCE_RECOVERY_BOUNDARY",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 100.0,
+      "minCertifiedUtilizationPct": 100.0,
+      "maxCertifiedUtilizationPct": 100.0,
+      "meanEventCount": 162.0,
+      "exactPathBound": 576,
+      "passed": 576
+    },
+    {
+      "scenario": "E07_PROOF_ACK_LOSS_BOUNDARY",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 55.20860058093368,
+      "minCertifiedUtilizationPct": 46.464646464646464,
+      "maxCertifiedUtilizationPct": 63.59649122807018,
+      "meanEventCount": 95.0,
+      "exactPathBound": 576,
+      "passed": 576
+    },
+    {
+      "scenario": "E08_PROOF_MIXED_LOSS_BOUNDARY",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 55.20860058093368,
+      "minCertifiedUtilizationPct": 46.464646464646464,
+      "maxCertifiedUtilizationPct": 63.59649122807018,
+      "meanEventCount": 95.0,
+      "exactPathBound": 576,
+      "passed": 576
+    },
+    {
+      "scenario": "E09_PROOF_B_PLUS_ONE_BREACH",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 21.871101793728748,
+      "minCertifiedUtilizationPct": 10.75268817204301,
+      "maxCertifiedUtilizationPct": 37.280701754385966,
+      "meanEventCount": 34.0,
+      "exactPathBound": 0,
+      "passed": 576
+    },
+    {
+      "scenario": "E10_CLOSED_DEADLINE_RESOURCE_RECOVERY",
+      "n": 576,
+      "meanCertifiedUtilizationPct": 100.0,
+      "minCertifiedUtilizationPct": 100.0,
+      "maxCertifiedUtilizationPct": 100.0,
+      "meanEventCount": 162.0,
+      "exactPathBound": 576,
+      "passed": 576
+    }
+  ],
+  "formulaAudit": {
+    "missingTerms": [],
+    "duplicateTerms": [],
+    "offByOneBoundaries": []
+  },
+  "claimBoundary": "Finite deterministic refinement evidence; not empirical radio reliability, scheduler behavior or hardware WCET."
+}

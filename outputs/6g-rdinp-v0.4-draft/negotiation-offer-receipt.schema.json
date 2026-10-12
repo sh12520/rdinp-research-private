@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:negotiation-offer-receipt:0.4-draft",
+  "title": "6G-RDINP V0.4 draft OFFER receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "accepted", "negotiationId", "offerMessageId", "commitBy", "reservationUntil", "remainingPathBoundMs", "secureRemainingPathBoundMs", "canonicalMessageBytesRI"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "accepted": {"const": true},
+    "negotiationId": {"type": "string", "minLength": 1},
+    "offerMessageId": {"type": "string", "format": "uuid"},
+    "commitBy": {"type": "string", "format": "date-time"},
+    "reservationUntil": {"type": "string", "format": "date-time"},
+    "remainingPathBoundMs": {"type": "integer", "minimum": 0},
+    "secureRemainingPathBoundMs": {"type": "integer", "minimum": 0},
+    "canonicalMessageBytesRI": {"type": "integer", "minimum": 1}
+  }
+}

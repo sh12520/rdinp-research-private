@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:candidate:B0_TRIAL_FINISH_ACK:probe-collision:v1",
+  "$comment": "NON-BINDING CANDIDATE ONLY. Models the review-recommended option where a collision-latched server returns PROBE_ATTEMPT_CONTENT_COLLISION through the existing terminal B0_TRIAL_FINISH_ACK. Not included in production schemas; pending requirement-owner choice.",
+  "title": "RDINP V3-B0 Candidate Collision-Rejected TRIAL_FINISH_ACK",
+  "type": "object",
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "v3b0q-qualification-v3"},
+    "type": {"const": "B0_TRIAL_FINISH_ACK"},
+    "trialFinishRequestId": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "The immutable client request ID for this terminal operation."
+    },
+    "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+    "accepted": {"const": false},
+    "reason": {"const": "PROBE_ATTEMPT_CONTENT_COLLISION"},
+    "observedProbeAttempts": {"type": "integer", "minimum": 0, "maximum": 225},
+    "observedLifecycleEvaluations": {"type": "integer", "minimum": 0, "maximum": 3}
+  },
+  "required": [
+    "protocol",
+    "version",
+    "type",
+    "trialFinishRequestId",
+    "responseToAttempt",
+    "accepted",
+    "reason",
+    "observedProbeAttempts",
+    "observedLifecycleEvaluations"
+  ],
+  "additionalProperties": false
+}

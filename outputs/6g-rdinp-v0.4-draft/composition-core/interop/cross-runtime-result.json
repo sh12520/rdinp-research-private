@@ -1,0 +1,11 @@
+{
+  "agreement": 4,
+  "cases": 4,
+  "errors": [],
+  "implementations": [
+    "Python-interface-matrix",
+    "Node-OpenAPI"
+  ],
+  "semanticAssertions": 13,
+  "valid": true
+}

@@ -1,0 +1,19 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-candidate",
+  "traceId": "SYNTHETIC-COMMITTED-1",
+  "traceStatus": "SYNTHETIC_REFERENCE_ONLY",
+  "planId": "B2-FOUR-PHASE-SHARED-CLOCK-SYNTHETIC",
+  "sourcePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "terminal": "RESOURCE_COMMITTED",
+  "terminalAtMs": 1907,
+  "phases": [
+    {"phaseId": "INTENT_INITIAL", "startMs": 0, "completedAtMs": 469, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "resultKind": "OFFER", "boundDecisionDigest": null},
+    {"phaseId": "INTENT_REPLAY", "startMs": 479, "completedAtMs": 948, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "resultKind": "OFFER", "boundDecisionDigest": null},
+    {"phaseId": "COMMIT_INITIAL", "startMs": 958, "completedAtMs": 1427, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "resultKind": "COMMIT_RECEIPT", "boundDecisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"phaseId": "COMMIT_REPLAY", "startMs": 1437, "completedAtMs": 1906, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "resultKind": "COMMIT_RECEIPT", "boundDecisionDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+  ],
+  "resourceEffects": {"reserveCount": 1, "rejectCount": 0, "commitCount": 1, "releaseCount": 0, "disposition": "CONFIRMED"},
+  "signatureEvidenceValidated": false,
+  "hostEvidenceQualified": false
+}

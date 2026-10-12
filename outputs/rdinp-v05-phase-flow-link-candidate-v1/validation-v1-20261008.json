@@ -1,0 +1,98 @@
+{
+  "acceptedFlows": 7,
+  "artifactsAndIndexSha256": {
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v24-20261008.md": "b614cb5bbd22440384e72292fefd2fa3bf25fa4cd7efee00b4a1cdf06b787b2f",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/README.md": "464f19d91ab36dc8eaca550d5aa1d51a7cddd1d670273d14f46ba3f4ee86abf3",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/local-run-v1-20261008.json": "531dba24154308ec2767194abb3bca3af62f65bb4100eabe4734ad9c5666bab1",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/local-run-v2-20261008.json": "6a486c9c996ed5bd0a5a657e3df8ab8254041a11ac5781900835e93085fa45c5",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/phase_flow_link_v1.py": "0978f7b882547c0d7b113e653bb38057be455be13ecea985c8d8521b2a5c25c4",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/run_local_phase_flow_v1.py": "4f27377635cacdc4b904090c2526ed17685dfef2afc2e8f36d3a6d5c7f2093b0",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/source-snapshots/phase_flow_link_v1-before-dependency-pins.py": "dd986ccb51a51e08b6f7e369bab121aba9d16202a29293fc238061f33bf0d7f8",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/source-snapshots/test_phase_flow_link_v1-before-dependency-pins.py": "e1241199482a030a9e69cdf699c1070fce013146bd04f3ba4bb3848646fde5a6",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/test-report-v1-20261008.json": "b927a71fb2171351d209163aec916fd5817e8a5391c1347f56079dc65075fcbf",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/test_phase_flow_link_v1.py": "95aa963b194380fe44bda3a0d629ca0fff2d38b46328ca865ff8c8b3f076d5ee",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/validate_saved_phase_flow_v1.py": "476186dae491f03ec378a6aad5980a68704c67a679192469c189760fc9a04398"
+  },
+  "checkpointPinsVerifiedWithOriginalSourceSnapshots": 192,
+  "completeFlowRecordsRecomputed": 32,
+  "deadlineVerified": false,
+  "errors": [],
+  "fullGoalComplete": false,
+  "historicalPreservationChecks": [
+    {
+      "path": "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json",
+      "pins": 12,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/test-report-v1-20261007.json",
+      "pins": 16,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+      "pins": 42,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "pins": 132,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+      "pins": 7,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    }
+  ],
+  "markdownReferences": [
+    "outputs/6g-rdinp-v0.5-reliability-candidate/negotiation_message.py",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/phase_flow_link_v1.py",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/local-run-v2-20261008.json",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/local-run-v1-20261008.json",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/source-snapshots/phase_flow_link_v1-before-dependency-pins.py",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/source-snapshots/test_phase_flow_link_v1-before-dependency-pins.py",
+    "outputs/rdinp-v05-four-stage-conditional-proof-v1-20260925.md",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md",
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v23-20261008.md",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/README.md",
+    "outputs/rdinp-v05-phase-flow-link-candidate-v1/local-run-v2-20261008.json",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md"
+  ],
+  "originalFunctionJournalResultsRecomputed": {
+    "audit_arrival_response_mapping_bytes": 16,
+    "audit_request_attempt_wire_history_bytes": 20
+  },
+  "originalMixedOperationMappingAcceptanceConfirmed": true,
+  "owner": {
+    "approved": false,
+    "formalHostRunAllowed": false,
+    "protocolDecisionFrozen": false
+  },
+  "passed": true,
+  "previousDomainArtifactsVerified": 14,
+  "previousTailArtifactsVerified": 10,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "realEndpointOrCaptureObserved": false,
+  "recordVersion": "RDINP-V05-PHASE-FLOW-POSTSAVE-VALIDATION-V1",
+  "rejectedFlows": 25,
+  "remoteOrEndpointRun": false,
+  "signatureVerified": false,
+  "sourcePinsVerified": 192,
+  "syntheticDependencyDriftControlsRecomputed": 5,
+  "testAstMethods": 10,
+  "validatedAtUtc": "2026-10-08T02:04:44.711897+00:00"
+}

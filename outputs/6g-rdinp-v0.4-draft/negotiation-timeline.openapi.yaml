@@ -1,0 +1,10 @@
+openapi: 3.1.0
+info: {title: RDINP deterministic negotiation terminal evidence, version: 0.4-draft}
+paths:
+  /negotiations/{negotiationId}/terminal-trace:
+    get:
+      operationId: getNegotiationTerminalTrace
+      parameters: [{name: negotiationId, in: path, required: true, schema: {type: string, minLength: 1}}]
+      responses:
+        '200': {description: terminal negotiation evidence, content: {application/json: {schema: {$ref: './negotiation-terminal-trace.schema.json'}}}}
+        '404': {description: negotiation or durable terminal evidence not found}

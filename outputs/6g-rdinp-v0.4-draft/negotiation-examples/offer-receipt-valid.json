@@ -1,0 +1,10 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "accepted": true,
+  "negotiationId": "negotiation-example-01",
+  "offerMessageId": "00000000-0000-4000-8000-000000000401",
+  "commitBy": "2026-09-09T08:00:01.000Z",
+  "reservationUntil": "2026-09-09T08:00:01.082Z",
+  "remainingPathBoundMs": 82
+}

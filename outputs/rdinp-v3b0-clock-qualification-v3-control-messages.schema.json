@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY. Closed control-message schemas for the B0 evidence-finalize, candidate-download, and candidate-activation subprotocol. B0_CANDIDATE_ACTIVATE_ACK uses a compact candidate-descriptor-bound envelope so its maximum size stays below the wire ceiling. START/probe, lifecycle-observation, and trial/matrix-completion envelopes are defined in sibling schema drafts. Semantic identity equality, transfer-ID binding, attempt correlation, and conditional field rules remain subject to interface-level validation.",
+  "title": "RDINP V3-B0 Control Messages",
+  "oneOf": [
+    { "$ref": "#/$defs/finalizeBegin" },
+    { "$ref": "#/$defs/finalizeBeginAck" },
+    { "$ref": "#/$defs/finalizeCommit" },
+    { "$ref": "#/$defs/finalizeResult" },
+    { "$ref": "#/$defs/candidateGet" },
+    { "$ref": "#/$defs/candidateGetAck" },
+    { "$ref": "#/$defs/candidateReceived" },
+    { "$ref": "#/$defs/candidateReceivedAck" },
+    { "$ref": "#/$defs/candidateActivate" },
+    { "$ref": "#/$defs/candidateActivateAck" }
+  ],
+  "$defs": {
+    "token64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "transferId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,38}$"
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bootId": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "challengeNonce": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "reasonCode": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "INVALID_IDENTITY",
+        "TRANSFER_COLLISION",
+        "TRANSFER_ID_MISMATCH",
+        "SIZE_LIMIT",
+        "CHUNK_COUNT_LIMIT",
+        "CHUNK_INDEX_RANGE",
+        "CHUNK_DIGEST_MISMATCH",
+        "CHUNK_CONTENT_CONFLICT",
+        "MISSING_CHUNKS",
+        "EVIDENCE_DIGEST_MISMATCH",
+        "INVALID_UTF8",
+        "INVALID_MESSAGE_SCHEMA",
+        "INVALID_EVIDENCE_SCHEMA",
+        "MESSAGE_ATTEMPT_INVALID",
+        "RESPONSE_ATTEMPT_MISMATCH",
+        "SAMPLE_SET_MISMATCH",
+        "SAMPLE_SEQUENCE_MISMATCH",
+        "CLOCK_MONOTONIC_ORDER_INVALID",
+        "SAMPLE_OFFSET_INTERVAL_EMPTY",
+        "NEGATIVE_ISSUE_AGE",
+        "WALL_MONOTONIC_DIVERGENCE_EXCEEDED",
+        "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "PROFILE_OFFSET_BOUND_EXCEEDED",
+        "EXPIRY_OFFSET_BOUND_EXCEEDED",
+        "INSUFFICIENT_REMAINING_VALIDITY",
+        "NONCE_BINDING_FAILED",
+        "BOOT_BINDING_FAILED",
+        "CANDIDATE_NOT_PREPARED",
+        "ACTIVATION_IDENTITY_COLLISION",
+        "ACTIVATION_TIME_BINDING_FAILED",
+        "ACTIVATION_FRESHNESS_EXCEEDED",
+        "CANDIDATE_DIGEST_MISMATCH",
+        "OBSERVATION_WINDOW_MISSED",
+        "DEADLINE_EXCEEDED",
+        "TRANSFER_EXPIRED",
+        "CANDIDATE_STATE_EXPIRED",
+        "TRIAL_STATE_EXPIRED"
+      ]
+    },
+    "rejectionReason": {
+      "type": "string",
+      "enum": [
+        "INVALID_IDENTITY",
+        "TRANSFER_COLLISION",
+        "TRANSFER_ID_MISMATCH",
+        "SIZE_LIMIT",
+        "CHUNK_COUNT_LIMIT",
+        "CHUNK_INDEX_RANGE",
+        "CHUNK_DIGEST_MISMATCH",
+        "CHUNK_CONTENT_CONFLICT",
+        "MISSING_CHUNKS",
+        "EVIDENCE_DIGEST_MISMATCH",
+        "INVALID_UTF8",
+        "INVALID_MESSAGE_SCHEMA",
+        "INVALID_EVIDENCE_SCHEMA",
+        "MESSAGE_ATTEMPT_INVALID",
+        "RESPONSE_ATTEMPT_MISMATCH",
+        "SAMPLE_SET_MISMATCH",
+        "SAMPLE_SEQUENCE_MISMATCH",
+        "CLOCK_MONOTONIC_ORDER_INVALID",
+        "SAMPLE_OFFSET_INTERVAL_EMPTY",
+        "NEGATIVE_ISSUE_AGE",
+        "WALL_MONOTONIC_DIVERGENCE_EXCEEDED",
+        "AGGREGATE_OFFSET_INTERSECTION_EMPTY",
+        "PROFILE_OFFSET_BOUND_EXCEEDED",
+        "EXPIRY_OFFSET_BOUND_EXCEEDED",
+        "INSUFFICIENT_REMAINING_VALIDITY",
+        "NONCE_BINDING_FAILED",
+        "BOOT_BINDING_FAILED",
+        "CANDIDATE_NOT_PREPARED",
+        "ACTIVATION_IDENTITY_COLLISION",
+        "ACTIVATION_TIME_BINDING_FAILED",
+        "ACTIVATION_FRESHNESS_EXCEEDED",
+        "CANDIDATE_DIGEST_MISMATCH",
+        "OBSERVATION_WINDOW_MISSED",
+        "DEADLINE_EXCEEDED",
+        "TRANSFER_EXPIRED",
+        "CANDIDATE_STATE_EXPIRED",
+        "TRIAL_STATE_EXPIRED"
+      ]
+    },
+    "acceptance": {
+      "type": "object",
+      "properties": {
+        "accepted": { "type": "boolean" },
+        "reason": { "$ref": "#/$defs/reasonCode" }
+      },
+      "required": ["accepted", "reason"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "accepted": { "const": true } },
+            "required": ["accepted"]
+          },
+          "then": {
+            "properties": { "reason": { "const": "NONE" } }
+          },
+          "else": {
+            "properties": { "reason": { "$ref": "#/$defs/rejectionReason" } }
+          }
+        }
+      ]
+    },
+    "requestBase": {
+      "type": "object",
+      "properties": {
+        "protocol": { "const": "6G-RDINP" },
+        "version": { "const": "v3b0q-qualification-v3" },
+        "type": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "studyRunId": { "$ref": "#/$defs/token64" },
+        "attemptOrdinal": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+        "trialId": { "$ref": "#/$defs/token64" },
+        "probeId": { "$ref": "#/$defs/token64" },
+        "challengeNonce": { "$ref": "#/$defs/challengeNonce" },
+        "clientBootId": { "$ref": "#/$defs/bootId" },
+        "serverBootId": { "$ref": "#/$defs/bootId" },
+        "transferId": { "$ref": "#/$defs/transferId" },
+        "messageAttempt": { "type": "integer", "minimum": 1, "maximum": 9 }
+      },
+      "required": [
+        "protocol", "version", "type", "studyRunId", "attemptOrdinal",
+        "trialId", "probeId", "challengeNonce", "clientBootId",
+        "serverBootId", "transferId", "messageAttempt"
+      ]
+    },
+    "responseBase": {
+      "type": "object",
+      "properties": {
+        "protocol": { "const": "6G-RDINP" },
+        "version": { "const": "v3b0q-qualification-v3" },
+        "type": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "studyRunId": { "$ref": "#/$defs/token64" },
+        "attemptOrdinal": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+        "trialId": { "$ref": "#/$defs/token64" },
+        "probeId": { "$ref": "#/$defs/token64" },
+        "challengeNonce": { "$ref": "#/$defs/challengeNonce" },
+        "clientBootId": { "$ref": "#/$defs/bootId" },
+        "serverBootId": { "$ref": "#/$defs/bootId" },
+        "transferId": { "$ref": "#/$defs/transferId" },
+        "responseToAttempt": { "type": "integer", "minimum": 1, "maximum": 9 }
+      },
+      "required": [
+        "protocol", "version", "type", "studyRunId", "attemptOrdinal",
+        "trialId", "probeId", "challengeNonce", "clientBootId",
+        "serverBootId", "transferId", "responseToAttempt"
+      ]
+    },
+    "finalizeBegin": {
+      "allOf": [
+        { "$ref": "#/$defs/requestBase" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_FINALIZE_BEGIN" },
+            "objectType": { "const": "CLOCK_SAMPLE_VECTOR_V1" },
+            "sampleCount": { "const": 25 },
+            "objectByteLength": { "type": "integer", "minimum": 1, "maximum": 32768 },
+            "objectSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["type", "objectType", "sampleCount", "objectByteLength", "objectSha256"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "finalizeBeginAck": {
+      "allOf": [
+        { "$ref": "#/$defs/responseBase" },
+        { "$ref": "#/$defs/acceptance" },
+        {
+          "type": "object",
+          "properties": { "type": { "const": "B0_FINALIZE_BEGIN_ACK" } },
+          "required": ["type"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "finalizeCommit": {
+      "allOf": [
+        { "$ref": "#/$defs/requestBase" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_FINALIZE_COMMIT" },
+            "sampleCount": { "const": 25 },
+            "objectSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["type", "sampleCount", "objectSha256"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "finalizeResult": {
+      "allOf": [
+        { "$ref": "#/$defs/responseBase" },
+        { "$ref": "#/$defs/acceptance" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_FINALIZE_RESULT" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "candidateByteLength": { "type": "integer", "minimum": 1, "maximum": 8192 },
+            "candidateChunkCount": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "candidateSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["type"]
+        },
+        {
+          "if": {
+            "properties": { "accepted": { "const": true } },
+            "required": ["accepted"]
+          },
+          "then": {
+            "required": ["candidateTransferId", "candidateByteLength", "candidateChunkCount", "candidateSha256"]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["candidateTransferId"] },
+                { "required": ["candidateByteLength"] },
+                { "required": ["candidateChunkCount"] },
+                { "required": ["candidateSha256"] }
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateGet": {
+      "allOf": [
+        { "$ref": "#/$defs/requestBase" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_CANDIDATE_GET" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "candidateSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["type", "candidateTransferId", "candidateSha256"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateGetAck": {
+      "allOf": [
+        { "$ref": "#/$defs/responseBase" },
+        { "$ref": "#/$defs/acceptance" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_CANDIDATE_GET_ACK" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "chunkCount": { "type": "integer", "minimum": 1, "maximum": 16 }
+          },
+          "required": ["type", "candidateTransferId"]
+        },
+        {
+          "if": {
+            "properties": { "accepted": { "const": true } },
+            "required": ["accepted"]
+          },
+          "then": { "required": ["chunkCount"] },
+          "else": { "not": { "required": ["chunkCount"] } }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateReceived": {
+      "allOf": [
+        { "$ref": "#/$defs/requestBase" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_CANDIDATE_RECEIVED" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "candidateSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["type", "candidateTransferId", "candidateSha256"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateReceivedAck": {
+      "allOf": [
+        { "$ref": "#/$defs/responseBase" },
+        { "$ref": "#/$defs/acceptance" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_CANDIDATE_RECEIVED_ACK" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" }
+          },
+          "required": ["type", "candidateTransferId"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateActivate": {
+      "allOf": [
+        { "$ref": "#/$defs/requestBase" },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "B0_CANDIDATE_ACTIVATE" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "candidateSha256": { "$ref": "#/$defs/sha256" },
+            "clientIssuedWallNs": { "$ref": "#/$defs/decimalNs" },
+            "clientIssuedMonotonicNs": { "$ref": "#/$defs/decimalNs" }
+          },
+          "required": ["type", "candidateTransferId", "candidateSha256", "clientIssuedWallNs", "clientIssuedMonotonicNs"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "candidateActivateAck": {
+      "$comment": "Compact response: candidateTransferId plus responseToAttempt resolve the accepted descriptor bound to the full trial/nonce/boot identity; the returned four timestamps and candidate certificate digest are covered by that descriptor. Do not add the full identity fields without redoing the 1000-byte size gate.",
+      "allOf": [
+        { "$ref": "#/$defs/acceptance" },
+        {
+          "type": "object",
+          "properties": {
+            "protocol": { "const": "6G-RDINP" },
+            "version": { "const": "v3b0q-qualification-v3" },
+            "type": { "const": "B0_CANDIDATE_ACTIVATE_ACK" },
+            "candidateTransferId": { "$ref": "#/$defs/transferId" },
+            "responseToAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+            "clientIssuedWallNs": { "$ref": "#/$defs/decimalNs" },
+            "clientIssuedMonotonicNs": { "$ref": "#/$defs/decimalNs" },
+            "serverIssuedWallNs": { "$ref": "#/$defs/decimalNs" },
+            "serverIssuedMonotonicNs": { "$ref": "#/$defs/decimalNs" },
+            "candidateCertificateSha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["protocol", "version", "type", "candidateTransferId", "responseToAttempt"]
+        },
+        {
+          "if": {
+            "properties": { "accepted": { "const": true } },
+            "required": ["accepted"]
+          },
+          "then": {
+            "required": [
+              "clientIssuedWallNs", "clientIssuedMonotonicNs",
+              "serverIssuedWallNs", "serverIssuedMonotonicNs",
+              "candidateCertificateSha256"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["clientIssuedWallNs"] },
+                { "required": ["clientIssuedMonotonicNs"] },
+                { "required": ["serverIssuedWallNs"] },
+                { "required": ["serverIssuedMonotonicNs"] },
+                { "required": ["candidateCertificateSha256"] }
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

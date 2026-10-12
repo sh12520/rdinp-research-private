@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "case": "synthetic-statistical-envelope-is-closed-and-explicitly-unqualified",
+      "details": {
+        "evidenceClass": "SYNTHETIC_FIXTURE",
+        "qualificationStatus": "NOT_QUALIFIED",
+        "schemaErrors": [],
+        "semanticErrors": []
+      },
+      "passed": true
+    },
+    {
+      "case": "synthetic-external-bound-envelope-is-closed-but-unqualified",
+      "details": {
+        "evidenceClass": "SYNTHETIC_FIXTURE",
+        "qualificationStatus": "NOT_QUALIFIED",
+        "schemaErrors": [],
+        "semanticErrors": []
+      },
+      "passed": true
+    },
+    {
+      "case": "unknown-root-property-rejected",
+      "details": {
+        "schemaErrorCount": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "missing-preregistration-binding-rejected",
+      "details": {
+        "schemaErrorCount": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "synthetic-fixture-promotion-rejected",
+      "details": {
+        "schemaErrorCount": 2
+      },
+      "passed": true
+    },
+    {
+      "case": "claim-basis-analysis-branch-mismatch-rejected",
+      "details": {
+        "schemaErrorCount": 8
+      },
+      "passed": true
+    },
+    {
+      "case": "incomplete-operation-inventory-rejected",
+      "details": {
+        "schemaErrorCount": 1
+      },
+      "passed": true
+    },
+    {
+      "case": "duplicate-family-hidden-at-array-length-rejected-semantically",
+      "details": {
+        "semanticErrors": [
+          "claimUnits must cover each inventory operation exactly once for this one-stratum joint fixture"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "multiplicity-mismatch-rejected-semantically",
+      "details": {
+        "semanticErrors": [
+          "simultaneousClaimCount must equal the frozen claimUnit count"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "derived-timing-margin-mismatch-rejected-semantically",
+      "details": {
+        "semanticErrors": [
+          "invalid A9 strict margin for certificate_start:synthetic-stratum:joint"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "impossible-sample-accounting-rejected-semantically",
+      "details": {
+        "semanticErrors": []
+      },
+      "passed": false
+    },
+    {
+      "case": "external-guarantee-coverage-gap-rejected-semantically",
+      "details": {
+        "semanticErrors": [
+          "external guarantee evidence must cover each claim's D and Rmax once"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "checkCount": 12,
+  "endpointOrNetworkTested": false,
+  "externalGuaranteesSemanticallyReviewed": false,
+  "failures": [
+    "impossible-sample-accounting-rejected-semantically"
+  ],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "checkerSha256": "903060393aae5c90183b58a8c3eea598dc567e88fd3e9323cbe1621247befc87",
+    "operationInventory": "rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v1-20260924.json",
+    "operationInventorySha256": "dae9ca73c0ebbe6db8a735044e355a2354dd01c1a1efe4e17b927b649cb8bf99",
+    "preregistration": "rdinp-v3b0-clock-qualification-v3-preregistration-draft.md",
+    "preregistrationSha256": "ff91ba7cb12b2ce4dde582375777da287f3db38838f96af4d61c32277b96fb44",
+    "profile": "rdinp-v3b0-clock-qualification-v3-retry-timing-profile-candidate-v1-20260923.json",
+    "profileSchema": "rdinp-v3b0-clock-qualification-v3-retry-timing-profile.schema.json",
+    "profileSchemaSha256": "f7e3dbe618323a94b1672d6ea61f24118268b51311c492e852ee04aa8f72beef",
+    "profileSha256": "c16c35395a8b140b79b86f27a68abf1164f47c7f2c15e205b4216b2e21fa260d",
+    "schema": "rdinp-v3b0-timing-qualification-report-candidate.schema.json",
+    "schemaSha256": "c575f7f24982e43bb7b6c89b136c90f594750b532420bea9ef10884b7d5008c6"
+  },
+  "passedChecks": 11,
+  "productionSchemasModified": false,
+  "scope": "Closed-schema and synthetic envelope-semantic checks only; no report is qualified.",
+  "status": "FAIL",
+  "study": "RDINP V3-B0 timing qualification report-envelope candidate",
+  "valid": false,
+  "version": "timing-report-schema-check-v1"
+}

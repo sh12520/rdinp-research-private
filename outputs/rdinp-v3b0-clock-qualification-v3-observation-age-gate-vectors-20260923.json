@@ -1,0 +1,134 @@
+{
+  "status": "SYNTHETIC_CONFORMANCE_VECTORS_DRAFT_NOT_ENDPOINT_TESTED",
+  "profile": {
+    "maxAttempts": 9,
+    "rtoNs": "80000000",
+    "maxOperationStartDelayNs": "25000000",
+    "maxActivationSendtoReturnDelayNs": "25000000",
+    "maximumActivationAnchorLagNs": "745000000",
+    "relativeDriftPpb": 100000,
+    "wallMonotonicDivergenceNs": "2000000",
+    "certificateValidityNs": "10000000000",
+    "minimumRemainingValidityNs": "8000000000",
+    "freshnessGuardNs": "200000000",
+    "expiryConfirmationGuardNs": "200000000"
+  },
+  "registeredTargetAgeNsByObservation": {
+    "MID": "1000000000",
+    "PRE_EXPIRY": "7000000000",
+    "POST_EXPIRY": "11000000000"
+  },
+  "timestampRules": {
+    "diagnosticNamespace": "These vectors emit local reference-gate diagnostics, not necessarily the protocol ACK reason; local-only diagnostics are explicitly named and the production oracle maps failures to the frozen reason/decision enums.",
+    "clientIssueAnchor": "client monotonic timestamp sampled immediately before the first ACTIVATE sendto",
+    "clientIssueAnchorVectorField": "client.issueMonoNs is the client activation intent anchor carried into the derived candidate certificate; it is not the lifecycle request send time",
+    "operationStart": "client monotonic timestamp sampled immediately after the first successful sendto return",
+    "serverIssueAnchor": "server monotonic timestamp sampled when the first matching ACTIVATE is accepted",
+    "lifecycleRequestAnchor": "client.sendIntentMonoNs represents the first lifecycle attempt and maps to its serialized clientNowMonotonicNs; retries retain that logical request anchor while their individual sendto times remain local evidence",
+    "serverDecision": "server monotonic timestamp sampled on first receipt before lifecycle policy evaluation",
+    "clientCompletion": "client monotonic timestamp sampled on receipt of the matching ACK before parsing",
+    "crossHostMonotonicSubtractionAllowed": false,
+    "deadlineBoundary": "ACK must arrive strictly before operationStart + maxAttempts * rtoNs"
+  },
+  "cases": [
+    {
+      "id": "MID_LOWER_WINDOW_EDGE_ACCEPTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001000000000", "completionMonoNs": "1001000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254900000"},
+      "expected": {"valid": true, "diagnostic": "NONE"}
+    },
+    {
+      "id": "MID_UPPER_WINDOW_AND_DEADLINE_MINUS_ONE_NS_ACCEPTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001025000000", "completionMonoNs": "1001744999999"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8001745174500"},
+      "expected": {"valid": true, "diagnostic": "NONE"}
+    },
+    {
+      "id": "MID_OPERATION_START_ONE_NS_LATE_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001025000000", "operationStartMonoNs": "1001025000001", "completionMonoNs": "1001026000000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254900000"},
+      "expected": {"valid": false, "diagnostic": "OBSERVATION_WINDOW_MISSED"}
+    },
+    {
+      "id": "MID_ACK_EXACTLY_AT_ABSOLUTE_DEADLINE_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001000000000", "completionMonoNs": "1001720000000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254900000"},
+      "expected": {"valid": false, "diagnostic": "DEADLINE_EXCEEDED"}
+    },
+    {
+      "id": "MID_SERVER_AGE_ONE_NS_BELOW_ENVELOPE_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001000000000", "completionMonoNs": "1001000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254899999"},
+      "expected": {"valid": false, "diagnostic": "SERVER_AGE_OUTSIDE_ENVELOPE"}
+    },
+    {
+      "id": "PRE_EXPIRY_LOWER_SERVER_AGE_EDGE_ACCEPTED",
+      "phase": "PRE_EXPIRY",
+      "targetAgeNs": "7000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1007000000000", "operationStartMonoNs": "1007000000000", "completionMonoNs": "1007000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8006254300000"},
+      "expected": {"valid": true, "diagnostic": "NONE"}
+    },
+    {
+      "id": "POST_EXPIRY_LOWER_SERVER_AGE_EDGE_ACCEPTED",
+      "phase": "POST_EXPIRY",
+      "targetAgeNs": "11000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1011000000000", "operationStartMonoNs": "1011000000000", "completionMonoNs": "1011000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8010253900000"},
+      "expected": {"valid": true, "diagnostic": "NONE"}
+    },
+    {
+      "id": "POST_EXPIRY_SERVER_AGE_ONE_NS_BELOW_ENVELOPE_REJECTED",
+      "phase": "POST_EXPIRY",
+      "targetAgeNs": "11000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1011000000000", "operationStartMonoNs": "1011000000000", "completionMonoNs": "1011000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8010253899999"},
+      "expected": {"valid": false, "diagnostic": "SERVER_AGE_OUTSIDE_ENVELOPE"}
+    },
+    {
+      "id": "CLIENT_MONOTONIC_ORDER_REGRESSION_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1000999999999", "completionMonoNs": "1001000000000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254900000"},
+      "expected": {"valid": false, "diagnostic": "CLOCK_MONOTONIC_ORDER_INVALID"}
+    },
+    {
+      "id": "SERVER_MONOTONIC_ORDER_REGRESSION_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": true,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001000000000", "completionMonoNs": "1001000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "7999999999999"},
+      "expected": {"valid": false, "diagnostic": "CLOCK_MONOTONIC_ORDER_INVALID"}
+    },
+    {
+      "id": "FAILED_FIRST_SENDTO_REJECTED",
+      "phase": "MID",
+      "targetAgeNs": "1000000000",
+      "firstSendtoSucceeded": false,
+      "client": {"issueMonoNs": "1000000000000", "sendIntentMonoNs": "1001000000000", "operationStartMonoNs": "1001000000000", "completionMonoNs": "1001000001000"},
+      "server": {"issueMonoNs": "8000000000000", "decisionMonoNs": "8000254900000"},
+      "expected": {"valid": false, "diagnostic": "LOCAL_SEND_FAILED"}
+    }
+  ]
+}

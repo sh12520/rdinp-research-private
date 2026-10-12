@@ -1,0 +1,104 @@
+{
+  "manifestVersion": "1",
+  "study": "RDINP V3-B0 finalize-transfer v3b2",
+  "status": "LOCAL_CANDIDATE_UNFROZEN_NOT_DEPLOYED_NOT_HOST_QUALIFIED",
+  "planSha256": "8ca4380b8ce5d0f0b388ae2427488888a937f0d1bf4a8bc791cbb114788a77ec",
+  "schemaSha256": "f22d7b9c1f67cedf0623cedea633a34b25231c7629d6232b849d8e4c43e08333",
+  "wireVectorLedgerSha256": "b5db0476c1ffbbcd45977a66b01280e39721e3a46243e1f6e84111affc4c6544",
+  "artifacts": [
+    {
+      "path": "rdinp-v3b0-finalize-transfer-v3b2.schema.json",
+      "bytes": 11416,
+      "sha256": "f22d7b9c1f67cedf0623cedea633a34b25231c7629d6232b849d8e4c43e08333",
+      "role": "closed JSON Schema for 10 request/response message types"
+    },
+    {
+      "path": "rdinp-v3b0-finalize-transfer-v3b2-wire-vectors-v1-20260924.json",
+      "bytes": 10405,
+      "sha256": "b5db0476c1ffbbcd45977a66b01280e39721e3a46243e1f6e84111affc4c6544",
+      "role": "canonical maximum-size vectors, each validated against the bound schema"
+    },
+    {
+      "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v4-20260924.json",
+      "bytes": 22778,
+      "sha256": "1fdd6a14650da5e69709828ea57039ee22509cf456a6c4b4fbbbcb7784bb52e0",
+      "role": "machine-readable 15-trial unfrozen candidate plan"
+    },
+    {
+      "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v4-20260924.md",
+      "bytes": 4318,
+      "sha256": "1cf24d6d3acdba2b5808239e25a4bee265d336ec44b62283b16b5523e1bca5ff",
+      "role": "human-readable candidate plan and remaining gates"
+    },
+    {
+      "path": "rdinp-v3b0-finalize-transfer-v3b2-model-result-v6-20260924.json",
+      "bytes": 9232,
+      "sha256": "4a1b1a4f579c04cfa484771f31777dc236d627539ef3fe12e9a41adbfa63815c",
+      "role": "finite B=2 loss enumeration and schema-vector-based conditional deadline model"
+    },
+    {
+      "path": "rdinp_v3b2_finalize_transfer_reference.py",
+      "bytes": 23092,
+      "sha256": "e78dc35ad27ccc9d10a566519e5c96a4dce2bb879cf37c3ca21ebc7af90fb7ac",
+      "role": "local transfer ledger reference state machine and response-envelope allowlist encoder"
+    },
+    {
+      "path": "analyze_rdinp_v3b2_finalize_transfer_burst_deadline_model.py",
+      "bytes": 17745,
+      "sha256": "3c888073a4d7d3fb645831066bf3cef11bfa38e0afe50e7f47d857f0193303a8",
+      "role": "reproducible offline loss/deadline/wire-budget model"
+    },
+    {
+      "path": "test_rdinp_v3b2_wire_vectors.py",
+      "bytes": 3105,
+      "sha256": "5a6e8e9110567077999d04e94bbb493e229b5c9cedb99631dab856f06aefa274",
+      "role": "wire-size and identifier-boundary tests"
+    },
+    {
+      "path": "test_rdinp_v3b0_finalize_transfer_v3b2_schema.py",
+      "bytes": 5480,
+      "sha256": "30b60a1b60a92e955709d7baab173b3a81d2be9e5c746dd4d07020206d4bf032",
+      "role": "Draft 2020-12 schema-shape tests"
+    },
+    {
+      "path": "test_rdinp_v3b2_finalize_transfer_reference.py",
+      "bytes": 17170,
+      "sha256": "8ea18140ce06146fdf3684cab200682369fc82f6b32d38382fe0f741fc40a794",
+      "role": "state-machine and schema-valid wire-response integration tests"
+    },
+    {
+      "path": "test_rdinp_v3b2_finalize_transfer_burst_deadline_model.py",
+      "bytes": 4494,
+      "sha256": "7795512eebad2ff7a81304dc50de37f3130b9b6ab12919abb14d4dfc65dfbb14",
+      "role": "finite loss/deadline/wire-byte model tests"
+    },
+    {
+      "path": "test_rdinp_v3b2_preregistration_candidate.py",
+      "bytes": 5165,
+      "sha256": "0845ce60b1c5ae6709a1e8977ce2dd080bef48cae03a52c05a12c692b26fe50c",
+      "role": "plan identity, scenario, aggregate and wire-ledger binding tests"
+    }
+  ],
+  "localVerification": {
+    "date": "2026-09-24",
+    "unitTests": {
+      "passed": 44,
+      "failed": 0,
+      "scope": "wire vectors, schema, reference state machine, response adapter, burst/deadline model, preregistration plan"
+    },
+    "canonicalRuntimeChecks": ["Python 3.11.0", "Python 3.13.9", "Python 3.14.4"],
+    "canonicalRuntimeCheckResult": "10 message-vector sizes/digests and plan digest matched on all three local runtimes"
+  },
+  "notVerified": [
+    "Linux server Python 3.12.4 canonicalization/schema integration",
+    "actual Windows client/server runner integration with the response encoder",
+    "path one-way delay, endpoint WCET, throughput and effective PMTU",
+    "UDP fault-injector placement against the registered global per-direction B=2 stream",
+    "real PCAP fragment/counter oracle and any formal host qualification run"
+  ],
+  "authorization": {
+    "remoteCommandsIssued": false,
+    "formalMatrixRun": false,
+    "deploymentAuthorized": false
+  }
+}

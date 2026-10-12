@@ -1,0 +1,16 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-candidate",
+  "profileId": "B2-BIDIRECTIONAL-SYNTHETIC-CANDIDATE",
+  "status": "CANDIDATE",
+  "faultModel": "PER_DIRECTION_CONSECUTIVE_LOSS",
+  "requestLossBurstBound": 2,
+  "responseLossBurstBound": 2,
+  "maxAttempts": 9,
+  "retryIntervalMs": 50,
+  "cleanExchangeBudgetMs": 70,
+  "firstResponseGuardMs": 470,
+  "operationDeadlineMs": 500,
+  "timingAssumption": "ONE_TIMELY_CORRELATED_RESPONSE_PER_DELIVERED_REQUEST",
+  "qualificationStatus": "SYNTHETIC_ONLY"
+}

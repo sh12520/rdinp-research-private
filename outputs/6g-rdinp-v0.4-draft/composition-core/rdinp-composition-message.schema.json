@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:composition-message:0.4-draft",
+  "title": "RDINP V0.4 deterministic composition messages",
+  "oneOf": [
+    {"$ref": "#/$defs/intentRequest"},
+    {"$ref": "#/$defs/intentDecision"},
+    {"$ref": "#/$defs/commitRequest"},
+    {"$ref": "#/$defs/commitReceipt"}
+  ],
+  "$defs": {
+    "participant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": {"type": "string", "minLength": 1},
+        "role": {"enum": ["INITIATOR", "RESPONDER"]}
+      }
+    },
+    "profileRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profileId", "profileVersion", "profileDigest"],
+      "properties": {
+        "profileId": {"type": "string", "minLength": 1},
+        "profileVersion": {"type": "integer", "minimum": 1},
+        "profileDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "signature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alg", "canonicalization", "format", "kid", "nonce", "scope", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "kid": {"type": "string", "minLength": 1},
+        "nonce": {"type": "string", "minLength": 1},
+        "scope": {"const": "RDINP-COMPOSITION-V0.4-DRAFT"},
+        "value": {"type": "string", "minLength": 16}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"format": {"const": "JWS-COMPACT-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}}}
+        },
+        {
+          "if": {"properties": {"format": {"const": "COSE-SIGN1-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+$"}}}
+        }
+      ]
+    },
+    "resourceVector": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cpuMilli", "bandwidthKbps"],
+      "properties": {
+        "cpuMilli": {"type": "integer", "minimum": 1},
+        "bandwidthKbps": {"type": "integer", "minimum": 1}
+      }
+    },
+    "commonProperties": {
+      "protocol": {"const": "6G-RDINP"},
+      "version": {"const": "0.4-draft"},
+      "messageId": {"type": "string", "format": "uuid"},
+      "negotiationId": {"type": "string", "minLength": 1},
+      "intentId": {"type": "string", "minLength": 1},
+      "requestId": {"type": "string", "minLength": 1},
+      "sender": {"$ref": "#/$defs/participant"},
+      "recipient": {"$ref": "#/$defs/participant"},
+      "createdAt": {"type": "string", "format": "date-time"},
+      "profile": {"$ref": "#/$defs/profileRef"},
+      "signature": {"$ref": "#/$defs/signature"}
+    },
+    "intentRequest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "messageType", "messageId", "negotiationId", "intentId", "requestId", "sender", "recipient", "createdAt", "profile", "body", "signature"],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+        "messageType": {"const": "INTENT_REQUEST"},
+        "messageId": {"type": "string", "format": "uuid"}, "negotiationId": {"type": "string", "minLength": 1},
+        "intentId": {"type": "string", "minLength": 1}, "requestId": {"type": "string", "minLength": 1},
+        "sender": {"$ref": "#/$defs/participant"}, "recipient": {"$ref": "#/$defs/participant"},
+        "createdAt": {"type": "string", "format": "date-time"}, "profile": {"$ref": "#/$defs/profileRef"},
+        "body": {
+          "type": "object", "additionalProperties": false,
+          "required": ["requestedResources", "observedResourceEpoch", "timingContractDigest"],
+          "properties": {
+            "requestedResources": {"$ref": "#/$defs/resourceVector"},
+            "observedResourceEpoch": {"type": "integer", "minimum": 0},
+            "timingContractDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "signature": {"$ref": "#/$defs/signature"}
+      }
+    },
+    "intentDecision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "messageType", "messageId", "negotiationId", "intentId", "requestId", "sender", "recipient", "createdAt", "profile", "body", "signature"],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+        "messageType": {"const": "INTENT_DECISION"},
+        "messageId": {"type": "string", "format": "uuid"}, "negotiationId": {"type": "string", "minLength": 1},
+        "intentId": {"type": "string", "minLength": 1}, "requestId": {"type": "string", "minLength": 1},
+        "sender": {"$ref": "#/$defs/participant"}, "recipient": {"$ref": "#/$defs/participant"},
+        "createdAt": {"type": "string", "format": "date-time"}, "profile": {"$ref": "#/$defs/profileRef"},
+        "body": {
+          "oneOf": [
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["status", "reason", "resourceEpoch", "decisionDigest", "reservationId", "fencingToken", "reservationExpiresAt"],
+              "properties": {
+                "status": {"const": "RESOURCE_OFFER"}, "reason": {"const": "RESOURCE_RESERVED"},
+                "resourceEpoch": {"type": "integer", "minimum": 1},
+                "decisionDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "reservationId": {"type": "string", "minLength": 1},
+                "fencingToken": {"type": "integer", "minimum": 1},
+                "reservationExpiresAt": {"type": "string", "format": "date-time"}
+              }
+            },
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["status", "reason", "resourceEpoch", "decisionDigest"],
+              "properties": {
+                "status": {"const": "RESOURCE_REJECTED"},
+                "reason": {"enum": ["RESOURCE_EPOCH_CHANGED_INFEASIBLE", "RESOURCE_INFEASIBLE"]},
+                "resourceEpoch": {"type": "integer", "minimum": 1},
+                "decisionDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+              }
+            }
+          ]
+        },
+        "signature": {"$ref": "#/$defs/signature"}
+      }
+    },
+    "commitRequest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "messageType", "messageId", "negotiationId", "intentId", "requestId", "sender", "recipient", "createdAt", "profile", "body", "signature"],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+        "messageType": {"const": "COMMIT_REQUEST"},
+        "messageId": {"type": "string", "format": "uuid"}, "negotiationId": {"type": "string", "minLength": 1},
+        "intentId": {"type": "string", "minLength": 1}, "requestId": {"type": "string", "minLength": 1},
+        "sender": {"$ref": "#/$defs/participant"}, "recipient": {"$ref": "#/$defs/participant"},
+        "createdAt": {"type": "string", "format": "date-time"}, "profile": {"$ref": "#/$defs/profileRef"},
+        "body": {
+          "type": "object", "additionalProperties": false,
+          "required": ["reservationId", "resourceEpoch", "fencingToken", "decisionDigest"],
+          "properties": {
+            "reservationId": {"type": "string", "minLength": 1},
+            "resourceEpoch": {"type": "integer", "minimum": 1},
+            "fencingToken": {"type": "integer", "minimum": 1},
+            "decisionDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "signature": {"$ref": "#/$defs/signature"}
+      }
+    },
+    "commitReceipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "messageType", "messageId", "negotiationId", "intentId", "requestId", "sender", "recipient", "createdAt", "profile", "body", "signature"],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"},
+        "messageType": {"const": "COMMIT_RECEIPT"},
+        "messageId": {"type": "string", "format": "uuid"}, "negotiationId": {"type": "string", "minLength": 1},
+        "intentId": {"type": "string", "minLength": 1}, "requestId": {"type": "string", "minLength": 1},
+        "sender": {"$ref": "#/$defs/participant"}, "recipient": {"$ref": "#/$defs/participant"},
+        "createdAt": {"type": "string", "format": "date-time"}, "profile": {"$ref": "#/$defs/profileRef"},
+        "body": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "reason", "reservationId", "acceptedResourceEpoch", "currentResourceEpoch", "fencingToken", "decisionDigest"],
+          "properties": {
+            "status": {"const": "RESOURCE_COMMITTED"}, "reason": {"const": "COMMIT_APPLIED"},
+            "reservationId": {"type": "string", "minLength": 1},
+            "acceptedResourceEpoch": {"type": "integer", "minimum": 1},
+            "currentResourceEpoch": {"type": "integer", "minimum": 1},
+            "fencingToken": {"type": "integer", "minimum": 1},
+            "decisionDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          }
+        },
+        "signature": {"$ref": "#/$defs/signature"}
+      }
+    }
+  }
+}

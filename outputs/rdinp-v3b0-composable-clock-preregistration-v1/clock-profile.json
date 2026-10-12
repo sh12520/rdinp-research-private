@@ -1,0 +1,14 @@
+{
+  "attemptTimeoutNs": 250000000,
+  "certificateValidityNs": 10000000000,
+  "maximumCalibrationDeadlineNs": 70000000000,
+  "maximumOneWayDelayNs": 100000000,
+  "maximumRelativeDriftPpb": 100000,
+  "maximumTimestampErrorNs": 2000000,
+  "maximumWallMonotonicDivergenceNs": 2000000,
+  "minimumRemainingValidityNsAtV3BStart": 8000000000,
+  "profileId": "RDINP-V3B-CLOCK-100MS-10S-8S",
+  "profileMaximumAbsoluteOffsetNs": 100000000,
+  "roundTripAttemptBudget": 9,
+  "sampleTarget": 25
+}

@@ -1,0 +1,29 @@
+{
+  "inputs": [
+    {
+      "evidenceClass": "CROSS_HOST_CLOCK_CALIBRATION_NOT_COMPOSABLE",
+      "name": "Clock V2 client certificate",
+      "sha256": "e856489c091e27d5c562d5eceb52d7514fafb8c70854b81aaf31e9842d952b69",
+      "use": "negative compatibility fixture and interval-equation reference"
+    },
+    {
+      "evidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_RETRY_QUALIFICATION",
+      "name": "V3-A2 result archive",
+      "sha256": "080aa3f77fb10348b238d8cf20cd58cab23d751f2f99643dea9cf842a9dfb013",
+      "use": "nine-attempt bounded-retry budget only"
+    },
+    {
+      "evidenceClass": "SAME_HOST_KERNEL_COMPOSITION",
+      "name": "Day60 result archive",
+      "sha256": "b488d1bc7f675b5c4f9a688da90c7208d84553c147c0d1715f71604258604726",
+      "use": "resource state and kernel evidence design reference only"
+    },
+    {
+      "evidenceClass": "DESIGN_PREREGISTRATION",
+      "name": "V3-B composition preregistration package",
+      "sha256": "2df0f6fbb1bcd7f28e3e29e7efb7ff67eccd603e7bebdeae194e01ddacaf72c3",
+      "use": "consumer profile, deadline and frozen composition plan"
+    }
+  ],
+  "rule": "Evidence classes must not be statistically pooled or relabeled. SHA-256 binds content but does not authenticate identity."
+}

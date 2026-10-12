@@ -1,0 +1,40 @@
+{
+  "activationIssueCheckpointInTrialFinishAccepted": true,
+  "calculatorSha256": "a670151da0402434ad9611b54af4f32644e13f922f53e252292a53fdf3419476",
+  "fourLifecycleEvaluationsRejected": true,
+  "issueAsLifecycleRpcRejected": true,
+  "jsonschemaVersion": "4.25.0",
+  "ledgerSha256": "faaa139dcaf32ab5dbbec5923179e273f086f054cac4d2a43cc9d619f95ebf3a",
+  "limitations": [
+    "The vectors are generated from draft schema bounds; they are not all legal messages.",
+    "No Linux server runtime, production endpoint, UDP sendto call, or network path was exercised.",
+    "The 1000-byte cap is checked against the canonical UDP payload, not an IP packet or MTU."
+  ],
+  "maxObservedBytes": 972,
+  "maxObservedTypes": [
+    "B0_TRANSFER_CHUNK"
+  ],
+  "messageTypeCount": 24,
+  "missingTypeRejected": 35,
+  "pythonVersion": "3.13.9",
+  "schemaCount": 9,
+  "schemaDialect": "Draft 2020-12",
+  "schemaSha256": {
+    "rdinp-v3b0-clock-qualification-v3-clock-sample.schema.json": "1014861bf736349d98ba5c9280085cd5dedf108472352aa61942295561a59b7b",
+    "rdinp-v3b0-clock-qualification-v3-completion-messages.schema.json": "6a238067a8e250cd3079a484e0f2ddb03850314259f5f3b88b259a03aa13a0e8",
+    "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697",
+    "rdinp-v3b0-clock-qualification-v3-finalize-sample-ack.schema.json": "3c838ae68a9df8ed947a253bd7c0617150859f61b49377665abe44cf21147596",
+    "rdinp-v3b0-clock-qualification-v3-finalize-sample-message.schema.json": "949aa3902cccc3df335bf5cfe0d757a56b8f82278829e0a99acbe5e9005d1350",
+    "rdinp-v3b0-clock-qualification-v3-lifecycle-messages.schema.json": "fd14fce48569a09b876f85c46bfbb11b062c2465c566fd7dab2001ac806316e9",
+    "rdinp-v3b0-clock-qualification-v3-start-probe-messages.schema.json": "93b0f4bbe408e0ff9f9a032039be219ca79581aea578cc68a63fcc681f3f766b",
+    "rdinp-v3b0-clock-qualification-v3-transfer-chunk-ack.schema.json": "8044d0640bfa9dccfed20661d443f4d05dfbe4929f6c075afcda9602cc9c8f8d",
+    "rdinp-v3b0-clock-qualification-v3-transfer-chunk.schema.json": "8faa5ce7d8bf651d784fa039991d65d6a96ed1cae6be45896a677bb7b64bdc66"
+  },
+  "scope": "local fixed maximum-field wire vectors; not endpoint or qualification evidence",
+  "status": "PASS_DRAFT_2020_12_POSITIVE_AND_NEGATIVE",
+  "udpPayloadCapBytes": 1000,
+  "unknownPropertyRejected": 35,
+  "validInstances": 35,
+  "validatorSha256": "45f0c04f932847e0d44a5bc42a97d42a6b725d2e543224b7bae9da13420e82b4",
+  "vectorsSha256": "463593e3c614e3a98b4232647cefb9e69c97af698f37f1dce28855249443408d"
+}

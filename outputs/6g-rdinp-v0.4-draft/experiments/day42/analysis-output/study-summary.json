@@ -1,0 +1,176 @@
+{
+  "study": "RDINP Day42 end-to-end negotiation timeline composition",
+  "sourceProfiles": 317,
+  "timingContracts": 12,
+  "scenarios": 8,
+  "executions": 30432,
+  "passed": 30432,
+  "terminalStatusCounts": {
+    "CONFIRMED": 19020,
+    "REJECTED_RESOURCE_INFEASIBLE": 3804,
+    "TERMINATED_ASSUMPTION_BREACH": 3804,
+    "REJECTED_TIME_BUDGET": 3804
+  },
+  "decisionCounts": {
+    "COMMIT": 19020,
+    "NONE": 11412
+  },
+  "invariants": {
+    "resourceSafe": 30432,
+    "agreementSafe": 30432,
+    "terminatedByDeadline": 30432
+  },
+  "timing": {
+    "cycleMs": {
+      "min": 15,
+      "median": 30.0,
+      "max": 53
+    },
+    "ordinaryCommitBoundMs": {
+      "min": 30,
+      "median": 60.0,
+      "max": 106
+    },
+    "reselectionBoundMs": {
+      "min": 45,
+      "median": 90.0,
+      "max": 159
+    },
+    "reselectionAddedBoundMs": {
+      "min": 15,
+      "median": 30.0,
+      "max": 53
+    }
+  },
+  "scenarioSummary": {
+    "NOMINAL_COMMIT": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "CONFIRMED": 3804
+      },
+      "decisionCounts": {
+        "COMMIT": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "BOUNDARY_LOSS_COMMIT": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "CONFIRMED": 3804
+      },
+      "decisionCounts": {
+        "COMMIT": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "FEASIBLE_PROFILE_UPDATE": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "CONFIRMED": 3804
+      },
+      "decisionCounts": {
+        "COMMIT": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "INFEASIBLE_PROFILE_UPDATE": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "REJECTED_RESOURCE_INFEASIBLE": 3804
+      },
+      "decisionCounts": {
+        "NONE": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "STALE_UPDATE_THEN_COMMIT": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "CONFIRMED": 3804
+      },
+      "decisionCounts": {
+        "COMMIT": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "COMMIT_CAUSALLY_FIRST": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "CONFIRMED": 3804
+      },
+      "decisionCounts": {
+        "COMMIT": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "COMMIT_LOSS_B_PLUS_ONE": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "TERMINATED_ASSUMPTION_BREACH": 3804
+      },
+      "decisionCounts": {
+        "NONE": 3804
+      },
+      "exactDeadline": 3804,
+      "deadlineSlackMs": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      }
+    },
+    "DEADLINE_SHORT_BY_ONE": {
+      "executions": 3804,
+      "passed": 3804,
+      "terminalStatusCounts": {
+        "REJECTED_TIME_BUDGET": 3804
+      },
+      "decisionCounts": {
+        "NONE": 3804
+      },
+      "exactDeadline": 0,
+      "deadlineSlackMs": {
+        "min": 29,
+        "median": 59.0,
+        "max": 105
+      }
+    }
+  },
+  "claimBoundary": "Complete finite-grid execution of 317 mode-switch profiles, 12 declared timing contracts, and eight lifecycle scenarios. No deployment-probability or cross-node atomicity claim."
+}

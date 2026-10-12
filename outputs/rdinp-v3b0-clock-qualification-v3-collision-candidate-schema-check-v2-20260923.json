@@ -1,0 +1,117 @@
+{
+  "caseCount": 10,
+  "checks": [
+    {
+      "actual": 1,
+      "case": "current_completion_schema_rejects_unregistered_collision_reason",
+      "expected": "at least one validation error",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "case": "in_memory_reason_extension_accepts_trial_finish_ack",
+      "expected": "0 validation errors",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "case": "closed_candidate_probe_reject_accepts_maximum_identity_instance",
+      "expected": "0 validation errors",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "case": "probe_reject_negative_unknown-property",
+      "expected": "schema rejection",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "case": "probe_reject_negative_attempt-out-of-range",
+      "expected": "schema rejection",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "case": "probe_reject_negative_sequence-out-of-range",
+      "expected": "schema rejection",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "case": "probe_reject_negative_malformed-conflict-digest",
+      "expected": "schema rejection",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "case": "probe_reject_negative_wrong-reason",
+      "expected": "schema rejection",
+      "passed": true
+    },
+    {
+      "actual": 320,
+      "case": "candidate_ack_within_existing_wire_bound",
+      "expected": "<=324 bytes",
+      "passed": true
+    },
+    {
+      "actual": 860,
+      "case": "candidate_probe_reject_within_udp_payload_cap",
+      "expected": "<=1000 bytes",
+      "passed": true
+    }
+  ],
+  "currentB0ProbeRejectCandidateBytes": 860,
+  "currentSchemaExpectedRejectionPaths": [
+    []
+  ],
+  "currentTrialFinishAckCandidateBytes": 320,
+  "endpointOrNetworkTested": false,
+  "inputs": {
+    "rdinp-v3b0-clock-qualification-v3-completion-messages.schema.json": "6a238067a8e250cd3079a484e0f2ddb03850314259f5f3b88b259a03aa13a0e8",
+    "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697"
+  },
+  "negativeProbeRejectCases": [
+    {
+      "errorCount": 1,
+      "name": "unknown-property",
+      "rejected": true
+    },
+    {
+      "errorCount": 1,
+      "name": "attempt-out-of-range",
+      "rejected": true
+    },
+    {
+      "errorCount": 1,
+      "name": "sequence-out-of-range",
+      "rejected": true
+    },
+    {
+      "errorCount": 1,
+      "name": "malformed-conflict-digest",
+      "rejected": true
+    },
+    {
+      "errorCount": 1,
+      "name": "wrong-reason",
+      "rejected": true
+    }
+  ],
+  "passedCases": 10,
+  "productionSchemasModified": false,
+  "schemaEngine": "jsonschema Draft 2020-12",
+  "scope": [
+    "The existing completion schema is intentionally expected to reject the unregistered collision reason.",
+    "The ACK positive case extends shared reason enums only in memory.",
+    "B0_PROBE_REJECT uses a closed candidate schema defined in this checker; it is not present in production drafts.",
+    "No endpoint, CJSON implementation in another language, UDP runtime, server, Windows client, or network was tested."
+  ],
+  "selectedOption": null,
+  "status": "IN_MEMORY_CANDIDATES_ONLY_NOT_FROZEN",
+  "study": "RDINP V3-B0.1 collision terminal candidate Schema validation",
+  "udpPayloadCapBytes": 1000,
+  "valid": true,
+  "version": "collision-candidate-schema-check-v2"
+}

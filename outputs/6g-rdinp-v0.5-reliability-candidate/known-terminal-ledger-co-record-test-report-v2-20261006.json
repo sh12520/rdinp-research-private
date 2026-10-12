@@ -1,0 +1,49 @@
+{
+  "artifact": "RDINP V0.5 known-terminal ledger causal-order candidate v2",
+  "dateLocal": "2026-10-06",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "environment": {"os": "Windows", "pythonVersion": "3.13.9"},
+  "preFixEvidence": {
+    "auditor": "known_terminal_ledger_binding.py (v1)",
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_known_terminal_ledger_binding_v2.KnownTerminalLedgerBindingV2Tests -k effect_order -q",
+    "testsRun": 4,
+    "exitCode": 1,
+    "failures": 4,
+    "finding": "v1 returned valid=true for reversed reserve/commit sequence, regressing server event time, negative event time, and unsafe-integer event time."
+  },
+  "verification": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+    "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+    "testsRun": 216,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "v2ModuleTestsIncluded": 14
+  },
+  "sha256": {
+    "known_terminal_ledger_binding_v2.py": "50e87d5f051e126333387bc966e9e788fc642e10e5c6fe235b0ed125f47e0031",
+    "tests/test_known_terminal_ledger_binding_v2.py": "2387791e654ae9c47a4fc9ea346840c424a298798934cf0e2e1cb3c9c49352ea",
+    "KNOWN-TERMINAL-LEDGER-CO-RECORD-CANDIDATE-v2-20261006.md": "2d87002c2c7e84954754b7d810df83203ccf7a69a22452c8f6608d4210b48f3c",
+    "known_terminal_ledger_binding.py": "f1cc0eced4f447769cf7a2c8eda89aaa373bae472342411dbbe199cc29ed9d0f",
+    "tests/test_known_terminal_ledger_binding.py": "e0c0377000c0294009e9b62fb06b8123e9385b6fea2c3823fdc29b500ba04692"
+  },
+  "scope": {
+    "knownTerminalCoRecordBinding": true,
+    "localResourceEventCausalOrder": true,
+    "equalServerTimestampAllowedWithSequenceOrder": true,
+    "unknownTerminalUpgradeAllowed": false,
+    "productionSchemaChanged": false,
+    "remoteExperimentRun": false
+  },
+  "qualification": {
+    "serverClockQualified": false,
+    "traceToServerTimeBridgeVerified": false,
+    "eventTimestampIsEffectLinearization": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "hostEvidenceQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  },
+  "limitations": "Mutable local SQLite, synthetic messages and fake clock. Log time is not a proved resource-effect linearization instant; v1/v2 reads assume known terminal immutability and are not an authenticated snapshot."
+}

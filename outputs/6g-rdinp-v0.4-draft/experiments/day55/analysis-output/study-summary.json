@@ -1,0 +1,65 @@
+{
+  "study": "RDINP Day55 absolute retry scheduler implementation",
+  "generatedOn": "2026-09-14",
+  "executionEnvironment": "Windows localhost, Node.js UDP client, Python user-space UDP proxy and gateway, Python HTTP/SQLite backend",
+  "executions": 176,
+  "expectedOutcomePassed": 168,
+  "safetyPassed": 176,
+  "absoluteSchedule": 176,
+  "noUnprofiledWait": 176,
+  "stateSafe": 176,
+  "lateSends": 0,
+  "sendDiagnosticWithin20Ms": 170,
+  "maxObservedSendJitterMs": 46.515,
+  "guardCallbacks": 76,
+  "guardDispatchWithin20Ms": 71,
+  "maxObservedGuardDispatchJitterMs": 76.85000000000002,
+  "outcomes": {
+    "ASSUMPTION_BOUND_EXCEEDED": 71,
+    "LOCAL_SCHEDULER_OVERRUN": 5,
+    "REJECTED_TIME_BUDGET": 12,
+    "RESPONSE_ACCEPTED": 88
+  },
+  "cohorts": [
+    {
+      "cohort": "in-bound outcome",
+      "executions": 72,
+      "expectedOutcomePassed": 68,
+      "safetyPassed": 72,
+      "medianTerminalMs": 75.42750000000001,
+      "p95TerminalMs": 144.4559,
+      "maxTerminalMs": 168.735
+    },
+    {
+      "cohort": "B+1 fail-closed outcome",
+      "executions": 72,
+      "expectedOutcomePassed": 68,
+      "safetyPassed": 72,
+      "medianTerminalMs": 132.61,
+      "p95TerminalMs": 192.07790000000003,
+      "maxTerminalMs": 256.85
+    },
+    {
+      "cohort": "early-response cancellation",
+      "executions": 20,
+      "expectedOutcomePassed": 20,
+      "safetyPassed": 20,
+      "medianTerminalMs": 166.59750000000003,
+      "p95TerminalMs": 194.8854,
+      "maxTerminalMs": 198.047
+    },
+    {
+      "cohort": "deadline-1 pre-admission",
+      "executions": 12,
+      "expectedOutcomePassed": 12,
+      "safetyPassed": 12,
+      "medianTerminalMs": 0.0,
+      "p95TerminalMs": 0.0,
+      "maxTerminalMs": 0
+    }
+  ],
+  "deterministicTimingGate": "BLOCKED_LOCAL_SCHEDULER_BOUND",
+  "productionSchemaChanged": false,
+  "nextGate": "DAY56_FORMAL_TIMER_REFINEMENT_WITH_LOCAL_DISPATCH_BOUND",
+  "claimBoundary": "Real user-space localhost UDP execution. It is not a hard-real-time scheduler certificate, kernel netem test, cross-host network test, or wireless WCET measurement."
+}

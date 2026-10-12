@@ -1,0 +1,20 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "checkerSha256": "96bb28b0760964c7078f8d0216e41455fcb88140629e7cfcb02c06a4701f152e",
+    "operationInventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "schemaSha256": "e825727020477d0a37af2080f3e3844947ac06d50c45700dd666a8666d6abcc9",
+    "testSha256": "a79ad72d9c6370c87e44220e8154bf16fb50abd1dcd47f767d933fca77cc2045",
+    "timingProfileSha256": "c16c35395a8b140b79b86f27a68abf1164f47c7f2c15e205b4216b2e21fa260d"
+  },
+  "rawEventContentCrossChecked": false,
+  "scope": "Synthetic fixtures only: closed block schema, D/Rmax/deadline recomputation, identity/digest checks, and manifest-file reference binding. Does not parse raw ledger contents or qualify a host.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 per-operation timing block evidence candidate",
+  "testsRun": 12,
+  "valid": true,
+  "version": "operation-timing-block-check-v1"
+}

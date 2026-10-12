@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "update_pins_inflight",
+    "passed": true
+  },
+  {
+    "scenario": "revoke_new_admissions_only",
+    "passed": true
+  },
+  {
+    "scenario": "emergency_pending_then_expire",
+    "passed": true
+  },
+  {
+    "scenario": "drift_authority_separation",
+    "passed": true
+  }
+]

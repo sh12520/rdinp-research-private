@@ -1,0 +1,129 @@
+{
+  "expectedVectors": 14,
+  "files": [
+    {
+      "bytes": 1003,
+      "path": "build_manifest.py",
+      "sha256": "cde610cbafec17c51a608294db03fe9f1c22350b7a080ac2e386b483d693529b"
+    },
+    {
+      "bytes": 354,
+      "path": "examples/a2a-assumption-exceeded-extension.json",
+      "sha256": "ad46089310096a8892c036b0111caec0f241e03ae01b73d804f782fb10afdda6"
+    },
+    {
+      "bytes": 1185,
+      "path": "examples/commit-receipt.json",
+      "sha256": "d54e1d52a4e95b8f09fd0a6323d1299623b74a4022bee6d8e0cadef681751240"
+    },
+    {
+      "bytes": 1077,
+      "path": "examples/commit-request.json",
+      "sha256": "cde92510e26edb63785ee506106afd0f169f6f5986fc0a3363f07c2255c629f0"
+    },
+    {
+      "bytes": 1200,
+      "path": "examples/intent-offer.json",
+      "sha256": "269ed28faf7fc779b8d98f40abb658dfb83ced0a2352f7d04af368966e34685c"
+    },
+    {
+      "bytes": 1093,
+      "path": "examples/intent-rejected.json",
+      "sha256": "6b74765d1fa30510797df4ba081e77ba29a3d4357ceb49ca199456956e4ced6a"
+    },
+    {
+      "bytes": 1086,
+      "path": "examples/intent-request.json",
+      "sha256": "5ae4cfd46f1c18fe06cd183b4241a0d9b7397d762b503703f1cb2800d0ffdcc3"
+    },
+    {
+      "bytes": 845,
+      "path": "examples/profile-b2.json",
+      "sha256": "9992b2fc5fc515e71a41dff3d3a26cd891efc5fb8d8033393a44f2158b18c090"
+    },
+    {
+      "bytes": 881,
+      "path": "examples/terminal-assumption-exceeded.json",
+      "sha256": "b8aad0c0574e652061419d44600de3badb54076c879133291940bf53bc3e2a27"
+    },
+    {
+      "bytes": 921,
+      "path": "examples/terminal-committed.json",
+      "sha256": "6803db4a93b22c1a3049b156b8546d310ed8eeb5f6c4b75b37cc1acd59fddcdb"
+    },
+    {
+      "bytes": 929,
+      "path": "examples/terminal-recovery-required.json",
+      "sha256": "1541fae961beae4ceb1b0404484ab1a5a237256dd46f5d43ed613b94c3acb693"
+    },
+    {
+      "bytes": 12892,
+      "path": "lib/rdinp_crypto.js",
+      "sha256": "1c62a22e228520451707e70aee654317e0ea038cf321594043d3d44db24148f6"
+    },
+    {
+      "bytes": 935,
+      "path": "linux/preflight.sh",
+      "sha256": "8878a2b52437539d210e7bb027cd00baca9cb095e1f6704a39ea4f00763eea64"
+    },
+    {
+      "bytes": 640,
+      "path": "linux/run-once.sh",
+      "sha256": "0cf65edf9a8dd2ca81dea9d9002ffb405d5d8ce2c875debf68c880fb1e0d0dee"
+    },
+    {
+      "bytes": 1102,
+      "path": "linux/validate-and-package.sh",
+      "sha256": "b4238c971a21d758b4a1f1d036ac434732199ae1de83b56c8a018e6ae244773b"
+    },
+    {
+      "bytes": 9450,
+      "path": "rdinp-composition-message.schema.json",
+      "sha256": "c9e6f06eff794ea84b6cb44d7c536468fa8418f4107f0a211d9546936730c361"
+    },
+    {
+      "bytes": 2369,
+      "path": "rdinp-composition-profile.schema.json",
+      "sha256": "b110b526f439a305326d8a3e900efc22b63574e96cedbc83ef926b56ba97c486"
+    },
+    {
+      "bytes": 4129,
+      "path": "rdinp-terminal-record.schema.json",
+      "sha256": "ee80e36996236ac8fba7104646306d1fcb3b30db9e185ebea9226cae542a7781"
+    },
+    {
+      "bytes": 436,
+      "path": "README.md",
+      "sha256": "23ab72b73e36fd158b651e9ca57058d6ffb2fb94a6a3ad67c094b9535f247b07"
+    },
+    {
+      "bytes": 7635,
+      "path": "scripts/generate_composition_vectors.js",
+      "sha256": "cd8255fdf68919c157f1262a3963f24c27602ec6f1c18d5669123b85c4231976"
+    },
+    {
+      "bytes": 1708,
+      "path": "scripts/validate_composition_vectors.js",
+      "sha256": "c55a13fbd2a8ec77985862a54b143ad08a42a5f6ad8f2a06a9742472fd29b6d8"
+    },
+    {
+      "bytes": 556,
+      "path": "SERVER-RUNBOOK.md",
+      "sha256": "abf839f2d0a15a2b842612eadabf296529b26a3407757a0eeee293fbef5adbb7"
+    },
+    {
+      "bytes": 4080,
+      "path": "validate_security_run.py",
+      "sha256": "c623a859c623613c67390fcda31dfa33ba6045e17ea43856e5f2c72029206e77"
+    },
+    {
+      "bytes": 864,
+      "path": "verify_manifest.py",
+      "sha256": "dc3c0697a601577e8b24814aefb91235b397196ebfa69aa33414cd0866d1ba05"
+    }
+  ],
+  "privilegeRequired": false,
+  "requiredNodeMajor": 16,
+  "study": "RDINP composition ES256 and wire-size server gate",
+  "version": "server-v1"
+}

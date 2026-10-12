@@ -1,0 +1,116 @@
+{
+  "approvalVerified": false,
+  "d7PassImpliesConsistentAtomicTerminal": false,
+  "d7PassImpliesFourPhaseDeadline": false,
+  "d7PassImpliesHostQualification": false,
+  "d7PassImpliesResourceFeasibility": false,
+  "d7SingleOperationExample": {
+    "declaredRetryLagCapNs": "100000",
+    "declaredSuccessfulResponseCapNs": "70000000",
+    "operationDeadlineOffsetNs": "720000000",
+    "responseEndpoint": "semanticDecisionMonoNs; not proven atomic terminal latch",
+    "rtoNs": "80000000",
+    "startAnchor": "first initiator sendtoReturnMonoNs; not a phase scheduled-start certificate",
+    "strictDeadlineMarginNs": "9200000",
+    "worstCompletionOffsetNs": "710800000"
+  },
+  "errors": [],
+  "formalHostRunAllowed": false,
+  "fourPhaseExample": {
+    "cleanExchangeBudgetsMs": [
+      70,
+      70,
+      70,
+      70
+    ],
+    "commitDeclaredPublicationSlackMs": 40,
+    "commitResponseGuardMs": 1910,
+    "commitTerminalDeadlineMs": 2000,
+    "commitWireDatagrams": 72,
+    "guardsMs": [
+      470,
+      470,
+      470,
+      470
+    ],
+    "leaseMs": 2100,
+    "maxAttempts": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "phaseDeadlinesMs": [
+      480,
+      480,
+      480,
+      480
+    ],
+    "rejectDeclaredPublicationSlackMs": 20,
+    "rejectResponseGuardMs": 950,
+    "rejectTerminalDeadlineMs": 1000,
+    "rejectWireDatagrams": 36,
+    "releaseBudgetMs": 50,
+    "retryIntervalsMs": [
+      50,
+      50,
+      50,
+      50
+    ]
+  },
+  "fullProtocolQualified": false,
+  "openObligations": [
+    "B1: Full phase/negotiation identity and exact signed-message + D7 raw + phase-plan source join.",
+    "B2: Scheduled-send anchor, dispatch jitter, clean exchange, transitions and publication bound provenance; prevent double counting.",
+    "B3: Real operation-scoped request/response loss streams and timely response for each accepted arrival.",
+    "B4: Authenticated stable decisions/receipts and unique atomic stage/terminal latch before immutable cutoff.",
+    "B5: Same signed source bytes to authoritative durable resource transaction and effect; external controller linearization.",
+    "B6: Server-local lease anchor + usable lease margin + cleanup J+X<=G + outage/clock qualification.",
+    "B7: Owner D1-D11 and statistical independent-unit qualification; registered identity is not execution attestation.",
+    "B8: Same-intent multiparty atomic outcome, distinct from concurrent independent bilateral allocations."
+  ],
+  "parametersFrozen": false,
+  "productionMigrationComplete": false,
+  "protocolProofComplete": false,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "recordVersion": "RDINP-D7-FOUR-PHASE-PROOF-BRIDGE-AUDIT-V1",
+  "sourcePins": {
+    "outputs/6g-rdinp-v0.5-reliability-candidate/NEGOTIATION-STATE-MACHINE.md": "b1cd747600f7fee1bcb0679fa89261ad8c6a470b48e131efc224a75b7d93da41",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/RDINP-PROTOCOL-SPEC-V0.5-CANDIDATE.md": "bf6df69935a54e53e024139515835b9ef55ed989339d1ff1f10cba556dc5f3dc",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/RESOURCE-LEDGER-CONTRACT.md": "581012f4a47eb4a40f2e5bbef66d556fb4410f994bc6aea028581f224fa4ff07",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/cross_runtime_signed_trace_resource_v2.py": "f8c613bb0476da6ba610266a392cb098cf0245a8858bd8f2de07489c8dbb56b3",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/examples/b2-terminal-publication-budget-synthetic.json": "acb377f2cbae7f4fb7b32924397da260687b4e6ef22fb1781217b346744d8740",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/jcs_integer_profile.py": "c05fe9f150734213216743e096566fa0ac114034978be52b51d79bc8dce2841f",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/negotiation_phase_plan.py": "dce0a83e3601036bf7d68d4a90822dd20c59fb9893fb79285a5d30552d14ee01",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/roundtrip_reliability.py": "b5afd990f2e3d3f6543332c4b096a82255b36407bb3f7e11e93eb10d3bc9e169",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/terminal-publication-budget.schema.json": "3e79765939ec87c333a77e1ab84191e7c6b371e879bed19b57c680cf38af00c1",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/terminal_publication_budget.py": "b58c2ca592abf6326e00221cf255c5c8aa4b09dd084e46d6bc8bfc8246eccffb",
+    "outputs/rdinp-v05-four-stage-conditional-proof-v1-20260925.md": "064b4a7d5ec3d37a634aba6951a5b0505f776fbdddcb93983ffb97d303870259",
+    "outputs/rdinp-v3b0-clock-qualification-v3-retry-timing-profile-candidate-v1-20260923.json": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/d7-identity-block-v1-candidate.schema.json": "bed0dc1ae8d279a55132336b6c2b97c2d3fca8112f0e85037b0ce9152f8ff32e",
+    "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/d7_identity_block_v1.py": "8d9d8d483550d3fc0a5ae9b6eb2033ffd656ccbaea7ca7fc5afdbecfb680331c",
+    "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/d7-timing-event-v1-candidate.schema.json": "24a2485d2382fd917faa6af068d29a5f741e36a90b661d49a55f3911679909ff"
+  },
+  "structuralBoundary": {
+    "blockRequiresV05PhasePlanSha256": false,
+    "examplesAreDifferentContractsNotAContradiction": true,
+    "newBlockSourceBindings": [
+      "sourceScheduleSha256",
+      "sourceRegistrySha256",
+      "sourcePlanSha256",
+      "claimInputSha256",
+      "clientLedgerSha256",
+      "serverLedgerSha256",
+      "timingProfileSha256",
+      "operationInventorySha256",
+      "preregistrationSha256",
+      "timingProfileSourceSchemaSha256",
+      "profileConsumptionSchemaSha256"
+    ],
+    "newRawRequiredFields": 42,
+    "rawRequiresV05PhaseId": false,
+    "unitConversionAloneCreatesNoDeadlineOrIdentityBridge": true
+  },
+  "valid": true
+}

@@ -1,0 +1,122 @@
+{
+  "study": "RDINP Day50 independent-client cross-runtime interoperability",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "4bfa5f6e301f0e976e425ff1c0723223ebbdd683411ca0965fc80ba9746f9ff9"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "fef485955ffce2f53f3bdab6647a482f82c5e10312278df0dbe2aa5545b5d800"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-interoperability-families.svg",
+      "sha256": "58d08aa87ce3fbd4990ba3cbbb84598318a64ed0c2a973d58105b49122db223f"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-deadline-boundaries.svg",
+      "sha256": "5d2da71e9818f227afddde86039fb1ece010f1041af3820eb4665c50b48ac371"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-signature-negative-controls.svg",
+      "sha256": "9eb281e53a312cf362a661e3fd98be9fb82624d66efd893b58422b475ca4982b"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "4eee431d1df725e97d38a7d51efba693560d75d88c8c71bb4bf7570c1c345b07"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "ce5e017ef245d08ab3db66673303032e8fb45c683cd90b739ac89f4d048b2f4e"
+    },
+    {
+      "path": "analyze_cross_runtime_interop.py",
+      "sha256": "91c1ecf053e309bf70d359ad1270d7b8064f7294e0bcf89c24ae4f482cc75b37"
+    },
+    {
+      "path": "data/client-inventory.json",
+      "sha256": "72650de6e633627feef4056c3181a5e7515c9cf2335ee773552db670b490f699"
+    },
+    {
+      "path": "data/client-verification-summary.json",
+      "sha256": "d01e5b5ecff28c238bc8a5c7fd66d2ae5ebc8387a616f23f393438a3a9fd8ba8"
+    },
+    {
+      "path": "data/node-error-routing.json",
+      "sha256": "a7a732571e93d107c3ae5b517d886129f1eb7b7ea019c2c1214f5f5828c72103"
+    },
+    {
+      "path": "data/node-resource-commands.json",
+      "sha256": "c474c5f741207287aaa51bb207c396dd90fafa316639597737b73552d9d44f26"
+    },
+    {
+      "path": "data/node-signature-vectors.json",
+      "sha256": "a121f2a925970c8680bb936799c062101739d2c5a0d7059404ab909989e689ef"
+    },
+    {
+      "path": "data/node-timing-requests.jsonl",
+      "sha256": "84a38b013e7e4d7c0b2fcad6b446c4c9c60d84e1829e2de77dcb07dfc8e7f8b1"
+    },
+    {
+      "path": "data/resource-flow-results.json",
+      "sha256": "303aa4d22b02bbbd9980fc05ab3a526d6f7fd51a17a0c8053153c695e12801ca"
+    },
+    {
+      "path": "data/signature-interop-results.csv",
+      "sha256": "acf74759037ffadba57ffaf5ebe89fff8916d0a5f8703571d7478c355f0a5734"
+    },
+    {
+      "path": "data/timing-interop-results.csv",
+      "sha256": "a3cb51c54a84cb1663823dc82a1110f6819aeacdc6e49ef7fbe2e9076d186978"
+    },
+    {
+      "path": "independent-client/generate_vectors.mjs",
+      "sha256": "2eb56e97a1f4b3c8ea7b2b5cdd3e3360b92f259dbde42396f2d50a04ca8f9855"
+    },
+    {
+      "path": "independent-client/rdinp_client.d.ts",
+      "sha256": "076cdc37023a2179aa2c1219bbbbc285bff1394f68baec161249934857a25b30"
+    },
+    {
+      "path": "independent-client/rdinp_client.mjs",
+      "sha256": "2e4ad3bbef2f706cee4a4414c8090aae17c979b80d83295b1c70d989972f2a95"
+    },
+    {
+      "path": "independent-client/README.md",
+      "sha256": "d0df8661a1448c8608aed63739fdb1c22ccbc4daeb5b02d9d2ae9f515a29054f"
+    },
+    {
+      "path": "independent-client/test_rdinp_client.mjs",
+      "sha256": "f5238cbbe44e002a54b8e14f65a2821e3dc1d616560cfb104c6a066fb6476332"
+    },
+    {
+      "path": "independent-client/verify_responses.mjs",
+      "sha256": "b522d3fa5b22165846a590670dd2311b425d66d4bfb6a334b7cd1840cdecbf25"
+    },
+    {
+      "path": "README.md",
+      "sha256": "30fc348f05a0542343a5ee5d152589228c2b9f4913d88b20d4bdfe649c7241ae"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "4ad6e143aeb55ebac8fb1213a018411ab1b1246db2725302c08413ee0983ba4f"
+    },
+    {
+      "path": "run_reference_oracle.py",
+      "sha256": "39555fa336985d1675c46ef53d2efdd6572b796ec21d7199ee67420e682ed28c"
+    },
+    {
+      "path": "Test-CrossRuntimeInterop.ps1",
+      "sha256": "5df21ec3770683cfa7ba5704849b32e328a754a2640596e34d419d5bd453cabc"
+    },
+    {
+      "path": "test_cross_runtime_interop.py",
+      "sha256": "2654363273772eaa96d0c3050e83dc7f58e8fcdc2c68dc13d708bd254bd611a0"
+    },
+    {
+      "path": "verify_signature_vectors.cjs",
+      "sha256": "135ca445d3b519ba3dd18ca6aec0912d31f1397c4aee7079020562de34ac0881"
+    }
+  ]
+}

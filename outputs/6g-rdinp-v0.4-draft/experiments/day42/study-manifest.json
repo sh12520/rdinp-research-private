@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day42 end-to-end negotiation timeline composition",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "4dfe9d9e54cc1733e7082ca722b10adcf82720a8a90b17b1f302800c463f64d1"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "1797ae709abe855b6a7cdccd84eb1dffbb75057530ce9ba1f3d1baf88dc244f9"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-terminal-outcomes.svg",
+      "sha256": "c72365943b98871b41740e825a5c405bada25b8459478b87c32e61062ea02f4f"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-composed-bounds.svg",
+      "sha256": "eb5a4cc8b5d328c0f4a032e7e34b9fa7afbcae7ba23f1ea391217e9512f1280a"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-deadline-slack.svg",
+      "sha256": "8c05b06ed27f6b232758ea009c81ce3d1c1160e68752a9d5b1093c66763f8320"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "109a05d90349ffe218602761b824a260d1c140223cc7858d49476bf4e6ecf3b0"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "91d9506f76d7234219d5db031e4c57e9988628f0f55c5ab3e8f8bea762b62e59"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "e3248aaa31e64be3f88b098c5ee8a2827be4181416d6cade5d87e57f21fe9839"
+    },
+    {
+      "path": "analyze_timeline_grid.py",
+      "sha256": "abac7e87afe26949a65154216b73e77b503b4181f582234d96801f230e7a0b74"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "17f3dd300426e22d83175ce6d1f14bbef4d8c3e797b4b2263aa5cd523a745a47"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "ba06d38ddc059cedc908d29624a6d168665874951ec5f40fdc726abb0d66859e"
+    },
+    {
+      "path": "data/representative-trace.json",
+      "sha256": "237bbe08af41e854864d5e05e0414d68ae5cea4d21e3e9ea8194fe4bea41b5be"
+    },
+    {
+      "path": "data/timeline-results.csv",
+      "sha256": "d7413a316ed1c1a3981a3ae7ccd2ffead90cfcb80017d813d51f10e6179eedfc"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5851a038fbeea2c6f3ca6cd3d2cfc43cb80c2da5f427a0e86c776d4b52b5db7f"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "522d3a5ca0c8df088b799b990c66fa4998006d6c9fa1e3b7062de4bb4c758ad3"
+    },
+    {
+      "path": "run_timeline_grid.py",
+      "sha256": "83c3c33927badebf0ea3bcd8ecb6aed02913b7ef4b7bde665b710274025cea8c"
+    },
+    {
+      "path": "test_timeline_grid.py",
+      "sha256": "4f491d28bebfaeb20f8b929290ee6c24376a8cd427bd27372ab1366c4925171b"
+    },
+    {
+      "path": "Test-NegotiationTimelineStudy.ps1",
+      "sha256": "b920b575a6cb043aae76932655dc5f3696d11ad133a9abb56af7e7c3ae87bc7b"
+    }
+  ]
+}

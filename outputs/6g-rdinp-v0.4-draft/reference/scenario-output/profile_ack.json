@@ -1,0 +1,40 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "PROFILE_ACK",
+  "messageId": "e4f86a60-44b6-46aa-bfed-634a69b2e5e3",
+  "profileId": "urn:rdinp:profile:edge-01",
+  "profileVersion": 2,
+  "controlSequence": 2,
+  "sender": {
+    "agentId": "did:example:resource-01",
+    "role": "PROFILE_CONSUMER"
+  },
+  "recipient": {
+    "agentId": "did:example:profile-manager",
+    "role": "PROFILE_MANAGER"
+  },
+  "createdAt": "2026-09-09T00:00:00.000Z",
+  "effectiveAt": "2026-09-09T00:00:00.000Z",
+  "expiresAt": "2026-09-09T00:10:00.000Z",
+  "idempotencyKey": "urn:rdinp:profile:edge-01:PROFILE_ACK:2",
+  "previousProfileDigest": "R-BkUO92EJG47KAMrVVMqzNUwoMuyDJsDxlrk7zwZD4",
+  "payloadDigest": "gts97ipttN1tIozsqKbNW0P8G2YIcBpR3RAp8OsUhDI",
+  "payload": {
+    "requestMessageId": "fca68b8f-694d-4391-a5f9-8dac2833cd46",
+    "status": "APPLIED",
+    "duplicate": false,
+    "currentVersion": 2,
+    "currentProfileDigest": "Pv0n5wR9zsyp5HI5SKW9a_UrUtgEAB2OYmy8BcwMc34",
+    "reasonCode": null
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:resource-01#profile-manager-test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-PROFILE-CONTROL-V0.4-DRAFT",
+    "nonce": "nonce-e4f86a60-44b6-46aa-bfed-634a69b2e5e3",
+    "value": "U6Xw0jshIAwfhvzhMWKScj2fStp4CaEJduipHP2BplrbEtBIuhlMtwS8uKF1kNhK-26t1qn6LivKr4ibIOUYUQ"
+  }
+}

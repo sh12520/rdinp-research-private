@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:composition-profile:0.4-draft",
+  "title": "RDINP V0.4 deterministic intent/resource composition profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "profileId", "profileVersion", "assuranceClass",
+    "clockModel", "lossBurstBound", "maxAttempts", "retryIntervalMs",
+    "cleanExchangeBudgetMs", "firstResponseGuardMs", "resourceLeaseMs",
+    "resourceReleaseDeadlineMs", "terminalDeadlineMs", "sendJitterBoundMs",
+    "guardDispatchJitterBoundMs", "maxOneWayDelayMs", "maxProcessingMs",
+    "maxClockOffsetMs", "maxRelativeClockDriftPpm", "clockCertificateMaxAgeMs",
+    "clockTimestampErrorMs", "maxDatagramBytes", "maxResourceEpochAdvance",
+    "signatureRequired", "signatureFormat", "securityProfileId", "profileDigest"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileVersion": {"type": "integer", "minimum": 1},
+    "assuranceClass": {"const": "LOWER_LAYER_DETERMINISTIC"},
+    "clockModel": {"enum": ["SHARED_MONOTONIC_DOMAIN", "BOUNDED_OFFSET"]},
+    "lossBurstBound": {"type": "integer", "minimum": 0, "maximum": 16},
+    "maxAttempts": {"type": "integer", "minimum": 1, "maximum": 17},
+    "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "cleanExchangeBudgetMs": {"type": "integer", "minimum": 1},
+    "firstResponseGuardMs": {"type": "integer", "minimum": 1},
+    "resourceLeaseMs": {"type": "integer", "minimum": 1},
+    "resourceReleaseDeadlineMs": {"type": "integer", "minimum": 1},
+    "terminalDeadlineMs": {"type": "integer", "minimum": 1},
+    "sendJitterBoundMs": {"type": "integer", "minimum": 0},
+    "guardDispatchJitterBoundMs": {"type": "integer", "minimum": 0},
+    "maxOneWayDelayMs": {"type": "integer", "minimum": 0},
+    "maxProcessingMs": {"type": "integer", "minimum": 0},
+    "maxClockOffsetMs": {"type": "integer", "minimum": 0},
+    "maxRelativeClockDriftPpm": {"type": "number", "minimum": 0},
+    "clockCertificateMaxAgeMs": {"type": "integer", "minimum": 0},
+    "clockTimestampErrorMs": {"type": "integer", "minimum": 0},
+    "maxDatagramBytes": {"type": "integer", "minimum": 256, "maximum": 1400},
+    "maxResourceEpochAdvance": {"type": "integer", "minimum": 0, "maximum": 1},
+    "signatureRequired": {"type": "boolean"},
+    "signatureFormat": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+    "securityProfileId": {"type": "string", "minLength": 1},
+    "profileDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"clockModel": {"const": "SHARED_MONOTONIC_DOMAIN"}}},
+      "then": {
+        "properties": {
+          "maxClockOffsetMs": {"const": 0},
+          "maxRelativeClockDriftPpm": {"const": 0},
+          "clockCertificateMaxAgeMs": {"const": 0},
+          "clockTimestampErrorMs": {"const": 0}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"clockModel": {"const": "BOUNDED_OFFSET"}}},
+      "then": {
+        "properties": {
+          "maxClockOffsetMs": {"minimum": 1},
+          "maxRelativeClockDriftPpm": {"exclusiveMinimum": 0},
+          "clockCertificateMaxAgeMs": {"minimum": 1},
+          "clockTimestampErrorMs": {"minimum": 1}
+        }
+      }
+    }
+  ]
+}

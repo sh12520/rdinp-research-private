@@ -1,0 +1,98 @@
+{
+  "manifestVersion": "9",
+  "study": "RDINP V3-B0 finalize-transfer v3b2 candidate v8 plus socketless datagram and response components",
+  "status": "LOCAL_CANDIDATE_UNFROZEN_NOT_DEPLOYED_NOT_HOST_QUALIFIED",
+  "planSha256": "a79e9d6dc736c3a4123b96b2e745b650f84d20447582dee0d7a6e90336c28f87",
+  "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+  "wireVectorLedgerSha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b",
+  "maximumWirePayloadBytes": 1000,
+  "maximumCertificateBytes": 65536,
+  "maximumCertificateChunks": 171,
+  "certificateGetPhaseDeadlineMs": 1000,
+  "maximumCertificateGetConditionalBoundNs": 906433600,
+  "copyDeliverySemantics": {
+    "lossBoundConsecutive": 2,
+    "transmittedCopiesPerFinalizeOperation": 3,
+    "minimumDeliveredCopiesPerLogicalGroup": 1,
+    "clientWaitsForAllThreeResponseCopies": false,
+    "additionalFinalizeApplicationResendGroupsAllowed": false,
+    "separateClockProbeAttemptSeriesUnchanged": true
+  },
+  "datagramAdapter": {
+    "socketless": true,
+    "maximumCachedRequestDigests": 4000,
+    "preregisteredMaximumRequestDatagrams": 2985,
+    "responseCopiesPerAcceptedLogicalRequest": 3,
+    "schemaRuntimeDependency": "jsonschema with Draft 2020-12 support; local version 4.25.0",
+    "targetHostWcetClaim": false
+  },
+  "responseCollector": {
+    "socketless": true,
+    "completesOnFirstValidIdentityMatchedCopy": true,
+    "detectsConflictingCopies": true,
+    "ownsAbsoluteDeadline": false,
+    "ownsSocketOrRetryScheduler": false
+  },
+  "expectedAggregate": {
+    "probeRequestDatagramsIngress": 405,
+    "probeRequestDatagramsDropped": 18,
+    "probeRequestDatagramsForwarded": 387,
+    "probeResponseDatagramsIngress": 387,
+    "probeResponseDatagramsDropped": 12,
+    "probeResponseDatagramsForwarded": 375,
+    "minimumPcapRecords": 2490,
+    "maximumPcapRecords": 12690,
+    "pcapRecordsAtSevenChunksPerCommittedTrial": 2850
+  },
+  "artifacts": [
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2.schema.json", "bytes": 12694, "sha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f", "role": "closed schema; ACK acceptance/reason and abort terminal-state consistency" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-wire-vectors-v1-20260924.json", "bytes": 10405, "sha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b", "role": "schema-bound canonical size vectors for all 10 message types" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v8-20260924.json", "bytes": 38746, "sha256": "fbd436ea3ac793c8f81304d4ddbc47d62f716425a1f9477a76892cb253f8224b", "role": "unfrozen 15-trial plan; aggregate counters summed from per-trial attempt vectors" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v8-20260924.md", "bytes": 4759, "sha256": "e07f6922b62eb186c395af4e98ee3eff966e75654be17d27238334e2a12361c0", "role": "human-readable v8 preregistration candidate" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-model-result-v9-20260924.json", "bytes": 10937, "sha256": "a008cca49ba6c35fc656b677ff790fda8369b63f855675b5dc2ad0cc242b4f48", "role": "finite B=2 proof and 171-chunk conditional deadline/resource model" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-draft-v3-20260924.md", "bytes": 7427, "sha256": "84271aa1157378b5621f8b11c1cf40566c67eec67ccfb4a5a15faff02df8e618", "role": "candidate wire/state/deadline specification; read with copy-delivery clarification" },
+    { "path": "rdinp_v3b2_finalize_transfer_reference.py", "bytes": 23345, "sha256": "6c83be7fb1a03237acddd73e59ee5060f84118b4f586ced8736c65b1fc92902c", "role": "reference ledger and closed wire response encoder; integer semantics aligned with Draft 2020-12" },
+    { "path": "analyze_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 19693, "sha256": "1cac745d686d7cef6e40e71f70491c9321ebab62edf9a7d53347f80e1e53072e", "role": "reproducible B=2, dynamic certificate-size and deadline model" },
+    { "path": "build_rdinp_v3b2_wire_vectors.py", "bytes": 7187, "sha256": "cba8e0c79724c8b07096569243288688e7ececb0cff8003a2de5b5c5a9e7ca73", "role": "canonical wire-vector ledger generator" },
+    { "path": "build_rdinp_v3b2_preregistration_candidate.py", "bytes": 27675, "sha256": "eec305bb55f053995ec549e77fb335fe6f4004f0bf9b1132c971886af7c6ba04", "role": "v8 plan generator; aggregate counters derive from per-trial attempt vectors" },
+    { "path": "verify_rdinp_v3b2_canonical_runtime.py", "bytes": 5032, "sha256": "8458dae9e46a444998e7e560c610b32a6799b54398ea7d5cee4694baab18a0df", "role": "cross-runtime canonical vector, plan, chunk-count and deadline verifier" },
+    { "path": "test_rdinp_v3b2_wire_vectors.py", "bytes": 3105, "sha256": "5a6e8e9110567077999d04e94bbb493e229b5c9cedb99631dab856f06aefa274", "role": "wire payload and identity-boundary tests" },
+    { "path": "test_rdinp_v3b0_finalize_transfer_v3b2_schema.py", "bytes": 6985, "sha256": "c9f51389923451f65f525a4ba7146fb6c42c4255dc611db7513c6424ba8cf250", "role": "schema shape and status consistency tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_reference.py", "bytes": 17170, "sha256": "8ea18140ce06146fdf3684cab200682369fc82f6b32d38382fe0f741fc40a794", "role": "state machine and response encoder integration tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 5531, "sha256": "b1b3c00c9988a0bbc661d5ca8c8a4b8532ebae86dc24f40c531c56cdf1cc97c5", "role": "171-chunk burst-loss, pipeline, timing and resource-model tests" },
+    { "path": "test_rdinp_v3b2_preregistration_candidate.py", "bytes": 9433, "sha256": "55fe854423f6302432814ddd0ef5e1bcb0f8551f06d856974c5378e68ea659dd", "role": "plan formula, corrected aggregate probe bound and identity tests" },
+    { "path": "rdinp_v3b2_datagram_endpoint.py", "bytes": 15572, "sha256": "1ee4a4deac8131a2f20960e72004d0ee80fa290fe25d1334a90622ac2ccadea5", "role": "socketless bounded datagram validator, deduplicator and triplicate ACK adapter" },
+    { "path": "test_rdinp_v3b2_datagram_endpoint.py", "bytes": 17216, "sha256": "a490e4adf5dcf48e2d8b245b0b29d95e6409dbf5b4b96d1e197f8fcdf75a4568", "role": "adapter lifecycle, boundary, deduplication and schema-differential tests" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-datagram-adapter-review-v1-20260924.md", "bytes": 6351, "sha256": "aaf3fab032a6faa9fab89593ce9d36c8daa619e91f42b092fb78e9537807ad4c", "role": "adapter interface, timing/resource limits, evidence and outstanding gates" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-copy-delivery-semantics-clarification-v1-20260924.md", "bytes": 3885, "sha256": "e5d6c4428131deb97e721ee4b8c68e4405dfbf40e0ce9ec16fe1556102c88757", "role": "normative one-valid-response-copy rule, finalize resend exclusion and unchanged probe retry series" },
+    { "path": "rdinp_v3b2_response_collector.py", "bytes": 7057, "sha256": "dd396a81dbdfbdb3e0b39da62f63835801887241412d3fbcc4f8a4be5d589088", "role": "socketless response schema/identity validator; one-copy completion and conflict detection" },
+    { "path": "test_rdinp_v3b2_response_collector.py", "bytes": 8266, "sha256": "11b9d2680b2800246f2c70ae74354e6b718c6f0e12c275cd5e4188820bd55a1a", "role": "response collector tests including all legal B=2 response loss words" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-response-collector-review-v1-20260924.md", "bytes": 2223, "sha256": "f27794f199a2d288992e57b17219fdb033ff838035dba1beb8011f48440cbe21", "role": "response collector API, completion rule and non-goals" }
+  ],
+  "reviewGuide": {
+    "path": "rdinp-v3b0-finalize-transfer-v3b2-cross-runtime-review-only-v6-20260924.md",
+    "bytes": 3521,
+    "sha256": "7aaf0ad015bd3632c4f94f292e6bf9c55e2bbe1a4101e72098c2040a74d3a658"
+  },
+  "localVerification": {
+    "date": "2026-09-24",
+    "unitTests": { "passed": 67, "failed": 0, "runtime": "Python 3.13.9; jsonschema 4.25.0" },
+    "canonicalRuntimeChecks": ["Python 3.11.0", "Python 3.13.9", "Python 3.14.4"],
+    "canonicalRuntimeResult": "All 10 vector lengths/digests, schema-ledger binding, v8 plan digest, aggregate probe attempt sums, certificate chunk count and 1,000 ms maximum GET deadline matched on all three local runtimes.",
+    "hostEvidenceCrosscheck": "Synthetic schema/semantic crosscheck v10: 15 cases passed.",
+    "adapterMicrobenchmark": "25 unique samples processed in approximately 13.2 ms total in one local Python 3.13.9 development run; not WCET evidence."
+  },
+  "notVerified": [
+    "Linux server Python 3.12.4 full test run and jsonschema availability",
+    "actual Windows client and Linux server runner integration",
+    "target-host processing WCET, throughput, path delay and effective PMTU",
+    "target Linux tcpdump/libpcap fragment-inclusive BPF behavior",
+    "relay fault injection placement, global per-direction B=2 scope and live capture fidelity",
+    "formal preregistration freeze, cross-host matrix, or qualification report"
+  ],
+  "authorization": {
+    "remoteCommandsIssued": false,
+    "formalMatrixRun": false,
+    "deploymentAuthorized": false
+  }
+}

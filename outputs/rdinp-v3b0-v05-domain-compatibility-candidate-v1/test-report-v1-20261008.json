@@ -1,0 +1,88 @@
+{
+  "recordVersion": "RDINP-B0-V05-DOMAIN-TEST-REPORT-V1-20261008",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "status": "LOCAL_COMPATIBILITY_AUDIT_COMPLETE_POSITIVE_JOIN_PENDING_OWNER",
+  "finalRun": {
+    "path": "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/local-run-v2-20261008.json",
+    "sha256": "dc692994476110bc267bc6fad6c8233420ec70810e15becd13cf28a587c2c9ef",
+    "testsRun": 10,
+    "durationSeconds": 6.083371,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "processCounts": {
+      "domainCli": 17,
+      "existingBlockCli": 5,
+      "inlineParserPinControls": 1,
+      "rejectedDomainInputs": 16,
+      "schemaValidRenamedFamiliesRejected": 4,
+      "sourceAuditsValidButJoinUnsupported": 1,
+      "unchangedB0PositiveControls": 1
+    },
+    "sourcePinCount": 193,
+    "sourceHashesUnchanged": true,
+    "fullProcessBytesSaved": true
+  },
+  "sourceAudit": {
+    "path": "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/domain-audit-v1-20261008.json",
+    "sourceAuditValid": true,
+    "directJoinSupported": false,
+    "registeredFamilies": 12,
+    "registeredTypes": 24,
+    "phaseCases": 4,
+    "distinctPhaseTypePairs": 2,
+    "distinctRenamedBlockInputs": 2
+  },
+  "limits": {
+    "countsNotCombined": true,
+    "finiteVectorsNotExhaustiveProof": true,
+    "initialReplayNotDistinguishedByCurrentRaw": true,
+    "cryptoSignedPairNotExecutedThisSuite": true,
+    "hashEvidenceDoesNotAttestHostOrResources": true,
+    "observationsAreScientificSamples": false
+  },
+  "qualification": {
+    "fullGoalComplete": false,
+    "protocolJoinCompleted": false,
+    "operationDomainApproved": false,
+    "productionSchemaOrEnumChanged": false,
+    "productionMigrationComplete": false,
+    "parametersFrozen": false,
+    "fullProtocolQualified": false,
+    "executionAuthenticated": false,
+    "hostEvidenceQualified": false,
+    "formalHostRunAllowed": false,
+    "remoteOrEndpointRun": false
+  },
+  "preservedObservations": [
+    {
+      "path": "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/local-run-checkpoint-v1-20261008.json",
+      "scope": "10 tests/6.140786 seconds; digest-only observer, not complete streams/source sampling"
+    },
+    {
+      "path": "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/capture-limitation-v1-20261008.json",
+      "scope": "actual exit 0 observed but complete output truncated, final summary not validated"
+    }
+  ],
+  "ownerDecision": {
+    "path": "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md",
+    "recommended": "A_SEPARATE_V05_FOUR_PHASE_CANDIDATE_DOMAIN",
+    "selected": null,
+    "positiveBridgeBranch": "STOPPED_PENDING_OWNER_DOMAIN_SELECTION",
+    "doesNotAuthorize": "production migration, statistical parameter freeze, host qualification or any experiment"
+  },
+  "sha256": {
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v22-20261008.md": "085f62b29600932ff3cfb7c9fd37ce9964e7e8f67a0481b90b058a0044882c52",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/domain_compatibility_v1.py": "72d40b8bcea72f4287ca9cd8a6057fbae8ad77f159a6efba7d056b716ea2a65a",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/domain-audit-v1-20261008.json": "eeab01b04a62e08878c4d7d7b5a53ab76b00bad290f3f9a1b29c98fa71f52a74",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/run_local_conformance_v1.py": "0869e2258cfe4b1d79612ee826f4bd7ce51822d3dfde0f5022f89dfecd049507",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/OWNER-DOMAIN-DECISION-v1-20261008.md": "5e4648faf8794a588fd0f6db120d1112144b17e23807826bc2af2371f5afa10b",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/capture-limitation-v1-20261008.json": "cd73c26a7a95c135c92c987eb4fe76f682c9c4d255efe0b2618cdb4b89df85c2",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/local-run-checkpoint-v1-20261008.json": "2b3ce323565e8d45e256a4699fc07cd7c10a6e598909a39c8bf2a175dc010256",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/domain_compatibility_node_v1.js": "400d0a7db4029ada0d1d6fe7739cb75bcf0f7a767067b8f95a82e33e00b48e33",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/test_domain_compatibility_v1.py": "b848ce574a1c587ba195a31fbe6e6be0ac75a2a502ec6632418b9dbf15105a93",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/local-run-v2-20261008.json": "dc692994476110bc267bc6fad6c8233420ec70810e15becd13cf28a587c2c9ef",
+    "outputs/rdinp-v3b0-v05-domain-compatibility-candidate-v1/README.md": "eee70bebc82c868cc8073419b6d98f6f312d408dfee39f933170c16d990eebc8"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "errorCount": 0,
+  "failureBudgetCandidate": {
+    "abortThenTerminateRetryWaitOnlyNs": "480600000",
+    "hostQualified": false,
+    "profileClass": "SYNTHETIC_ONLY",
+    "rAuthoritativeRejectRetryWaitOnlyNs": "320400000",
+    "unknownNetworkAndExecutionTermsRemainOpen": true
+  },
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 7,
+  "inputs": {
+    "failureBudgetCalculatorSha256": "467bdc2be0589f477bb255626f4309147d5a844de1b211d4c8caf4a8fc266187",
+    "failureBudgetOutputSha256": "f14e590e60011ac3825743b0c7c7860bd5dd8d82bc353d05a139244ca194fce5",
+    "failureBudgetTestsSha256": "003bc0e643a1156fa79aefcfbd393278091d08989fa14fa223457b2a436e6990",
+    "parentSnapshotV35Sha256": "4a8cbd06cde20de70aea89e842fe77b34d8947b90f5ef0f8aef146c875e45268",
+    "snapshotGeneratorV35Sha256": "de1874f2fe9023c69007229d4226a6c8163db9db8989f9bffd24ef057b77a372",
+    "snapshotGeneratorV36Sha256": "dd530479687838274e383fda9572d0a4a46d2bf3bbe520bd92a1463ce4480e85",
+    "terminalOutcomeCrosswalkSha256": "a2e7695f26b4d62f8eb8022832cc27dae182a330fd81f7bcacb03587df90d3eb"
+  },
+  "openItems": [
+    "D11 protocol-completion endpoint unresolved",
+    "failure-terminalization execution and one-way delivery bounds missing",
+    "no globally shared/cross-host deadline mapping established",
+    "no protocol amendment approved",
+    "no formal host evidence or qualification"
+  ],
+  "parentSnapshot": {
+    "historicalSnapshotPreserved": true,
+    "inputCount": 10,
+    "sha256": "4a8cbd06cde20de70aea89e842fe77b34d8947b90f5ef0f8aef146c875e45268",
+    "testsRun": 117,
+    "v34AndV33AncestorsRevalidated": true,
+    "v35InputsRevalidated": true,
+    "version": "operation-block-plan-aggregation-check-v35"
+  },
+  "protocolDecisionFrozen": false,
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v35 parent covers the synthetic raw-ledger evaluator. This v36 delta crosswalks local measurement terminals against protocol terminal decisions and calculates only retry-wait/dispatch portions for candidate failure paths. Unknown processing/network terms remain explicit; neither the crosswalk nor the conditional arithmetic establishes deterministic rejection or bilateral agreement.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 terminal outcome evidence and failure budget candidates",
+  "terminalOutcomeCrosswalk": {
+    "abortRequestIsNonterminal": true,
+    "distinguishesLocalMeasurementTerminalFromProtocolDecision": true,
+    "normativeProtocolAmendment": false,
+    "postCommitBreachPreservesCommitAndRequiresRecovery": true,
+    "unconfirmedPeerOutcomeIsNotAgreement": true
+  },
+  "testsRun": 120,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v36"
+}

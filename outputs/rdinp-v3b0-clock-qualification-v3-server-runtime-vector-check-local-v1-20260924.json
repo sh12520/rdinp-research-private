@@ -1,0 +1,18 @@
+{
+  "canonicalization": "RDINP-CJSON-1",
+  "instanceCount": 35,
+  "limitations": [
+    "This verifies the supplied fixed vectors only, not all legal JSON values.",
+    "No production endpoint, UDP socket, sendto call, or network path was exercised.",
+    "Passing this script is not a clock or protocol qualification result."
+  ],
+  "maxObservedBytes": 972,
+  "maxObservedTypes": [
+    "B0_TRANSFER_CHUNK"
+  ],
+  "messageTypeCount": 24,
+  "runtime": "CPython 3.13.9",
+  "status": "PASS_PYTHON_RUNTIME_CJSON_VECTORS",
+  "udpPayloadCapBytes": 1000,
+  "vectorsSha256": "463593e3c614e3a98b4232647cefb9e69c97af698f37f1dce28855249443408d"
+}

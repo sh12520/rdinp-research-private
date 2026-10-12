@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "rdinp-v3b0-owner-decision-intake-audit-check-v1",
+  "checkId": "RDINP-V3-B0-OWNER-DECISION-INTAKE-AUDIT-CHECK-V1-20260924",
+  "status": "EXPECTED_OPEN_INTAKE_INCOMPLETE_NOT_A_FAILURE",
+  "environment": {
+    "python": "Anaconda Python 3.13.9",
+    "jsonschema": "4.25.0",
+    "jsonSchemaDialect": "Draft 2020-12"
+  },
+  "results": {
+    "combinedRegressionCommand": "python -B -m unittest -v test_rdinp_v3b0_capture_supervisor_v3 test_rdinp_v3b0_crosshost_matrix_candidate_plan test_rdinp_v3b0_owner_decision_intake_v2 test_audit_rdinp_v3b0_owner_decision_intake_v2",
+    "combinedUnitTestsRun": 48,
+    "combinedUnitTestFailures": 0,
+    "combinedUnitTestErrors": 0,
+    "combinedUnitTestResult": "PASS",
+    "intakeAuditorUnitTestsRun": 12,
+    "intakeAuditorUnitTestResult": "PASS",
+    "blankFormSchemaValid": true,
+    "blankFormCompleteForIndependentReview": false,
+    "blankFormCompletenessErrorCount": 81,
+    "blankFormAuditorExitCode": 1,
+    "blankFormExitCodeIsExpected": true,
+    "decisionSelectionsMadeByTool": false,
+    "syntheticCompleteFixtureIsReviewReady": true,
+    "syntheticFixtureIsOwnerEvidence": false,
+    "approved": false,
+    "protocolDecisionFrozen": false,
+    "formalHostRunAllowed": false
+  },
+  "sourceSha256": {
+    "outputs/audit_rdinp_v3b0_owner_decision_intake_v2.py": "92b27ba3fa4d54717c1d11bf4e4d84d685df2c6f6f69d72e16727649066551b5",
+    "outputs/test_audit_rdinp_v3b0_owner_decision_intake_v2.py": "829b2ce905a6e08c8b519e3b38b612827652327c21e1eac8cf0450ddfc709844",
+    "outputs/rdinp-v3b0-owner-decision-intake-auditor-v1-20260924.md": "c3f93f5a99cea753380933a8a16b5b7b278634ac879b1b4ca1c1db4600d565ad",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.schema.json": "168178e4475361e253812405bf52e29ce2db2d173b181814e595e3ee1c4ac824",
+    "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e",
+    "outputs/test_rdinp_v3b0_capture_supervisor_v3.py": "340687c1e33a63523961cb819062ad314fc3e33d80399f4f4d77dc9919d285f1",
+    "outputs/rdinp_v3b0_capture_supervisor_v3.py": "2dfa858bf1070aa408970c13fb4adcca634da5be0ee081f1f20e2aca25ae6b86",
+    "outputs/test_rdinp_v3b0_crosshost_matrix_candidate_plan.py": "d81b79c3fc274627d469e60010714c74bd2e580cce229080339e69bf3f1d04b6",
+    "outputs/validate_rdinp_v3b0_crosshost_matrix_candidate_plan.py": "1df87d63416487e2f9b68e31b0c97e07965e26dbded5c3730e86edee138078a8",
+    "outputs/rdinp-v3b0-crosshost-matrix-candidate-plan-v1-20260924.json": "8af44737d318e6e6c3a37f95c2704f8ca0df74d85a64bad7c9e6f3e7bf5e7215",
+    "outputs/rdinp-v3b0-crosshost-matrix-candidate-plan-v1-20260924.schema.json": "41239b05dac0f258592878a6b840c0aacabe8970fefc96cbfafef36e3a9883f5",
+    "outputs/rdinp-v3b0-message-attempt-reference-map-v1-20260924.json": "8409aae8524afb7aa950aedbae89b2a1035285cb901245e4b35588b24dabcf88",
+    "outputs/test_rdinp_v3b0_owner_decision_intake_v2.py": "49eb8e17eb138e4ff49aca77a69d038768a566716b18193ad09792ccbab694cb"
+  },
+  "limitations": [
+    "The intake remains blank and OPEN_FOR_REVIEW; 81 completeness errors are expected until the research owner supplies choices, rationale, recorder, timestamps, and evidence references.",
+    "A schema-valid or review-ready record does not authenticate an owner, prove evidence, freeze the protocol, or authorize a host run.",
+    "The synthetic completed fixture tests auditor behavior only; its values and references are not owner decisions or qualified runtime evidence.",
+    "This check is local software validation only. No remote Linux host, Windows client, network capture, or formal qualification run was executed."
+  ]
+}

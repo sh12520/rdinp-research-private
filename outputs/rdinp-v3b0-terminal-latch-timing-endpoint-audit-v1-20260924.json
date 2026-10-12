@@ -1,0 +1,52 @@
+{
+  "candidateTiming": {
+    "attempts": 9,
+    "dispatchLagBoundNs": 100000,
+    "latchAfterSemanticBudgetNs": null,
+    "operationDeadlineNs": 720000000,
+    "registeredResponseLatencyEndpoint": "semanticDecisionMonoNs",
+    "rtoNs": 80000000,
+    "semanticEndpointA9MarginNs": 9200000,
+    "semanticEndpointStrictA9Gate": true,
+    "semanticResponseBoundNs": 70000000,
+    "strictRequirementIfL2Selected": "(A-1)*D + R_terminal_latch < RTO",
+    "strictRequirementIfOnlySemanticRmaxIsBounded": "(A-1)*D + R_semantic + Q_latch < RTO; Q_latch must itself be bounded",
+    "terminalLatchBoundNs": null,
+    "terminalLatchEndpointA9MarginNs": null,
+    "terminalLatchEndpointStrictA9Gate": "NOT_EVALUABLE_NO_REGISTERED_LATCH_BOUND",
+    "unallocatedSemanticToLatchBudgetNs": 9200000,
+    "worstAttempt9SemanticCompletionBoundNs": 710800000
+  },
+  "checks": {
+    "contractSeparatesSemanticAndLatch": true,
+    "d11BoundaryShowsSemanticPassButL2Reject": true,
+    "d11RemainsOpen": true,
+    "missingLatchBoundIsNotEvaluated": true,
+    "semanticProfileStrictMarginIs9200000Ns": true
+  },
+  "contractCrossChecks": {
+    "decisionRegisterKeepsD11Open": true,
+    "profileResponseRuleNamesSemanticDecision": true,
+    "timedCompositionDoesNotNameTerminalLatch": true,
+    "timingContractSeparatesSemanticAndLatch": true
+  },
+  "d11Counterexample": {
+    "caseId": "semantic_decision_before_deadline_latch_at_deadline",
+    "meaning": "A semantic-decision pass does not imply a successful B+L2 terminal latch when the latch reaches the strict RTO/deadline boundary.",
+    "policyB_semanticClaim": "PASS",
+    "policyB_semanticDecisionOutcome": "ACCEPTED",
+    "policyB_terminalLatchOutcome": "NO_RESPONSE_ACCEPTED",
+    "policyB_terminalLatchStatus": "ATTEMPT_RETIRED_AT_RTO"
+  },
+  "decision": "Do not claim the A=9 deadline proof covers L2 terminal completion until D11 selects the endpoint and a matching end-to-end latency bound is registered. If L1 is selected, freeze that choice and keep protocol completion and timing-claim endpoints explicitly identical.",
+  "inputs": {
+    "rdinp-v3b0-clock-qualification-v3-retry-timing-profile-candidate-v1-20260923.json": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "rdinp-v3b0-clock-qualification-v3-timed-loss-composition-v1-20260923.json": "8298a94973e116cc435644e5da08c6309b5ef4b5de114d1254ce5e6953bb3d26",
+    "rdinp-v3b0-d11-linearization-race-analysis-v1-20260924.json": "f0fa94b345e14e53e9b1960b49f6ba82b91abfdcf7864f5008bbdd2694d17237",
+    "rdinp-v3b0-freeze-decision-register-v1-20260924.md": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e",
+    "rdinp-v3b0-operation-timing-block-contract-draft-v1-20260924.md": "52f9713d9b1388bfe8c76278778902a410ae75e0a68dced0b426b6dbb3f2b1bd"
+  },
+  "scope": "local source/result consistency only; no host measurement, protocol freeze, or qualification",
+  "status": "OPEN_D11_ENDPOINT_NOT_CLOSED",
+  "study": "RDINP V3-B0 semantic-response versus terminal-latch timing endpoint audit"
+}

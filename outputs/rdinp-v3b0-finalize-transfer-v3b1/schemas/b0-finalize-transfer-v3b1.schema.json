@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.invalid/schemas/b0-finalize-transfer-v3b1.schema.json",
+  "title": "RDINP V3-B0 bounded finalize transfer v3b1 messages",
+  "description": "Research candidate only. Every wire object must additionally pass a 1000-byte canonical JSON application-payload gate.",
+  "oneOf": [
+    { "$ref": "#/$defs/begin" },
+    { "$ref": "#/$defs/beginAck" },
+    { "$ref": "#/$defs/sample" },
+    { "$ref": "#/$defs/sampleAck" },
+    { "$ref": "#/$defs/commit" },
+    { "$ref": "#/$defs/commitAck" },
+    { "$ref": "#/$defs/certificateGet" },
+    { "$ref": "#/$defs/certificateChunk" }
+  ],
+  "$defs": {
+    "sampleObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "attempt", "clientSendWallNs", "clientSendMonotonicNs", "serverReceiveWallNs", "serverReceiveMonotonicNs", "serverSendWallNs", "serverSendMonotonicNs", "clientReceiveWallNs", "clientReceiveMonotonicNs", "requestPayloadSha256", "responsePayloadSha256"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1, "maximum": 25 },
+        "attempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "clientSendWallNs": { "$ref": "#/$defs/uintNs" },
+        "clientSendMonotonicNs": { "$ref": "#/$defs/uintNs" },
+        "serverReceiveWallNs": { "$ref": "#/$defs/uintNs" },
+        "serverReceiveMonotonicNs": { "$ref": "#/$defs/uintNs" },
+        "serverSendWallNs": { "$ref": "#/$defs/uintNs" },
+        "serverSendMonotonicNs": { "$ref": "#/$defs/uintNs" },
+        "clientReceiveWallNs": { "$ref": "#/$defs/uintNs" },
+        "clientReceiveMonotonicNs": { "$ref": "#/$defs/uintNs" },
+        "requestPayloadSha256": { "$ref": "#/$defs/sha256" },
+        "responsePayloadSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "uintNs": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "transferId": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "begin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "challengeNonce", "clientBootId", "expectedSampleCount", "sampleTranscriptSha256", "issuedClientWallNs", "issuedClientMonotonicNs"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_BEGIN" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "challengeNonce": { "$ref": "#/$defs/sha256" }, "clientBootId": { "type": "string", "minLength": 1, "maxLength": 64 }, "expectedSampleCount": { "const": 25 }, "sampleTranscriptSha256": { "$ref": "#/$defs/sha256" }, "issuedClientWallNs": { "$ref": "#/$defs/uintNs" }, "issuedClientMonotonicNs": { "$ref": "#/$defs/uintNs" }
+      }
+    },
+    "beginAck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "accepted", "reasonCode", "expectedSampleCount"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_BEGIN_ACK" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "accepted": { "type": "boolean" }, "reasonCode": { "enum": ["ACCEPTED", "IDENTICAL_REPLAY", "TRANSFER_COLLISION", "NONCE_REPLAY_OR_COLLISION", "IDENTITY_MISMATCH"] }, "expectedSampleCount": { "const": 25 }
+      }
+    },
+    "sample": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "sampleIndex", "sample"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_SAMPLE" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "sampleIndex": { "type": "integer", "minimum": 1, "maximum": 25 }, "sample": { "$ref": "#/$defs/sampleObject" }
+      }
+    },
+    "sampleAck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "accepted", "reasonCode", "sampleIndex"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_SAMPLE_ACK" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "accepted": { "type": "boolean" }, "reasonCode": { "enum": ["ACCEPTED", "IDENTICAL_REPLAY", "TRANSFER_NOT_OPEN", "SAMPLE_COLLISION", "SAMPLE_SEMANTIC_REJECTED", "IDENTITY_MISMATCH"] }, "sampleIndex": { "type": "integer", "minimum": 1, "maximum": 25 }
+      }
+    },
+    "commit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "expectedSampleCount", "sampleTranscriptSha256"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_COMMIT" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "expectedSampleCount": { "const": 25 }, "sampleTranscriptSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "commitAck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "accepted", "reasonCode", "missingSampleIndexes"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_FINALIZE_COMMIT_ACK" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "accepted": { "type": "boolean" }, "reasonCode": { "enum": ["CANDIDATE_READY", "MISSING_SAMPLES", "TRANSCRIPT_MISMATCH", "SAMPLE_SEMANTIC_REJECTED", "IDENTITY_MISMATCH"] },
+        "missingSampleIndexes": { "type": "array", "maxItems": 25, "uniqueItems": true, "items": { "type": "integer", "minimum": 1, "maximum": 25 } },
+        "certificateId": { "type": "string", "minLength": 1, "maxLength": 128 }, "certificateSha256": { "$ref": "#/$defs/sha256" }, "certificatePayloadBytes": { "type": "integer", "minimum": 1, "maximum": 65536 }, "certificateChunkBytes": { "const": 384 }, "certificateChunkCount": { "type": "integer", "minimum": 1, "maximum": 171 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "accepted": { "const": true } }, "required": ["accepted"] },
+          "then": {
+            "properties": { "reasonCode": { "const": "CANDIDATE_READY" }, "missingSampleIndexes": { "maxItems": 0 } },
+            "required": ["certificateId", "certificateSha256", "certificatePayloadBytes", "certificateChunkBytes", "certificateChunkCount"]
+          }
+        },
+        {
+          "if": { "properties": { "accepted": { "const": false } }, "required": ["accepted"] },
+          "then": {
+            "properties": { "reasonCode": { "enum": ["MISSING_SAMPLES", "TRANSCRIPT_MISMATCH", "SAMPLE_SEMANTIC_REJECTED", "IDENTITY_MISMATCH"] } },
+            "not": { "anyOf": [
+              { "required": ["certificateId"] }, { "required": ["certificateSha256"] },
+              { "required": ["certificatePayloadBytes"] }, { "required": ["certificateChunkBytes"] },
+              { "required": ["certificateChunkCount"] }
+            ] }
+          }
+        }
+      ]
+    },
+    "certificateGet": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "certificateSha256", "chunkIndex"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_CERTIFICATE_GET" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "certificateSha256": { "$ref": "#/$defs/sha256" }, "chunkIndex": { "type": "integer", "minimum": 0, "maximum": 170 }
+      }
+    },
+    "certificateChunk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "version", "type", "studyRunId", "trialId", "probeId", "transferId", "controlAttempt", "certificateSha256", "chunkIndex", "chunkCount", "chunkDataBase64"],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" }, "version": { "const": "clock-implementation-qualification-v3b1" }, "type": { "const": "B0_CERTIFICATE_CHUNK" },
+        "studyRunId": { "type": "string", "minLength": 1, "maxLength": 64 }, "trialId": { "type": "string", "minLength": 1, "maxLength": 64 }, "probeId": { "type": "string", "minLength": 1, "maxLength": 160 }, "transferId": { "$ref": "#/$defs/transferId" }, "controlAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "certificateSha256": { "$ref": "#/$defs/sha256" }, "chunkIndex": { "type": "integer", "minimum": 0, "maximum": 170 }, "chunkCount": { "type": "integer", "minimum": 1, "maximum": 171 }, "chunkDataBase64": { "type": "string", "minLength": 4, "maxLength": 512, "pattern": "^[A-Za-z0-9+/]*={0,2}$" }
+      }
+    }
+  }
+}
+

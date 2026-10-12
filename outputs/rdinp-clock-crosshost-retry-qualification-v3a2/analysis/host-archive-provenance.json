@@ -1,0 +1,7 @@
+{
+    "hostArchiveFileName":  "rdinp-clock-v3a2-host-evidence.tar.gz",
+    "hostArchiveBytes":  305441,
+    "hostArchiveSha256":  "1816108a543ec6c56e5c000f1486a25023402a8f821b1e5c598ca51c95352830",
+    "hostSidecarFileName":  "rdinp-clock-v3a2-host-evidence.tar.gz.sha256",
+    "packageManifestSha256":  "952f048298ebeae34c2d6cac8289f43918b8206a8694ea0ce4a67c54219c52aa"
+}

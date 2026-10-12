@@ -1,0 +1,18 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "implementationSha256": "d3205c26dd7bc945787b1bbf8f3fb074cab8c94acf852143b075e6e9fe237297",
+    "schemaSha256": "9f71496bf969bfa227236b0a8671f26bf42afd1bd49a56cca4d60f600a905114",
+    "testSha256": "920ddb000df5dd2abaabe08040781a412b606ef90e48541a91952d98bcb7ffa9"
+  },
+  "scope": "Closed plan-shape and synthetic key-set accounting tests only; no statistical claim or host qualification.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 planned operation/block key-set reconciliation candidate",
+  "testsRun": 14,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v1"
+}

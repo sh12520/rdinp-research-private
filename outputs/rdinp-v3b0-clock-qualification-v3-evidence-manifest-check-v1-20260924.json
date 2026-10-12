@@ -1,0 +1,24 @@
+{
+  "errorCount": 0,
+  "exactEvidenceFilesVerified": false,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "schema": "rdinp-v3b0-timing-evidence-manifest.schema.json",
+    "schemaSha256": "8344dee4529f2cac92638b48e7f72637140a574bd795a3ecfa4c9a692120ba9e",
+    "testSha256": "eb951504d1d0b83daa21eebc9cf585ebcdd665137a160559b68fc92f5a4c0ad3",
+    "verifier": "verify_rdinp_v3b0_timing_evidence_manifest.py",
+    "verifierSha256": "9808f37ecfc5f286b51e0733fe0cce328cc1e8bea3c8bb1925f3c3132b7faef2"
+  },
+  "scope": "Synthetic fixtures only: manifest schema, safe portable paths, exact tree membership, externally bound manifest bytes, and evidence byte counts/SHA-256. No host evidence, protocol semantics, timing statistics, or qualification is evaluated.",
+  "skipCount": 1,
+  "skips": [
+    "test_symlink_is_rejected_when_platform_allows_creation (__main__.EvidenceManifestVerifierTests.test_symlink_is_rejected_when_platform_allows_creation): symlink creation is unavailable in this environment"
+  ],
+  "status": "PASS",
+  "study": "RDINP V3-B0 raw evidence manifest byte verifier",
+  "testsRun": 12,
+  "valid": true,
+  "version": "evidence-manifest-check-v1"
+}

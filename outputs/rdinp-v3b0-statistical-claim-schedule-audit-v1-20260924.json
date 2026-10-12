@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "rdinp-v3b0-statistical-claim-schedule-audit-v1",
+  "recordId": "RDINP-V3-B0-STATISTICAL-CLAIM-SCHEDULE-AUDIT-V1-20260924",
+  "createdAtUtc": "2026-09-24T11:55:36Z",
+  "status": "REVIEW_ONLY_D7_OPEN",
+  "notAReleaseManifest": true,
+  "notAnApproval": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "formalHostRunAllowed": false,
+  "objective": "Make the D7 family-wise statistical claim count and candidate sample-size arithmetic reconstructable without selecting owner choices.",
+  "sourcePins": [
+    {
+      "role": "owner_intake_v2_blank_unmodified",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "sha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a"
+    },
+    {
+      "role": "authoritative_freeze_decision_register_unmodified",
+      "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+      "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+    },
+    {
+      "role": "operation_family_claim_inventory",
+      "path": "outputs/rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json",
+      "sha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a"
+    },
+    {
+      "role": "pinned_integer_sample_size_math",
+      "path": "outputs/rdinp_v3b0_statistical_math.py",
+      "sha256": "fdae79e3a5b2cfb9efc18ffaa26c3bffc2634865f64cd2b2232d4b10e6ef023d"
+    },
+    {
+      "role": "blank_claim_schedule",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.json",
+      "sha256": "7ece2f2641011f17377668f3f3d3f5dd59b9e90e1f729966d46a2edf5c1bf781"
+    },
+    {
+      "role": "closed_claim_schedule_schema",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json",
+      "sha256": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d"
+    },
+    {
+      "role": "read_only_schedule_auditor",
+      "path": "outputs/audit_rdinp_v3b0_statistical_claim_schedule_v1.py",
+      "sha256": "dfdc42e5ab950ab73b7950b2bccd73c5ff6c30e4331097a44c3d454a9c4d2a8a"
+    },
+    {
+      "role": "schedule_and_sample_size_regression_tests",
+      "path": "outputs/test_rdinp_v3b0_statistical_claim_schedule_v1.py",
+      "sha256": "1e0e5ff9273d46efe886396bf32a379a6acd1e6b4457cc89cb4a8eedb08d7800"
+    },
+    {
+      "role": "owner_input_and_method_guide",
+      "path": "outputs/rdinp-v3b0-statistical-claim-schedule-guide-v1-20260924.md",
+      "sha256": "3b78b22c24972ef56d58745368caf7270cd5e93aee7827bf3ee72d9b9dfc6944"
+    }
+  ],
+  "checks": {
+    "scheduleClosedSchema": "PASS",
+    "ownerD1Selection": null,
+    "d7Applicability": "PENDING_D1",
+    "candidateOperationFamilyCount": 12,
+    "syntheticRegressionTests": {
+      "passed": 15,
+      "failed": 0,
+      "formalQualificationEvidence": false
+    },
+    "zeroViolationBonferroniSampleSizeExamples": [
+      { "targetSuccessProbability": "0.99", "familyWiseConfidence": "0.95", "M": 12, "minimumBlocksPerClaim": 546 },
+      { "targetSuccessProbability": "0.99", "familyWiseConfidence": "0.95", "M": 24, "minimumBlocksPerClaim": 615 },
+      { "targetSuccessProbability": "0.999", "familyWiseConfidence": "0.95", "M": 12, "minimumBlocksPerClaim": 5478 },
+      { "targetSuccessProbability": "0.999", "familyWiseConfidence": "0.95", "M": 24, "minimumBlocksPerClaim": 6171 }
+    ],
+    "defaultScheduleAudit": {
+      "scheduleSchemaValid": true,
+      "statisticalScheduleReadyForIndependentReview": false,
+      "reason": "Owner has not selected D1; D7 and claim schedule remain intentionally blank."
+    }
+  },
+  "environmentLimitations": [
+    "The existing broader statistical checker could not start because scipy is not installed in this local Python environment; the new schedule tests recalculate the four integer sample-size examples through the existing dependency-free integer helper.",
+    "The existing owner-intake auditor test could not start because jsonschema is not installed in this local Python environment; the new claim-schedule auditor uses a dependency-free closed-schema subset and does not modify the existing pinned auditor."
+  ],
+  "nextRequiredOwnerInputs": [
+    "Select D1 before resolving D7 applicability.",
+    "If D1 selects a statistical route, select the claim construction, runtime domain, combined runtime/fault strata, coverage or documented exclusions, p, family-wise confidence, M, independent block definition, transitions per block, planned N, and sample-size method with evidence.",
+    "No owner identity, evidence provenance, D11 endpoint choice, runtime D/Rmax bound, protocol freeze, or host-run authorization is inferred by this audit."
+  ],
+  "externalActions": {
+    "serverCommands": 0,
+    "sudo": false,
+    "networkNamespaces": 0,
+    "formalMatrixOrTrialRuns": 0,
+    "originalEvidenceModified": false
+  }
+}

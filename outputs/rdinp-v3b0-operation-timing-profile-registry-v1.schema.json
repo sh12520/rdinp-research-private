@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-operation-timing-profile-registry-v1.schema.json",
+  "$comment": "Unapproved preregistration candidate. Candidate RTOs are targets only; null D/R bounds and unresolved D11 prevent all deterministic deadline claims.",
+  "title": "RDINP V3-B0 Per-Operation Timing Profile Registry v1",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "$id": {"type": "string", "format": "uri"},
+    "registryId": {"const": "RDINP-V3B0-PER-OPERATION-TIMING-PROFILE-REGISTRY-V1"},
+    "registryVersion": {"const": "rdinp-v3b0-operation-timing-profile-registry-v1"},
+    "registryStatus": {"const": "DRAFT_NOT_FROZEN"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "profileClass": {"const": "SYNTHETIC_CANDIDATE_ONLY"},
+    "sourceHashes": {"$ref": "#/$defs/sourceHashes"},
+    "operationFamilies": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/operationFamily"}
+    },
+    "coverageSummary": {
+      "type": "object",
+      "properties": {
+        "inventoryFamilyCount": {"const": 12},
+        "profiledFamilyCount": {"const": 12},
+        "ordinaryCandidateFamilyCount": {"const": 10},
+        "freshnessCriticalCandidateFamilyCount": {"const": 2},
+        "familiesWithoutExplicitRtoRow": {"const": 0},
+        "familiesWithoutDOrRBounds": {"const": 12},
+        "familiesBlockedByUnresolvedD11": {"const": 12}
+      },
+      "required": ["inventoryFamilyCount", "profiledFamilyCount", "ordinaryCandidateFamilyCount",
+        "freshnessCriticalCandidateFamilyCount", "familiesWithoutExplicitRtoRow",
+        "familiesWithoutDOrRBounds", "familiesBlockedByUnresolvedD11"],
+      "additionalProperties": false
+    },
+    "candidateDecisionApproved": {"const": false},
+    "qualificationEligible": {"const": false},
+    "formalHostRunAllowed": {"const": false},
+    "scope": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "required": ["$schema", "$id", "registryId", "registryVersion", "registryStatus", "protocolVersion",
+    "profileClass", "sourceHashes", "operationFamilies", "coverageSummary", "candidateDecisionApproved",
+    "qualificationEligible", "formalHostRunAllowed", "scope"],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decimalNs": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "sourceHashes": {
+      "type": "object",
+      "properties": {
+        "timingClaimInventorySha256": {"$ref": "#/$defs/sha256"},
+        "preregistrationDraftSha256": {"$ref": "#/$defs/sha256"},
+        "interfaceDraftSha256": {"$ref": "#/$defs/sha256"},
+        "messageAttemptReferenceMapSha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["timingClaimInventorySha256", "preregistrationDraftSha256", "interfaceDraftSha256",
+        "messageAttemptReferenceMapSha256"],
+      "additionalProperties": false
+    },
+    "operationFamily": {
+      "type": "object",
+      "properties": {
+        "operationClassId": {"enum": ["certificate_start", "probe", "lifecycle_observe", "trial_finish",
+          "matrix_finish", "finalize_begin", "finalize_sample", "finalize_commit", "candidate_get",
+          "transfer_chunk", "candidate_received", "candidate_activate"]},
+        "initiator": {"enum": ["client_to_server", "server_to_client"]},
+        "requestType": {"type": "string", "pattern": "^B0_[A-Z0-9_]+$"},
+        "responseType": {"type": "string", "pattern": "^B0_[A-Z0-9_]+$"},
+        "rtoProfileId": {"enum": ["ORDINARY_250MS_CANDIDATE", "FRESHNESS_CRITICAL_80MS_CANDIDATE"]},
+        "rtoAssignmentBasis": {"const": "EXPLICIT_PREREGISTRATION_TABLE_ROW"},
+        "rtoNsCandidate": {"$ref": "#/$defs/decimalNs"},
+        "maxAttemptsCandidate": {"const": 9},
+        "operationDeadlineCapNsCandidate": {"$ref": "#/$defs/decimalNs"},
+        "protocolCompletionEndpoint": {"const": "UNRESOLVED_D11"},
+        "timingClaimEndpoint": {"const": "SEMANTIC_DECISION"},
+        "maxRetryDispatchLagNs": {"type": "null"},
+        "maxSemanticResponseLatencyNs": {"type": "null"},
+        "maxSemanticToTerminalLatchLatencyNs": {"type": "null"},
+        "strictA9ProtocolCompletionGate": {"const": "BLOCKED_D11_AND_UNPROVEN_D_R"},
+        "hostBoundEvidenceStatus": {"const": "UNPROVEN_NO_HOST_BOUND"},
+        "qualificationEligible": {"const": false}
+      },
+      "required": ["operationClassId", "initiator", "requestType", "responseType", "rtoProfileId",
+        "rtoAssignmentBasis", "rtoNsCandidate", "maxAttemptsCandidate", "operationDeadlineCapNsCandidate",
+        "protocolCompletionEndpoint", "timingClaimEndpoint", "maxRetryDispatchLagNs",
+        "maxSemanticResponseLatencyNs", "maxSemanticToTerminalLatchLatencyNs",
+        "strictA9ProtocolCompletionGate", "hostBoundEvidenceStatus", "qualificationEligible"],
+      "additionalProperties": false
+    }
+  }
+}

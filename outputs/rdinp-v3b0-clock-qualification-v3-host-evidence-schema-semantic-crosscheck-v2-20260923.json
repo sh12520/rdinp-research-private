@@ -1,0 +1,84 @@
+{
+  "caseCount": 6,
+  "cases": [
+    {
+      "case": "synthetic-success-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "synthetic-failure-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "counter-mismatch-schema-valid-semantically-rejected",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "HOST_SUCCESS receivedByFilter disagrees with CAPTURE_EXITED"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "unknown-top-level-property-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "additionalProperties",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "malformed-decimal-nanoseconds-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "pattern",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unknown-event-type-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    }
+  ],
+  "checkerSha256": "0e45132c7e32629c582dde797ddf2ae569a1afd3cb9d023b194dcbcd13a42180",
+  "draft202012SchemaValid": true,
+  "failures": [],
+  "inputSha256": {
+    "schema": "3d631044f4b9bcf55b7d6c35487bb34d86ca3d9d4ee2a32fb93c3e64ec08e877",
+    "semanticChecker": "44f0941f0e28648779d76b2494a4d1a7fcb2323960895b9e8d50eed158fd333b"
+  },
+  "limitations": [
+    "Fixtures are synthetic; they do not demonstrate real PID liveness, tcpdump behavior, cleanup, or fragment capture.",
+    "A schema-valid but semantically inconsistent counter record is rejected, but no production runner record is checked.",
+    "The Draft validator is supplied from the workspace-local schema_validation runtime and is not installed into the project."
+  ],
+  "passed": 6,
+  "schemaNegativeCount": 3,
+  "schemaPositiveCount": 3,
+  "scope": "synthetic host-run evidence only; no process, namespace, socket, PCAP or remote runner",
+  "status": "PASS_SCHEMA_SEMANTIC_CROSSCHECK"
+}

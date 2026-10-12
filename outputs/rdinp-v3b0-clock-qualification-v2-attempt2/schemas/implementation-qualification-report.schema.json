@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "activationPolicy": {
+      "const": "FRESH_CERTIFICATES_ONLY"
+    },
+    "analysisSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "claimBoundary": {
+      "const": "CONDITIONAL_CROSS_HOST_CLOCK_IMPLEMENTATION_QUALIFICATION_NOT_UTC_AUTHENTICATION_OR_KERNEL_LOSS"
+    },
+    "errors": {
+      "maxItems": 0,
+      "type": "array"
+    },
+    "formalNetworkQualification": {
+      "const": true
+    },
+    "instrumentBuildSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "issuerBuildSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "maximumFreshRunAttempts": {
+      "const": 3
+    },
+    "profileId": {
+      "const": "RDINP-V3B-CLOCK-100MS-10S-8S"
+    },
+    "protocol": {
+      "const": "6G-RDINP"
+    },
+    "qualificationPlanSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "qualificationReportId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "qualificationRunCertificateClass": {
+      "const": "CANDIDATE_ONLY"
+    },
+    "qualifiedCases": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateCertificates": {
+          "const": 3
+        },
+        "clockSamples": {
+          "const": 75
+        },
+        "lifecycleObservations": {
+          "const": 12
+        },
+        "modelAccepted": {
+          "const": 9
+        },
+        "modelRejected": {
+          "const": 57
+        },
+        "modelTotal": {
+          "const": 66
+        },
+        "oldV2Rejected": {
+          "const": 3
+        },
+        "trialIds": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "trialIds",
+        "candidateCertificates",
+        "clockSamples",
+        "lifecycleObservations",
+        "modelAccepted",
+        "modelRejected",
+        "modelTotal",
+        "oldV2Rejected"
+      ],
+      "type": "object"
+    },
+    "rawEvidenceArchiveSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "selectedAttemptOrdinal": {
+      "maximum": 3,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "studyRunId": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "v3bCompositionPlanSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "verifierBuildSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "version": {
+      "const": "clock-implementation-qualification-report-v3b0.1"
+    }
+  },
+  "required": [
+    "activationPolicy",
+    "analysisSha256",
+    "claimBoundary",
+    "errors",
+    "formalNetworkQualification",
+    "instrumentBuildSha256",
+    "issuerBuildSha256",
+    "maximumFreshRunAttempts",
+    "profileId",
+    "protocol",
+    "qualificationPlanSha256",
+    "qualificationReportId",
+    "qualificationRunCertificateClass",
+    "qualifiedCases",
+    "rawEvidenceArchiveSha256",
+    "selectedAttemptOrdinal",
+    "studyRunId",
+    "v3bCompositionPlanSha256",
+    "verifierBuildSha256",
+    "version"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "scenario": "loss_bound_exceeded",
+    "expectedOutcome": "RECOVERY_REQUIRED",
+    "actualOutcome": "RECOVERY_REQUIRED",
+    "passed": true,
+    "deadlineMet": false,
+    "elapsedMs": 1000,
+    "iState": "RECOVERY_REQUIRED",
+    "rState": "NO_RECORD",
+    "ledgerState": "NONE",
+    "logicalMessages": 1,
+    "physicalTxIR": 3,
+    "physicalTxRI": 0,
+    "physicalTxTotal": 3,
+    "wireBytesIR": 6369,
+    "wireBytesRI": 0,
+    "wireBytesTotal": 6369,
+    "lostPackets": 3,
+    "duplicateDeliveries": 0,
+    "authenticationDrops": 0,
+    "staleReplays": 0,
+    "assumptionViolated": true,
+    "oversold": false,
+    "errorCode": "ASSUMPTION_VIOLATED"
+  },
+  "trace": [
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "d78368e3-2420-4741-b86e-8f4b25ff4cc7",
+      "payloadDigest": "fbZP5ukcNxxwHBmv2_KpsEEWpY-WMnepDN04_Ji_aaQ",
+      "logicalDigest": "v2j46OLeX_Q03L6Q0GuZ_t-CTA0WLEuQpst4TMjAgi0",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.025Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "d78368e3-2420-4741-b86e-8f4b25ff4cc7",
+      "payloadDigest": "fbZP5ukcNxxwHBmv2_KpsEEWpY-WMnepDN04_Ji_aaQ",
+      "logicalDigest": "v2j46OLeX_Q03L6Q0GuZ_t-CTA0WLEuQpst4TMjAgi0",
+      "attempt": 2,
+      "bytes": 2123,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.050Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "d78368e3-2420-4741-b86e-8f4b25ff4cc7",
+      "payloadDigest": "fbZP5ukcNxxwHBmv2_KpsEEWpY-WMnepDN04_Ji_aaQ",
+      "logicalDigest": "v2j46OLeX_Q03L6Q0GuZ_t-CTA0WLEuQpst4TMjAgi0",
+      "attempt": 3,
+      "bytes": 2123,
+      "result": "LOST"
+    },
+    {
+      "event": "DELIVERY_FAILED",
+      "time": "2026-01-01T00:00:00.050Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "d78368e3-2420-4741-b86e-8f4b25ff4cc7",
+      "declaredLossBound": 2,
+      "configuredInitialLosses": 3,
+      "assumptionViolated": true
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 100.0,
+        "tentative": 0.0,
+        "committed": 0.0
+      }
+    ],
+    "negotiations": [],
+    "reservations": []
+  }
+}

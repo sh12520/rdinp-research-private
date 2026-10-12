@@ -1,0 +1,24 @@
+{
+  "version": "v1-20260928",
+  "scope": "local synthetic V0.5 phase-direction loss stream diagnostic",
+  "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_loss_stream_scope",
+  "focusedTestsPassed": 8,
+  "fullCandidateTestsPassed": 169,
+  "testsFailed": 0,
+  "inputs": {
+    "loss_stream_scope.py": "ddc85b587827e5b87df0bcd4290007da1159035873a84d379722ede5b37ff3c8",
+    "tests/test_loss_stream_scope.py": "3e364b1967f73a2cb73d9f50de724328fd260ddccd9b8b709e0b55eb5fbd4c76",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+    "PHASE-DIRECTION-LOSS-SCOPE-CANDIDATE.md": "2571c074d09189c4bdaa3c2b481df254105e981b7d99f316b06474d2d1fbe328"
+  },
+  "boundToPlanRawBytes": true,
+  "planTrustVerified": false,
+  "captureProvenanceVerified": false,
+  "requestResponseCorrelationVerified": false,
+  "futureLossBoundQualified": false,
+  "hostQualified": false,
+  "productionSchemaOrEnumChanged": false,
+  "remoteExperimentRun": false
+}

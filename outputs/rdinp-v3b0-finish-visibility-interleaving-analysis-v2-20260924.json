@@ -1,0 +1,56 @@
+{
+  "analysisCodeSha256": "47caad9e0c0fccbdf28fdefe820b64d8397eccd873c5b24b4f5b968a50d908fc",
+  "cases": [
+    {
+      "acceptedAtReadWithoutAllExpectedSamples": 0,
+      "acknowledgedButIncompleteAtFinishReadSchedules": 9630,
+      "finishVisibility": "LINEARIZABLE",
+      "legalScheduleCount": 15910,
+      "readToLatchVisibilityChangeSchedules": 5076,
+      "responseOrdering": "SEND_BEFORE_COMMIT",
+      "visibleProbeCountAtFinishReadHistogram": {
+        "0": 3204,
+        "1": 6426,
+        "2": 6280
+      }
+    },
+    {
+      "acceptedAtReadWithoutAllExpectedSamples": 0,
+      "acknowledgedButIncompleteAtFinishReadSchedules": 0,
+      "finishVisibility": "LINEARIZABLE",
+      "legalScheduleCount": 70,
+      "readToLatchVisibilityChangeSchedules": 0,
+      "responseOrdering": "COMMIT_BEFORE_SEND",
+      "visibleProbeCountAtFinishReadHistogram": {
+        "0": 0,
+        "1": 0,
+        "2": 70
+      }
+    },
+    {
+      "acceptedAtReadWithoutAllExpectedSamples": 0,
+      "acknowledgedButIncompleteAtFinishReadSchedules": 2492,
+      "finishVisibility": "EVENTUAL_REPLICA",
+      "legalScheduleCount": 6692,
+      "readToLatchVisibilityChangeSchedules": 1316,
+      "responseOrdering": "COMMIT_BEFORE_SEND",
+      "visibleProbeCountAtFinishReadHistogram": {
+        "0": 420,
+        "1": 2072,
+        "2": 4200
+      }
+    }
+  ],
+  "conclusion": {
+    "commitBeforeSendAndLinearizableReadHasNoMissingAcknowledgedProbe": true,
+    "decision": "OPEN_D11_AND_STORAGE_VISIBILITY_CONTRACT",
+    "eventualReplicaCanMissOneOrMoreAcknowledgedProbes": true,
+    "responseBeforeCommitCanCauseFalseReject": true,
+    "terminalSnapshotSerializationStillUnproven": true
+  },
+  "evidenceClass": "SYNTHETIC_FINITE_EVENT_MODEL_NOT_ENDPOINT_OR_HOST_QUALIFICATION",
+  "expectedProbeCount": 2,
+  "finishDecisionSnapshot": "F_STATE_READ",
+  "outputFile": "rdinp-v3b0-finish-visibility-interleaving-analysis-v2-20260924.json",
+  "study": "RDINP V3-B0 two-PROBE FINISH visibility interleavings"
+}

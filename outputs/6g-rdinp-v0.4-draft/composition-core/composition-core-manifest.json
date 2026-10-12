@@ -1,0 +1,286 @@
+{
+  "artifact": "composition-core-candidate",
+  "evidence": {
+    "aggregateFaultDrops": 108,
+    "aggregatePcapRecords": 648,
+    "evidenceTreeSha256": "101f1d506426db75645b1288617eb8917d179953cd8cdd2afcee89dd667b70ce",
+    "expectedTrials": 72,
+    "observedTrials": 72,
+    "study": "Day60 kernel composition matrix",
+    "validTrials": 72
+  },
+  "files": [
+    {
+      "bytes": 1895,
+      "path": "a2a-composition-extension.schema.json",
+      "sha256": "255eb0279ec2e801068d00177d24c91f8cc15462f83b1876f341fe056a12e7cd"
+    },
+    {
+      "bytes": 1073,
+      "path": "build_integration_manifest.py",
+      "sha256": "e331cb718e1737791f52d62cb583137eea64056639bd300a02feb107fb75f3f4"
+    },
+    {
+      "bytes": 1182,
+      "path": "build_manifest.py",
+      "sha256": "8818fdb04013c0320597c1a1084a6d0cdb981cae919464eea903e1ef3844ea7d"
+    },
+    {
+      "bytes": 1158,
+      "path": "CLOCK-GATE-REPORT.md",
+      "sha256": "a41fcd67a984317158d9108573951a113fe976bef1a741ccfcb17e43f7a5eb41"
+    },
+    {
+      "bytes": 2815,
+      "path": "clock-sync/bounded-clock-certificate.schema.json",
+      "sha256": "106dda4873ec997c7af2725a4fccdd1bb72f0c0741de1cac89dd8a05388aa9e3"
+    },
+    {
+      "bytes": 3461,
+      "path": "clock-sync/clock_bound.py",
+      "sha256": "9499d48842d88edaaa9a628cf25680ae70b61b18a6606e41d4be989582a1b4d3"
+    },
+    {
+      "bytes": 3776,
+      "path": "clock-sync/clock_probe_client.py",
+      "sha256": "2fed29aa8c00affe20f5efa1c3fd0e0cf5d66572f580c3ef5ec0ead459c059db"
+    },
+    {
+      "bytes": 2117,
+      "path": "clock-sync/clock_probe_server.py",
+      "sha256": "e8e7ad585e7cd700249832ed28db6f4c7e7c4975ae3879260e996b475be3597a"
+    },
+    {
+      "bytes": 2500,
+      "path": "clock-sync/CROSS-HOST-EXPERIMENT-PLAN.md",
+      "sha256": "16f69acffc95c0e875321ec200bb89c497f93e68d87575f51a38ac0a43e009c3"
+    },
+    {
+      "bytes": 919,
+      "path": "clock-sync/examples/clock-certificate-offset-rejected.json",
+      "sha256": "44c24dc0ad610d98cf369aa9dd76c230c920c91aeb3822141029d263fb567438"
+    },
+    {
+      "bytes": 1418,
+      "path": "clock-sync/examples/clock-certificate-valid.json",
+      "sha256": "93e3575d4c9cf568cde44d71a19cd94fa57018b4001a5a7c7338ee66ef883665"
+    },
+    {
+      "bytes": 2487,
+      "path": "clock-sync/run_loopback_smoke.py",
+      "sha256": "7a13afb1e087ec70269661a9d8e2f9f3683293b9867c66c3579950016fe00017"
+    },
+    {
+      "bytes": 1563,
+      "path": "clock-sync/smoke-output/certificate.json",
+      "sha256": "6e0a5c20de594897738470fa556d86a1e8a0ea3a9aa742f826a764979230a31c"
+    },
+    {
+      "bytes": 771,
+      "path": "clock-sync/smoke-output/server.jsonl",
+      "sha256": "1f88c2dd1a849ddba9373f8969fea01cdc33f70e7f607d61daf4cae2bd514d56"
+    },
+    {
+      "bytes": 3847,
+      "path": "clock-sync/test_clock_bound.py",
+      "sha256": "f3497dcdc8914c3b0975ecf4f270368f72a54e741d89cb20e4e82b0197c0e0de"
+    },
+    {
+      "bytes": 3849,
+      "path": "conformance/Test-CompositionCore.ps1",
+      "sha256": "afe1d3efd14fccb3e76be3781c617dc03265806dbbc5689625f0cff6a4512b40"
+    },
+    {
+      "bytes": 9917,
+      "path": "conformance/test_composition_semantics.py",
+      "sha256": "aa920a6567a7ee77b8bfce8cdaacdb4340e0dde5fe4238ccc57044a4d86a2252"
+    },
+    {
+      "bytes": 354,
+      "path": "examples/a2a-assumption-exceeded-extension.json",
+      "sha256": "ad46089310096a8892c036b0111caec0f241e03ae01b73d804f782fb10afdda6"
+    },
+    {
+      "bytes": 1185,
+      "path": "examples/commit-receipt.json",
+      "sha256": "d54e1d52a4e95b8f09fd0a6323d1299623b74a4022bee6d8e0cadef681751240"
+    },
+    {
+      "bytes": 1077,
+      "path": "examples/commit-request.json",
+      "sha256": "cde92510e26edb63785ee506106afd0f169f6f5986fc0a3363f07c2255c629f0"
+    },
+    {
+      "bytes": 1200,
+      "path": "examples/intent-offer.json",
+      "sha256": "269ed28faf7fc779b8d98f40abb658dfb83ced0a2352f7d04af368966e34685c"
+    },
+    {
+      "bytes": 1093,
+      "path": "examples/intent-rejected.json",
+      "sha256": "6b74765d1fa30510797df4ba081e77ba29a3d4357ceb49ca199456956e4ced6a"
+    },
+    {
+      "bytes": 1086,
+      "path": "examples/intent-request.json",
+      "sha256": "5ae4cfd46f1c18fe06cd183b4241a0d9b7397d762b503703f1cb2800d0ffdcc3"
+    },
+    {
+      "bytes": 941,
+      "path": "examples/profile-b2.json",
+      "sha256": "e49eb700a4127be49fd46d5c0201a7392196ad298b623cdeebd68fe378bedd10"
+    },
+    {
+      "bytes": 881,
+      "path": "examples/terminal-assumption-exceeded.json",
+      "sha256": "b8aad0c0574e652061419d44600de3badb54076c879133291940bf53bc3e2a27"
+    },
+    {
+      "bytes": 921,
+      "path": "examples/terminal-committed.json",
+      "sha256": "6803db4a93b22c1a3049b156b8546d310ed8eeb5f6c4b75b37cc1acd59fddcdb"
+    },
+    {
+      "bytes": 929,
+      "path": "examples/terminal-recovery-required.json",
+      "sha256": "1541fae961beae4ceb1b0404484ab1a5a237256dd46f5d43ed613b94c3acb693"
+    },
+    {
+      "bytes": 2703,
+      "path": "FREEZE-RECORD.md",
+      "sha256": "d6e49e9d7ec518b1ef70f13a86e49d9525c35e506430486c57c6f463f16aa613"
+    },
+    {
+      "bytes": 642,
+      "path": "interface-matrix.csv",
+      "sha256": "bfbdbedd5395f66a3bf694462361b1d142925c53690a0e551d766f2e998dda73"
+    },
+    {
+      "bytes": 185,
+      "path": "interop/cross-runtime-result.json",
+      "sha256": "2d4318dc8852e7c538bb88f336a4fdc73d841a3b6dbe94c5e29192d96f5e8e5f"
+    },
+    {
+      "bytes": 1549,
+      "path": "interop/node_adapter.js",
+      "sha256": "6e279ffa882c7ac1229f06e49f1b2af2852124aa97682bcb58902a0824dc8fc6"
+    },
+    {
+      "bytes": 1467,
+      "path": "interop/python_adapter.py",
+      "sha256": "0943e247bad192209b9a979647081d6b80d80483f47770e63f82c2b373247816"
+    },
+    {
+      "bytes": 481,
+      "path": "interop/README.md",
+      "sha256": "12fd756f451e4b5a16b5f067206cf6da01ffdf1c39eec5f875ea3bcc03a43d0f"
+    },
+    {
+      "bytes": 2214,
+      "path": "interop/test_cross_runtime.py",
+      "sha256": "e75117c37fb1ea4011707d73e05633bc58cca68df517a4c2bdca4de9211c3f1c"
+    },
+    {
+      "bytes": 778,
+      "path": "interop/vectors/terminal-cases.json",
+      "sha256": "7f7898fbba72897f440d84f8ea16bca25663865f9cf68b1556abe1325ff0cbc2"
+    },
+    {
+      "bytes": 804,
+      "path": "INTEROP-GATE-REPORT.md",
+      "sha256": "23660c616cc55ca7b6f30330a4386ac0c817e6bfe73dc8e2903d66bfcffe89ae"
+    },
+    {
+      "bytes": 12029,
+      "path": "RDINP-COMPOSITION-CORE-V0.4.md",
+      "sha256": "3e019c2f76f1ede561baf79fc3a6dff6d9ca88f44e97db15c88e6a1434b92480"
+    },
+    {
+      "bytes": 1172,
+      "path": "rdinp-composition-error.schema.json",
+      "sha256": "b438e558929ba5d103da6843ea7ddddabccca48b8c89a9970b37af256b2fdcba"
+    },
+    {
+      "bytes": 9450,
+      "path": "rdinp-composition-message.schema.json",
+      "sha256": "c9e6f06eff794ea84b6cb44d7c536468fa8418f4107f0a211d9546936730c361"
+    },
+    {
+      "bytes": 3374,
+      "path": "rdinp-composition-profile.schema.json",
+      "sha256": "0f85209cc6c05721beb11c2a00e563a3fa4aefffec57e25ed9469872f90acec2"
+    },
+    {
+      "bytes": 3676,
+      "path": "rdinp-composition.openapi.yaml",
+      "sha256": "31cc8045b33a7e6b613f25e382f5e9e9d0feae9e37c2bc1193176c452fcea407"
+    },
+    {
+      "bytes": 4129,
+      "path": "rdinp-terminal-record.schema.json",
+      "sha256": "ee80e36996236ac8fba7104646306d1fcb3b30db9e185ebea9226cae542a7781"
+    },
+    {
+      "bytes": 2095,
+      "path": "README.md",
+      "sha256": "d2b92031830a6fb71069a3ffe94e5cf7d631cc6f6dcd46b326233bc037d45cd5"
+    },
+    {
+      "bytes": 3373,
+      "path": "registry-extension.json",
+      "sha256": "dfcf63b785c7f90a12190eafd8f9549ea826762772102d7835352de75de89a8b"
+    },
+    {
+      "bytes": 1390,
+      "path": "registry-integration-manifest.json",
+      "sha256": "caa0a474a112ed56cbc0a7b63ac3dfac79267a084a6c794fe657325dff496834"
+    },
+    {
+      "bytes": 1564,
+      "path": "REGISTRY-INTEGRATION-REPORT.md",
+      "sha256": "ec9617e52feb984fa1824da1fb2eaac8a7762dca8686f741fe70488bb0b433f1"
+    },
+    {
+      "bytes": 7643,
+      "path": "security/generate_composition_vectors.js",
+      "sha256": "93a951391d2aa1aebdd1c9df1493849fa55f0e887a38a3b743eee14efa05f0aa"
+    },
+    {
+      "bytes": 846,
+      "path": "security/README.md",
+      "sha256": "082316bd2016e36ee1d644252a636b02b2fe460c5d7ceb5e38c45f853cd8ec3e"
+    },
+    {
+      "bytes": 550,
+      "path": "security/results/security-summary.json",
+      "sha256": "73fa6df33304b9438923f0f8ee4127b3b978ab2809446a4962e600a0e5b6f36f"
+    },
+    {
+      "bytes": 1401,
+      "path": "security/results/wire-size.csv",
+      "sha256": "2f04afa00a2ca4330b9af33379c0326f36b69021b218c9638182c62c4a3cd130"
+    },
+    {
+      "bytes": 1171,
+      "path": "security/Test-CompositionSecurity.ps1",
+      "sha256": "3aabf99250772c7be7e5fb21c775c22d324a0c0d5cff476fc991bed75b237c2a"
+    },
+    {
+      "bytes": 1716,
+      "path": "security/validate_composition_vectors.js",
+      "sha256": "3acebae3145af6275ede3f4d63eb3c1ce79eaceebd43d681a397619b75411555"
+    },
+    {
+      "bytes": 34722,
+      "path": "security/vectors/composition-es256-vectors.json",
+      "sha256": "908591b32bcb96f59b7e1a431b0c893c6832b1195698ab74fe522c1cbe30fbd8"
+    },
+    {
+      "bytes": 1769,
+      "path": "SECURITY-GATE-REPORT.md",
+      "sha256": "1a6f763320a8a0908fa3b3b3976c461490a560d2f540034f6c8f1da7f7593685"
+    }
+  ],
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft"
+}

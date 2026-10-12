@@ -1,0 +1,148 @@
+{
+  "recordVersion": "RDINP-D7-EXECUTOR-CANDIDATE-VALIDATION-V1-20261007",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "checkedAtUtc": "2026-10-07T10:57:28Z",
+  "sha256": {
+    "rdinp-v3b0-d7-executor-candidate-v1\\README.md": "3626b4a65679cb5ac82db4b35d2f5dbb835a462a83fa820400e4565cce09d270",
+    "rdinp-v3b0-d7-executor-candidate-v1\\test-report-v1-20261007.json": "d37ac0c452796fee950e101ce8038d656738b625135e63c9a83ff45cdb5ed078",
+    "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md": "adfbc0ddba937046c5936eded19f80da6fb0fde327b0aedefe2a011d10faf9e2"
+  },
+  "sourcePinsChecked": 35,
+  "documentationReferencesChecked": 18,
+  "references": [
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "../rdinp-v3b0-d7-registry-v3-candidate/README.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "../rdinp-final-goal-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "../rdinp-v05-d7-executor-identity-compatibility-audit-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "d7_executor_v1.py",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "d7-execution-row-v1-candidate.schema.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "test_d7_executor_v1.py",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "test-report-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "../6g-rdinp-v0.5-reliability-candidate/LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-executor-candidate-v1\\README.md",
+      "reference": "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-final-goal-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "PROTOCOL-CONFORMANCE-INDEX-v15-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-v3b0-d7-executor-candidate-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-v05-d7-executor-identity-migration-candidate-v1-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate\\PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "reference": "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+      "exists": true
+    }
+  ],
+  "errors": [],
+  "sourceSha256": {
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d",
+    "../verify_rdinp_v3b0_timing_evidence_manifest.py": "82726e048a43dca129f02cc6b81a01d611c9c8ad5997b8e86e2af25066fdcc13",
+    "../rdinp-v3b0-operation-timing-ledger-event-candidate.schema.json": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "../rdinp-v3b0-clock-qualification-v3-retry-timing-profile-candidate-v1-20260923.json": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "../rdinp-v3b0-operation-timing-block-evidence.schema.json": "2912d267dc81fd23931901fa2ce56e9f9bf46e5d575e47c1bd4961e11776d787",
+    "../rdinp-v3b0-d7-registry-v3-candidate/registered-claim-registry-v3-candidate.schema.json": "2818d3e17d5b37eddb163a6574ad6387c6a6cafe95bbb13f273f9896a41857c6",
+    "../rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "../join_rdinp_v3b0_endpoint_operation_ledgers.py": "59e6e64e3b563e6b943bd190c9a8b83ebb4132e19a18399737db1344b9697ae2",
+    "../rdinp-v3b0-d7-registry-v3-candidate/fault-identity-plan-v3-candidate.schema.json": "c1da480d7c5f34b4201ebc1066b68989734e9f0b859216b7111ab852fe9d0597",
+    "d7-execution-row-v1-candidate.schema.json": "05daf6ea65ccd367c95440c8022b314291458f7c06e9a6fee344e3f5808e417e",
+    "../rdinp-v3b0-timing-evidence-manifest.schema.json": "8344dee4529f2cac92638b48e7f72637140a574bd795a3ecfa4c9a692120ba9e",
+    "../rdinp-v3b0-clock-qualification-v3-preregistration-draft.md": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "../verify_rdinp_v3b0_timing_event_ledger.py": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "../rdinp-v3b0-clock-qualification-v3-retry-timing-profile.schema.json": "f7e3dbe618323a94b1672d6ea61f24118268b51311c492e852ee04aa8f72beef",
+    "../rdinp-v3b0-d7-registry-v3-candidate/fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002",
+    "../verify_rdinp_v3b0_operation_timing_block.py": "11caee4dd2f0f87dbe20d8bc91bae811c6b13f0c84e6bbfcfe3d44660280137f",
+    "../build_rdinp_v3b0_operation_timing_block.py": "9325aed708abbbedea1b997573bf727f5f095b8b27fc6709ca7cb9a46414c4c3",
+    "../aggregate_rdinp_v3b0_block_plan.py": "b33f7b643cf1d6a1d8b632eeea1e9d37531110ec3cd2112ff8cfcf6fae23710e",
+    "../rdinp-v3b0-d7-registry-v3-candidate/d7_identity_chain_v3.py": "a8ebb71d1540a9cf1f12ea9efec31a047beea653ca6e0fb0833bf7ea320fb2cd",
+    "../reduce_rdinp_v3b0_operation_timing_ledger.py": "b75c854a9c33dce3e5e64aa07d7c40987f7a8c775fc5086600e72dc3ec72d0ea",
+    "d7_executor_v1.py": "dfcf224d58d5070190809882473471a474e4a304a57157a10e773818f4f664d2",
+    "test_d7_executor_v1.py": "55ce57d3770916adae944937dd662c9f74285aaed2636af5c9aa3292c9f71d9f",
+    "../test_rdinp_v3b0_block_builder.py": "c9b0db8b071042ef1d9201f7d88b654573f0b1248e76ed873038bfb3fbc58d51",
+    "../rdinp-v3b0-d7-registry-v3-candidate/test_d7_identity_chain_v3.py": "be578a0aae9199d3f1250fe19c9508f9550131bf66e287f30e937bcbccce3691",
+    "../rdinp-v3b0-d7-registry-v3-candidate/verify_identity_chain_v3_node.js": "467547df580707ee394a109754e52c001e97d97603d4ca3389066fb751f2a172",
+    "../rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json": "e38424b3f8dd42e3f57ec1f520d046c1adc86517d3e4b96cfe12dcd4e9088dae",
+    "../rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "../rdinp-final-goal-v1-20260924.md": "d48658da21471ff21b6058105ca8d1cc774f1e06bc1750dd46cc39f7ca15200e",
+    "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md": "1e263d5e9a75702acefce249a1dbfa8d1eee03df00d5312de6810a2c42b835b2",
+    "../rdinp-v05-d7-executor-identity-compatibility-audit-v1-20261007.json": "f5de8c882c462fed456d8826e51948f053d414a476da9ca4f8a2ac27b25c7f9b",
+    "../rdinp-v05-d7-executor-identity-migration-candidate-v1-20261007.md": "d3a4397c526ba7b58e5a061ca3bdce15242c00bbcf6d933fb42851678742abc4",
+    "../6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json": "9365fc836fe832323877ff586aef43516d796d429b312d812ca0f4e096617797",
+    "../6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v15-20261007.md": "8b2e01d40499139822d47e4dc8f66d8e1fa04a0f45ab967e65ddf635b488813b",
+    "../6g-rdinp-v0.5-reliability-candidate/LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md": "5d33e1242dfd1f425fd63f2e17ab092eb4d8d1de241d36e86c25f20f01b332a1",
+    "README.md": "3626b4a65679cb5ac82db4b35d2f5dbb835a462a83fa820400e4565cce09d270"
+  },
+  "full513HistoricalPinsChecked": 132,
+  "d7V3HistoricalPinsChecked": 7,
+  "historicalSourcesUnchanged": true,
+  "ownerApproved": false,
+  "productionMigrationComplete": false,
+  "protocolGoalComplete": false
+}

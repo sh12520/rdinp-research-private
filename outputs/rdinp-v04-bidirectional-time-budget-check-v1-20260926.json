@@ -1,0 +1,56 @@
+{
+  "study": "RDINP one-exchange bidirectional timing arithmetic candidate",
+  "version": "bidirectional-time-budget-candidate-v1",
+  "status": "SYNTHETIC_ARITHMETIC_ONLY_NOT_HOST_QUALIFIED",
+  "valid": true,
+  "illustrativeProfile": {
+    "requestLossBurstBound": 2,
+    "responseLossBurstBound": 2,
+    "maxAttempts": 9,
+    "rtoNs": 80000000,
+    "dispatchLagBoundNs": 100000,
+    "responseCompletionBoundNs": 70000000,
+    "completionReserveNs": 0,
+    "operationDeadlineNs": 720000000,
+    "minimumAttempts": 9,
+    "worstCaseCompletionGuardNs": 710800000,
+    "deadlineSlackNs": 9200000
+  },
+  "checks": {
+    "unitTestsPassed": 8,
+    "unitTestsTotal": 8,
+    "attemptCountInsufficiencyRejected": true,
+    "strictDeadlineEqualityRejected": true,
+    "oneNanosecondAfterGuardAcceptedArithmetically": true,
+    "responseCompletionAtRtoRejectedForRetryingProfile": true,
+    "knownInitialLossRunsUseStateSpecificAttemptCount": true,
+    "singleDirectionCasesReduceToBPlusOne": true,
+    "invalidAndPartialCountersRejected": true
+  },
+  "productionChanges": false,
+  "formalNetworkEvidence": false,
+  "inputs": {
+    "checker": {
+      "path": "outputs/rdinp-v04-bidirectional-time-budget-candidate-v1.py",
+      "sha256": "718919FBC6B93B00CE3191321D88BF25C8A8F0079CA15C28789A043AC8FDA0F4"
+    },
+    "tests": {
+      "path": "outputs/test_rdinp_v04_bidirectional_time_budget_candidate_v1.py",
+      "sha256": "B29B9B43045997A9DEB12CD74D33D9FB05413FBB37E9133017F04CBA3E93EA84"
+    },
+    "candidateNote": {
+      "path": "outputs/rdinp-v04-bidirectional-time-budget-candidate-v1-20260926.md",
+      "sha256": "1FC3F3A310C40707AC54DF9705E2D9F2D0BD0218B5598216B362C0E8FFAE1A30"
+    },
+    "erratum": {
+      "path": "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+      "sha256": "1E263D5E9A75702ACEFCE249A1DBFA8D1EEE03DF00D5312DE6810A2C42B835B2"
+    }
+  },
+  "limitations": [
+    "The arithmetic requires every delivered request to produce exactly one response within the registered Rmax and completion reserve.",
+    "The candidate assumes a stop-and-wait retry schedule and strict response completion before RTO when retries are possible.",
+    "It excludes reordering, duplicate datagrams, concurrency, resource effects, COMMIT/lease/terminal exchanges, and complete four-phase negotiation composition.",
+    "All example times are synthetic and are not defensible host or wireless hard bounds; no D/Rmax qualification follows."
+  ]
+}

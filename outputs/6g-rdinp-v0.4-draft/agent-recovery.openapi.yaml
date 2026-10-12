@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info: {title: RDINP persistent agent recovery state, version: 0.4-draft}
+paths:
+  /agents/{agentRole}/negotiations/{negotiationId}:
+    get:
+      operationId: getPersistentAgentNegotiationState
+      parameters:
+        - {name: agentRole, in: path, required: true, schema: {type: string, enum: [INITIATOR, RESPONDER]}}
+        - {name: negotiationId, in: path, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        '200': {description: durable local negotiation state and replay-deduplicated event history, content: {application/json: {schema: {$ref: './agent-persistent-state.schema.json'}}}}

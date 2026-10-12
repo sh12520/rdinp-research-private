@@ -1,0 +1,438 @@
+{
+  "attemptTimeoutNs": 250000000,
+  "burstBound": 2,
+  "calibrationVersion": "calibration-v2",
+  "certificateId": "clock-v2-66f4d69799134fd481a1989f84f83de8",
+  "certificateType": "BOUNDED_OFFSET_INTERVAL",
+  "certifiedAbsoluteOffsetAtExpiryNs": 51548448,
+  "completedBeforeDeadline": true,
+  "driftAllowanceNs": 100000,
+  "elapsedNs": 2489236200,
+  "errors": [],
+  "finishHandshake": {
+    "accepted": true,
+    "acknowledged": true,
+    "attemptsUsed": 1
+  },
+  "initiatorId": "windows-calibration-client",
+  "intersectionLowerOffsetNs": 44982400,
+  "intersectionUpperOffsetNs": 51448448,
+  "maxAttemptsPerRoundTrip": 9,
+  "maxOneWayDelayNs": 100000000,
+  "maxRelativeDriftPpm": 100.0,
+  "observedSamples": 25,
+  "overallDeadlineNs": 70000000000,
+  "profileMaxClockOffsetNs": 100000000,
+  "protocol": "6G-RDINP",
+  "responderId": "ubuntu-calibration-server",
+  "sampleAttemptCounts": [
+    {
+      "attemptsUsed": 1,
+      "sequence": 1,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 2,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 3,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 4,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 5,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 6,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 7,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 8,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 9,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 10,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 11,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 12,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 13,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 14,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 15,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 16,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 17,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 18,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 19,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 20,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 21,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 22,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 23,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 24,
+      "successfulAttempt": 1
+    },
+    {
+      "attemptsUsed": 1,
+      "sequence": 25,
+      "successfulAttempt": 1
+    }
+  ],
+  "sampleTarget": 25,
+  "samples": [
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956120959232,
+      "clientSendNs": 1789922956117745920,
+      "intervalValid": true,
+      "lowerOffsetNs": 44792448,
+      "sequence": 1,
+      "serverReceiveNs": 1789922956167751168,
+      "serverSendNs": 1789922956167751680,
+      "upperOffsetNs": 52005248
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956224667904,
+      "clientSendNs": 1789922956221568256,
+      "intervalValid": true,
+      "lowerOffsetNs": 44871808,
+      "sequence": 2,
+      "serverReceiveNs": 1789922956271537920,
+      "serverSendNs": 1789922956271539712,
+      "upperOffsetNs": 51969664
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956327863552,
+      "clientSendNs": 1789922956324868608,
+      "intervalValid": true,
+      "lowerOffsetNs": 44846208,
+      "sequence": 3,
+      "serverReceiveNs": 1789922956374707968,
+      "serverSendNs": 1789922956374709760,
+      "upperOffsetNs": 51839360
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956431907840,
+      "clientSendNs": 1789922956428625408,
+      "intervalValid": true,
+      "lowerOffsetNs": 44615296,
+      "sequence": 4,
+      "serverReceiveNs": 1789922956478521856,
+      "serverSendNs": 1789922956478523136,
+      "upperOffsetNs": 51896448
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956535145984,
+      "clientSendNs": 1789922956532083200,
+      "intervalValid": true,
+      "lowerOffsetNs": 44806784,
+      "sequence": 5,
+      "serverReceiveNs": 1789922956581952256,
+      "serverSendNs": 1789922956581952768,
+      "upperOffsetNs": 51869056
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956638109184,
+      "clientSendNs": 1789922956635262720,
+      "intervalValid": true,
+      "lowerOffsetNs": 44669824,
+      "sequence": 6,
+      "serverReceiveNs": 1789922956684777472,
+      "serverSendNs": 1789922956684779008,
+      "upperOffsetNs": 51514752
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956742341376,
+      "clientSendNs": 1789922956738419968,
+      "intervalValid": true,
+      "lowerOffsetNs": 43833216,
+      "sequence": 7,
+      "serverReceiveNs": 1789922956788173056,
+      "serverSendNs": 1789922956788174592,
+      "upperOffsetNs": 51753088
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956845624320,
+      "clientSendNs": 1789922956842829568,
+      "intervalValid": true,
+      "lowerOffsetNs": 44795008,
+      "sequence": 8,
+      "serverReceiveNs": 1789922956892417792,
+      "serverSendNs": 1789922956892419328,
+      "upperOffsetNs": 51588224
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922956949183232,
+      "clientSendNs": 1789922956946105600,
+      "intervalValid": true,
+      "lowerOffsetNs": 44750720,
+      "sequence": 9,
+      "serverReceiveNs": 1789922956995932672,
+      "serverSendNs": 1789922956995933952,
+      "upperOffsetNs": 51827072
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957052836352,
+      "clientSendNs": 1789922957049526528,
+      "intervalValid": true,
+      "lowerOffsetNs": 44726400,
+      "sequence": 10,
+      "serverReceiveNs": 1789922957099561728,
+      "serverSendNs": 1789922957099562752,
+      "upperOffsetNs": 52035200
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957155926784,
+      "clientSendNs": 1789922957153035008,
+      "intervalValid": true,
+      "lowerOffsetNs": 44798336,
+      "sequence": 11,
+      "serverReceiveNs": 1789922957202723584,
+      "serverSendNs": 1789922957202725120,
+      "upperOffsetNs": 51688576
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957259170304,
+      "clientSendNs": 1789922957256506880,
+      "intervalValid": true,
+      "lowerOffsetNs": 44832896,
+      "sequence": 12,
+      "serverReceiveNs": 1789922957306000896,
+      "serverSendNs": 1789922957306003200,
+      "upperOffsetNs": 51494016
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957362282752,
+      "clientSendNs": 1789922957359384832,
+      "intervalValid": true,
+      "lowerOffsetNs": 44903296,
+      "sequence": 13,
+      "serverReceiveNs": 1789922957409183488,
+      "serverSendNs": 1789922957409186048,
+      "upperOffsetNs": 51798656
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957465797888,
+      "clientSendNs": 1789922957462721024,
+      "intervalValid": true,
+      "lowerOffsetNs": 44781696,
+      "sequence": 14,
+      "serverReceiveNs": 1789922957512578048,
+      "serverSendNs": 1789922957512579584,
+      "upperOffsetNs": 51857024
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957569318144,
+      "clientSendNs": 1789922957566263296,
+      "intervalValid": true,
+      "lowerOffsetNs": 44768640,
+      "sequence": 15,
+      "serverReceiveNs": 1789922957616085504,
+      "serverSendNs": 1789922957616086784,
+      "upperOffsetNs": 51822208
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957672526592,
+      "clientSendNs": 1789922957669564928,
+      "intervalValid": true,
+      "lowerOffsetNs": 44807040,
+      "sequence": 16,
+      "serverReceiveNs": 1789922957719332352,
+      "serverSendNs": 1789922957719333632,
+      "upperOffsetNs": 51767424
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957775833600,
+      "clientSendNs": 1789922957772859392,
+      "intervalValid": true,
+      "lowerOffsetNs": 44820352,
+      "sequence": 17,
+      "serverReceiveNs": 1789922957822653184,
+      "serverSendNs": 1789922957822653952,
+      "upperOffsetNs": 51793792
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957878988544,
+      "clientSendNs": 1789922957876195072,
+      "intervalValid": true,
+      "lowerOffsetNs": 44774528,
+      "sequence": 18,
+      "serverReceiveNs": 1789922957925761536,
+      "serverSendNs": 1789922957925763072,
+      "upperOffsetNs": 51566464
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922957982542336,
+      "clientSendNs": 1789922957979109888,
+      "intervalValid": true,
+      "lowerOffsetNs": 44339072,
+      "sequence": 19,
+      "serverReceiveNs": 1789922958028879616,
+      "serverSendNs": 1789922958028881408,
+      "upperOffsetNs": 51769728
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958085815296,
+      "clientSendNs": 1789922958082818304,
+      "intervalValid": true,
+      "lowerOffsetNs": 44716416,
+      "sequence": 20,
+      "serverReceiveNs": 1789922958132529664,
+      "serverSendNs": 1789922958132531712,
+      "upperOffsetNs": 51711360
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958190378240,
+      "clientSendNs": 1789922958186406912,
+      "intervalValid": true,
+      "lowerOffsetNs": 43932032,
+      "sequence": 21,
+      "serverReceiveNs": 1789922958236309248,
+      "serverSendNs": 1789922958236310272,
+      "upperOffsetNs": 51902336
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958293335040,
+      "clientSendNs": 1789922958290718464,
+      "intervalValid": true,
+      "lowerOffsetNs": 44833152,
+      "sequence": 22,
+      "serverReceiveNs": 1789922958340166912,
+      "serverSendNs": 1789922958340168192,
+      "upperOffsetNs": 51448448
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958396407808,
+      "clientSendNs": 1789922958393846784,
+      "intervalValid": true,
+      "lowerOffsetNs": 44982400,
+      "sequence": 23,
+      "serverReceiveNs": 1789922958443389440,
+      "serverSendNs": 1789922958443390208,
+      "upperOffsetNs": 51542656
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958499582976,
+      "clientSendNs": 1789922958496535040,
+      "intervalValid": true,
+      "lowerOffsetNs": 44613248,
+      "sequence": 24,
+      "serverReceiveNs": 1789922958546194432,
+      "serverSendNs": 1789922958546196224,
+      "upperOffsetNs": 51659392
+    },
+    {
+      "attempt": 1,
+      "clientReceiveNs": 1789922958603107584,
+      "clientSendNs": 1789922958600238592,
+      "intervalValid": true,
+      "lowerOffsetNs": 44588672,
+      "sequence": 25,
+      "serverReceiveNs": 1789922958649694976,
+      "serverSendNs": 1789922958649696256,
+      "upperOffsetNs": 51456384
+    }
+  ],
+  "timestampErrorNs": 2000000,
+  "totalProbeAttempts": 25,
+  "valid": true,
+  "validForNs": 1000000000,
+  "version": "0.4-draft"
+}

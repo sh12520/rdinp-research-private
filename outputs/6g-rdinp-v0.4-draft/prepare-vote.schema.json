@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:prepare-vote:0.4-draft",
+  "title": "RDINP distributed resource prepare vote",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "messageId", "transactionId", "participantId", "bundleDigest", "participantSetDigest", "coordinatorEpoch", "vote", "prepareCertificateDigest", "decisionBy", "terminalGuard", "signature"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PREPARE_VOTE"},
+    "messageId": {"type": "string", "format": "uuid"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "participantId": {"type": "string", "minLength": 1},
+    "bundleDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "participantSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "coordinatorEpoch": {"type": "integer", "minimum": 1},
+    "vote": {"enum": ["PREPARED", "NO"]},
+    "prepareCertificateDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decisionBy": {"type": "string", "format": "date-time"},
+    "terminalGuard": {"type": "string", "format": "date-time"},
+    "signature": {"$ref": "#/$defs/signature"}
+  },
+  "$defs": {
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "scope": {"const": "RDINP-PREPARE-VOTE-V0.4-DRAFT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    }
+  }
+}

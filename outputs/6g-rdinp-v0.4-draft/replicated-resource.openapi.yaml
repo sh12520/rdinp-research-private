@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: RDINP replicated decision proof to resource binding
+  version: 0.4-draft
+paths:
+  /resource-participants/{participantId}/quorum-decisions:
+    post:
+      operationId: applyReplicatedResourceDecision
+      parameters:
+        - {name: participantId, in: path, required: true, schema: {type: string, enum: [radio.tx, agent.buffer]}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ApplyQuorumDecision'}
+      responses:
+        '200': {description: signed quorum proof verified and terminal decision applied}
+        '409': {description: invalid quorum proof, wrong binding, or conflicting terminal state}
+  /resource-transactions/{transactionId}/replicated-terminal-evidence:
+    get:
+      operationId: getReplicatedResourceTerminalEvidence
+      parameters:
+        - {name: transactionId, in: path, required: true, schema: {type: string, minLength: 1}}
+      responses:
+        '200':
+          description: replicated decision proof and two participant terminal states
+          content:
+            application/json:
+              schema: {$ref: './replicated-resource-terminal-evidence.schema.json'}
+components:
+  schemas:
+    ApplyQuorumDecision:
+      type: object
+      additionalProperties: false
+      required: [messageId, messageType, transactionId, certificate, quorumProof]
+      properties:
+        messageId: {type: string, minLength: 1}
+        messageType: {const: APPLY_QUORUM_DECISION}
+        transactionId: {type: string, minLength: 1}
+        certificate: {$ref: './replicated-resource-terminal-evidence.schema.json#/$defs/bundleDecisionCertificate'}
+        quorumProof: {$ref: './replicated-resource-terminal-evidence.schema.json#/$defs/quorumProof'}

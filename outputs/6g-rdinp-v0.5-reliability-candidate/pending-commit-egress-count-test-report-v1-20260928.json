@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v05-pending-commit-egress-count-local-test-v1",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "preFixFailure": "The added pending-COMMIT duplicate-send test failed in both COMMIT_INITIAL and COMMIT_REPLAY subcases: trace/transcript rejected phases[2] or phases[3] as not bound to the outstanding COMMIT request when requestAttemptsSent=2 and messageAttempt=1.",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_negotiation_trace_transcript",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+    "node --test security/test_digest_and_signature.js security/test_compact_cbor_binding.js",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q (from outputs/rdinp-v3b0-d7-registry-v3-candidate)"
+  ],
+  "results": {
+    "focusedTraceBinding": {"tests": 12, "failures": 0, "errors": 0},
+    "v05Python": {"tests": 174, "failures": 0, "errors": 0},
+    "v05Node": {"tests": 13, "failures": 0},
+    "d7V3PythonNode": {"tests": 21, "failures": 0, "errors": 0, "filesChanged": false}
+  },
+  "runtime": {"python": "3.13.9", "node": "v24.15.0"},
+  "artifactsSha256": {
+    "negotiation_trace_transcript.py": "1e1c1e1445cbfaf80727fcef3645cfbc17aab336bc11d8f4d7289a4836234465",
+    "tests/test_negotiation_trace_transcript.py": "06294af1c0bbdef4e8c0b5b152fb2feb5487fb109ae7ddbcc62ad51cf6582f4a"
+  },
+  "qualification": {
+    "captureProvenanceVerified": false,
+    "signatureVerified": false,
+    "deadlineIndependentlyVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

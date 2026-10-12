@@ -1,0 +1,42 @@
+{
+  "artifact": "composition-registry-integration",
+  "files": [
+    {
+      "bytes": 60941,
+      "path": "protocol-registry-v0.4-draft.json",
+      "sha256": "ac53e6616b6a7f30f3ee0e094ef45f6b3710dc3227d6aa7f8dc06e538c12b1b2"
+    },
+    {
+      "bytes": 4902,
+      "path": "protocol-registry.schema.json",
+      "sha256": "264758ba5f3897b0803b21359ebd3a8ea351d558e1bdfdeb0983e7b8194f5af0"
+    },
+    {
+      "bytes": 13126,
+      "path": "experiments/day49/generate_protocol_registry.py",
+      "sha256": "655193e25c30542f9f155ed00819fca1ebdc213609afc9dec90fd26f69a42119"
+    },
+    {
+      "bytes": 12892,
+      "path": "security/rdinp_crypto.js",
+      "sha256": "1c62a22e228520451707e70aee654317e0ea038cf321594043d3d44db24148f6"
+    },
+    {
+      "bytes": 3373,
+      "path": "composition-core/registry-extension.json",
+      "sha256": "dfcf63b785c7f90a12190eafd8f9549ea826762772102d7835352de75de89a8b"
+    },
+    {
+      "bytes": 1564,
+      "path": "composition-core/REGISTRY-INTEGRATION-REPORT.md",
+      "sha256": "ec9617e52feb984fa1824da1fb2eaac8a7762dca8686f741fe70488bb0b433f1"
+    },
+    {
+      "bytes": 9917,
+      "path": "composition-core/conformance/test_composition_semantics.py",
+      "sha256": "aa920a6567a7ee77b8bfce8cdaacdb4340e0dde5fe4238ccc57044a4d86a2252"
+    }
+  ],
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft"
+}

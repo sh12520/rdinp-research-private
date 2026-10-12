@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:proof-transport-execution-trace:0.4-draft",
+  "title": "RDINP multi-mechanism proof-transport execution trace",
+  "type": "object", "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "executionId", "selectedMode", "pattern", "inContract", "status", "baseMechanismBoundMs", "feedbackRecoveryBoundMs", "correctedExecutionBoundMs", "terminalAtMs", "deadlineMs", "erasureBudget", "realizedErasures", "feedbackLossBudget", "realizedFeedbackLosses", "proofWireBytesSent", "transmissions", "retransmissions", "parityFragments", "reconstructedDataFragments", "eventCount", "learnWrites", "decisionSemantics"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"}, "version": {"const": "0.4-draft"}, "messageType": {"const": "PROOF_TRANSPORT_EXECUTION_TRACE"},
+    "executionId": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "selectedMode": {"enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ"]},
+    "pattern": {"enum": ["clean", "erasures_front", "erasures_spread", "feedback_loss_max", "e_plus_one", "fec_decode_failure"]},
+    "inContract": {"type": "boolean"}, "status": {"enum": ["LEARNED", "ASSUMPTION_BOUND_EXCEEDED", "DEADLINE_EXPIRED", "FEC_DECODE_FAILED"]},
+    "baseMechanismBoundMs": {"type": "integer", "minimum": 1}, "feedbackRecoveryBoundMs": {"type": "integer", "minimum": 0},
+    "correctedExecutionBoundMs": {"type": "integer", "minimum": 1}, "terminalAtMs": {"type": "integer", "minimum": 0}, "deadlineMs": {"type": "integer", "minimum": 1},
+    "erasureBudget": {"type": "integer", "minimum": 0}, "realizedErasures": {"type": "integer", "minimum": 0},
+    "feedbackLossBudget": {"type": "integer", "minimum": 0}, "realizedFeedbackLosses": {"type": "integer", "minimum": 0},
+    "proofWireBytesSent": {"type": "integer", "minimum": 0}, "transmissions": {"type": "integer", "minimum": 0},
+    "retransmissions": {"type": "integer", "minimum": 0}, "parityFragments": {"type": "integer", "minimum": 0},
+    "reconstructedDataFragments": {"type": "integer", "minimum": 0}, "eventCount": {"type": "integer", "minimum": 1},
+    "learnWrites": {"type": "integer", "minimum": 0, "maximum": 1},
+    "decisionSemantics": {"enum": ["CERTIFICATE_VERIFIED", "NO_DECISION_INFERRED"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "LEARNED"}}}, "then": {"properties": {"learnWrites": {"const": 1}, "decisionSemantics": {"const": "CERTIFICATE_VERIFIED"}}}},
+    {"if": {"properties": {"status": {"enum": ["ASSUMPTION_BOUND_EXCEEDED", "DEADLINE_EXPIRED", "FEC_DECODE_FAILED"]}}}, "then": {"properties": {"learnWrites": {"const": 0}, "decisionSemantics": {"const": "NO_DECISION_INFERRED"}}}}
+  ]
+}

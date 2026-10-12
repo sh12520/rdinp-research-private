@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:profile-calibration:0.1",
+  "title": "RDINP timing-profile calibration evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "calibrationId",
+    "direction",
+    "estimator",
+    "trainingWindowPackets",
+    "observedMaxConsecutiveLosses",
+    "selectedLossBound",
+    "guardMargin",
+    "sourceModel",
+    "telemetryDigest",
+    "validFrom",
+    "validUntil",
+    "assuranceClass",
+    "eligibleForDeterministicAdmission"
+  ],
+  "properties": {
+    "calibrationId": {"type": "string", "format": "uuid"},
+    "direction": {"enum": ["INITIATOR_TO_RESPONDER", "RESPONDER_TO_INITIATOR"]},
+    "estimator": {"enum": ["RUN_P95", "TRAIN_MAX", "TRAIN_MAX_PLUS_GUARD", "LOWER_LAYER_CONTRACT"]},
+    "trainingWindowPackets": {"type": "integer", "minimum": 1},
+    "observedMaxConsecutiveLosses": {"type": "integer", "minimum": 0},
+    "selectedLossBound": {"type": "integer", "minimum": 0},
+    "guardMargin": {"type": "integer", "minimum": 0},
+    "sourceModel": {"enum": ["IID_BERNOULLI", "GILBERT_ELLIOTT", "MEASURED_TRACE", "LOWER_LAYER_CONTRACT"]},
+    "sourceModelParameters": {"type": "object"},
+    "telemetryDigest": {"type": "string", "minLength": 16},
+    "targetViolationProbability": {"type": "number", "minimum": 0, "maximum": 1},
+    "measuredViolationRate": {"type": "number", "minimum": 0, "maximum": 1},
+    "validFrom": {"type": "string", "format": "date-time"},
+    "validUntil": {"type": "string", "format": "date-time"},
+    "assuranceClass": {"enum": ["EMPIRICAL_PROBABILISTIC", "LOWER_LAYER_DETERMINISTIC"]},
+    "eligibleForDeterministicAdmission": {"type": "boolean"},
+    "lowerLayerContractId": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"assuranceClass": {"const": "LOWER_LAYER_DETERMINISTIC"}}, "required": ["assuranceClass"]},
+      "then": {
+        "properties": {"eligibleForDeterministicAdmission": {"const": true}},
+        "required": ["lowerLayerContractId"]
+      }
+    },
+    {
+      "if": {"properties": {"assuranceClass": {"const": "EMPIRICAL_PROBABILISTIC"}}, "required": ["assuranceClass"]},
+      "then": {"properties": {"eligibleForDeterministicAdmission": {"const": false}}}
+    }
+  ]
+}

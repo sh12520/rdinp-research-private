@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY: sample-record schema referenced by the compact B0_FINALIZE_SAMPLE envelope draft; the complete protocol message-schema set is not yet frozen.",
+  "title": "RDINP V3-B0 Clock Sample Record",
+  "description": "One successful probe sample. The attempt field copies the successful B0_PROBE_REQUEST.messageAttempt (the probe measurement-attempt index); B0_FINALIZE_SAMPLE.messageAttempt is a separate outer evidence-upload retry counter.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "Probe attempt that produced this successful sample; not the outer UDP messageAttempt."
+    },
+    "clientSendWallNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "serverReceiveWallNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "serverSendWallNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "clientReceiveWallNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "clientSendMonotonicNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "serverReceiveMonotonicNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "serverSendMonotonicNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "clientReceiveMonotonicNs": {
+      "$ref": "#/$defs/nonnegativeDecimalNs"
+    },
+    "requestPayloadSha256": {
+      "$ref": "#/$defs/sha256HexLower"
+    },
+    "responsePayloadSha256": {
+      "$ref": "#/$defs/sha256HexLower"
+    }
+  },
+  "required": [
+    "sequence",
+    "attempt",
+    "clientSendWallNs",
+    "serverReceiveWallNs",
+    "serverSendWallNs",
+    "clientReceiveWallNs",
+    "clientSendMonotonicNs",
+    "serverReceiveMonotonicNs",
+    "serverSendMonotonicNs",
+    "clientReceiveMonotonicNs",
+    "requestPayloadSha256",
+    "responsePayloadSha256"
+  ],
+  "$defs": {
+    "nonnegativeDecimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Unsigned decimal nanoseconds, kept as a string so JSON consumers cannot round it through binary floating point. Arithmetic uses arbitrary-precision integers."
+    },
+    "sha256HexLower": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

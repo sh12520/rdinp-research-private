@@ -1,0 +1,42 @@
+{
+  "$id": "urn:6g-rdinp:protocol-envelope:v3b",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": {"maximum": 9, "minimum": 1, "type": "integer"},
+    "clockCertificateId": {"minLength": 1, "type": "string"},
+    "clockCertificateSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "direction": {"enum": ["CLIENT_TO_SERVER", "SERVER_TO_CLIENT"]},
+    "logicalRequestId": {"minLength": 1, "type": "string"},
+    "operation": {"enum": ["SESSION_OPEN", "INTENT", "INTENT_RESULT", "COMMIT", "COMMIT_RESULT", "STATUS", "ABORT"]},
+    "payload": {"type": "object"},
+    "payloadSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "planSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "protocol": {"const": "6G-RDINP"},
+    "semanticDigest": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "sendMonotonicNs": {"minimum": 0, "type": "integer"},
+    "studyRunId": {"minLength": 1, "type": "string"},
+    "trialId": {"minLength": 1, "type": "string"},
+    "version": {"const": "composition-v3b"}
+  },
+  "required": [
+    "protocol",
+    "version",
+    "studyRunId",
+    "planSha256",
+    "trialId",
+    "operation",
+    "logicalRequestId",
+    "attempt",
+    "direction",
+    "clockCertificateId",
+    "clockCertificateSha256",
+    "semanticDigest",
+    "payloadSha256",
+    "sendMonotonicNs",
+    "payload"
+  ],
+  "title": "RDINP V3-B transport envelope",
+  "type": "object"
+}
+

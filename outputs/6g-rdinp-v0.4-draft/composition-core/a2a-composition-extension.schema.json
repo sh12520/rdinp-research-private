@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:a2a-composition-extension:0.4-draft",
+  "title": "RDINP V0.4 payload carried by an A2A structured data Part",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "extensionUri", "a2aTaskId", "negotiationId", "payloadKind",
+    "mappedA2aState", "rdinpTerminalState", "rdinpPayloadDigest"
+  ],
+  "properties": {
+    "extensionUri": {"const": "urn:6g-rdinp:composition:0.4-draft"},
+    "a2aTaskId": {"type": "string", "minLength": 1},
+    "negotiationId": {"type": "string", "minLength": 1},
+    "payloadKind": {"enum": ["RDINP_MESSAGE", "RDINP_TERMINAL_RECORD"]},
+    "mappedA2aState": {"enum": ["SUBMITTED", "WORKING", "COMPLETED", "REJECTED", "FAILED"]},
+    "rdinpTerminalState": {
+      "type": ["string", "null"],
+      "enum": [null, "RESOURCE_COMMITTED", "RESOURCE_REJECTED", "ASSUMPTION_BOUND_EXCEEDED", "RECOVERY_REQUIRED"]
+    },
+    "rdinpPayloadDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"payloadKind": {"const": "RDINP_MESSAGE"}}},
+      "then": {"properties": {"rdinpTerminalState": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"rdinpTerminalState": {"const": "RESOURCE_COMMITTED"}}},
+      "then": {"properties": {"mappedA2aState": {"const": "COMPLETED"}}}
+    },
+    {
+      "if": {"properties": {"rdinpTerminalState": {"const": "RESOURCE_REJECTED"}}},
+      "then": {"properties": {"mappedA2aState": {"const": "REJECTED"}}}
+    },
+    {
+      "if": {"properties": {"rdinpTerminalState": {"const": "ASSUMPTION_BOUND_EXCEEDED"}}},
+      "then": {"properties": {"mappedA2aState": {"const": "FAILED"}}}
+    },
+    {
+      "if": {"properties": {"rdinpTerminalState": {"const": "RECOVERY_REQUIRED"}}},
+      "then": {"properties": {"mappedA2aState": {"enum": ["WORKING", "FAILED"]}}}
+    }
+  ]
+}
+

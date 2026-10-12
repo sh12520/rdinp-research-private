@@ -1,0 +1,166 @@
+{
+  "study": "RDINP Day43 two-agent persistent RPC fault injection",
+  "executionUnit": "one fault scenario on one transport-transition representative in one independent process workspace",
+  "transitions": 4,
+  "scenarios": 10,
+  "repeats": 3,
+  "executions": 120,
+  "passed": 120,
+  "decisions": {
+    "COMMIT": 96,
+    "NONE": 24
+  },
+  "invariants": {
+    "resourceSafe": 120,
+    "agreementSafe": 120,
+    "terminatedByDeadline": 120,
+    "faultGatePassed": 120
+  },
+  "recovery": {
+    "responderOfferOrCommitRecovered": 24,
+    "initiatorOfferRecovered": 12
+  },
+  "scenarioSummary": {
+    "P01_NO_FAULT": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 108.645875,
+        "std": 31.453410311302278,
+        "median": 105.08275,
+        "min": 71.228,
+        "max": 184.9747
+      }
+    },
+    "P02_DUPLICATE_MESSAGES": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 168.18795833333334,
+        "std": 62.04653038967769,
+        "median": 154.98385000000002,
+        "min": 71.2857,
+        "max": 304.9384
+      }
+    },
+    "P03_REORDERED_COMMIT": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 140.66545833333333,
+        "std": 42.174258925610886,
+        "median": 141.37545,
+        "min": 84.2083,
+        "max": 206.291
+      }
+    },
+    "P04_RESPONDER_CRASH_AFTER_OFFER": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 647.7857666666666,
+        "std": 53.69632603655711,
+        "median": 643.6637499999999,
+        "min": 520.1308,
+        "max": 721.0634
+      }
+    },
+    "P05_RESPONDER_CRASH_AFTER_COMMIT": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 643.4948916666667,
+        "std": 60.22375561664648,
+        "median": 630.0344,
+        "min": 540.7381,
+        "max": 762.4431
+      }
+    },
+    "P06_INITIATOR_CRASH_AFTER_OFFER": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 631.92565,
+        "std": 80.46223783415988,
+        "median": 628.2665,
+        "min": 519.8267,
+        "max": 788.6286
+      }
+    },
+    "P07_CLOCK_SKEW_BOUNDARY": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 123.58768333333333,
+        "std": 35.803269631413514,
+        "median": 120.11420000000001,
+        "min": 74.5814,
+        "max": 185.9077
+      }
+    },
+    "P08_CLOCK_SKEW_PLUS_ONE": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "NONE": 12
+      },
+      "wallElapsedMs": {
+        "mean": 1185.2151,
+        "std": 98.07693367119325,
+        "median": 1198.7928,
+        "min": 1010.0603,
+        "max": 1319.4036
+      }
+    },
+    "P09_RESPONDER_UNAVAILABLE": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "NONE": 12
+      },
+      "wallElapsedMs": {
+        "mean": 1529.0024166666667,
+        "std": 47.45889813354927,
+        "median": 1517.6853,
+        "min": 1460.1621,
+        "max": 1603.376
+      }
+    },
+    "P10_PROFILE_UPDATE_FENCES_OLD_COMMIT": {
+      "executions": 12,
+      "passed": 12,
+      "decisions": {
+        "COMMIT": 12
+      },
+      "wallElapsedMs": {
+        "mean": 173.42960833333333,
+        "std": 44.52550160332959,
+        "median": 173.83905,
+        "min": 99.1283,
+        "max": 245.1632
+      }
+    }
+  },
+  "claimBoundary": "Functional durability/safety evidence from real localhost RPC and process restarts. Wall-clock elapsed time is diagnostic and not a WCET or wireless deadline guarantee."
+}

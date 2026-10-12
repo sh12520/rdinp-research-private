@@ -1,0 +1,69 @@
+[
+  {
+    "name": "nominal_success",
+    "description": "No fault; seeded bounded delay.",
+    "seed": 11,
+    "delayMode": "seeded",
+    "expectedOutcome": "CONFIRMED"
+  },
+  {
+    "name": "worst_case_loss_at_bound",
+    "description": "Every message loses exactly the declared maximum number of consecutive packets.",
+    "seed": 12,
+    "delayMode": "maximum",
+    "losses": {"PROPOSE": 2, "OFFER": 1, "COMMIT": 2, "COMMIT_ACK": 1},
+    "expectedOutcome": "CONFIRMED"
+  },
+  {
+    "name": "ack_loss_and_duplicates",
+    "description": "Lost final ACK plus network duplication exercises retransmission and idempotency.",
+    "seed": 13,
+    "delayMode": "maximum",
+    "losses": {"COMMIT_ACK": 1},
+    "duplicates": {"PROPOSE": 1, "COMMIT": 1, "COMMIT_ACK": 1},
+    "expectedOutcome": "CONFIRMED"
+  },
+  {
+    "name": "stale_reorder_and_unauthenticated",
+    "description": "A forged frame is dropped before dispatch and an old OFFER is replayed after terminality.",
+    "seed": 14,
+    "delayMode": "seeded",
+    "unauthenticatedInjection": true,
+    "staleOfferAfterTerminal": true,
+    "expectedOutcome": "CONFIRMED"
+  },
+  {
+    "name": "loss_bound_exceeded",
+    "description": "Three consecutive I-to-R losses violate the declared bound of two.",
+    "seed": 15,
+    "delayMode": "maximum",
+    "losses": {"PROPOSE": 3},
+    "expectedOutcome": "RECOVERY_REQUIRED"
+  },
+  {
+    "name": "resource_drop_before_offer",
+    "description": "Capacity falls before admission, so responder deterministically rejects.",
+    "seed": 16,
+    "delayMode": "maximum",
+    "capacityBeforeOffer": 5,
+    "expectedOutcome": "REJECTED"
+  },
+  {
+    "name": "resource_drop_after_reservation",
+    "description": "Capacity tries to fall below an isolated tentative reservation and triggers recovery.",
+    "seed": 17,
+    "delayMode": "maximum",
+    "capacityAfterOffer": 5,
+    "expectedOutcome": "RECOVERY_REQUIRED"
+  },
+  {
+    "name": "bounded_abort",
+    "description": "Initiator aborts while requests and terminal responses experience bounded loss.",
+    "seed": 18,
+    "delayMode": "maximum",
+    "action": "abort",
+    "losses": {"ABORT_REQUEST": 2, "TERMINATE": 1},
+    "duplicates": {"ABORT_REQUEST": 1},
+    "expectedOutcome": "ABORTED"
+  }
+]

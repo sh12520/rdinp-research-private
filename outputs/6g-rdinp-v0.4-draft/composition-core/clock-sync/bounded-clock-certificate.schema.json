@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:bounded-clock-certificate:0.4-draft",
+  "title": "RDINP bounded cross-host clock certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "certificateType", "certificateId",
+    "initiatorId", "responderId", "maxOneWayDelayNs", "timestampErrorNs",
+    "maxRelativeDriftPpm", "validForNs", "samples",
+    "intersectionLowerOffsetNs", "intersectionUpperOffsetNs",
+    "driftAllowanceNs", "certifiedAbsoluteOffsetAtExpiryNs",
+    "profileMaxClockOffsetNs", "valid", "errors"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "certificateType": {"const": "BOUNDED_OFFSET_INTERVAL"},
+    "certificateId": {"type": "string", "minLength": 1},
+    "initiatorId": {"type": "string", "minLength": 1},
+    "responderId": {"type": "string", "minLength": 1},
+    "maxOneWayDelayNs": {"type": "integer", "minimum": 1},
+    "timestampErrorNs": {"type": "integer", "minimum": 0},
+    "maxRelativeDriftPpm": {"type": "number", "minimum": 0},
+    "validForNs": {"type": "integer", "minimum": 1},
+    "samples": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": [
+          "sequence", "clientSendNs", "serverReceiveNs", "serverSendNs",
+          "clientReceiveNs", "lowerOffsetNs", "upperOffsetNs", "intervalValid"
+        ],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "clientSendNs": {"type": "integer", "minimum": 0},
+          "serverReceiveNs": {"type": "integer", "minimum": 0},
+          "serverSendNs": {"type": "integer", "minimum": 0},
+          "clientReceiveNs": {"type": "integer", "minimum": 0},
+          "lowerOffsetNs": {"type": "integer"},
+          "upperOffsetNs": {"type": "integer"},
+          "intervalValid": {"type": "boolean"}
+        }
+      }
+    },
+    "intersectionLowerOffsetNs": {"type": ["integer", "null"]},
+    "intersectionUpperOffsetNs": {"type": ["integer", "null"]},
+    "driftAllowanceNs": {"type": "integer", "minimum": 0},
+    "certifiedAbsoluteOffsetAtExpiryNs": {"type": ["integer", "null"], "minimum": 0},
+    "profileMaxClockOffsetNs": {"type": "integer", "minimum": 0},
+    "valid": {"type": "boolean"},
+    "errors": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"valid": {"const": true}}},
+      "then": {
+        "properties": {
+          "intersectionLowerOffsetNs": {"type": "integer"},
+          "intersectionUpperOffsetNs": {"type": "integer"},
+          "certifiedAbsoluteOffsetAtExpiryNs": {"type": "integer"},
+          "errors": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}
+

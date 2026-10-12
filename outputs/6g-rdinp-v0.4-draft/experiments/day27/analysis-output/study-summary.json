@@ -1,0 +1,15 @@
+{
+  "methodRuns": 28800,
+  "pairedSeedsPerCondition": 300,
+  "atomicRuns": 7200,
+  "atomicityViolationCountAtomic": 0,
+  "deadlockCountAtomic": 0,
+  "scalarCapacityViolationCountAtomic": 0,
+  "terminalAllOrNothingFailureCountAtomic": 0,
+  "focal": {
+    "concurrency": 8,
+    "dimensions": 2,
+    "lossProbability": 0.15
+  },
+  "claimBoundary": "Central logical reservation authority only; distributed multi-owner atomic commit is not established."
+}

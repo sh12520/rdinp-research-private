@@ -1,0 +1,8 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"urn:6g-rdinp:multi-resource-terminal-evidence:0.4-draft","type":"object","additionalProperties":false,
+ "required":["protocol","version","messageType","transactionId","bundleDigest","participantSetDigest","coordinatorDecision","decisionCertificateDigest","sourceScenario","participants","invariants"],
+ "properties":{"protocol":{"const":"6G-RDINP"},"version":{"const":"0.4-draft"},"messageType":{"const":"MULTI_RESOURCE_TERMINAL_EVIDENCE"},"transactionId":{"type":"string","minLength":1},"bundleDigest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"participantSetDigest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"coordinatorDecision":{"enum":["COMMIT","ABORT"]},"decisionCertificateDigest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"sourceScenario":{"type":"string","minLength":1},
+ "participants":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"object","additionalProperties":false,"required":["participantId","state","amount","capacity","prepareDigest","decisionDigest"],"properties":{"participantId":{"enum":["radio.tx","agent.buffer"]},"state":{"enum":["COMMITTED","ABORTED"]},"amount":{"type":"number","minimum":0},"capacity":{"type":"number","minimum":0},"prepareDigest":{"type":"string","minLength":1},"decisionDigest":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}},
+ "invariants":{"type":"object","additionalProperties":false,"required":["atomicDecisionResource","resourceSafe","bindingSafe"],"properties":{"atomicDecisionResource":{"const":true},"resourceSafe":{"const":true},"bindingSafe":{"const":true}}}
+ }
+}

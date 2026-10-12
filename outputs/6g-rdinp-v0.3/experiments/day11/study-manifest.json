@@ -1,0 +1,9 @@
+{
+  "boundaryConfigurations": 48,
+  "boundaryMatches": 48,
+  "networkRuns": 9000,
+  "resourceRuns": 4000,
+  "networkSeedsPerCondition": 500,
+  "resourceSeedsPerCondition": 500,
+  "allRDINPResourceRunsNoOversell": true
+}

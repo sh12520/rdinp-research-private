@@ -1,0 +1,17 @@
+{
+  "certificateId": "clock-v2-66f4d69799134fd481a1989f84f83de8",
+  "certificateType": "BOUNDED_OFFSET_INTERVAL",
+  "certifiedAbsoluteOffsetAtExpiryNs": 51548448,
+  "expectedV3BRejectionReasons": [
+    "FORMAL_QUALIFICATION_FALSE",
+    "CERTIFICATE_PROFILE_VERSION_UNSUPPORTED",
+    "CERTIFICATE_EXPIRED",
+    "MONOTONIC_BOOT_BINDINGS_MISSING"
+  ],
+  "formalQualification": false,
+  "sourceSha256": "e856489c091e27d5c562d5eceb52d7514fafb8c70854b81aaf31e9842d952b69",
+  "validForNs": 1000000000,
+  "validInOriginalCalibration": true,
+  "warning": "This is a rejection fixture, not an accepted V3-B certificate."
+}
+

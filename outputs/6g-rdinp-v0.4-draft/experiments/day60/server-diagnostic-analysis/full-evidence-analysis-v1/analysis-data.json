@@ -1,0 +1,48 @@
+{
+  "cells": 24,
+  "deadlineSlackMs": {
+    "max": 278.285453,
+    "mean": 241.26879441666668,
+    "median": 229.9058445,
+    "min": 223.259438,
+    "n": 72,
+    "sampleStd": 17.57800383630492
+  },
+  "elapsedMs": {
+    "max": 170.142707,
+    "mean": 108.73120558333333,
+    "median": 120.091061,
+    "min": 28.437752,
+    "n": 72,
+    "sampleStd": 43.020600329051284
+  },
+  "errors": [],
+  "evidenceRoot": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\day60-b2-server-udp-run1-extracted\\server-udp-run1",
+  "observedDropTotal": 108,
+  "relayWireWeightTotal": 648,
+  "resourceStateDistribution": {
+    "AVAILABLE": 18,
+    "CONFIRMED": 18,
+    "EXPIRED": 9,
+    "REJECTED": 27
+  },
+  "sendJitterMs": {
+    "max": 0.184702,
+    "mean": 0.07507959722222222,
+    "median": 0.103042,
+    "min": 0.007947,
+    "n": 72,
+    "sampleStd": 0.051279873934075154
+  },
+  "sourceIdentityPass": true,
+  "sqliteIntegrityPass": 72,
+  "study": "Day60 B2 full downloaded server diagnostic evidence",
+  "terminalDistribution": {
+    "ASSUMPTION_BOUND_EXCEEDED": 36,
+    "RESOURCE_COMMITTED": 18,
+    "RESOURCE_REJECTED": 18
+  },
+  "trials": 72,
+  "valid": true,
+  "validTrials": 72
+}

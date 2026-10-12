@@ -1,0 +1,43 @@
+{
+  "study": "RDINP Day49 first-stage protocol interface freeze",
+  "generatedOn": "2026-09-14",
+  "inventory": {
+    "messageTypes": 36,
+    "endpoints": 23,
+    "schemas": 35,
+    "errorCodes": 50,
+    "stateValues": 112,
+    "signatureScopes": 6,
+    "openapiDocuments": 12,
+    "compactBindings": 1
+  },
+  "freezeGatesPassed": 9,
+  "freezeGatesTotal": 9,
+  "diagnosticsClean": true,
+  "issueClassesDetected": 4,
+  "issueInstancesBefore": 11,
+  "issueInstancesAfter": 0,
+  "messageTypesByCategory": {
+    "DETERMINISTIC_TIMING": 5,
+    "INTENT_NEGOTIATION": 1,
+    "PROFILE_CONTROL": 3,
+    "PROOF_TRANSPORT": 13,
+    "RESOURCE_AND_DECISION": 12,
+    "TERMINAL_EVIDENCE": 2
+  },
+  "schemasByDisposition": {
+    "INTERNAL_PERSISTENT_RECORD": 1,
+    "LEGACY_AGGREGATE_SCHEMA": 1,
+    "OPENAPI_BOUND": 30,
+    "PROFILE_EMBEDDED_CONTRACT": 1,
+    "REGISTRY_META_SCHEMA": 1,
+    "RESEARCH_EXECUTION_EVIDENCE": 1
+  },
+  "excluded": [
+    "DYNAMIC_AGENT_DISCOVERY",
+    "BYZANTINE_FAULT_TOLERANCE",
+    "MEMBERSHIP_RECONFIGURATION",
+    "UNBOUNDED_NETWORK_PARTITION"
+  ],
+  "claimBoundary": "Static contract closure for the first-stage artifact set; not a proof of runtime interoperability, dynamic discovery, Byzantine tolerance, or unbounded-partition liveness."
+}

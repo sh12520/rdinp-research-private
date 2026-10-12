@@ -1,0 +1,96 @@
+{
+  "metrics": {
+    "scenario": "resource_drop_before_offer",
+    "expectedOutcome": "REJECTED",
+    "actualOutcome": "REJECTED",
+    "passed": true,
+    "deadlineMet": true,
+    "elapsedMs": 71,
+    "iState": "REJECTED",
+    "rState": "REJECTED",
+    "ledgerState": "NONE",
+    "logicalMessages": 2,
+    "physicalTxIR": 1,
+    "physicalTxRI": 1,
+    "physicalTxTotal": 2,
+    "wireBytesIR": 2123,
+    "wireBytesRI": 1421,
+    "wireBytesTotal": 3544,
+    "lostPackets": 0,
+    "duplicateDeliveries": 0,
+    "authenticationDrops": 0,
+    "staleReplays": 0,
+    "assumptionViolated": false,
+    "oversold": false,
+    "errorCode": null
+  },
+  "trace": [
+    {
+      "event": "CAPACITY_UPDATED",
+      "time": "2026-01-01T00:00:00.000Z",
+      "resourceId": "edge-gpu-01",
+      "capacity": 5.0,
+      "phase": "BEFORE_OFFER"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "2cd30485-5f3a-441d-a867-ece2811a6c47",
+      "payloadDigest": "JkwmQTZdXpjsq6dLdZhI1VI9DZ-bnEMcGQ4JUEu1qpg",
+      "logicalDigest": "8Wrw2r4kHO5SEp3Vv6Y4Mipvnxxj0kh0sV4NGjcSsws",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "2cd30485-5f3a-441d-a867-ece2811a6c47"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "RI",
+      "messageType": "TERMINATE",
+      "messageId": "f24ac22b-1db9-4f05-bf3e-b6760ab96d1f",
+      "payloadDigest": "sFevAetVUgimBpeq-J6aUTgRH46-GJVeCNomdbhQhDs",
+      "logicalDigest": "2_v_MjyRuduPAbTI8xNNo5cP1JqRBOyfIzd-dn2N5xM",
+      "attempt": 1,
+      "bytes": 1421,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.071Z",
+      "direction": "RI",
+      "messageType": "TERMINATE",
+      "messageId": "f24ac22b-1db9-4f05-bf3e-b6760ab96d1f"
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 5.0,
+        "tentative": 0.0,
+        "committed": 0.0
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "61afa323-6a6a-4b50-9ef8-3abfb8f4ac13",
+        "r_state": "REJECTED",
+        "ledger_state": "NONE",
+        "terminal_kind": "TERMINATE"
+      }
+    ],
+    "reservations": []
+  }
+}

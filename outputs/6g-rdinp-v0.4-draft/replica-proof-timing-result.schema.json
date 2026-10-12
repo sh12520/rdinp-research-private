@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replica-proof-timing-result:0.4-draft",
+  "title": "RDINP replica-proof timing admission result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "admitted", "proofFragments",
+    "oneFragmentBoundMs", "proofDeliveryBoundMs", "totalRecoveryBoundMs",
+    "remainingDeadlineMs", "slackMs"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PROOF_TIMING_ADMISSION"},
+    "admitted": {"type": "boolean"},
+    "proofFragments": {"type": "integer", "minimum": 1},
+    "oneFragmentBoundMs": {"type": "integer", "minimum": 1},
+    "proofDeliveryBoundMs": {"type": "integer", "minimum": 0},
+    "totalRecoveryBoundMs": {"type": "integer", "minimum": 0},
+    "remainingDeadlineMs": {"type": "integer", "minimum": 0},
+    "slackMs": {"type": "integer"},
+    "errorCode": {"enum": ["DEADLINE_BUDGET_INSUFFICIENT"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"admitted": {"const": true}}},
+      "then": {"not": {"required": ["errorCode"]}}
+    },
+    {
+      "if": {"properties": {"admitted": {"const": false}}},
+      "then": {"required": ["errorCode"]}
+    }
+  ]
+}

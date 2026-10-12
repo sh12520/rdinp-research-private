@@ -1,0 +1,113 @@
+{
+  "candidatePolicy": {
+    "finishDecisionIsAbsorbing": true,
+    "lateContradictoryProbeChangesPeerAck": false,
+    "lateContradictoryProbeInvalidatesQualificationEvidence": true,
+    "sameFinishIdDifferentMeaningChangesTerminal": false,
+    "sameFinishIdSameMeaningReplaysCachedAck": true,
+    "secondFinishIdChangesTerminal": false
+  },
+  "caseCount": 6,
+  "cases": [
+    {
+      "case": "collision-before-finish-produces-stable-rejected-terminal",
+      "observations": {
+        "collision": "PROBE_ATTEMPT_CONTENT_COLLISION",
+        "firstAck": {
+          "accepted": false,
+          "reason": "PROBE_ATTEMPT_CONTENT_COLLISION",
+          "requestId": "finish-id-a"
+        },
+        "replayStatus": "CACHED_FINISH_ACK"
+      },
+      "passed": true
+    },
+    {
+      "case": "late-identical-replay-does-not-change-terminal",
+      "observations": {
+        "lateStatus": "LATE_IDENTICAL_REPLAY",
+        "terminalAck": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-b"
+        },
+        "terminalAfterReplay": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-b"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "late-content-collision-cannot-rewrite-terminal-but-invalidates-package",
+      "observations": {
+        "latePacketStatus": "POST_TERMINAL_CONTENT_COLLISION",
+        "qualificationEvidenceValid": false,
+        "terminalAfter": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-c"
+        },
+        "terminalBefore": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-c"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "finish-request-id-content-collision-does-not-rewrite-terminal",
+      "observations": {
+        "collisionStatus": "REQUEST_ID_COLLISION",
+        "terminalAfter": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-c"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "second-finish-id-cannot-create-new-terminal",
+      "observations": {
+        "secondIdStatus": "SECOND_FINISH_ID",
+        "terminalAfter": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-c"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "unseen-post-terminal-probe-cannot-add-sample-or-change-ack",
+      "observations": {
+        "lateStatus": "POST_TERMINAL_UNSEEN_PROBE",
+        "terminalAfter": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-e"
+        },
+        "terminalBefore": {
+          "accepted": true,
+          "reason": "NONE",
+          "requestId": "finish-id-e"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "endpointOrNetworkTested": false,
+  "input": {
+    "probeModel": "verify_rdinp_v3b0_probe_attempt_model.py",
+    "probeModelSha256": "4d0c1610486cdff5280e9e607837480285108ebcd4d0864e43c2dedf77059548"
+  },
+  "passedCases": 6,
+  "productionSchemasModified": false,
+  "status": "NON_BINDING_CANDIDATE_POLICY_NOT_ENDPOINT_EVIDENCE",
+  "study": "RDINP V3-B0.1 PROBE/FINISH terminal-interleaving reference model",
+  "valid": true,
+  "version": "probe-finish-interleaving-v1"
+}

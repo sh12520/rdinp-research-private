@@ -1,0 +1,1 @@
+{"claimBoundary": "local evidence-shape and synthetic cross-record semantics only; no endpoint or network qualification", "draft202012SchemaValid": true, "failures": [], "negativeMutationCount": 7, "negativeMutationsRejected": 7, "positiveInstances": 2, "semanticNegativePairCount": 8, "semanticNegativePairsRejected": 8, "semanticPositivePairs": 1, "status": "PASS"}

@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day48 timing mechanism ablation and minimal counterexample search",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/ablation-summary.csv",
+      "sha256": "684b3117316e10ea158571231051b51ad93e896cbb590b46626d40722f6c63f8"
+    },
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "c58498b4d4501da237b9c123f1ffb0168137bb26da90923ebc49d55f98b50dc9"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "2f46388fc8c1711c3c0464a7a11bf3e76e9178d529b8990242e677a8c7608562"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-counterexample-coverage.svg",
+      "sha256": "76ed4b8dc78a57b8d3932ad2f6ee771d996ca9c2065d1ee9ff501b9a0302d9bc"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-maximum-underbudget.svg",
+      "sha256": "9d6e22a5932e0f782aabcb29fde16096dc13567606284a425e4648ebcedb3c3a"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-minimal-counterexample.svg",
+      "sha256": "d4de9f92240c3ee1296dccbc183c6033dac6185e93990aa393c08aa3b659f73d"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "d1995c18f4be87a4053401f0c4928caa7a7287acd5cfdc3b0989be8f2b3cf519"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "e11b98d1a959a27325f8a70ea6116b4c702467059131531360562b1f35f1c5f1"
+    },
+    {
+      "path": "analyze_timing_ablation_study.py",
+      "sha256": "b85871059883e5343a7975adaff197d63c86dd80a5050b58417bf3f30fb09f38"
+    },
+    {
+      "path": "data/ablation-results.csv",
+      "sha256": "9f451b21620ee6fb151c09dd7aeff5ef6c43c3604362cbb5b0fcfb4e4ec47a92"
+    },
+    {
+      "path": "data/minimal-counterexamples.json",
+      "sha256": "3bac2eecc0777da1f61c873cfb81e294a29aef1a8f8d232179a2cc85739765c6"
+    },
+    {
+      "path": "data/representative-counterexample.json",
+      "sha256": "e3a13448162354f8af1090b60f680c31b9739386c223bada52032a1b5cc5fedd"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "603a03122dd278bf0d1528a9b96d0e9a5f1a163dba67144734c62ee93bd4aeb8"
+    },
+    {
+      "path": "generate_timing_ablation_study.py",
+      "sha256": "e3e995b24cab0d39141ce2bf1bfae06e871467ca7c6d22282735c5363087fba7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c79b8493722a49470327c5978bad881006d72b8e296a9b9b53edb7280361fc3e"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "3223ef929f26f8e55fa6bb3af13d5e2a06bd3dc12d7cc418351bc356d67784f2"
+    },
+    {
+      "path": "Test-TimingAblationStudy.ps1",
+      "sha256": "fff952da0d9f8d6343b04a12954222bc5a7edf156ea5b4c033c7b76ea84b11e0"
+    },
+    {
+      "path": "test_timing_ablation_study.py",
+      "sha256": "4f93373ffe318c9cf288bb8f7ed14a4b55dc67c406e995cb5d079f77b14bacf2"
+    }
+  ]
+}

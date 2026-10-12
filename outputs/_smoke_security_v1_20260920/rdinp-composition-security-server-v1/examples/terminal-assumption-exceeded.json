@@ -1,0 +1,25 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "recordType": "NEGOTIATION_TERMINAL_RECORD",
+  "negotiationId": "neg-example-002",
+  "intentId": "intent-example-002",
+  "profileId": "rdinp-composition-b2-5ms",
+  "profileVersion": 1,
+  "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+  "reason": "NO_CONFIRMED_INTENT_RESPONSE",
+  "resourceDisposition": "UNKNOWN",
+  "remoteEffectKnown": false,
+  "attempts": 3,
+  "elapsedMs": 170.14,
+  "terminalDeadlineMs": 400,
+  "deadlineMet": true,
+  "decisionDigest": null,
+  "evidenceDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "signature": {
+    "alg": "ES256", "canonicalization": "JCS-RFC8785", "format": "COSE-SIGN1-DETACHED",
+    "kid": "initiator-key-1", "nonce": "nonce-terminal-assumption-002",
+    "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+    "value": "mmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnn"
+  }
+}

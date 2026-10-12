@@ -1,0 +1,51 @@
+{
+  "recordVersion": "RDINP-V05-NEGOTIATION-FLOW-NODE-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRun": {
+    "path": "outputs/rdinp-v05-negotiation-flow-node-candidate-v1/local-run-v1-20261008.json",
+    "sha256": "d2c7e82f63574db03e9c22846c5340294829a51d9ae3aa3a913eaef5294d3ede",
+    "testsRun": 6, "failures": 0, "errors": 0, "skipped": 0, "exitCode": 0,
+    "durationSeconds": 15.392032, "sourcePinCount": 210,
+    "actualNodeProcessCallCount": 87, "processExitZeroCount": 79,
+    "completeSuccessfulOutputComparisonCount": 12,
+    "rejectedDecisionComparisonCount": 51,
+    "privateDependencyReadDriftCount": 12,
+    "closedCliParseExitTwoCount": 8,
+    "directApiBadArgumentCount": 4,
+    "ordinaryPreservedByteRecordCount": 41
+  },
+  "sha256": {
+    "outputs/rdinp-v05-negotiation-flow-node-candidate-v1/negotiation_flow_node_v1.js": "234656195357b0beaf92fbc61eeeb7490f36040aa61ffc8124fc7b819f865399",
+    "outputs/rdinp-v05-negotiation-flow-node-candidate-v1/run_local_negotiation_node_v1.py": "5aa9c4219f7ae837fd053cfc0196c19c5671c45cd5b1a1db0acf914ead87a7c6",
+    "outputs/rdinp-v05-negotiation-flow-node-candidate-v1/local-run-v1-20261008.json": "d2c7e82f63574db03e9c22846c5340294829a51d9ae3aa3a913eaef5294d3ede",
+    "outputs/rdinp-v05-negotiation-flow-candidate-v1/validation-v1-20261008.json": "c9660ca8f76541df5aa35d47e541523e79ecd6147c56e680b3a49816ae32df6f",
+    "outputs/rdinp-v05-phase-flow-node-candidate-v1/validation-v1-20261008.json": "eb6291f2330c563563b5cd17c895d015f4885d287402d91e6399dea11c09f64e"
+  },
+  "comparisonContract": {
+    "positive": "complete sorted JSON bytes, including nested phase audits, wire hashes, selected event rows, logical operation identities, resource/plan values, and every qualification field",
+    "negative": "same rejection and three consistency gates, fixed version/status, and all 17 false qualification fields; error wording is not compared",
+    "processJournal": "exact complete stdin/stdout/stderr Base64/SHA, command, cwd and exit for every actual Node process",
+    "independentlyImplemented": ["cross-phase identity and replay semantics", "OFFER to COMMIT to receipt binding", "all supplied business response body consistency", "aggregate selected-arrival-to-egress and byte-source joins", "fixed candidate record Schema keyword checks"],
+    "reusedNodeUtilities": ["independent Node single-phase flow audit", "strict integer JSON and JCS", "pinned message Schema checker", "pinned plan arithmetic checker"],
+    "commonOutputProvenance": "Python file hashes and originalCompleteTranscriptAudit are common contract references; Node computes that audit field independently and DOES NOT execute or call Python",
+    "scopeLimit": "finite recorded candidate vectors; not all JSON language or protocol implementation equivalence",
+    "parserDifference": "Node restricts integer number spellings, safe integer precision, scalar Unicode and nesting; no general Draft 2020-12 implementation claim",
+    "oldSevenPythonReadDriftControls": "retained without modification, excluded from ordinary Node bytes; twelve separate private Node-process dependency-read controls are used"
+  },
+  "qualification": {
+    "captureProvenanceVerified": false, "captureCompletenessVerified": false,
+    "requestIngressVerified": false, "requestEgressVerified": false, "responseEgressVerified": false,
+    "signatureVerified": false, "deadlineVerified": false, "resourceEffectsVerified": false,
+    "executionAuthenticated": false, "hostTimingQualified": false, "fullProtocolQualified": false,
+    "parametersFrozen": false, "formalHostRunAllowed": false,
+    "terminalKnowledgeVerified": false, "resourceLedgerJoined": false,
+    "networkLossBoundQualified": false, "responseFreshnessAcrossAllMessagesVerified": false
+  },
+  "productionSchemaOrEnumModified": false,
+  "ownerDecisionTaken": false,
+  "D7NewDomainBridgeImplemented": false,
+  "historicalUnitSuitesRerun": false,
+  "remoteOrEndpointOrFormalRun": false,
+  "observationsAreScientificSamples": false,
+  "completeGoalAchieved": false
+}

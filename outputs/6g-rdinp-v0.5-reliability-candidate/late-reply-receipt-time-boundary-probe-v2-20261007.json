@@ -1,0 +1,42 @@
+{
+  "artifact": "Receipt, validated adjudication and terminal latch finite ordered boundary comparison",
+  "version": "v2-20261007",
+  "status": "PASS_FINITE_LOCAL_ARITHMETIC_ONLY",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "policyFrozen": false,
+  "ownerDecisionRequired": true,
+  "runtimePython": "3.13.9",
+  "runtimeNode": "v24.15.0",
+  "pythonExitCode": 0,
+  "nodeExitCode": 0,
+  "orderedTimesRange": [
+    0,
+    4
+  ],
+  "toyDeadline": 2,
+  "counts": {
+    "orderedCases": 35,
+    "ingressEligible": 25,
+    "validationEligible": 13,
+    "latchEligible": 4,
+    "ingressValidationDisagreements": 12,
+    "validationLatchDisagreements": 9,
+    "ingressLatchDisagreements": 21
+  },
+  "boundaryCounterexample": {
+    "ingressMs": 0,
+    "verifiedMs": 1,
+    "terminalLatchMs": 2,
+    "deadlineMs": 2
+  },
+  "generalImplication": "latch < deadline implies verified < deadline implies ingress < deadline under ingress <= verified <= latch; the converses are false.",
+  "enumerationRecipe": "Enumerate i in range(5), v in range(i,5), l in range(v,5); count each event < 2 and pairwise disagreement. Assert the recorded counts, implication and existence of (0,1,2).",
+  "sourceDecisionRegister": "../rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+  "sourceDecisionRegisterSha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e",
+  "previousReceiptCard": "LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v1-20261007.md",
+  "previousReceiptCardSha256": "e795aa98038200dda99740c76e33ae860408fc3a87cb4355e76b7aa83bb107de",
+  "previousProbe": "late-reply-receipt-time-boundary-probe-v1-20261007.json",
+  "previousProbeSha256": "c67af0e2eaa22525f12cfdfb4d242a73183abb3d54aa9a1781d3a45ebf6ea4d9",
+  "recommendation": "R2 + L2 review candidate; not D11 attempt-lifecycle B or server-storage S1 approval.",
+  "scope": "Pure finite arithmetic and general implication under stated event order. No real monotonic sampling, locks, concurrency, persistence, endpoint, signatures, network, scientific sample counts, host or full protocol qualification. No tested sources changed."
+}

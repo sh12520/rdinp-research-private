@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:v3b0:d7:fault-identity-evaluation:v3-candidate",
+  "$comment": "Identity coverage only; this synthetic evaluation is never qualified evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evaluationVersion", "evaluationStatus", "sourcePlanSha256", "qualified", "entries"],
+  "properties": {
+    "evaluationVersion": {"const": "rdinp-v3b0-d7-fault-identity-evaluation-v3-candidate"},
+    "evaluationStatus": {"const": "SYNTHETIC_ONLY"},
+    "sourcePlanSha256": {"$ref": "#/$defs/sha256"},
+    "qualified": {"const": false},
+    "entries": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claimId", "operationClassId", "stratumId", "runtimeStratumId", "faultStratumId", "claimMetric", "independentBlockId", "result"],
+      "properties": {
+        "claimId": {"$ref": "#/$defs/id"},
+        "operationClassId": {"$ref": "#/$defs/id"},
+        "stratumId": {"$ref": "#/$defs/id"},
+        "runtimeStratumId": {"$ref": "#/$defs/id"},
+        "faultStratumId": {"$ref": "#/$defs/id"},
+        "claimMetric": {"enum": ["JOINT_D_AND_RMAX", "RETRY_DISPATCH_LAG", "SUCCESSFUL_RESPONSE_LATENCY"]},
+        "independentBlockId": {"$ref": "#/$defs/id"},
+        "result": {"enum": ["SYNTHETIC_PASS", "SYNTHETIC_FAIL", "MISSING_EVIDENCE"]}
+      }
+    }
+  }
+}

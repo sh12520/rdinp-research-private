@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY: compact B0_FINALIZE_SAMPLE_ACK. Full identity and boot binding are inherited from the accepted evidence transfer descriptor. accepted=true requires reason=NONE; accepted=false requires a concrete rejection code.",
+  "title": "RDINP V3-B0 Finalize Sample Acknowledgement",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol": { "const": "6G-RDINP" },
+    "version": { "const": "v3b0q-qualification-v3" },
+    "type": { "const": "B0_FINALIZE_SAMPLE_ACK" },
+    "transferId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,38}$"
+    },
+    "sequence": { "type": "integer", "minimum": 1, "maximum": 25 },
+    "responseToAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+    "sampleSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "accepted": { "type": "boolean" },
+    "reason": {
+      "$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/reasonCode"
+    }
+  },
+  "required": [
+    "protocol", "version", "type", "transferId", "sequence",
+    "responseToAttempt", "sampleSha256", "accepted", "reason"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "accepted": { "const": true } },
+        "required": ["accepted"]
+      },
+      "then": {
+        "properties": { "reason": { "const": "NONE" } }
+      },
+      "else": {
+        "properties": {
+          "reason": {
+            "$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/rejectionReason"
+          }
+        }
+      }
+    }
+  ]
+}

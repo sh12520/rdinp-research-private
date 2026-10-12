@@ -1,0 +1,32 @@
+{
+  "recordVersion": "RDINP-V05-INDEXED-LOSS-NODE-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRun": {
+    "path": "outputs/rdinp-v05-indexed-loss-node-candidate-v1/local-run-v1-20261008.json",
+    "sha256": "a7d03520280ffae9146e831d7afdf823b3e1b938659e031a79f91b34b68f3bc7",
+    "startToolChunkId": "cc3048", "completionToolChunkId": "269e2b",
+    "testsRun": 7, "durationSeconds": 19.984829, "exitCode": 0,
+    "failures": 0, "errors": 0, "skipped": 0, "sourcePins": 266,
+    "actualNodeCalls": 86, "comparisons": 51, "accepted": 16, "rejected": 35,
+    "controlledReadDrifts": 19, "cliExitTwo": 10, "directApiRejections": 6
+  },
+  "sha256": {
+    "outputs/rdinp-v05-indexed-loss-node-candidate-v1/indexed_loss_node_v1.js": "a0c84b54f81f390394ac3904888a3ed18230aa952020178f054b5ff8bbfd385b",
+    "outputs/rdinp-v05-indexed-loss-node-candidate-v1/run_local_indexed_loss_node_v1.py": "a307fa6f1413b68b1b51c6ca217eff18f7363f2c07d9f36c1d474f0bca9ceb42"
+  },
+  "originalUnitSuitesOrExperimentsRerun": false,
+  "productionSchemaOrEnumModified": false,
+  "remoteOrEndpointObserved": false,
+  "NodeSourcesExecutedPython": false,
+  "completeGoalAchieved": false,
+  "qualification": {
+    "captureProvenanceVerified": false, "captureCompletenessVerified": false,
+    "requestIngressVerified": false, "requestEgressVerified": false, "responseEgressVerified": false,
+    "signatureVerified": false, "deadlineVerified": false, "resourceEffectsVerified": false,
+    "executionAuthenticated": false, "hostTimingQualified": false, "fullProtocolQualified": false,
+    "parametersFrozen": false, "formalHostRunAllowed": false, "terminalKnowledgeVerified": false,
+    "resourceLedgerJoined": false, "networkLossBoundQualified": false,
+    "responseFreshnessAcrossAllMessagesVerified": false,
+    "lossObservationProvenanceVerified": false, "futureLossBoundQualified": false
+  }
+}

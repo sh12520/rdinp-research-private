@@ -1,0 +1,185 @@
+{
+  "allNonemptySuccessfulAckIdentitySets": 511,
+  "assumptions": {
+    "clientRetriesReuseOperationIdentityAndSemanticFields": true,
+    "maximumAttempts": 9,
+    "maximumConsecutiveDropsPerDirection": 2,
+    "operationDeadlineNs": 720000000,
+    "processCrashOrArbitraryDelayModeled": false,
+    "requestAndResponseReorderingAllowedWithinOperation": true,
+    "rtoNs": 80000000,
+    "serverCachesOneSemanticEvaluationPerOperationKey": true,
+    "successfulRoundTripCompletesStrictlyBeforeRto": true
+  },
+  "clientReorderingAndDeadlineChecks": {
+    "ackArrivalOrderingsChecked": 986409,
+    "ackAtOrAfterDeadlineRejected": true,
+    "invalidOracleResultRejected": true,
+    "oldAttemptAckJustBeforeDeadlineAccepted": true,
+    "terminalResultAbsorbing": true,
+    "unsentAttemptRejected": true,
+    "wrongRequestIdRejected": true
+  },
+  "limitations": [
+    "This is an abstract finite model, not a production client/server implementation test.",
+    "The bounded-loss guarantee depends on the stated per-direction burst and timely-round-trip assumptions.",
+    "It does not model process crash/restart, durable storage failure, unbounded queueing, or Linux capture lifecycle.",
+    "It does not qualify the 80-ms RTO, drift bound, freshness margin, or real cross-host network."
+  ],
+  "lossMatrix": [
+    {
+      "attempts": 1,
+      "directionalLossTracePairs": 3,
+      "failedPairs": 2,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1
+        ],
+        "requestOutcomes": "D",
+        "responseOutcomesForDeliveredRequests": "L"
+      },
+      "minimumDeliveredRequests": 0,
+      "possibleNonemptyAckAttemptSets": 1,
+      "requestLossWords": 2,
+      "serverRequestOrderingCases": 2
+    },
+    {
+      "attempts": 2,
+      "directionalLossTracePairs": 9,
+      "failedPairs": 4,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1,
+          2
+        ],
+        "requestOutcomes": "DD",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 0,
+      "possibleNonemptyAckAttemptSets": 3,
+      "requestLossWords": 4,
+      "serverRequestOrderingCases": 5
+    },
+    {
+      "attempts": 3,
+      "directionalLossTracePairs": 25,
+      "failedPairs": 6,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1,
+          2
+        ],
+        "requestOutcomes": "DDL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 1,
+      "possibleNonemptyAckAttemptSets": 7,
+      "requestLossWords": 7,
+      "serverRequestOrderingCases": 15
+    },
+    {
+      "attempts": 4,
+      "directionalLossTracePairs": 69,
+      "failedPairs": 8,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1,
+          2
+        ],
+        "requestOutcomes": "DDLL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 1,
+      "possibleNonemptyAckAttemptSets": 15,
+      "requestLossWords": 13,
+      "serverRequestOrderingCases": 62
+    },
+    {
+      "attempts": 5,
+      "directionalLossTracePairs": 189,
+      "failedPairs": 8,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1,
+          3
+        ],
+        "requestOutcomes": "DLDLL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 1,
+      "possibleNonemptyAckAttemptSets": 31,
+      "requestLossWords": 24,
+      "serverRequestOrderingCases": 315
+    },
+    {
+      "attempts": 6,
+      "directionalLossTracePairs": 519,
+      "failedPairs": 6,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          1,
+          4
+        ],
+        "requestOutcomes": "DLLDLL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 2,
+      "possibleNonemptyAckAttemptSets": 63,
+      "requestLossWords": 44,
+      "serverRequestOrderingCases": 1908
+    },
+    {
+      "attempts": 7,
+      "directionalLossTracePairs": 1428,
+      "failedPairs": 3,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          2,
+          5
+        ],
+        "requestOutcomes": "LDLLDLL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 2,
+      "possibleNonemptyAckAttemptSets": 127,
+      "requestLossWords": 81,
+      "serverRequestOrderingCases": 13440
+    },
+    {
+      "attempts": 8,
+      "directionalLossTracePairs": 3930,
+      "failedPairs": 1,
+      "firstCounterexample": {
+        "deliveredRequestAttempts": [
+          3,
+          6
+        ],
+        "requestOutcomes": "LLDLLDLL",
+        "responseOutcomesForDeliveredRequests": "LL"
+      },
+      "minimumDeliveredRequests": 2,
+      "possibleNonemptyAckAttemptSets": 255,
+      "requestLossWords": 149,
+      "serverRequestOrderingCases": 107978
+    },
+    {
+      "attempts": 9,
+      "directionalLossTracePairs": 10812,
+      "failedPairs": 0,
+      "firstCounterexample": null,
+      "minimumDeliveredRequests": 3,
+      "possibleNonemptyAckAttemptSets": 511,
+      "requestLossWords": 274,
+      "serverRequestOrderingCases": 974724
+    }
+  ],
+  "minimumSufficientAttempts": 9,
+  "model": "one logical stop-and-wait operation; request/ACK transport attempts; B=2; A=1..9",
+  "serverDuplicateAndCollisionChecks": {
+    "evaluationsPerLogicalOperation": 1,
+    "identicalDuplicateDatagramsChecked": 45,
+    "replayAfterCollisionCannotRevive": true,
+    "semanticCollisionFailClosed": true
+  },
+  "status": "PASS_ABSTRACT_FINITE_RETRY_IDEMPOTENCY_MODEL"
+}

@@ -1,0 +1,27 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "checkerSha256": "11caee4dd2f0f87dbe20d8bc91bae811c6b13f0c84e6bbfcfe3d44660280137f",
+    "manifestVerifierSha256": "82726e048a43dca129f02cc6b81a01d611c9c8ad5997b8e86e2af25066fdcc13",
+    "operationInventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "preregistrationSha256": "ff91ba7cb12b2ce4dde582375777da287f3db38838f96af4d61c32277b96fb44",
+    "schemaSha256": "ebd178a1f11037f2514f2d1508fcf1a26fcd3e1d53724d511aeff658c4b3d40b",
+    "testSha256": "0803a543be106804c28165ef3acde9dd7f85758ffff5b7f7624a35de7ad70ba2",
+    "timingProfileSha256": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2"
+  },
+  "rawEventContentCrossChecked": false,
+  "registeredClaimBoundToPreregistration": false,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic fixtures only: closed block schema, D/Rmax/deadline recomputation, identity/digest checks, and manifest-file reference binding. Does not parse raw ledger contents or qualify a host.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 per-operation timing block evidence candidate",
+  "testsRun": 14,
+  "valid": true,
+  "version": "operation-timing-block-check-v4"
+}

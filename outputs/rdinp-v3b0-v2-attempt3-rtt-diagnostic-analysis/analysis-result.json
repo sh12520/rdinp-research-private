@@ -1,0 +1,146 @@
+{
+  "analysisQuestion": "What client-observed probe send-to-valid-response times occurred in the preserved V2 Attempt 3 run, and how do they compare descriptively with candidate/previous RTO values?",
+  "attemptOrdinal": 3,
+  "attemptsByScenario": {
+    "B2_COMPOSED_WORST": {
+      "1": 24,
+      "9": 1
+    },
+    "NO_LOSS": {
+      "1": 25
+    },
+    "RESPONSE_DROP_2": {
+      "1": 24,
+      "3": 1
+    }
+  },
+  "byScenario": {
+    "B2_COMPOSED_WORST": {
+      "maxNs": 7746600,
+      "meanNs": 4589416,
+      "medianNs": 4222800,
+      "minNs": 3618200,
+      "n": 25,
+      "over250ms": 0,
+      "over80ms": 0,
+      "p95Ns": 6357279.999999998,
+      "q1Ns": 3989300.0,
+      "q3Ns": 4739700.0,
+      "sampleStdDevNs": 974478.4898771924
+    },
+    "NO_LOSS": {
+      "maxNs": 10149700,
+      "meanNs": 4779540,
+      "medianNs": 4321000,
+      "minNs": 3254700,
+      "n": 25,
+      "over250ms": 0,
+      "over80ms": 0,
+      "p95Ns": 9200340.0,
+      "q1Ns": 3641400.0,
+      "q3Ns": 4555700.0,
+      "sampleStdDevNs": 1881327.5239840616
+    },
+    "RESPONSE_DROP_2": {
+      "maxNs": 7124900,
+      "meanNs": 4510980,
+      "medianNs": 4179900,
+      "minNs": 3318900,
+      "n": 25,
+      "over250ms": 0,
+      "over80ms": 0,
+      "p95Ns": 6847219.999999998,
+      "q1Ns": 3623300.0,
+      "q3Ns": 5255300.0,
+      "sampleStdDevNs": 1125417.6695046749
+    }
+  },
+  "candidateFreshnessRtoMsComparedDescriptively": 80,
+  "clientCompletionMarker": "RDINP V3-B0 CLOCK QUALIFICATION CLIENT: COMPLETE",
+  "clientProbeResponsesByTrial": {
+    "V3B0Q-B2_COMPOSED_WORST-C3": 25,
+    "V3B0Q-NO_LOSS-C1": 25,
+    "V3B0Q-RESPONSE_DROP_2-C2": 25
+  },
+  "clientProbeSendsByTrial": {
+    "V3B0Q-B2_COMPOSED_WORST-C3": 33,
+    "V3B0Q-NO_LOSS-C1": 25,
+    "V3B0Q-RESPONSE_DROP_2-C2": 27
+  },
+  "clientProbeTimeoutsByTrial": {
+    "V3B0Q-B2_COMPOSED_WORST-C3": 8,
+    "V3B0Q-RESPONSE_DROP_2-C2": 2
+  },
+  "clientProcessExitCodeRecordedInBundle": null,
+  "clientSideRunValid": true,
+  "configuredV2AttemptTimeoutMs": 250,
+  "eventHashChainValid": true,
+  "eventRecordCount": 227,
+  "hostFailureEvidence": {
+    "archiveBytes": 101974,
+    "archiveSha256": "1b129e33fa1d5d76ec7472d1f85729b3f8fa2468dcda8db03f4e4277df82d16c",
+    "captureSummary": {
+      "capturedPcapRecords": 0,
+      "errors": [
+        "pcap-packet-52:fragmented-ipv4",
+        "pcap-vs-captured",
+        "capture-empty"
+      ],
+      "externalUdpPort": 46071,
+      "tcpdump": {
+        "captured": 204,
+        "dropped": 0,
+        "received": 204,
+        "receivedMinusCaptured": 0
+      },
+      "valid": false
+    },
+    "hostFailureMarkerPresent": false,
+    "hostRunMeta": "serverExitCode=0\nrelayExitCode=0\npackageManifestSha256=528fd683c37f410fdc19b1233b9a3bd86395d563e46b1dda5f3e6af200c01bd6\nqualificationPlanSha256=b97ff5d31447b969ccd091afd9f6415c884bf84e1c49cc0a82bd49d7473cd461\nattemptOrdinal=3\n",
+    "hostSuccessMarkerPresent": false,
+    "pcapBytes": 143458,
+    "relayEvidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_CLOCK_IMPLEMENTATION_QUALIFICATION_NOT_UTC_OR_KERNEL_LOSS",
+    "relayRequestDropped": 6,
+    "relayResponseDropped": 4,
+    "relaySummaryValid": true,
+    "serverSummaryValid": true,
+    "tcpdumpLog": "tcpdump: listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes\n204 packets captured\n204 packets received by filter\n0 packets dropped by kernel\n"
+  },
+  "inputSha256": {
+    "CLIENT-SUCCESS": "379ccc1baefc293fe781610c531bc654fb7e9b8190a60d3249ec791f3e46c435",
+    "client-events.jsonl": "0a8e80311b67c46d6f9c6233eba3f4e87614945dc5ca7230628c434a79c47110",
+    "client-summary.json": "00177962ff75fbdf7394804e5418de395caa07449593d517cf0b1ef052a62205",
+    "client-trials.jsonl": "07756e846cea6064e056e1faa33897ff018442979ae77ade464c0b5ce88550f9",
+    "qualification-plan.json": "68bbd58a68748c46bccee403442cdfabff8eca3b16510b55a75387535e871ae5",
+    "rdinp-v3b0-attempt3-pcap-fragment-failure-20260923.tar.gz": "1b129e33fa1d5d76ec7472d1f85729b3f8fa2468dcda8db03f4e4277df82d16c",
+    "study-manifest.json": "528fd683c37f410fdc19b1233b9a3bd86395d563e46b1dda5f3e6af200c01bd6"
+  },
+  "limitations": [
+    "Only one client run exists; individual samples within a run are correlated and are not independent replicate runs.",
+    "The preserved client bundle has a CLIENT: COMPLETE marker and valid summary but does not record the shell process exit code; process exit status is not independently attested by these files.",
+    "The client used the V2 configured 250-ms attempt timeout; 80 ms is a prospective candidate, not the tested timeout.",
+    "This run is not an accepted end-to-end qualification because the preserved PCAP parser rejected fragmented IPv4 and HOST-SUCCESS is absent.",
+    "The run is classified as cross-host application-gateway behavior, not kernel/network-loss or 6G radio-link qualification.",
+    "Observed RTTs are client-monotonic send-to-valid-response elapsed times and include client-side processing/scheduling; they are not a one-way delay bound."
+  ],
+  "matchedProbeResponses": 75,
+  "overall": {
+    "maxNs": 10149700,
+    "meanNs": 4626645.333333333,
+    "medianNs": 4260900,
+    "minNs": 3254700,
+    "n": 75,
+    "over250ms": 0,
+    "over80ms": 0,
+    "p95Ns": 7311409.999999998,
+    "q1Ns": 3678150.0,
+    "q3Ns": 4950850.0,
+    "sampleStdDevNs": 1370968.921749725
+  },
+  "overallQualificationValid": false,
+  "runId": "v3b0q-22993cec67d54068870e634c875bcebf",
+  "status": "DESCRIPTIVE_CLIENT_DIAGNOSTIC_ONLY",
+  "trialHashChainValid": true,
+  "trialRecordCount": 3,
+  "unitOfAnalysis": "one matched CLIENT_PROBE_SEND / CLIENT_PROBE_RESPONSE pair, keyed by trialId + sequence + attempt"
+}

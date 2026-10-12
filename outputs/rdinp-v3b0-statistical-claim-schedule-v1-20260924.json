@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "recordVersion": "rdinp-v3b0-statistical-claim-schedule-v1",
+  "recordId": "RDINP-V3-B0-STATISTICAL-CLAIM-SCHEDULE-V1-20260924",
+  "recordStatus": "OPEN_FOR_OWNER_INPUT",
+  "decisionId": "D7",
+  "sourceInputs": {
+    "intakePath": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "intakeSha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "inventoryPath": "outputs/rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json",
+    "inventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "statisticalMathPath": "outputs/rdinp_v3b0_statistical_math.py",
+    "statisticalMathSha256": "fdae79e3a5b2cfb9efc18ffaa26c3bffc2634865f64cd2b2232d4b10e6ef023d"
+  },
+  "sampleSizeMethod": null,
+  "sampleSizeMethodEvidenceRef": null,
+  "claimConstruction": null,
+  "coverageMode": null,
+  "runtimeDomain": null,
+  "strata": [],
+  "claims": [],
+  "excludedCells": [],
+  "protocolDecisionFrozen": false,
+  "approved": false,
+  "formalHostRunAllowed": false,
+  "notAReleaseManifest": true,
+  "notAnApproval": true
+}

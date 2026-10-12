@@ -1,0 +1,218 @@
+{
+  "allAtOrBelowLimit": true,
+  "candidateVectorCount": 12,
+  "canonicalization": "UTF-8 JSON, sorted keys, compact separators, ensure_ascii=false, no NaN",
+  "maximumCanonicalUtf8Bytes": 1000,
+  "maximumUdpPayloadBytes": 1000,
+  "messageTypeCount": 10,
+  "messages": {
+    "B0_CERTIFICATE_CHUNK": {
+      "candidateCount": 1,
+      "maxVector": {
+        "causedByRequestCopyOrdinal": 3,
+        "certificateSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "chunkCount": 171,
+        "chunkDataBase64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "chunkIndex": 170,
+        "copyOrdinal": 3,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_CERTIFICATE_CHUNK",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 1000,
+      "maximumVectorSha256": "37b1015f84dea46aa9e50373a056b854af2aaefeceb7332d90b19f959a42441d"
+    },
+    "B0_CERTIFICATE_GET": {
+      "candidateCount": 1,
+      "maxVector": {
+        "certificateSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "chunkIndex": 170,
+        "copyOrdinal": 3,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_CERTIFICATE_GET",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 417,
+      "maximumVectorSha256": "e644739393b29cc18845fcf724fadfdcb9d6b22ec44894f7c03efd301ed051c7"
+    },
+    "B0_FINALIZE_ABORT": {
+      "candidateCount": 1,
+      "maxVector": {
+        "copyOrdinal": 3,
+        "failedPhase": "LOCAL_VALIDATION",
+        "failureDigest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "reasonCode": "LOCAL_RESOURCE_ADMISSION_FAILED",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_ABORT",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 475,
+      "maximumVectorSha256": "8b3217a567c45462a5d7106bbda35fbc245633ee8929f0a819c4023aeaa8dc14"
+    },
+    "B0_FINALIZE_ABORT_ACK": {
+      "candidateCount": 2,
+      "maxVector": {
+        "accepted": false,
+        "causedByRequestCopyOrdinal": 3,
+        "copyOrdinal": 3,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "reasonCode": "COMMITTED_TOO_LATE",
+        "stateDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "terminalState": "COMMITTED",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_ABORT_ACK",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 507,
+      "maximumVectorSha256": "622ee762269f4b6caef75b8411f50e5a5acd905f048d01a1c2a0102e9984722e"
+    },
+    "B0_FINALIZE_BEGIN": {
+      "candidateCount": 1,
+      "maxVector": {
+        "challengeNonce": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "clientBootId": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "copyOrdinal": 3,
+        "expectedSampleCount": 25,
+        "issuedClientMonotonicNs": "99999999999999999999",
+        "issuedClientWallNs": "99999999999999999999",
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "sampleTranscriptSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_BEGIN",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 688,
+      "maximumVectorSha256": "86a02af4ea8c73c69c06c930d65aadfbce3f79af2ad8b9a9f659aff8c3581473"
+    },
+    "B0_FINALIZE_BEGIN_ACK": {
+      "candidateCount": 1,
+      "maxVector": {
+        "accepted": false,
+        "causedByRequestCopyOrdinal": 3,
+        "copyOrdinal": 3,
+        "expectedSampleCount": 25,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "reasonCode": "NONCE_REPLAY_OR_COLLISION",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_BEGIN_ACK",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 430,
+      "maximumVectorSha256": "6fa52c27de5c9ec7bcd41b018f69b3b40724b21221da2fce1f358ceb113b6b9d"
+    },
+    "B0_FINALIZE_COMMIT": {
+      "candidateCount": 1,
+      "maxVector": {
+        "copyOrdinal": 3,
+        "expectedSampleCount": 25,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "sampleTranscriptSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_COMMIT",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 430,
+      "maximumVectorSha256": "c76b72a226218d03aeb4491a5833a7a7ef9a88328476f7f1187f9d6167801154"
+    },
+    "B0_FINALIZE_COMMIT_ACK": {
+      "candidateCount": 2,
+      "maxVector": {
+        "accepted": true,
+        "causedByRequestCopyOrdinal": 3,
+        "certificateChunkBytes": 384,
+        "certificateChunkCount": 171,
+        "certificateId": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "certificatePayloadBytes": 65536,
+        "certificateSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "copyOrdinal": 3,
+        "missingSampleIndexes": [],
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "reasonCode": "CANDIDATE_READY",
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_COMMIT_ACK",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 743,
+      "maximumVectorSha256": "a609779ab921b81d2f90a33b4eb372e1f9055208fdb8de6f2c742adbd82260d1"
+    },
+    "B0_FINALIZE_SAMPLE": {
+      "candidateCount": 1,
+      "maxVector": {
+        "copyOrdinal": 3,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "sample": {
+          "attempt": 9,
+          "clientReceiveMonotonicNs": "99999999999999999999",
+          "clientReceiveWallNs": "99999999999999999999",
+          "clientSendMonotonicNs": "99999999999999999999",
+          "clientSendWallNs": "99999999999999999999",
+          "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "responsePayloadSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 25,
+          "serverReceiveMonotonicNs": "99999999999999999999",
+          "serverReceiveWallNs": "99999999999999999999",
+          "serverSendMonotonicNs": "99999999999999999999",
+          "serverSendWallNs": "99999999999999999999"
+        },
+        "sampleIndex": 25,
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_SAMPLE",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 916,
+      "maximumVectorSha256": "cb8be688c299a542af6caa8a9ce1dbe76549fcf1fb0d0cb2a3e10515ba69bf21"
+    },
+    "B0_FINALIZE_SAMPLE_ACK": {
+      "candidateCount": 1,
+      "maxVector": {
+        "accepted": false,
+        "causedByRequestCopyOrdinal": 3,
+        "copyOrdinal": 3,
+        "probeId": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "protocol": "6G-RDINP",
+        "reasonCode": "SAMPLE_SEMANTIC_REJECTED",
+        "sampleIndex": 25,
+        "studyRunId": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "transferId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trialId": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "type": "B0_FINALIZE_SAMPLE_ACK",
+        "version": "clock-implementation-qualification-v3b2"
+      },
+      "maximumCanonicalUtf8Bytes": 422,
+      "maximumVectorSha256": "5c8d315d93a36edae22caad843918255d9bcbf93ad016cd65a3bd1720f22eff4"
+    }
+  },
+  "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+  "status": "LOCAL_SCHEMA_VECTORS_ONLY_NOT_FROZEN_NOT_CROSS_RUNTIME_TESTED",
+  "study": "RDINP V3-B0 finalize-transfer v3b2 candidate wire vectors"
+}

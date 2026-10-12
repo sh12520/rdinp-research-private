@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "rdinp-v3b0-owner-decision-intake-schema-check-v1",
+  "checkId": "RDINP-V3-B0-OWNER-DECISION-INTAKE-V2-SCHEMA-CHECK-20260924",
+  "status": "STRUCTURE_PASS_DECISIONS_OPEN_NOT_APPROVAL",
+  "environment": {
+    "python": "Anaconda Python 3.13.9",
+    "jsonschema": "4.25.0",
+    "jsonSchemaDialect": "Draft 2020-12"
+  },
+  "results": {
+    "schemaMetaValidation": "PASS",
+    "unitTestsRun": 6,
+    "unitTestFailures": 0,
+    "unitTestErrors": 0,
+    "unitTestResult": "PASS",
+    "openV2FormValidationErrors": 0,
+    "rejectMissingD7Recorder": "PASS",
+    "rejectMissingD11Timestamp": "PASS",
+    "rejectMissingD11AxisEvidence": "PASS",
+    "rejectApprovalClaim": "PASS",
+    "decisionSelectionsMade": false,
+    "protocolDecisionFrozen": false,
+    "approved": false,
+    "formalHostRunAllowed": false
+  },
+  "sourceSha256": {
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.schema.json": "168178e4475361e253812405bf52e29ce2db2d173b181814e595e3ee1c4ac824",
+    "outputs/rdinp-v3b0-owner-decision-intake-guide-v2-20260924.md": "d2c860d6eba1a6bcb07112605c898aa57812db8c799629f675e9026c31fe93fc",
+    "outputs/test_rdinp_v3b0_owner_decision_intake_v2.py": "49eb8e17eb138e4ff49aca77a69d038768a566716b18193ad09792ccbab694cb",
+    "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+  },
+  "limitations": [
+    "The record remains blank and OPEN_FOR_REVIEW; no owner choices have been made.",
+    "Schema validation and mutation checks establish structure only. They do not authenticate a person, prove evidence, approve a protocol, freeze a plan, or authorize a host run.",
+    "The v2 intake is additive and does not alter the v1 form, source decision register, interface, schemas, timing model, preregistration, or experiment evidence."
+  ]
+}

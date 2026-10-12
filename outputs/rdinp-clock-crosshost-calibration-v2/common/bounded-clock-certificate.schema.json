@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:bounded-clock-certificate:0.4-draft:calibration-v2",
+  "title": "RDINP bounded-retry cross-host clock calibration certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "calibrationVersion", "certificateType",
+    "certificateId", "initiatorId", "responderId", "maxOneWayDelayNs",
+    "timestampErrorNs", "maxRelativeDriftPpm", "validForNs", "samples",
+    "intersectionLowerOffsetNs", "intersectionUpperOffsetNs",
+    "driftAllowanceNs", "certifiedAbsoluteOffsetAtExpiryNs",
+    "profileMaxClockOffsetNs", "burstBound", "maxAttemptsPerRoundTrip",
+    "attemptTimeoutNs", "overallDeadlineNs", "elapsedNs", "sampleTarget",
+    "observedSamples", "totalProbeAttempts", "sampleAttemptCounts",
+    "finishHandshake", "completedBeforeDeadline", "valid", "errors"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "calibrationVersion": {"const": "calibration-v2"},
+    "certificateType": {"const": "BOUNDED_OFFSET_INTERVAL"},
+    "certificateId": {"type": "string", "minLength": 1},
+    "initiatorId": {"type": "string", "minLength": 1},
+    "responderId": {"type": "string", "minLength": 1},
+    "maxOneWayDelayNs": {"type": "integer", "minimum": 1},
+    "timestampErrorNs": {"type": "integer", "minimum": 0},
+    "maxRelativeDriftPpm": {"type": "number", "minimum": 0},
+    "validForNs": {"type": "integer", "minimum": 1},
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence", "attempt", "clientSendNs", "serverReceiveNs",
+          "serverSendNs", "clientReceiveNs", "lowerOffsetNs",
+          "upperOffsetNs", "intervalValid"
+        ],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "attempt": {"type": "integer", "minimum": 1},
+          "clientSendNs": {"type": "integer", "minimum": 0},
+          "serverReceiveNs": {"type": "integer", "minimum": 0},
+          "serverSendNs": {"type": "integer", "minimum": 0},
+          "clientReceiveNs": {"type": "integer", "minimum": 0},
+          "lowerOffsetNs": {"type": "integer"},
+          "upperOffsetNs": {"type": "integer"},
+          "intervalValid": {"type": "boolean"}
+        }
+      }
+    },
+    "intersectionLowerOffsetNs": {"type": ["integer", "null"]},
+    "intersectionUpperOffsetNs": {"type": ["integer", "null"]},
+    "driftAllowanceNs": {"type": "integer", "minimum": 0},
+    "certifiedAbsoluteOffsetAtExpiryNs": {"type": ["integer", "null"], "minimum": 0},
+    "profileMaxClockOffsetNs": {"type": "integer", "minimum": 0},
+    "burstBound": {"type": "integer", "minimum": 0},
+    "maxAttemptsPerRoundTrip": {"type": "integer", "minimum": 1},
+    "attemptTimeoutNs": {"type": "integer", "minimum": 1},
+    "overallDeadlineNs": {"type": "integer", "minimum": 1},
+    "elapsedNs": {"type": "integer", "minimum": 0},
+    "sampleTarget": {"type": "integer", "minimum": 1},
+    "observedSamples": {"type": "integer", "minimum": 0},
+    "totalProbeAttempts": {"type": "integer", "minimum": 0},
+    "sampleAttemptCounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sequence", "attemptsUsed", "successfulAttempt"],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "attemptsUsed": {"type": "integer", "minimum": 0},
+          "successfulAttempt": {"type": ["integer", "null"], "minimum": 1}
+        }
+      }
+    },
+    "finishHandshake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attemptsUsed", "acknowledged", "accepted"],
+      "properties": {
+        "attemptsUsed": {"type": "integer", "minimum": 0},
+        "acknowledged": {"type": "boolean"},
+        "accepted": {"type": "boolean"}
+      }
+    },
+    "completedBeforeDeadline": {"type": "boolean"},
+    "valid": {"type": "boolean"},
+    "errors": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"valid": {"const": true}}},
+      "then": {
+        "properties": {
+          "intersectionLowerOffsetNs": {"type": "integer"},
+          "intersectionUpperOffsetNs": {"type": "integer"},
+          "certifiedAbsoluteOffsetAtExpiryNs": {"type": "integer"},
+          "completedBeforeDeadline": {"const": true},
+          "finishHandshake": {
+            "properties": {
+              "acknowledged": {"const": true},
+              "accepted": {"const": true}
+            }
+          },
+          "errors": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.5-candidate",
+  "traceId": "SYNTHETIC-REJECTED-1",
+  "traceStatus": "SYNTHETIC_REFERENCE_ONLY",
+  "planId": "B2-FOUR-PHASE-SHARED-CLOCK-SYNTHETIC",
+  "sourcePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "terminal": "RESOURCE_REJECTED",
+  "terminalAtMs": 949,
+  "phases": [
+    {"phaseId": "INTENT_INITIAL", "startMs": 0, "completedAtMs": 469, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "resultKind": "REJECT", "boundDecisionDigest": null},
+    {"phaseId": "INTENT_REPLAY", "startMs": 479, "completedAtMs": 948, "requestAttemptsSent": 9, "responseToAttempt": 9, "responseDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "resultKind": "REJECT", "boundDecisionDigest": null}
+  ],
+  "resourceEffects": {"reserveCount": 0, "rejectCount": 1, "commitCount": 0, "releaseCount": 0, "disposition": "REJECTED"},
+  "signatureEvidenceValidated": false,
+  "hostEvidenceQualified": false
+}

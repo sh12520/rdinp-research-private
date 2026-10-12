@@ -1,0 +1,179 @@
+{
+  "metrics": {
+    "scenario": "bounded_abort",
+    "expectedOutcome": "ABORTED",
+    "actualOutcome": "ABORTED",
+    "passed": true,
+    "deadlineMet": true,
+    "elapsedMs": 222,
+    "iState": "ABORTED",
+    "rState": "ABORTED",
+    "ledgerState": "RELEASED",
+    "logicalMessages": 4,
+    "physicalTxIR": 4,
+    "physicalTxRI": 3,
+    "physicalTxTotal": 7,
+    "wireBytesIR": 6487,
+    "wireBytesRI": 5237,
+    "wireBytesTotal": 11724,
+    "lostPackets": 3,
+    "duplicateDeliveries": 1,
+    "authenticationDrops": 0,
+    "staleReplays": 0,
+    "assumptionViolated": false,
+    "oversold": false,
+    "errorCode": null
+  },
+  "trace": [
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "16a3c372-b225-4057-873c-596218f383b3",
+      "payloadDigest": "Y7Zzm-sx_kpPAyUJX7oxBqK2-VAzRTbOXjV2s-WQn7M",
+      "logicalDigest": "rbjUXuee7yYeO2aoYlkw3YZ04x3AJcZ-jCYMEz6raxo",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "16a3c372-b225-4057-873c-596218f383b3"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.032Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "d1d0c94a-e2c0-4e71-a488-e827d1a62ab7",
+      "payloadDigest": "cm87Py_Hud37e08CtVRLbrVmqfur6t9NLfk18kpjQ0A",
+      "logicalDigest": "9lbi4iZ2M0dMAb-jZSo1H9a9LL4UKBSf7CAE2o4SMPs",
+      "attempt": 1,
+      "bytes": 2181,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.071Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "d1d0c94a-e2c0-4e71-a488-e827d1a62ab7"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.071Z",
+      "direction": "IR",
+      "messageType": "ABORT_REQUEST",
+      "messageId": "b9b0efb6-3191-4fcf-b105-38cfb01f8014",
+      "payloadDigest": "IAOPf2ypGl7srWhFKgFC1ukK7LyOKY-dc2WjznCxlyc",
+      "logicalDigest": "2JAGZA7FocPEFKu5o4O8gy4WdcoanMnz8dPngRsYwdI",
+      "attempt": 1,
+      "bytes": 1091,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.096Z",
+      "direction": "IR",
+      "messageType": "ABORT_REQUEST",
+      "messageId": "b9b0efb6-3191-4fcf-b105-38cfb01f8014",
+      "payloadDigest": "IAOPf2ypGl7srWhFKgFC1ukK7LyOKY-dc2WjznCxlyc",
+      "logicalDigest": "2JAGZA7FocPEFKu5o4O8gy4WdcoanMnz8dPngRsYwdI",
+      "attempt": 2,
+      "bytes": 1091,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.121Z",
+      "direction": "IR",
+      "messageType": "ABORT_REQUEST",
+      "messageId": "b9b0efb6-3191-4fcf-b105-38cfb01f8014",
+      "payloadDigest": "IAOPf2ypGl7srWhFKgFC1ukK7LyOKY-dc2WjznCxlyc",
+      "logicalDigest": "2JAGZA7FocPEFKu5o4O8gy4WdcoanMnz8dPngRsYwdI",
+      "attempt": 3,
+      "bytes": 1091,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.153Z",
+      "direction": "IR",
+      "messageType": "ABORT_REQUEST",
+      "messageId": "b9b0efb6-3191-4fcf-b105-38cfb01f8014"
+    },
+    {
+      "event": "DUPLICATE_DELIVERY",
+      "time": "2026-01-01T00:00:00.153Z",
+      "direction": "IR",
+      "messageType": "ABORT_REQUEST",
+      "messageId": "b9b0efb6-3191-4fcf-b105-38cfb01f8014",
+      "idempotent": true
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.153Z",
+      "direction": "RI",
+      "messageType": "TERMINATE",
+      "messageId": "f7885230-0327-4137-9df2-2c4901de5f76",
+      "payloadDigest": "pvUsjPgYt9m7m4PJdqzYSwQJcEg_ougS1wQBakkD2KM",
+      "logicalDigest": "5SNGUywi6swvqjJSn-M3kMV5bItGoRhKguzj_8PWA0o",
+      "attempt": 1,
+      "bytes": 1528,
+      "result": "LOST"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.183Z",
+      "direction": "RI",
+      "messageType": "TERMINATE",
+      "messageId": "f7885230-0327-4137-9df2-2c4901de5f76",
+      "payloadDigest": "pvUsjPgYt9m7m4PJdqzYSwQJcEg_ougS1wQBakkD2KM",
+      "logicalDigest": "5SNGUywi6swvqjJSn-M3kMV5bItGoRhKguzj_8PWA0o",
+      "attempt": 2,
+      "bytes": 1528,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.222Z",
+      "direction": "RI",
+      "messageType": "TERMINATE",
+      "messageId": "f7885230-0327-4137-9df2-2c4901de5f76"
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 100.0,
+        "tentative": 0.0,
+        "committed": 0.0
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "7c60c25d-e91f-4386-91fd-7e5c5ac76aaa",
+        "r_state": "ABORTED",
+        "ledger_state": "RELEASED",
+        "terminal_kind": "TERMINATE"
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": "c9703518-a475-4e9d-b0b7-ef5089f1a01d",
+        "negotiation_id": "7c60c25d-e91f-4386-91fd-7e5c5ac76aaa",
+        "resource_id": "edge-gpu-01",
+        "amount": 10.0,
+        "status": "RELEASED"
+      }
+    ]
+  }
+}

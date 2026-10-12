@@ -1,0 +1,35 @@
+{
+  "$id": "urn:6g-rdinp:trial-evidence:v3b",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "agreementRequired": {"type": "boolean"},
+    "clockCertificateSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "decisionDigestClient": {"type": ["string", "null"]},
+    "decisionDigestServer": {"type": ["string", "null"]},
+    "errors": {"items": {"type": "string"}, "type": "array", "uniqueItems": true},
+    "evidenceFiles": {"items": {"type": "string"}, "minItems": 1, "type": "array", "uniqueItems": true},
+    "observedResourceByReleaseDeadline": {"enum": ["AVAILABLE", "CONFIRMED", "EXPIRED", "REJECTED"]},
+    "observedTerminal": {"enum": ["RESOURCE_COMMITTED", "RESOURCE_REJECTED", "CLOCK_BOUND_REJECTED", "ASSUMPTION_BOUND_EXCEEDED"]},
+    "planSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "studyRunId": {"minLength": 1, "type": "string"},
+    "trialId": {"minLength": 1, "type": "string"},
+    "valid": {"type": "boolean"}
+  },
+  "required": [
+    "studyRunId",
+    "planSha256",
+    "trialId",
+    "clockCertificateSha256",
+    "agreementRequired",
+    "observedTerminal",
+    "observedResourceByReleaseDeadline",
+    "decisionDigestClient",
+    "decisionDigestServer",
+    "evidenceFiles",
+    "valid",
+    "errors"
+  ],
+  "title": "RDINP V3-B per-trial evidence summary",
+  "type": "object"
+}

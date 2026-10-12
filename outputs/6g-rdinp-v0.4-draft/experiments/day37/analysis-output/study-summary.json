@@ -1,0 +1,83 @@
+{
+  "study": "RDINP Day37 discrete-event fragment network",
+  "executions": 1512,
+  "baseProfiles": 216,
+  "uniqueTrajectories": 1512,
+  "inContract": {
+    "executions": 1296,
+    "learnedByCalculatedBound": 1296,
+    "singleLearnWrite": 1296,
+    "completeReassembly": 1296
+  },
+  "outOfContract": {
+    "executions": 216,
+    "outcomes": {
+      "ASSUMPTION_BOUND_EXCEEDED": 208,
+      "DEADLINE_EXPIRED": 8
+    },
+    "failClosedByDeadline": 216,
+    "noDecisionInference": 216,
+    "deadlineMarginMs": {
+      "min": 0,
+      "median": 27.0,
+      "max": 301
+    }
+  },
+  "byPattern": {
+    "clean": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 1.0,
+      "medianUtilization": 0.6826966292134832,
+      "duplicates": 0,
+      "reorders": 0
+    },
+    "data_loss_max": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 1.0,
+      "medianUtilization": 1.0,
+      "duplicates": 0,
+      "reorders": 0
+    },
+    "ack_loss_max": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 1.0,
+      "medianUtilization": 1.0,
+      "duplicates": 1080,
+      "reorders": 1080
+    },
+    "mixed_loss_max": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 1.0,
+      "medianUtilization": 1.0,
+      "duplicates": 360,
+      "reorders": 360
+    },
+    "late_duplicate": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 1.0,
+      "medianUtilization": 0.6826966292134832,
+      "duplicates": 864,
+      "reorders": 864
+    },
+    "jitter_success": {
+      "executions": 216,
+      "learned": 216,
+      "maxUtilization": 0.9655172413793104,
+      "medianUtilization": 0.607361213010516,
+      "duplicates": 0,
+      "reorders": 0
+    }
+  },
+  "duplicateAndReorderCoverage": {
+    "ackLossExecutionsWithDuplicatesWhenBPositive": 144,
+    "ackLossExecutionsWithBPositive": 144,
+    "lateDuplicateExecutionsWithReorderWhenMultiFragment": 192,
+    "lateDuplicateExecutionsWithMultiFragment": 192
+  },
+  "claimBoundary": "Deterministic discrete-event validation of declared semantics; not empirical radio reliability or hardware WCET evidence."
+}

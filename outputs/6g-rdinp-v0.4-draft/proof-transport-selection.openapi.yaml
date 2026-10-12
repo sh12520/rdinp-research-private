@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: RDINP proof transport selection
+  version: 0.4-draft
+paths:
+  /proof-transport/select:
+    post:
+      operationId: selectProofTransport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './proof-transport-selection.schema.json'
+      responses:
+        '200':
+          description: A deterministic mechanism was selected
+          content:
+            application/json:
+              schema:
+                $ref: './proof-transport-selection-result.schema.json'
+        '422':
+          description: No mechanism satisfies the declared deadline
+          content:
+            application/json:
+              schema:
+                $ref: './proof-transport-selection-result.schema.json'

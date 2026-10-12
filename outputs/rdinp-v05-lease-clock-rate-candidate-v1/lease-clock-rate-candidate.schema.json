@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:v05:lease-clock-rate:candidate-v1",
+  "title": "Unapproved lease overlap clock-rate assumption",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "recordVersion", "recordStatus", "sourcePhasePlanSha256",
+    "clientClockSlowPpm", "serverClockFastPpm", "clockRateBoundsProven",
+    "approved", "qualificationStatus"],
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "recordVersion": {"const": "rdinp-v05-lease-clock-rate-candidate-v1"},
+    "recordStatus": {"const": "CANDIDATE"},
+    "sourcePhasePlanSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "clientClockSlowPpm": {"type": "integer", "minimum": 0, "maximum": 999999},
+    "serverClockFastPpm": {"type": "integer", "minimum": 0, "maximum": 999999},
+    "clockRateBoundsProven": {"const": false},
+    "approved": {"const": false},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"}
+  }
+}

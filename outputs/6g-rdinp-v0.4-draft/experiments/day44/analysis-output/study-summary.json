@@ -1,0 +1,149 @@
+{
+  "study": "RDINP Day44 negotiation-to-two-resource atomic commit",
+  "executionUnit": "one scenario × one mode-transition representative × one process workspace",
+  "transitions": 4,
+  "scenarios": 10,
+  "repeats": 3,
+  "executions": 120,
+  "passed": 120,
+  "decisions": {
+    "COMMIT": 84,
+    "ABORT": 36
+  },
+  "invariants": {
+    "atomicDecisionResource": 120,
+    "resourceSafe": 120,
+    "bindingSafe": 120,
+    "faultGatePassed": 120
+  },
+  "faultEvidence": {
+    "coordinatorCrashes": 48,
+    "resourceCrashes": 24,
+    "recoveries": 84,
+    "earlyDecisionRejected": 12,
+    "tamperRejected": 12
+  },
+  "scenarioSummary": {
+    "P01_NO_FAULT": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 613.6322416666667,
+        "std": 73.44809498052422,
+        "median": 604.3565,
+        "min": 515.1283,
+        "max": 714.0005
+      }
+    },
+    "P02_RESOURCE_REJECTS": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "ABORT",
+      "wallElapsedMs": {
+        "mean": 598.295175,
+        "std": 85.94860140402227,
+        "median": 583.2978,
+        "min": 506.2561,
+        "max": 848.63
+      }
+    },
+    "P03_COORDINATOR_CRASH_AFTER_PREPARE_ONE": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "ABORT",
+      "wallElapsedMs": {
+        "mean": 1032.7011416666667,
+        "std": 84.51699988444989,
+        "median": 1012.1966500000001,
+        "min": 927.3141,
+        "max": 1214.08
+      }
+    },
+    "P04_COORDINATOR_CRASH_ALL_PREPARED": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "ABORT",
+      "wallElapsedMs": {
+        "mean": 1050.9369666666666,
+        "std": 84.72704881554363,
+        "median": 1048.4393,
+        "min": 951.6486,
+        "max": 1269.1316
+      }
+    },
+    "P05_COORDINATOR_CRASH_AFTER_DECISION_LOG": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 1012.78815,
+        "std": 69.34814231974126,
+        "median": 994.8950500000001,
+        "min": 917.4772,
+        "max": 1147.499
+      }
+    },
+    "P06_COORDINATOR_CRASH_MID_BROADCAST": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 1022.0924,
+        "std": 44.99279548402469,
+        "median": 1021.8757,
+        "min": 942.285,
+        "max": 1105.4594
+      }
+    },
+    "P07_RESOURCE_CRASH_AFTER_PREPARE": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 1465.8761749999999,
+        "std": 84.6584264346183,
+        "median": 1448.7346,
+        "min": 1369.3451,
+        "max": 1665.6595
+      }
+    },
+    "P08_RESOURCE_CRASH_AFTER_COMMIT": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 1502.41015,
+        "std": 73.28452485412902,
+        "median": 1494.41085,
+        "min": 1406.3304,
+        "max": 1656.8995
+      }
+    },
+    "P09_DECISION_BEFORE_PREPARE": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 616.2702083333334,
+        "std": 50.007596115962194,
+        "median": 614.8021,
+        "min": 553.74,
+        "max": 706.9342
+      }
+    },
+    "P10_TAMPERED_CERTIFICATE_REPLAY": {
+      "executions": 12,
+      "passed": 12,
+      "decision": "COMMIT",
+      "wallElapsedMs": {
+        "mean": 1091.0367833333335,
+        "std": 89.58148483505074,
+        "median": 1059.5487,
+        "min": 999.9346,
+        "max": 1277.3737
+      }
+    }
+  },
+  "claimBoundary": "Functional atomicity/durability under real local processes and RPC. Wall-clock values are diagnostics, not certified recovery or wireless bounds."
+}

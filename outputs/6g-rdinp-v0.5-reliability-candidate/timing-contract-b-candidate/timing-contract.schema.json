@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:timing-contract-b:0.5-candidate",
+  "title": "Unapproved timingContractDigest preimage option B",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "contractKind", "phasePlanSha256", "compositionProfileDigest", "timingDomain", "rejectTerminalPublishBudgetMs", "commitTerminalPublishBudgetMs", "qualificationStatus"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.5-candidate"},
+    "contractKind": {"const": "TIMING_CONTRACT_B_CANDIDATE"},
+    "phasePlanSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "compositionProfileDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "timingDomain": {"const": "SHARED_MONOTONIC_CANDIDATE"},
+    "rejectTerminalPublishBudgetMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "commitTerminalPublishBudgetMs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "qualificationStatus": {"const": "SYNTHETIC_ONLY"}
+  }
+}

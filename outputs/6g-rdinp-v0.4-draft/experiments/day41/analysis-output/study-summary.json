@@ -1,0 +1,96 @@
+{
+  "study": "RDINP Day41 selection-reservation atomic binding",
+  "sourceProfiles": 317,
+  "executions": 1902,
+  "passed": 1902,
+  "scenarioSummary": {
+    "FEASIBLE_RESELECT": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "OK": 317
+      },
+      "finalStates": {
+        "tentative": 317,
+        "committed": 0,
+        "noActive": 0
+      },
+      "oldReleased": 317
+    },
+    "INFEASIBLE_RESELECT": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "REJECTED_RESOURCE_INFEASIBLE": 317
+      },
+      "finalStates": {
+        "tentative": 0,
+        "committed": 0,
+        "noActive": 317
+      },
+      "oldReleased": 317
+    },
+    "IDEMPOTENT_RESELECT": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "OK": 317
+      },
+      "finalStates": {
+        "tentative": 317,
+        "committed": 0,
+        "noActive": 0
+      },
+      "oldReleased": 317
+    },
+    "STALE_PROFILE_VERSION": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "PROFILE_VERSION_NON_MONOTONIC": 317
+      },
+      "finalStates": {
+        "tentative": 317,
+        "committed": 0,
+        "noActive": 0
+      },
+      "oldReleased": 0
+    },
+    "POST_COMMIT_SWITCH": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "TERMINAL_TRANSPORT_MODE_CONFLICT": 317
+      },
+      "finalStates": {
+        "tentative": 0,
+        "committed": 317,
+        "noActive": 0
+      },
+      "oldReleased": 0
+    },
+    "FENCED_COMMIT": {
+      "executions": 317,
+      "passed": 317,
+      "resultCodes": {
+        "TRANSPORT_RESERVATION_FENCED": 317
+      },
+      "finalStates": {
+        "tentative": 317,
+        "committed": 0,
+        "noActive": 0
+      },
+      "oldReleased": 0
+    }
+  },
+  "invariants": {
+    "atMostOneActive": 1902,
+    "feasibleNewReservation": 317,
+    "infeasibleFailClosed": 317,
+    "duplicateNoDoubleAllocation": 317,
+    "stalePreservesOld": 317,
+    "committedModeImmutable": 317,
+    "fenceRejectsWrongToken": 317
+  },
+  "claimBoundary": "Complete deterministic execution of six ledger scenarios over the 317 Day40 mode-switch profiles; counts are finite-domain evidence, not field probabilities."
+}

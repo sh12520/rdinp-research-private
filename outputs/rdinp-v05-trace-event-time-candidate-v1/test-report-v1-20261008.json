@@ -1,0 +1,29 @@
+{
+  "recordVersion":"RDINP-V05-TRACE-EVENT-TIME-TEST-REPORT-V1-CANDIDATE",
+  "qualificationStatus":"SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "actualRun":{
+    "path":"outputs/rdinp-v05-trace-event-time-candidate-v1/local-run-v1-20261008.json",
+    "sha256":"c4562fe27f6de1511b2453b7283c23fc5447986954a0f66be5cd211b734c14ab",
+    "toolChunkId":"ac0c17","testsRun":7,"durationSeconds":4.034588,"exitCode":0,
+    "failures":0,"errors":0,"skipped":0,"sourcePins":275,"records":51,"accepted":11,"rejected":40,
+    "controlledReadDrifts":3,
+    "actualHelperCalls":{"audit_indexed_flow_loss_bytes":35,"audit_trace_transcript_attempt_histories_bytes":36}
+  },
+  "sha256":{
+    "outputs/rdinp-v05-trace-event-time-candidate-v1/trace_event_time_v1.py":"47e2854fc16457148c013711904019298a3ad0ffee5cc9ca33c5f6f16cb986fb",
+    "outputs/rdinp-v05-trace-event-time-candidate-v1/test_trace_event_time_v1.py":"afa0eed5d6880c06f40e280f11d771f5f7240e213b79b39efc83559979ba4079",
+    "outputs/rdinp-v05-trace-event-time-candidate-v1/run_local_trace_event_time_v1.py":"e702c34e28c3ead5c72de1c8610a4da0f594b7c34fc4ebe220de21f6056e2ed5"
+  },
+  "originalUnitSuitesOrExperimentsRerun":false,"independentNodeTimelineCompared":false,
+  "productionSchemaOrEnumModified":false,"remoteOrEndpointObserved":false,"completeGoalAchieved":false,
+  "qualification":{
+    "captureProvenanceVerified":false,"captureCompletenessVerified":false,
+    "requestIngressVerified":false,"requestEgressVerified":false,"responseEgressVerified":false,
+    "signatureVerified":false,"deadlineVerified":false,"resourceEffectsVerified":false,
+    "executionAuthenticated":false,"hostTimingQualified":false,"fullProtocolQualified":false,
+    "parametersFrozen":false,"formalHostRunAllowed":false,"terminalKnowledgeVerified":false,
+    "resourceLedgerJoined":false,"networkLossBoundQualified":false,"responseFreshnessAcrossAllMessagesVerified":false,
+    "lossObservationProvenanceVerified":false,"futureLossBoundQualified":false,
+    "sharedClockProvenanceVerified":false,"firstEligibleResponseSelectedVerified":false
+  }
+}

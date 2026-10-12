@@ -1,0 +1,23 @@
+{
+  "crossEndpointJoinVerified": false,
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "schemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "testSha256": "68ac0692c46d9592cfcfda7f9096997189524b7fab5c4474c317b16e9bb90234"
+  },
+  "ledgerHashChainVerified": false,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic schema fixtures only; does not verify ledger hash chains, timestamp sampling placement, cross-endpoint joins, or host qualification.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 endpoint operation timing ledger event schema candidate",
+  "testsRun": 10,
+  "timestampSamplingPlacementVerified": false,
+  "valid": true,
+  "version": "timing-ledger-event-schema-check-v3"
+}

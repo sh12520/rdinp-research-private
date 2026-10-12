@@ -1,0 +1,677 @@
+{
+  "certificateValidityNs": 10000000000,
+  "expectedTrials": 66,
+  "formalNetworkRunAuthorized": false,
+  "minimumRemainingValidityNsAtV3BStart": 8000000000,
+  "planSha256": "f34642e2cbd5192831efb09ea62024c09f51bdedde956e551a191ff21d64860e",
+  "profileId": "RDINP-V3B-CLOCK-100MS-10S-8S",
+  "protocol": "6G-RDINP",
+  "repetitionsPerScenario": 3,
+  "scenarioCount": 22,
+  "status": "DESIGN_FROZEN_FORMAL_NETWORK_RUN_BLOCKED",
+  "study": "RDINP V3-B0 composable clock certificate lifecycle qualification",
+  "trials": [
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "VALID_AT_ISSUE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VALID_AT_ISSUE-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "VALID_AT_ISSUE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VALID_AT_ISSUE-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "VALID_AT_ISSUE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VALID_AT_ISSUE-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 1000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "VALID_WITH_NINE_SECONDS_REMAINING",
+      "serverElapsedSinceIssueNs": 1000000000,
+      "trialId": "V3B0-VALID_WITH_NINE_SECONDS_REMAINING-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 1000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "VALID_WITH_NINE_SECONDS_REMAINING",
+      "serverElapsedSinceIssueNs": 1000000000,
+      "trialId": "V3B0-VALID_WITH_NINE_SECONDS_REMAINING-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 1000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "VALID_WITH_NINE_SECONDS_REMAINING",
+      "serverElapsedSinceIssueNs": 1000000000,
+      "trialId": "V3B0-VALID_WITH_NINE_SECONDS_REMAINING-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "VALID_AT_EXACT_MINIMUM_REMAINING",
+      "serverElapsedSinceIssueNs": 2000000000,
+      "trialId": "V3B0-VALID_AT_EXACT_MINIMUM_REMAINING-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "VALID_AT_EXACT_MINIMUM_REMAINING",
+      "serverElapsedSinceIssueNs": 2000000000,
+      "trialId": "V3B0-VALID_AT_EXACT_MINIMUM_REMAINING-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000000,
+      "expectedAcceptedForV3B": true,
+      "expectedPrimaryReason": "ACCEPT",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "VALID_AT_EXACT_MINIMUM_REMAINING",
+      "serverElapsedSinceIssueNs": 2000000000,
+      "trialId": "V3B0-VALID_AT_EXACT_MINIMUM_REMAINING-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000001,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "INSUFFICIENT_REMAINING_BY_ONE_NS",
+      "serverElapsedSinceIssueNs": 2000000001,
+      "trialId": "V3B0-INSUFFICIENT_REMAINING_BY_ONE_NS-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000001,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "INSUFFICIENT_REMAINING_BY_ONE_NS",
+      "serverElapsedSinceIssueNs": 2000000001,
+      "trialId": "V3B0-INSUFFICIENT_REMAINING_BY_ONE_NS-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 2000000001,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "INSUFFICIENT_REMAINING_BY_ONE_NS",
+      "serverElapsedSinceIssueNs": 2000000001,
+      "trialId": "V3B0-INSUFFICIENT_REMAINING_BY_ONE_NS-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 9999999999,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "PRE_EXPIRY_BUT_NOT_COMPOSABLE",
+      "serverElapsedSinceIssueNs": 9999999999,
+      "trialId": "V3B0-PRE_EXPIRY_BUT_NOT_COMPOSABLE-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 9999999999,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "PRE_EXPIRY_BUT_NOT_COMPOSABLE",
+      "serverElapsedSinceIssueNs": 9999999999,
+      "trialId": "V3B0-PRE_EXPIRY_BUT_NOT_COMPOSABLE-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 9999999999,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "INSUFFICIENT_REMAINING_VALIDITY",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "PRE_EXPIRY_BUT_NOT_COMPOSABLE",
+      "serverElapsedSinceIssueNs": 9999999999,
+      "trialId": "V3B0-PRE_EXPIRY_BUT_NOT_COMPOSABLE-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 10000000000,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_CERTIFICATE_EXPIRED",
+      "mutation": "NONE",
+      "repetition": 1,
+      "scenario": "EXPIRED_ON_BOTH_ENDPOINTS",
+      "serverElapsedSinceIssueNs": 10000000000,
+      "trialId": "V3B0-EXPIRED_ON_BOTH_ENDPOINTS-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 10000000000,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_CERTIFICATE_EXPIRED",
+      "mutation": "NONE",
+      "repetition": 2,
+      "scenario": "EXPIRED_ON_BOTH_ENDPOINTS",
+      "serverElapsedSinceIssueNs": 10000000000,
+      "trialId": "V3B0-EXPIRED_ON_BOTH_ENDPOINTS-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 10000000000,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_CERTIFICATE_EXPIRED",
+      "mutation": "NONE",
+      "repetition": 3,
+      "scenario": "EXPIRED_ON_BOTH_ENDPOINTS",
+      "serverElapsedSinceIssueNs": 10000000000,
+      "trialId": "V3B0-EXPIRED_ON_BOTH_ENDPOINTS-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_BOOT_ID_MISMATCH",
+      "mutation": "CLIENT_BOOT_ID",
+      "repetition": 1,
+      "scenario": "CLIENT_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CLIENT_BOOT_CHANGED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_BOOT_ID_MISMATCH",
+      "mutation": "CLIENT_BOOT_ID",
+      "repetition": 2,
+      "scenario": "CLIENT_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CLIENT_BOOT_CHANGED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CLIENT_BOOT_ID_MISMATCH",
+      "mutation": "CLIENT_BOOT_ID",
+      "repetition": 3,
+      "scenario": "CLIENT_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CLIENT_BOOT_CHANGED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "SERVER_BOOT_ID_MISMATCH",
+      "mutation": "SERVER_BOOT_ID",
+      "repetition": 1,
+      "scenario": "SERVER_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-SERVER_BOOT_CHANGED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "SERVER_BOOT_ID_MISMATCH",
+      "mutation": "SERVER_BOOT_ID",
+      "repetition": 2,
+      "scenario": "SERVER_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-SERVER_BOOT_CHANGED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "SERVER_BOOT_ID_MISMATCH",
+      "mutation": "SERVER_BOOT_ID",
+      "repetition": 3,
+      "scenario": "SERVER_BOOT_CHANGED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-SERVER_BOOT_CHANGED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CHALLENGE_NONCE_MISMATCH",
+      "mutation": "CHALLENGE_NONCE",
+      "repetition": 1,
+      "scenario": "CHALLENGE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CHALLENGE_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CHALLENGE_NONCE_MISMATCH",
+      "mutation": "CHALLENGE_NONCE",
+      "repetition": 2,
+      "scenario": "CHALLENGE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CHALLENGE_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "CHALLENGE_NONCE_MISMATCH",
+      "mutation": "CHALLENGE_NONCE",
+      "repetition": 3,
+      "scenario": "CHALLENGE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-CHALLENGE_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "STUDY_RUN_MISMATCH",
+      "mutation": "STUDY_RUN_ID",
+      "repetition": 1,
+      "scenario": "STUDY_RUN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-STUDY_RUN_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "STUDY_RUN_MISMATCH",
+      "mutation": "STUDY_RUN_ID",
+      "repetition": 2,
+      "scenario": "STUDY_RUN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-STUDY_RUN_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "STUDY_RUN_MISMATCH",
+      "mutation": "STUDY_RUN_ID",
+      "repetition": 3,
+      "scenario": "STUDY_RUN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-STUDY_RUN_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "TRIAL_ID_MISMATCH",
+      "mutation": "TRIAL_ID",
+      "repetition": 1,
+      "scenario": "TRIAL_ID_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-TRIAL_ID_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "TRIAL_ID_MISMATCH",
+      "mutation": "TRIAL_ID",
+      "repetition": 2,
+      "scenario": "TRIAL_ID_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-TRIAL_ID_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "TRIAL_ID_MISMATCH",
+      "mutation": "TRIAL_ID",
+      "repetition": 3,
+      "scenario": "TRIAL_ID_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-TRIAL_ID_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "PLAN_MISMATCH",
+      "mutation": "PLAN_SHA256",
+      "repetition": 1,
+      "scenario": "PLAN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-PLAN_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "PLAN_MISMATCH",
+      "mutation": "PLAN_SHA256",
+      "repetition": 2,
+      "scenario": "PLAN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-PLAN_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "PLAN_MISMATCH",
+      "mutation": "PLAN_SHA256",
+      "repetition": 3,
+      "scenario": "PLAN_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-PLAN_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EVIDENCE_DIGEST_MISMATCH",
+      "mutation": "EVIDENCE_SHA256",
+      "repetition": 1,
+      "scenario": "EVIDENCE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EVIDENCE_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EVIDENCE_DIGEST_MISMATCH",
+      "mutation": "EVIDENCE_SHA256",
+      "repetition": 2,
+      "scenario": "EVIDENCE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EVIDENCE_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EVIDENCE_DIGEST_MISMATCH",
+      "mutation": "EVIDENCE_SHA256",
+      "repetition": 3,
+      "scenario": "EVIDENCE_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EVIDENCE_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "QUALIFICATION_REPORT_MISMATCH",
+      "mutation": "QUALIFICATION_REPORT",
+      "repetition": 1,
+      "scenario": "QUALIFICATION_REPORT_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-QUALIFICATION_REPORT_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "QUALIFICATION_REPORT_MISMATCH",
+      "mutation": "QUALIFICATION_REPORT",
+      "repetition": 2,
+      "scenario": "QUALIFICATION_REPORT_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-QUALIFICATION_REPORT_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "QUALIFICATION_REPORT_MISMATCH",
+      "mutation": "QUALIFICATION_REPORT",
+      "repetition": 3,
+      "scenario": "QUALIFICATION_REPORT_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-QUALIFICATION_REPORT_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "ISSUER_BUILD_MISMATCH",
+      "mutation": "ISSUER_BUILD",
+      "repetition": 1,
+      "scenario": "ISSUER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-ISSUER_BUILD_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "ISSUER_BUILD_MISMATCH",
+      "mutation": "ISSUER_BUILD",
+      "repetition": 2,
+      "scenario": "ISSUER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-ISSUER_BUILD_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "ISSUER_BUILD_MISMATCH",
+      "mutation": "ISSUER_BUILD",
+      "repetition": 3,
+      "scenario": "ISSUER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-ISSUER_BUILD_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "VERIFIER_BUILD_MISMATCH",
+      "mutation": "VERIFIER_BUILD",
+      "repetition": 1,
+      "scenario": "VERIFIER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VERIFIER_BUILD_SUBSTITUTED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "VERIFIER_BUILD_MISMATCH",
+      "mutation": "VERIFIER_BUILD",
+      "repetition": 2,
+      "scenario": "VERIFIER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VERIFIER_BUILD_SUBSTITUTED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "VERIFIER_BUILD_MISMATCH",
+      "mutation": "VERIFIER_BUILD",
+      "repetition": 3,
+      "scenario": "VERIFIER_BUILD_SUBSTITUTED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-VERIFIER_BUILD_SUBSTITUTED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "OFFSET_PROFILE_EXCEEDED",
+      "mutation": "OFFSET_BOUND",
+      "repetition": 1,
+      "scenario": "OFFSET_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OFFSET_PROFILE_EXCEEDED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "OFFSET_PROFILE_EXCEEDED",
+      "mutation": "OFFSET_BOUND",
+      "repetition": 2,
+      "scenario": "OFFSET_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OFFSET_PROFILE_EXCEEDED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "OFFSET_PROFILE_EXCEEDED",
+      "mutation": "OFFSET_BOUND",
+      "repetition": 3,
+      "scenario": "OFFSET_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OFFSET_PROFILE_EXCEEDED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "DRIFT_ASSUMPTION_EXCEEDS_PROFILE",
+      "mutation": "DRIFT_BOUND",
+      "repetition": 1,
+      "scenario": "DRIFT_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-DRIFT_PROFILE_EXCEEDED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "DRIFT_ASSUMPTION_EXCEEDS_PROFILE",
+      "mutation": "DRIFT_BOUND",
+      "repetition": 2,
+      "scenario": "DRIFT_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-DRIFT_PROFILE_EXCEEDED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "DRIFT_ASSUMPTION_EXCEEDS_PROFILE",
+      "mutation": "DRIFT_BOUND",
+      "repetition": 3,
+      "scenario": "DRIFT_PROFILE_EXCEEDED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-DRIFT_PROFILE_EXCEEDED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EMPTY_OFFSET_INTERVAL",
+      "mutation": "EMPTY_INTERVAL",
+      "repetition": 1,
+      "scenario": "EMPTY_OFFSET_INTERVAL",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EMPTY_OFFSET_INTERVAL-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EMPTY_OFFSET_INTERVAL",
+      "mutation": "EMPTY_INTERVAL",
+      "repetition": 2,
+      "scenario": "EMPTY_OFFSET_INTERVAL",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EMPTY_OFFSET_INTERVAL-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "EMPTY_OFFSET_INTERVAL",
+      "mutation": "EMPTY_INTERVAL",
+      "repetition": 3,
+      "scenario": "EMPTY_OFFSET_INTERVAL",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-EMPTY_OFFSET_INTERVAL-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "MONOTONIC_ANCHOR_SPAN_MISMATCH",
+      "mutation": "ANCHOR_SPAN",
+      "repetition": 1,
+      "scenario": "MONOTONIC_ANCHOR_SPAN_TAMPERED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-MONOTONIC_ANCHOR_SPAN_TAMPERED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "MONOTONIC_ANCHOR_SPAN_MISMATCH",
+      "mutation": "ANCHOR_SPAN",
+      "repetition": 2,
+      "scenario": "MONOTONIC_ANCHOR_SPAN_TAMPERED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-MONOTONIC_ANCHOR_SPAN_TAMPERED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "MONOTONIC_ANCHOR_SPAN_MISMATCH",
+      "mutation": "ANCHOR_SPAN",
+      "repetition": 3,
+      "scenario": "MONOTONIC_ANCHOR_SPAN_TAMPERED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-MONOTONIC_ANCHOR_SPAN_TAMPERED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "WALL_CLOCK_STEP_DETECTED",
+      "mutation": "WALL_CLOCK_STEP",
+      "repetition": 1,
+      "scenario": "WALL_CLOCK_STEP_OBSERVED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-WALL_CLOCK_STEP_OBSERVED-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "WALL_CLOCK_STEP_DETECTED",
+      "mutation": "WALL_CLOCK_STEP",
+      "repetition": 2,
+      "scenario": "WALL_CLOCK_STEP_OBSERVED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-WALL_CLOCK_STEP_OBSERVED-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "WALL_CLOCK_STEP_DETECTED",
+      "mutation": "WALL_CLOCK_STEP",
+      "repetition": 3,
+      "scenario": "WALL_CLOCK_STEP_OBSERVED",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-WALL_CLOCK_STEP_OBSERVED-R3"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "UNSUPPORTED_CERTIFICATE_VERSION",
+      "mutation": "OLD_V2_SHAPE",
+      "repetition": 1,
+      "scenario": "OLD_V2_CERTIFICATE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OLD_V2_CERTIFICATE-R1"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "UNSUPPORTED_CERTIFICATE_VERSION",
+      "mutation": "OLD_V2_SHAPE",
+      "repetition": 2,
+      "scenario": "OLD_V2_CERTIFICATE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OLD_V2_CERTIFICATE-R2"
+    },
+    {
+      "clientElapsedSinceIssueNs": 0,
+      "expectedAcceptedForV3B": false,
+      "expectedPrimaryReason": "UNSUPPORTED_CERTIFICATE_VERSION",
+      "mutation": "OLD_V2_SHAPE",
+      "repetition": 3,
+      "scenario": "OLD_V2_CERTIFICATE",
+      "serverElapsedSinceIssueNs": 0,
+      "trialId": "V3B0-OLD_V2_CERTIFICATE-R3"
+    }
+  ],
+  "v3bPlanSha256": "a98dc75a06dd20082f6ea2d9ee3a4a583974878dff52c189f936e26953c09ae2",
+  "version": "clock-preregistration-v1"
+}

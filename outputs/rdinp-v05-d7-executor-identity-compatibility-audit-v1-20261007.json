@@ -1,0 +1,84 @@
+{
+  "artifact": "D7 seven-field candidate identity versus current executor intake compatibility audit",
+  "version": "v1-20261007",
+  "status": "VERIFIED_LOCAL_COMPATIBILITY_GAP_NOT_QUALIFIED",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "productionChanged": false,
+  "d7ApprovedFrozen": false,
+  "formalHostRunAllowed": false,
+  "verification": {
+    "python": "3.13.9",
+    "exitCode": 0,
+    "method": "Imported existing aggregator and called only _key_from_wrapper for legacy three-field and new seven-field toy identities. No builder, ledger, block evaluation, statistical aggregation, endpoint or network experiment executed.",
+    "observed": {
+      "legacyKeyFields": [
+        "claimId",
+        "runtimeStratumId",
+        "independentBlockId"
+      ],
+      "legacyShapeAccepted": true,
+      "sevenFieldShapeRejected": true,
+      "rejection": "each evaluation must contain exact plannedKey fields",
+      "fullIdentity": {
+        "claimId": "C-A",
+        "operationClassId": "probe",
+        "stratumId": "S-A",
+        "runtimeStratumId": "RT-LAB",
+        "faultStratumId": "B2-REQ",
+        "claimMetric": "JOINT_D_AND_RMAX",
+        "independentBlockId": "BLOCK-1"
+      },
+      "omittedFields": [
+        "operationClassId",
+        "stratumId",
+        "faultStratumId",
+        "claimMetric"
+      ],
+      "scope": "wrapper shape check only; empty evaluation not verified block evidence",
+      "productionChanged": false,
+      "hostQualified": false
+    },
+    "completeLegacyBlockAccepted": false,
+    "scope": "Empty evaluation was used only to isolate wrapper key shape; accepting the wrapper is not acceptance of its evaluation or evidence."
+  },
+  "sourceInspection": {
+    "aggregatorKeyFields": [
+      "claimId",
+      "runtimeStratumId",
+      "independentBlockId"
+    ],
+    "sevenFieldCandidate": [
+      "claimId",
+      "operationClassId",
+      "stratumId",
+      "runtimeStratumId",
+      "faultStratumId",
+      "claimMetric",
+      "independentBlockId"
+    ],
+    "legacyBlockSchemaClosed": true,
+    "legacyBlockHasStratumId": false,
+    "legacyBlockHasFaultStratumId": false,
+    "legacyClaimSchemaDeclaresStratumAndFault": false,
+    "builderBlockAssemblyDoesNotEmitStratumOrFault": true
+  },
+  "sha256": {
+    "aggregate_rdinp_v3b0_block_plan.py": "b33f7b643cf1d6a1d8b632eeea1e9d37531110ec3cd2112ff8cfcf6fae23710e",
+    "build_rdinp_v3b0_operation_timing_block.py": "9325aed708abbbedea1b997573bf727f5f095b8b27fc6709ca7cb9a46414c4c3",
+    "rdinp-v3b0-registered-claim-registry.schema.json": "d63a14ea46f676dfcf9822520c26a9ec91eae3092d3569f2eba5905e64ea7419",
+    "rdinp-v3b0-operation-timing-block-evidence.schema.json": "2912d267dc81fd23931901fa2ce56e9f9bf46e5d575e47c1bd4961e11776d787",
+    "rdinp-v3b0-operation-timing-ledger-event-candidate.schema.json": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "rdinp-v3b0-d7-registry-v3-candidate/d7_identity_chain_v3.py": "a8ebb71d1540a9cf1f12ea9efec31a047beea653ca6e0fb0833bf7ea320fb2cd",
+    "rdinp-v3b0-d7-registry-v3-candidate/fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002"
+  },
+  "recommendation": "Version an isolated executor candidate carrying all seven identity fields end-to-end; do not truncate to old triple key, mutate production schema or infer fault from runtime/operation.",
+  "doesProve": "Current old executor interface cannot consume the isolated D7 candidate identity without an explicit contract migration.",
+  "doesNotProve": [
+    "Any accepted production data silently collided",
+    "Any new statistical claim count, p/c/M/N or block independence",
+    "V0.5 INTENT operations automatically map to V3-B0 PROBE operation classes",
+    "Endpoint/ledger provenance or true identity sampling",
+    "Owner approval or formal host qualification"
+  ],
+  "nextAction": "Prepare a versioned isolated executor candidate and negative-test design; production adoption requires D7/source-stratum/statistical-claim owner decisions. Existing source snapshots and historical 22-test D7 reports remain untouched."
+}

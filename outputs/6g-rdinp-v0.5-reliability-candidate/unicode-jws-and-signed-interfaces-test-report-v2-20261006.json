@@ -1,0 +1,125 @@
+{
+  "artifact": "RDINP V0.5 Unicode/integer JWS, full signed archive and local ingress candidate v2",
+  "dateLocal": "2026-10-06",
+  "verifiedAtUtc": "2026-10-06T09:42:33Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+  "runtimes": {"python": "3.13.9", "node": "v24.15.0"},
+  "verification": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_unicode_jws_and_signed_bundle_v2 -q",
+      "testsRun": 16, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 7.270
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "testsRun": 348, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 101.891
+    },
+    {
+      "method": "Instrument the checks method in memory while running the same final 16 tests; no source edit.",
+      "testsRun": 16, "failures": 0, "errors": 0, "skipped": 0,
+      "durationSeconds": 7.750,
+      "crossRuntimeSignatureVectors": 60,
+      "comparisonBatchSizes": [18, 2, 2, 13, 4, 2, 1, 12, 6]
+    }
+  ],
+  "intermediateFocusedChecks": [
+    {"testsRun": 13, "failures": 0, "errors": 0, "durationSeconds": 6.881, "scope": "Before Unicode kid and local ingress controls."},
+    {"testsRun": 15, "failures": 0, "errors": 0, "durationSeconds": 7.304, "scope": "Before final local byte preflight control."}
+  ],
+  "developmentFailuresThisTurn": [],
+  "sha256": {
+    "security/verify_jws_es256_v2.py": "db657fce4ccb7e772a76e491949f3a82f4d54812f7892e24aeb84266af4158f7",
+    "security/verify_jws_es256_node_v1.js": "467b9c0ea942d9c0ec13d80d899acc20ee4f3c8405903e24d28a3718ca4bc0ae",
+    "signed_local_evidence_bundle_v2.py": "48dd440aef62c81878709cbab385863506ea49ad6326563c6c48a779bd90b07a",
+    "signed_http_request_v2.py": "2e2226c2293b0f46f7d6ef270dad28e0b94bf07eaf37d98cc7116425e2e003ba",
+    "tests/test_unicode_jws_and_signed_bundle_v2.py": "126ce7f251c29b7cf4d1dad59687867b9bc46e4175e7bfa91bbaaeafffcba169",
+    "UNICODE-JWS-AND-SIGNED-INTERFACES-CANDIDATE-v2-20261006.md": "8fa286b1b2f697759b5046a3bdac4acd53ab6f349145ff5d954bc977eb39e351",
+    "security/verify_jws_es256.py": "2668a632d9c049771516974d57b8545c3b24366ade478a4b7d14367d62d26546",
+    "signed_local_evidence_bundle_v1.py": "7812bc364ca0a15422d6d8a121744917557b16dc225f75f1cdcb88788785f517",
+    "negotiation-message.schema.json": "bbc14702237b51c5bf88c515944266bf6b4b1d3e453808f52b335473b71e3abd"
+  },
+  "verifiedLocalScope": {
+    "candidateJwsProfile": "SCALAR_UNICODE_SAFE_INTEGER_LOGICAL_JSON_V2_CANDIDATE",
+    "pythonAndNodePrimitivesCompared": true,
+    "nodeInvokesPython": false,
+    "nodeReusesHistoricalNodeSignatureVerifier": false,
+    "nodeUsesPinnedStrictParserAndIntegerJcsModule": true,
+    "allUnicodeScalarStringsAndUtf16KeySortImplementationScope": true,
+    "fullInputFormalEquivalenceProof": false,
+    "generalFloatingPointRfc8785Implementation": false,
+    "unicodeNormalizationPerformed": false,
+    "jsonWhitespaceKeyOrderAndEquivalentEscapesNeedResigning": false,
+    "wireDigestIsCanonicalLogicalDigest": false,
+    "unicodeKidNonceAndProtocolIdentifiersChecked": true,
+    "completeProtectedHeaderContractChecked": true,
+    "duplicateKeyInvalidUtf8SurrogateFloatExponentAndUnsafeIntegerControls": true,
+    "localByteAndDepthCapsAreHostOrMtuQualification": false,
+    "fullPythonReplayAndAllMessageSignaturesRequiredByNewArchiveJoin": true,
+    "allUnicodeCommittedAndRejectedMessageWiresChecked": true,
+    "unicodeDroppedRequestAndNonselectedResponseSignaturesRequired": true,
+    "archiveWireSpellingVariantsPreserveLogicalRequestLinks": true,
+    "allFourPhaseLocalHttpRoutesAndAssertedIdentityChecked": true,
+    "httpBytePreflightRejectsBadTypesDeepInputsAndOversize": true,
+    "actualHttpEndpointStarted": false,
+    "eightSignatureJoinDependenciesPinned": true,
+    "keyInputSchemaValidatedFromSamePinnedRead": true,
+    "priorCoseVerifierAndAsciiJwsVerifierEdited": false,
+    "jwsPrimitiveValidatesMessageSchemaOrBusinessDigests": false,
+    "fullNodeSignedArchiveJoinImplemented": false,
+    "ephemeralPrivateKeysWrittenOrEmitted": false
+  },
+  "scopeDifferenceSentinels": {
+    "unicodeJwsArchive": {"oldSignedArchiveV1": "REJECT_EXPECTED", "newSignedArchiveV2": "ACCEPT_EXPECTED"},
+    "reorderedEscapedAndPrettyJsonWire": {
+      "oldAsciiJwsPrimitive": "REJECT_EXPECTED",
+      "newPythonAndNodePrimitives": "ACCEPT_EXPECTED",
+      "fullArchiveV2WithExactReboundWireReferences": "ACCEPT_EXPECTED"
+    },
+    "signatureTailUnusedPadBitAlias": {
+      "oldPythonPrimitive": "ACCEPT_EXPECTED", "newPythonPrimitive": "ACCEPT_EXPECTED",
+      "newNodePrimitive": "ACCEPT_EXPECTED",
+      "sameDecodedSignatureBytesImpliesSameWireBytes": false,
+      "onlineAcceptancePolicyChangedOrApproved": false,
+      "recommendation": "Review canonical artifact spelling and its D10/D11 byte-identity implications with owner before any production tightening."
+    }
+  },
+  "historicalPinVerification": {
+    "priorNodeV4Report": "local-evidence-cross-runtime-test-report-v4-20261006.json",
+    "priorNodeV4PinEntriesChecked": 8, "priorNodeV4ArtifactsUnchanged": true,
+    "priorSignedArchiveV1Report": "signed-local-evidence-binding-test-report-v1-20261006.json",
+    "priorSignedArchiveV1PinEntriesChecked": 8, "priorSignedArchiveV1ArtifactsUnchanged": true,
+    "priorSignedArchiveV1FailuresPreserved": true,
+    "d7Report": "../rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+    "d7PinEntriesChecked": 7, "d7ArtifactsUnchanged": true,
+    "d7TestsRerunThisTurn": false, "d7OwnerApproved": false, "d7QualificationUpgraded": false
+  },
+  "qualification": {
+    "successfulJoinMessageSignaturesVerified": true,
+    "successfulJoinCallerKeyBindingsMatched": true,
+    "signatureScope": "ALL_REFERENCED_UNIQUE_MESSAGE_WIRES_ONLY",
+    "legacyNestedSignatureFlagsUpgraded": false,
+    "trustRootQualified": false, "senderKeyOwnershipAuthenticated": false,
+    "keyValidityAndRevocationVerified": false, "noncePersistenceVerified": false,
+    "planTraceLedgerCryptographicallyAuthenticated": false,
+    "archiveSourceAuthenticated": false, "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "deadlineIndependentlyVerified": false, "futureLossBoundQualified": false,
+    "safeToApplyResourceEffect": false, "hostEvidenceQualified": false,
+    "fullProtocolQualified": false, "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  },
+  "ownerDecisionVerification": {
+    "approved": false, "protocolDecisionFrozen": false,
+    "formalHostRunAllowed": false, "D1ThroughD11StillPending": true,
+    "newBase64urlAcceptanceDecisionMade": false
+  },
+  "changeScope": {
+    "productionSchemaChanged": false, "productionEnumsChanged": false,
+    "historicalSnapshotsOrEvidenceOverwritten": false,
+    "ownerDecisionsFilled": false, "remoteExperimentRun": false,
+    "formalExperimentRun": false, "deploymentRun": false, "sudoUsed": false
+  },
+  "nextLocalStep": "Compose independent Node JWS primitive with all-archive-message and caller key-binding checks. Keep COSE scope separate. Online Base64url policy, trusted key/nonce admission, D1-D11, real D/Rmax and host qualification remain owner/evidence gates."
+}

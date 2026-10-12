@@ -1,0 +1,44 @@
+{
+  "analysisValid": true,
+  "attemptsUsed": {
+    "maximum": 1,
+    "median": 1,
+    "minimum": 1
+  },
+  "burstBound": 2,
+  "clientAttemptTimeouts": 0,
+  "clientElapsedMs": 2489.2362,
+  "clientProbeAttempts": 25,
+  "clientResponses": 25,
+  "errors": [],
+  "evidenceClass": "CALIBRATION_ONLY_NOT_FORMAL_QUALIFICATION",
+  "formalQualification": false,
+  "intersectionLowerOffsetMs": 44.9824,
+  "intersectionUpperOffsetMs": 51.448448,
+  "maxAttemptsPerRoundTrip": 9,
+  "observedCertifiedAbsoluteOffsetAtExpiryMs": 51.548448,
+  "observedRttMs": {
+    "maximum": 3.970304,
+    "median": 2.994944,
+    "minimum": 2.560256,
+    "p95": 3.8220287999999987
+  },
+  "observedSamples": 25,
+  "offsetIntervalWidthMs": {
+    "maximum": 7.970304,
+    "median": 6.994944,
+    "minimum": 6.560256,
+    "p95": 7.822028799999999
+  },
+  "probeId": "clock-v2-66f4d69799134fd481a1989f84f83de8",
+  "qualificationWarning": "This run evaluates bounded-retry evidence acquisition. Formal clock bounds require a separately preregistered qualification matrix and a justified drift assumption.",
+  "requestLossLowerBound": 0,
+  "responseLossOpportunities": 0,
+  "retrySamples": [],
+  "sampleTarget": 25,
+  "serverDuplicateReplays": 0,
+  "serverTerminationReason": "finish-linger-complete",
+  "serverUniqueProbeAttempts": 25,
+  "study": "RDINP cross-host bounded-retry clock calibration",
+  "version": "calibration-v2"
+}

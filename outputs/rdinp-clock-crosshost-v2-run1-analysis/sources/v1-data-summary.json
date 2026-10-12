@@ -1,0 +1,75 @@
+{
+  "certificateValid": false,
+  "clientCertificateId": "clock-8751687c57dd474ab5f50e1793432131",
+  "crossLayerSequenceMatch": true,
+  "diagnosticExpiryAbsoluteBoundMs": 46.657824,
+  "directionalClassification": "four request-path losses; zero observed response-path losses",
+  "expectedProbes": 25,
+  "formalQualification": false,
+  "intersectionOffsetMs": [
+    39.71392,
+    46.557824
+  ],
+  "intervalWidthMs": {
+    "maximum": 11.847167999999996,
+    "mean": 7.877436952380952,
+    "median": 7.634431999999997,
+    "minimum": 6.880767999999996,
+    "q1": 7.164416000000003,
+    "q3": 8.067328000000003,
+    "sampleStdDev": 1.097832391766907
+  },
+  "observedTimeoutProportion": 0.16,
+  "serverArchiveSha256": "96369f9dd22a85286fe835fe05a94d1d9e9ee50dde308bb91bed287e27fb1093",
+  "serverEvidenceLimitation": null,
+  "serverProbeIds": [
+    "clock-8751687c57dd474ab5f50e1793432131"
+  ],
+  "serverRawArchivePresent": true,
+  "serverRecords": 21,
+  "serverReportedSequences": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    25
+  ],
+  "study": "RDINP cross-host clock calibration V1 run 1 failure analysis",
+  "successfulResponses": 21,
+  "successfulRttMs": {
+    "maximum": 7.847168,
+    "mean": 3.877436952380952,
+    "median": 3.634432,
+    "minimum": 2.880768,
+    "q1": 3.164416,
+    "q3": 4.067328,
+    "sampleStdDev": 1.097832391766907
+  },
+  "timeoutCount": 4,
+  "timeoutProportionWilson95": [
+    0.06403451456676443,
+    0.3465362160717885
+  ],
+  "timeoutSequences": [
+    3,
+    11,
+    22,
+    23
+  ]
+}

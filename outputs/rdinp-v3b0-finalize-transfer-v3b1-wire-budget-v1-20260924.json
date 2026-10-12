@@ -1,0 +1,95 @@
+{
+  "study": "RDINP V3-B0 bounded finalize transfer v3b1 offline candidate",
+  "status": "PASS_OFFLINE_WIRE_CONFORMANCE_CANDIDATE_NOT_PROTOCOL_FREEZE_OR_HOST_QUALIFICATION",
+  "source": {
+    "archive": "rdinp-v3b0-attempt3-pcap-fragment-failure-20260923.tar.gz",
+    "archiveSha256": "1b129e33fa1d5d76ec7472d1f85729b3f8fa2468dcda8db03f4e4277df82d16c",
+    "registeredHashMatched": true,
+    "localPreservedTrialCount": 3,
+    "oldRequestBytes": [14405, 14421, 14425],
+    "oldAckBytes": [2940, 2964, 2970],
+    "canonicalReconstructionMatchesLedger": true,
+    "pcapRecordCount": 204,
+    "tcpdump": {
+      "captured": 204,
+      "receivedByFilter": 204,
+      "droppedByKernel": 0
+    },
+    "fragmentEvidence": {
+      "firstFragmentRecords": 6,
+      "nonInitialFragmentRecords": 0,
+      "expectedFragmentsAtAssumedMtu1500": 38,
+      "missingContinuationLowerBound": 32,
+      "captureFilter": "udp port 46071",
+      "strictCaptureSummaryValid": false,
+      "hostSuccessMarkerPresent": false
+    }
+  },
+  "candidate": {
+    "version": "clock-implementation-qualification-v3b1",
+    "canonicalization": "RDINP-CJSON-1",
+    "maxCanonicalUdpApplicationPayloadBytes": 1000,
+    "effectivePathMtuMinimumBytes": 1048,
+    "pathMtuGatePassed": false,
+    "certificateMaxCanonicalBytes": 65536,
+    "certificateChunkRawBytes": 384,
+    "certificateMaxChunkCount": 171,
+    "schema": "rdinp-v3b0-finalize-transfer-v3b1/schemas/b0-finalize-transfer-v3b1.schema.json",
+    "messageByteRangesAcrossThreeFrozenTrials": {
+      "B0_FINALIZE_BEGIN": [690, 710],
+      "B0_FINALIZE_BEGIN_ACK": [389, 409],
+      "B0_FINALIZE_SAMPLE": [900, 922],
+      "B0_FINALIZE_SAMPLE_ACK": [381, 401],
+      "B0_FINALIZE_COMMIT": [438, 458],
+      "B0_FINALIZE_COMMIT_ACK": [627, 647],
+      "B0_CERTIFICATE_GET": [423, 443],
+      "B0_CERTIFICATE_CHUNK": [657, 993]
+    },
+    "all114PositiveVectorMessagesAtOrBelowCap": true,
+    "maxObservedCandidateMessageBytes": 993,
+    "certificateChunksPerObservedTrial": [7, 7, 7],
+    "worstCaseWireByteBudgetPerTrialAtNineAttempts": {
+      "beginRequestAndAck": 10071,
+      "twentyFiveSampleRequestAndAck": 297675,
+      "commitRequestAndAck": 9945,
+      "sevenCertificateGetAndChunkPairs": 90468,
+      "total": 408159
+    },
+    "worstCaseWireDatagramsPerTrialAtNineAttempts": 612,
+    "samplePhaseWorstCaseOneRound": {
+      "sampleRequestCount": 25,
+      "sampleRequestBytes": 23050,
+      "sampleAckCount": 25,
+      "sampleAckBytes": 10025,
+      "aggregateApplicationBytes": 33075,
+      "rtoMs": 250,
+      "minimumUplinkApplicationGoodputBpsAtZeroSlack": 737600,
+      "minimumDownlinkApplicationGoodputBpsAtZeroSlack": 320800,
+      "minimumSharedHalfDuplexApplicationGoodputBpsAtZeroSlack": 1058400,
+      "linkLayerAndQueueOverheadsIncluded": false
+    },
+    "conditionalFourWindowCommunicationBudgetMsAtRto250AndNineAttempts": 9000,
+    "existingPerCertificateDeadlineMs": 15000,
+    "remainingDeadlineBudgetForAllOtherWorkMs": 6000,
+    "parallelWindowImplementationAndDeadlineProven": false
+  },
+  "verification": {
+    "offlineUnittestCount": 12,
+    "offlineUnittestFailures": 0,
+    "jsonSchemaDialect": "Draft 2020-12",
+    "jsonSchemaCheckPassed": true,
+    "positiveWireVectorsValidated": 114,
+    "missingSampleFailureVectorAccepted": true,
+    "successWithoutCertificateMetadataRejected": true,
+    "remoteServerContacted": false,
+    "networkExperimentRun": false,
+    "v2EvidenceModified": false
+  },
+  "unproven": [
+    "bidirectional effective PMTU at or above 1048 bytes",
+    "scheduler, serialization, persistence, hash, and certificate issuance WCET",
+    "parallel retry-window implementation within the 15000 ms per-certificate deadline",
+    "cross-host v3b1 behavior, packet capture with zero fragmentation, and host qualification",
+    "cryptographic sender authentication; SHA-256 remains content binding only"
+  ]
+}

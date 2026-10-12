@@ -1,0 +1,12 @@
+{
+  "rows": 3600,
+  "conditions": 12,
+  "samplesPerCondition": 300,
+  "innerIterationsPerSample": 20,
+  "verificationFailures": 0,
+  "securityAssertions": 29,
+  "vectors": 4,
+  "figures": 4,
+  "node": "v24.19.0",
+  "openssl": "3.5.7"
+}

@@ -1,0 +1,958 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/6g-rdinp/0.2/schema.json",
+  "title": "6G-RDINP V0.2 Message",
+  "description": "Resource-aware deterministic bilateral intent negotiation messages. Structural validation is supplemented by the semantic rules listed in 第5天_JSON-Schema审计与样例_V0.2.md.",
+  "oneOf": [
+    { "$ref": "#/$defs/ProposeMessage" },
+    { "$ref": "#/$defs/CounterMessage" },
+    { "$ref": "#/$defs/OfferMessage" },
+    { "$ref": "#/$defs/CommitMessage" },
+    { "$ref": "#/$defs/CommitAckMessage" },
+    { "$ref": "#/$defs/RejectMessage" },
+    { "$ref": "#/$defs/AbortMessage" },
+    { "$ref": "#/$defs/ExpireMessage" },
+    { "$ref": "#/$defs/StatusQueryMessage" },
+    { "$ref": "#/$defs/StatusReplyMessage" }
+  ],
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "AgentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": { "$ref": "#/$defs/Identifier" },
+        "role": { "enum": ["INITIATOR", "RESPONDER"] },
+        "endpoint": { "type": "string", "format": "uri" }
+      }
+    },
+    "InitiatorRef": {
+      "allOf": [
+        { "$ref": "#/$defs/AgentRef" },
+        {
+          "type": "object",
+          "properties": { "role": { "const": "INITIATOR" } }
+        }
+      ]
+    },
+    "ResponderRef": {
+      "allOf": [
+        { "$ref": "#/$defs/AgentRef" },
+        {
+          "type": "object",
+          "properties": { "role": { "const": "RESPONDER" } }
+        }
+      ]
+    },
+    "ObjectSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "scope", "nonce", "value"],
+      "properties": {
+        "alg": { "enum": ["ES256", "EdDSA"] },
+        "kid": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "canonicalization": { "const": "JCS-RFC8785" },
+        "scope": { "const": "RDINP-LOGICAL-MESSAGE-V0.2" },
+        "nonce": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 512,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    },
+    "BaseEnvelope": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "version",
+        "messageType",
+        "messageId",
+        "negotiationId",
+        "intentId",
+        "sender",
+        "recipient",
+        "sequenceNumber",
+        "roundNumber",
+        "transmissionAttempt",
+        "sentAt",
+        "deadline",
+        "actionableUntil",
+        "idempotencyKey",
+        "causedByMessageDigest",
+        "payloadDigest",
+        "signature",
+        "payload"
+      ],
+      "properties": {
+        "protocol": { "const": "6G-RDINP" },
+        "version": { "const": "0.2" },
+        "messageType": {
+          "enum": [
+            "PROPOSE",
+            "COUNTER",
+            "OFFER",
+            "COMMIT",
+            "COMMIT_ACK",
+            "REJECT",
+            "ABORT",
+            "EXPIRE",
+            "STATUS_QUERY",
+            "STATUS_REPLY"
+          ]
+        },
+        "messageId": { "$ref": "#/$defs/Identifier" },
+        "negotiationId": { "$ref": "#/$defs/Identifier" },
+        "intentId": { "$ref": "#/$defs/Identifier" },
+        "sender": { "$ref": "#/$defs/AgentRef" },
+        "recipient": { "$ref": "#/$defs/AgentRef" },
+        "sequenceNumber": { "type": "integer", "minimum": 1 },
+        "roundNumber": { "type": "integer", "minimum": 1 },
+        "transmissionAttempt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based transport attempt. It is excluded from the signed logical-message projection and MUST be protected by the binding."
+        },
+        "ackFor": { "$ref": "#/$defs/Identifier" },
+        "sentAt": { "$ref": "#/$defs/Timestamp" },
+        "deadline": { "$ref": "#/$defs/Timestamp" },
+        "actionableUntil": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Last time this message may create a new protocol or resource side effect. Cross-field ordering is a semantic rule."
+        },
+        "evidenceValidUntil": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Optional verification lifetime for evidence; it may extend beyond the negotiation deadline."
+        },
+        "idempotencyKey": { "$ref": "#/$defs/Identifier" },
+        "causedByMessageDigest": {
+          "oneOf": [
+            { "$ref": "#/$defs/Digest" },
+            { "type": "null" }
+          ]
+        },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "signature": { "$ref": "#/$defs/ObjectSignature" },
+        "payload": { "type": "object" }
+      }
+    },
+    "ExecutionWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notBefore", "notAfter"],
+      "properties": {
+        "notBefore": { "$ref": "#/$defs/Timestamp" },
+        "notAfter": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "ResourceConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceType", "metric", "unit", "hard"],
+      "properties": {
+        "resourceType": {
+          "enum": ["RADIO", "NETWORK", "COMPUTE", "STORAGE", "ENERGY", "SENSING"]
+        },
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "metric": {
+          "enum": [
+            "BANDWIDTH",
+            "LATENCY",
+            "JITTER",
+            "PACKET_LOSS_RATE",
+            "RELIABILITY",
+            "COMPUTE",
+            "MEMORY",
+            "STORAGE",
+            "ENERGY",
+            "SENSING_ACCURACY"
+          ]
+        },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "lowerBound": { "type": "number" },
+        "upperBound": { "type": "number" },
+        "hard": { "const": true }
+      },
+      "anyOf": [
+        { "required": ["lowerBound"] },
+        { "required": ["upperBound"] }
+      ]
+    },
+    "Preference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "weight"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "target": {}
+      }
+    },
+    "Intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objective", "executionWindow", "hardConstraints"],
+      "properties": {
+        "objective": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "executionWindow": { "$ref": "#/$defs/ExecutionWindow" },
+        "hardConstraints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/ResourceConstraint" }
+        },
+        "preferences": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/Preference" }
+        },
+        "applicationData": { "type": "object", "maxProperties": 64 }
+      }
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposalId", "intentVersion", "intent", "validUntil"],
+      "properties": {
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "intentVersion": { "type": "integer", "minimum": 1 },
+        "intent": { "$ref": "#/$defs/Intent" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "SuggestedProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suggestionId", "intent", "validUntil"],
+      "properties": {
+        "suggestionId": { "$ref": "#/$defs/Identifier" },
+        "intent": { "$ref": "#/$defs/Intent" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" }
+      },
+      "description": "Non-binding responder suggestion. It deliberately has no proposalId or intentVersion."
+    },
+    "ResourceCapacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceType", "resourceId", "metric", "available", "guaranteedLowerBound", "unit"],
+      "properties": {
+        "resourceType": {
+          "enum": ["RADIO", "NETWORK", "COMPUTE", "STORAGE", "ENERGY", "SENSING"]
+        },
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "metric": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "available": { "type": "number", "minimum": 0 },
+        "guaranteedLowerBound": { "type": "number", "minimum": 0 },
+        "maximumDecreaseRate": { "type": "number", "minimum": 0 },
+        "safetyMargin": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "ResourceSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceVersion", "observedAt", "validUntil", "capacities"],
+      "properties": {
+        "resourceVersion": { "$ref": "#/$defs/Identifier" },
+        "observedAt": { "$ref": "#/$defs/Timestamp" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" },
+        "capacities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/ResourceCapacity" }
+        }
+      }
+    },
+    "Allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceType", "resourceId", "metric", "amount", "unit"],
+      "properties": {
+        "resourceType": {
+          "enum": ["RADIO", "NETWORK", "COMPUTE", "STORAGE", "ENERGY", "SENSING"]
+        },
+        "resourceId": { "$ref": "#/$defs/Identifier" },
+        "metric": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "Reservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reservationId",
+        "proposalId",
+        "resourceVersion",
+        "status",
+        "createdAt",
+        "validUntil",
+        "leaseValidUntil",
+        "allocations"
+      ],
+      "properties": {
+        "reservationId": { "$ref": "#/$defs/Identifier" },
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "resourceVersion": { "$ref": "#/$defs/Identifier" },
+        "status": { "enum": ["TENTATIVE", "COMMITTED", "RELEASED", "EXPIRED"] },
+        "createdAt": { "$ref": "#/$defs/Timestamp" },
+        "validUntil": { "$ref": "#/$defs/Timestamp" },
+        "leaseValidUntil": { "$ref": "#/$defs/Timestamp" },
+        "allocations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/Allocation" }
+        }
+      }
+    },
+    "TentativeReservation": {
+      "allOf": [
+        { "$ref": "#/$defs/Reservation" },
+        { "type": "object", "properties": { "status": { "const": "TENTATIVE" } } }
+      ]
+    },
+    "CommittedReservation": {
+      "allOf": [
+        { "$ref": "#/$defs/Reservation" },
+        { "type": "object", "properties": { "status": { "const": "COMMITTED" } } }
+      ]
+    },
+    "ParticipantSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role", "messageDigest", "signature"],
+      "properties": {
+        "agentId": { "$ref": "#/$defs/Identifier" },
+        "role": { "enum": ["INITIATOR", "RESPONDER"] },
+        "messageDigest": { "$ref": "#/$defs/Digest" },
+        "signature": { "$ref": "#/$defs/ObjectSignature" }
+      }
+    },
+    "CommitCertificate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "negotiationId",
+        "intentId",
+        "proposalId",
+        "reservationId",
+        "intentDigest",
+        "offerDigest",
+        "commitDigest",
+        "decisionDigest",
+        "issuedAt",
+        "participantSignatures"
+      ],
+      "properties": {
+        "negotiationId": { "$ref": "#/$defs/Identifier" },
+        "intentId": { "$ref": "#/$defs/Identifier" },
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "reservationId": { "$ref": "#/$defs/Identifier" },
+        "intentDigest": { "$ref": "#/$defs/Digest" },
+        "offerDigest": { "$ref": "#/$defs/Digest" },
+        "commitDigest": { "$ref": "#/$defs/Digest" },
+        "decisionDigest": { "$ref": "#/$defs/Digest" },
+        "issuedAt": { "$ref": "#/$defs/Timestamp" },
+        "participantSignatures": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/ParticipantSignature" }
+        }
+      }
+    },
+    "FailureCode": {
+      "enum": [
+        "RESOURCE_INFEASIBLE",
+        "RESOURCE_STATE_STALE",
+        "RESERVATION_CONFLICT",
+        "RESERVATION_EXPIRED",
+        "DEADLINE_UNSATISFIABLE",
+        "ROUND_LIMIT_EXCEEDED",
+        "MESSAGE_BUDGET_EXCEEDED",
+        "SECURITY_PROFILE_MISMATCH",
+        "SIGNATURE_INVALID",
+        "REPLAY_DETECTED",
+        "SEQUENCE_GAP",
+        "VERSION_CONFLICT",
+        "COMMIT_CONFLICT",
+        "GUARANTEE_NOT_SUPPORTED",
+        "PEER_ABORTED",
+        "UNEXPECTED_MESSAGE",
+        "ROLE_DIRECTION_MISMATCH",
+        "CAUSAL_REFERENCE_MISMATCH",
+        "TERMINAL_DECISION_CONFLICT",
+        "RECOVERY_REQUIRED",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "ResourceDisposition": {
+      "enum": ["NONE", "TENTATIVE", "COMMITTED", "RELEASED", "EXPIRED"]
+    },
+    "FailureDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "decisionDigest",
+        "decidedBy",
+        "outcome",
+        "code",
+        "retryable",
+        "decidedAt",
+        "resourceDisposition",
+        "releasedReservationIds"
+      ],
+      "properties": {
+        "decisionId": { "$ref": "#/$defs/Identifier" },
+        "decisionDigest": { "$ref": "#/$defs/Digest" },
+        "decidedBy": { "$ref": "#/$defs/Identifier" },
+        "outcome": { "enum": ["REJECTED", "ABORTED", "EXPIRED"] },
+        "code": { "$ref": "#/$defs/FailureCode" },
+        "retryable": { "type": "boolean" },
+        "decidedAt": { "$ref": "#/$defs/Timestamp" },
+        "resourceDisposition": { "$ref": "#/$defs/ResourceDisposition" },
+        "releasedReservationIds": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Identifier" }
+        },
+        "detail": { "type": "string", "maxLength": 1024 }
+      }
+    },
+    "RejectedDecision": {
+      "allOf": [
+        { "$ref": "#/$defs/FailureDecision" },
+        { "type": "object", "properties": { "outcome": { "const": "REJECTED" } } }
+      ]
+    },
+    "AbortedDecision": {
+      "allOf": [
+        { "$ref": "#/$defs/FailureDecision" },
+        { "type": "object", "properties": { "outcome": { "const": "ABORTED" } } }
+      ]
+    },
+    "ExpiredDecision": {
+      "allOf": [
+        { "$ref": "#/$defs/FailureDecision" },
+        { "type": "object", "properties": { "outcome": { "const": "EXPIRED" } } }
+      ]
+    },
+    "DirectionalNetworkBound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxOneWayDelayMs",
+        "maxConsecutiveLosses",
+        "retrySpacingMs",
+        "maxReceiverProcessingTimeMs"
+      ],
+      "properties": {
+        "maxOneWayDelayMs": { "type": "number", "exclusiveMinimum": 0 },
+        "maxConsecutiveLosses": { "type": "integer", "minimum": 0 },
+        "retrySpacingMs": { "type": "number", "exclusiveMinimum": 0 },
+        "maxReceiverProcessingTimeMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "NetworkProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initiatorToResponder", "responderToInitiator", "maxClockSkewMs"],
+      "properties": {
+        "initiatorToResponder": { "$ref": "#/$defs/DirectionalNetworkBound" },
+        "responderToInitiator": { "$ref": "#/$defs/DirectionalNetworkBound" },
+        "maxClockSkewMs": { "type": "number", "minimum": 0 }
+      }
+    },
+    "ProposePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal",
+        "maxRounds",
+        "maxRecoveryExchanges",
+        "maxLogicalMessages",
+        "maxTransmissionsIR",
+        "maxTransmissionsRI",
+        "maxTotalTransmissions",
+        "networkProfile",
+        "securityProfile"
+      ],
+      "properties": {
+        "proposal": { "$ref": "#/$defs/Proposal" },
+        "maxRounds": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "maxRecoveryExchanges": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "maxLogicalMessages": { "type": "integer", "minimum": 4 },
+        "maxTransmissionsIR": { "type": "integer", "minimum": 2 },
+        "maxTransmissionsRI": { "type": "integer", "minimum": 2 },
+        "maxTotalTransmissions": { "type": "integer", "minimum": 4 },
+        "networkProfile": { "$ref": "#/$defs/NetworkProfile" },
+        "securityProfile": { "const": "JCS-JWS-AUTHENTICATED-V0.2" }
+      }
+    },
+    "CounterPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supersedesProposalId", "suggestedProposal", "reasonCodes"],
+      "properties": {
+        "supersedesProposalId": { "$ref": "#/$defs/Identifier" },
+        "suggestedProposal": { "$ref": "#/$defs/SuggestedProposal" },
+        "reasonCodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/FailureCode" }
+        }
+      }
+    },
+    "OfferPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposalId", "intentDigest", "resourceSnapshot", "reservation", "commitBy"],
+      "properties": {
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "intentDigest": { "$ref": "#/$defs/Digest" },
+        "resourceSnapshot": { "$ref": "#/$defs/ResourceSnapshot" },
+        "reservation": { "$ref": "#/$defs/TentativeReservation" },
+        "commitBy": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "CommitPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposalId", "reservationId", "offerMessageId", "offerDigest", "intentDigest"],
+      "properties": {
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "reservationId": { "$ref": "#/$defs/Identifier" },
+        "offerMessageId": { "$ref": "#/$defs/Identifier" },
+        "offerDigest": { "$ref": "#/$defs/Digest" },
+        "intentDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "CommitAckPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commitMessageId", "decision", "reservation", "certificate"],
+      "properties": {
+        "commitMessageId": { "$ref": "#/$defs/Identifier" },
+        "decision": { "const": "CONFIRMED" },
+        "reservation": { "$ref": "#/$defs/CommittedReservation" },
+        "certificate": { "$ref": "#/$defs/CommitCertificate" }
+      }
+    },
+    "RejectPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision"],
+      "properties": {
+        "rejectedProposalId": { "$ref": "#/$defs/Identifier" },
+        "decision": { "$ref": "#/$defs/RejectedDecision" }
+      }
+    },
+    "AbortRequestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "requestId", "reason"],
+      "properties": {
+        "mode": { "const": "REQUEST" },
+        "requestId": { "$ref": "#/$defs/Identifier" },
+        "reason": { "$ref": "#/$defs/FailureCode" },
+        "detail": { "type": "string", "maxLength": 1024 }
+      }
+    },
+    "AbortDecisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "decision"],
+      "properties": {
+        "mode": { "const": "DECISION" },
+        "requestId": { "$ref": "#/$defs/Identifier" },
+        "decision": { "$ref": "#/$defs/AbortedDecision" }
+      }
+    },
+    "ExpireRequestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "requestId", "triggeredAt", "lastKnownState"],
+      "properties": {
+        "mode": { "const": "REQUEST" },
+        "requestId": { "$ref": "#/$defs/Identifier" },
+        "triggeredAt": { "$ref": "#/$defs/Timestamp" },
+        "lastKnownState": {
+          "enum": ["WAIT_RESPONSE", "COUNTERED", "OFFERED", "WAIT_TERMINAL"]
+        }
+      }
+    },
+    "ExpireDecisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "expiredAt", "lastResponderState", "decision"],
+      "properties": {
+        "mode": { "const": "DECISION" },
+        "requestId": { "$ref": "#/$defs/Identifier" },
+        "expiredAt": { "$ref": "#/$defs/Timestamp" },
+        "lastResponderState": {
+          "enum": ["IDLE", "EVALUATING", "WAIT_REPROPOSE", "RESERVED"]
+        },
+        "decision": { "$ref": "#/$defs/ExpiredDecision" }
+      }
+    },
+    "StatusQueryPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lastAcceptedResponderSequenceNumber"],
+      "properties": {
+        "lastAcceptedResponderSequenceNumber": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "StatusReplyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "latestResponderSequenceNumber",
+        "lastAcceptedInitiatorSequenceNumber",
+        "resourceDisposition"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "IDLE",
+            "EVALUATING",
+            "WAIT_REPROPOSE",
+            "RESERVED",
+            "CONFIRMED",
+            "REJECTED",
+            "ABORTED",
+            "EXPIRED",
+            "RECOVERY_REQUIRED"
+          ]
+        },
+        "latestResponderSequenceNumber": { "type": "integer", "minimum": 0 },
+        "lastAcceptedInitiatorSequenceNumber": { "type": "integer", "minimum": 0 },
+        "proposalId": { "$ref": "#/$defs/Identifier" },
+        "reservation": { "$ref": "#/$defs/Reservation" },
+        "certificate": { "$ref": "#/$defs/CommitCertificate" },
+        "failureDecision": { "$ref": "#/$defs/FailureDecision" },
+        "resourceDisposition": { "$ref": "#/$defs/ResourceDisposition" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "CONFIRMED" } }, "required": ["state"] },
+          "then": {
+            "required": ["reservation", "certificate"],
+            "properties": {
+              "reservation": { "$ref": "#/$defs/CommittedReservation" },
+              "resourceDisposition": { "const": "COMMITTED" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "state": { "enum": ["REJECTED", "ABORTED", "EXPIRED"] } },
+            "required": ["state"]
+          },
+          "then": { "required": ["failureDecision"] }
+        },
+        {
+          "if": { "properties": { "state": { "const": "REJECTED" } }, "required": ["state"] },
+          "then": {
+            "properties": {
+              "failureDecision": {
+                "allOf": [
+                  { "$ref": "#/$defs/FailureDecision" },
+                  { "type": "object", "properties": { "outcome": { "const": "REJECTED" } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "state": { "const": "ABORTED" } }, "required": ["state"] },
+          "then": {
+            "properties": {
+              "failureDecision": {
+                "allOf": [
+                  { "$ref": "#/$defs/FailureDecision" },
+                  { "type": "object", "properties": { "outcome": { "const": "ABORTED" } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "state": { "const": "EXPIRED" } }, "required": ["state"] },
+          "then": {
+            "properties": {
+              "failureDecision": {
+                "allOf": [
+                  { "$ref": "#/$defs/FailureDecision" },
+                  { "type": "object", "properties": { "outcome": { "const": "EXPIRED" } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "state": { "const": "RESERVED" } }, "required": ["state"] },
+          "then": {
+            "required": ["reservation"],
+            "properties": {
+              "reservation": { "$ref": "#/$defs/TentativeReservation" },
+              "resourceDisposition": { "const": "TENTATIVE" }
+            }
+          }
+        }
+      ]
+    },
+    "ProposeMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "PROPOSE" },
+            "sender": { "$ref": "#/$defs/InitiatorRef" },
+            "recipient": { "$ref": "#/$defs/ResponderRef" },
+            "payload": { "$ref": "#/$defs/ProposePayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CounterMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "COUNTER" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/CounterPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "OfferMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "OFFER" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/OfferPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CommitMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "COMMIT" },
+            "sender": { "$ref": "#/$defs/InitiatorRef" },
+            "recipient": { "$ref": "#/$defs/ResponderRef" },
+            "payload": { "$ref": "#/$defs/CommitPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "CommitAckMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "required": ["ackFor", "evidenceValidUntil"],
+          "properties": {
+            "messageType": { "const": "COMMIT_ACK" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/CommitAckPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "RejectMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "required": ["evidenceValidUntil"],
+          "properties": {
+            "messageType": { "const": "REJECT" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/RejectPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AbortRequestMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "ABORT" },
+            "sender": { "$ref": "#/$defs/InitiatorRef" },
+            "recipient": { "$ref": "#/$defs/ResponderRef" },
+            "payload": { "$ref": "#/$defs/AbortRequestPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AbortDecisionMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "required": ["evidenceValidUntil"],
+          "properties": {
+            "messageType": { "const": "ABORT" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/AbortDecisionPayload" }
+          }
+        },
+        {
+          "if": {
+            "properties": { "payload": { "type": "object", "required": ["requestId"] } },
+            "required": ["payload"]
+          },
+          "then": { "required": ["ackFor"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AbortMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/AbortRequestMessage" },
+        { "$ref": "#/$defs/AbortDecisionMessage" }
+      ]
+    },
+    "ExpireRequestMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "EXPIRE" },
+            "sender": { "$ref": "#/$defs/InitiatorRef" },
+            "recipient": { "$ref": "#/$defs/ResponderRef" },
+            "payload": { "$ref": "#/$defs/ExpireRequestPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "ExpireDecisionMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "required": ["evidenceValidUntil"],
+          "properties": {
+            "messageType": { "const": "EXPIRE" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/ExpireDecisionPayload" }
+          }
+        },
+        {
+          "if": {
+            "properties": { "payload": { "type": "object", "required": ["requestId"] } },
+            "required": ["payload"]
+          },
+          "then": { "required": ["ackFor"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "ExpireMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/ExpireRequestMessage" },
+        { "$ref": "#/$defs/ExpireDecisionMessage" }
+      ]
+    },
+    "StatusQueryMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "messageType": { "const": "STATUS_QUERY" },
+            "sender": { "$ref": "#/$defs/InitiatorRef" },
+            "recipient": { "$ref": "#/$defs/ResponderRef" },
+            "payload": { "$ref": "#/$defs/StatusQueryPayload" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "StatusReplyMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/BaseEnvelope" },
+        {
+          "type": "object",
+          "required": ["ackFor"],
+          "properties": {
+            "messageType": { "const": "STATUS_REPLY" },
+            "sender": { "$ref": "#/$defs/ResponderRef" },
+            "recipient": { "$ref": "#/$defs/InitiatorRef" },
+            "payload": { "$ref": "#/$defs/StatusReplyPayload" }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "state": { "enum": ["CONFIRMED", "REJECTED", "ABORTED", "EXPIRED"] }
+                },
+                "required": ["state"]
+              }
+            },
+            "required": ["payload"]
+          },
+          "then": { "required": ["evidenceValidUntil"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

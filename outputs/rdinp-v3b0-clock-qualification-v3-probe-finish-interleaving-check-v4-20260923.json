@@ -1,0 +1,182 @@
+{
+  "candidatePolicy": {
+    "finishDecisionIsAbsorbing": true,
+    "lateContradictoryProbeChangesPeerAck": false,
+    "lateContradictoryProbeInvalidatesQualificationEvidence": true,
+    "sameFinishIdDifferentMeaningChangesTerminal": false,
+    "sameFinishIdSameMeaningReplaysCachedAck": true,
+    "secondFinishIdChangesTerminal": false
+  },
+  "caseCount": 7,
+  "cases": [
+    {
+      "case": "collision-before-finish-produces-stable-rejected-terminal",
+      "observations": {
+        "candidateAckSchemaValid": true,
+        "collision": "PROBE_ATTEMPT_CONTENT_COLLISION",
+        "firstAck": {
+          "accepted": false,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "PROBE_ATTEMPT_CONTENT_COLLISION",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        },
+        "replayStatus": "CACHED_FINISH_ACK"
+      },
+      "passed": true
+    },
+    {
+      "case": "finish-replay-rebinds-response-attempt-without-changing-semantic-terminal",
+      "observations": {
+        "firstAckSchemaValid": true,
+        "firstResponseToAttempt": 1,
+        "replayAckSchemaValid": true,
+        "replayResponseToAttempt": 2,
+        "semanticTerminalUnchanged": true
+      },
+      "passed": true
+    },
+    {
+      "case": "late-identical-replay-does-not-change-terminal",
+      "observations": {
+        "lateStatus": "LATE_IDENTICAL_REPLAY",
+        "terminalAck": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        },
+        "terminalAfterReplay": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "late-content-collision-cannot-rewrite-terminal-but-invalidates-package",
+      "observations": {
+        "latePacketStatus": "POST_TERMINAL_CONTENT_COLLISION",
+        "qualificationEvidenceValid": false,
+        "terminalAfter": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        },
+        "terminalBefore": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "finish-request-id-content-collision-does-not-rewrite-terminal",
+      "observations": {
+        "collisionStatus": "REQUEST_ID_COLLISION",
+        "terminalAfter": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "second-finish-id-cannot-create-new-terminal",
+      "observations": {
+        "secondIdStatus": "SECOND_FINISH_ID",
+        "terminalAfter": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "unseen-post-terminal-probe-cannot-add-sample-or-change-ack",
+      "observations": {
+        "lateStatus": "POST_TERMINAL_UNSEEN_PROBE",
+        "terminalAfter": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        },
+        "terminalBefore": {
+          "accepted": true,
+          "observedLifecycleEvaluations": 0,
+          "observedProbeAttempts": 1,
+          "protocol": "6G-RDINP",
+          "reason": "NONE",
+          "responseToAttempt": 1,
+          "trialFinishRequestId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "type": "B0_TRIAL_FINISH_ACK",
+          "version": "v3b0q-qualification-v3"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "endpointOrNetworkTested": false,
+  "input": {
+    "checkerSha256": "f0e02c3476ea25fc7d36eab8997199608ecba65a849d4a5f574db0976d649509",
+    "collisionFinishAckCandidateSchema": "rdinp-v3b0-clock-qualification-v3-trial-finish-collision-ack-candidate.schema.json",
+    "collisionFinishAckCandidateSchemaSha256": "19f36d73fd4e4e93b01888dcd226d7535ce2b83fb4348ec299a734c19d5c45ae",
+    "probeModel": "verify_rdinp_v3b0_probe_attempt_model.py",
+    "probeModelSha256": "4d0c1610486cdff5280e9e607837480285108ebcd4d0864e43c2dedf77059548"
+  },
+  "passedCases": 7,
+  "productionSchemasModified": false,
+  "status": "NON_BINDING_CANDIDATE_POLICY_NOT_ENDPOINT_EVIDENCE",
+  "study": "RDINP V3-B0.1 PROBE/FINISH terminal-interleaving reference model",
+  "valid": true,
+  "version": "probe-finish-interleaving-v4-schema-composed-attempt-bound"
+}

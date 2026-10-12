@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "case": "request-attempt-1-schema-valid",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-attempt-2-fresh-anchor-schema-valid",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "response-to-attempt-1-schema-valid",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "response-to-attempt-2-schema-valid",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-unknown-property-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-missing-anchor-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-noncanonical-decimal-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-attempt-above-nine-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "request-boolean-attempt-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "response-attempt-above-nine-rejected",
+      "details": {},
+      "pass": true
+    },
+    {
+      "case": "response-unknown-property-rejected",
+      "details": {},
+      "pass": true
+    }
+  ],
+  "casesPassed": 11,
+  "checkerSha256": "83546ab3fa5d519f211eca9cd84a89fb404e067871fbf15de78086181a021f8a",
+  "inputSha256": {
+    "controlSchema": "72e97243a0a21c1925ba266aa1931fd77591aa753a79d949c88a815d8ccc9697",
+    "probeModel": "ff9d8022bf96bc25514db7fe5d1a47bb3e89468feec4cf0fbf7b0d60d8da5f38",
+    "probeSchema": "93b0f4bbe408e0ff9f9a032039be219ca79581aea578cc68a63fcc681f3f766b"
+  },
+  "limitations": [
+    "Only generated local instances are checked; this is not client/server serializer execution.",
+    "No Linux server runtime, Windows runtime, sendto size, packet capture, or network behavior is tested.",
+    "Schema validity does not establish semantic identity equality or server-cache durability."
+  ],
+  "negativeCases": 7,
+  "positiveCases": 4,
+  "schemaDialect": "Draft 2020-12",
+  "scope": "Draft 2020-12 validation of two generated PROBE attempts/responses plus malformed instances; no endpoint/network",
+  "status": "PASS_PROBE_ATTEMPT_SCHEMA_CROSSCHECK"
+}

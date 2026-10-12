@@ -1,0 +1,28 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-identity-chain-v3-candidate-test-report-v4",
+  "recordedAtLocal": "2026-09-27T01:48:25+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "testCount": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newFinding": "The v3 candidate had retained sourcePreregistrationSha256 without checking preregistration bytes; optional exact-byte pin checks are now restored in Python and Node, with tamper negative controls.",
+  "artifactsSha256": {
+    "d7_identity_chain_v3.py": "51e69021a8c894d09f5b565fa07214c8a92408f89f190966435485a47e69e650",
+    "verify_identity_chain_v3_node.js": "2c6e94473f0d446b2bbe59a27acacc72166165fb22e2b8aa96099be99f9527c8",
+    "test_d7_identity_chain_v3.py": "6615c86c994368dca5309dfdbd6a80e76d6580be528847df548cb697ab4cbe66",
+    "README.md": "c0b415cd61cdf96cb24e3fa551caec1221b647c123d624dd5bf4015cea4ea951"
+  },
+  "qualification": {
+    "preregistrationBytesVerifiedWhenSuppliedAndMatching": true,
+    "sourceProvenanceVerified": false,
+    "preregistrationSemanticsVerified": false,
+    "sourceScheduleSchemaValidatedByNode": false,
+    "ownerApproved": false,
+    "statisticalQualification": false,
+    "hostQualified": false,
+    "formalHostRunAllowed": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

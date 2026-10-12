@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:prepare-vote-receipt:0.4-draft",
+  "title": "RDINP prepare vote receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "transactionId", "participantId", "inResponseTo", "acceptedVote", "acceptedAt"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PREPARE_VOTE_ACK"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "participantId": {"type": "string", "minLength": 1},
+    "inResponseTo": {"type": "string", "format": "uuid"},
+    "acceptedVote": {"enum": ["PREPARED", "NO"]},
+    "acceptedAt": {"type": "string", "format": "date-time"}
+  }
+}

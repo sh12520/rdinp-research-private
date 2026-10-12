@@ -1,0 +1,298 @@
+openapi: 3.1.1
+info:
+  title: 6G-RDINP V0.4 Draft API
+  version: 0.4-draft
+  description: >-
+    Signed profile lifecycle control and resource-aware deterministic OFFER
+    acceptance. OFFER carries both the post-signature transport bound H_X and
+    the signing-start bound H_X^secure, plus the canonical message-size limit,
+    from the pinned Profile so the receiver can validate its commit window locally.
+paths:
+  /rdinp/v0.4/profiles/{profileId}/controls:
+    post:
+      operationId: applyProfileControl
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+            schema:
+              allOf:
+                - $ref: './profile-control.schema.json'
+                - type: object
+                  properties:
+                    messageType:
+                      enum: [PROFILE_UPDATE, PROFILE_REVOKE]
+      responses:
+        '200':
+          description: Applied or idempotently replayed control
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                allOf:
+                  - $ref: './profile-control.schema.json'
+                  - type: object
+                    properties:
+                      messageType:
+                        const: PROFILE_ACK
+        '400':
+          description: Schema, digest, path/body, temporal-order or assurance-class error
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '401':
+          description: Signature or manager authorization failure
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '409':
+          description: Non-monotonic version, replay or lifecycle conflict
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '410':
+          description: Profile or control message expired
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '413':
+          description: Logical message exceeds the negotiated canonical-size limit
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '422':
+          description: Lower-layer, deterministic assurance or bounded crypto profile unavailable
+          content:
+            application/vnd.6g-rdinp.profile-control+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+  /rdinp/v0.4/negotiations/{negotiationId}/offers:
+    post:
+      operationId: acceptNegotiationOffer
+      parameters:
+        - name: negotiationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+            schema:
+              $ref: './negotiation-offer.schema.json'
+      responses:
+        '200':
+          description: OFFER accepted after pinned-Profile and window validation
+          content:
+            application/vnd.6g-rdinp.negotiation-offer-receipt+json;version=0.4-draft:
+              schema:
+                $ref: './negotiation-offer-receipt.schema.json'
+        '400':
+          description: Schema, digest, path/body, role, signature-format or algorithm error
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '401':
+          description: Signature verification or active-key resolution failed
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '409':
+          description: Pinned-Profile or receive-window derivation conflict
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '410':
+          description: OFFER commit window has closed
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '413':
+          description: Logical message exceeds the negotiated canonical-size limit
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '422':
+          description: Bounded cryptographic processing or key-resolution profile unavailable
+          content:
+            application/vnd.6g-rdinp.negotiation-offer+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+  /rdinp/v0.4/negotiations/{negotiationId}/bundle-reservations:
+    post:
+      operationId: reserveAtomicResourceBundle
+      parameters:
+        - name: negotiationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+            schema:
+              $ref: './resource-bundle-request.schema.json'
+      responses:
+        '201':
+          description: All resource dimensions reserved in one serializable transaction
+          content:
+            application/vnd.6g-rdinp.resource-bundle-receipt+json;version=0.4-draft:
+              schema:
+                $ref: './resource-bundle-receipt.schema.json'
+        '400':
+          description: Invalid vector, duplicate resourceId, schema or path/body error
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '401':
+          description: Signature verification or authorization failure
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '409':
+          description: Resource-version snapshot, idempotency or fencing-token conflict
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '410':
+          description: Bundle reservation or commit window has closed
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '413':
+          description: Signed bundle request exceeds the Profile message-size limit
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '422':
+          description: At least one resource dimension is infeasible as a whole bundle
+          content:
+            application/vnd.6g-rdinp.resource-bundle-request+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+  /rdinp/v0.4/distributed-bundles/{transactionId}/votes:
+    post:
+      operationId: submitDistributedPrepareVote
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp.prepare-vote+json;version=0.4-draft:
+            schema:
+              $ref: './prepare-vote.schema.json'
+      responses:
+        '202':
+          description: Signed vote durably recorded or idempotently replayed before decisionBy
+          content:
+            application/vnd.6g-rdinp.prepare-vote-receipt+json;version=0.4-draft:
+              schema:
+                $ref: './prepare-vote-receipt.schema.json'
+        '400':
+          description: Schema, transaction path/body or immutable-field mismatch
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '401':
+          description: Participant vote authentication failed
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '409':
+          description: Participant changed its durable vote or is not in the pinned set
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '410':
+          description: The half-open prepare window has reached decisionBy
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '422':
+          description: Certified distributed-recovery profile is unavailable
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+  /rdinp/v0.4/distributed-bundles/{transactionId}/decision-queries:
+    post:
+      operationId: queryOrRecoverDistributedDecision
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/vnd.6g-rdinp.decision-query+json;version=0.4-draft:
+            schema:
+              $ref: './decision-query.schema.json'
+      responses:
+        '200':
+          description: Existing durable decision, newly decided all-PREPARED commit, or certified cutoff abort
+          content:
+            application/vnd.6g-rdinp.decision-certificate+json;version=0.4-draft:
+              schema:
+                $ref: './decision-certificate.schema.json'
+        '400':
+          description: Schema, transaction path/body or immutable-field mismatch
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '401':
+          description: Decision query authentication failed
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '409':
+          description: Query conflicts with pinned transaction identity or durable decision
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '425':
+          description: No durable decision is available and decisionBy has not been reached
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'
+        '422':
+          description: Certified distributed-recovery profile is unavailable
+          content:
+            application/vnd.6g-rdinp.error+json;version=0.4-draft:
+              schema:
+                $ref: './profile-control-error.schema.json'

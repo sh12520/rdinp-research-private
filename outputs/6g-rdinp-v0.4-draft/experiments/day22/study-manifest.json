@@ -1,0 +1,36 @@
+{
+  "policyRuns": 12000,
+  "pairedSeedsPerProfile": 1000,
+  "profiles": 3,
+  "policies": [
+    "slack-30ms",
+    "slack-50ms",
+    "slack-65ms",
+    "adaptive-posterior"
+  ],
+  "figures": 3,
+  "adaptiveDeterministicClaimCount": 0,
+  "adaptiveSelections": {
+    "mild": {
+      "30ms": 994,
+      "50ms": 3,
+      "65ms": 3
+    },
+    "moderate": {
+      "30ms": 0,
+      "50ms": 865,
+      "65ms": 135
+    },
+    "severe": {
+      "30ms": 0,
+      "50ms": 0,
+      "65ms": 1000
+    }
+  },
+  "adaptiveCoverage": {
+    "mild": 1.0,
+    "moderate": 0.9909255898366606,
+    "severe": 1.0
+  },
+  "decision": "STOP_ADAPTIVE_BRANCH_NO_GAIN_OVER_PROFILE_CALIBRATED_FIXED"
+}

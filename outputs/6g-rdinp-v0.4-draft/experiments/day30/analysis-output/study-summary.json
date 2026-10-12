@@ -1,0 +1,15 @@
+{
+  "scenarioClassCount": 12,
+  "repeatsPerClass": 3,
+  "executionCount": 36,
+  "expectedOutcomeFailureCount": 0,
+  "singleDecisionFailureCount": 0,
+  "actualCoordinatorCrashExitCount": 18,
+  "expectedCoordinatorCrashExitCount": 18,
+  "staleCoordinatorFencePassedCount": 3,
+  "noQuorumRejectPassedCount": 3,
+  "elapsedMedianMs": 3391.42835,
+  "elapsedMinMs": 1373.0175,
+  "elapsedMaxMs": 5531.9517,
+  "claimBoundary": "Localhost multiprocess functional fault injection; timing is empirical diagnostic data, not a deterministic recovery bound."
+}

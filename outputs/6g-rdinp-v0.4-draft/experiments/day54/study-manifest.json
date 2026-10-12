@@ -1,0 +1,94 @@
+{
+  "study": "RDINP Day54 retry timer semantics decision",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "479b3e6d59d2ea8fa68650f9faec317969c5ab34086f47fcfa5d97df13a655fb"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "8322fc94b9c25b99106ca7765cd01ef42a66cb7b280dae3963f63f36f2afd4c1"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-option-scores.svg",
+      "sha256": "467688e8ff1f62a54cf024efdc4e51f45a5ec537c3fdb7e45aa038fa5d8810ef"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-boundary-vectors.svg",
+      "sha256": "a6e4fe22d183a0971201ce026dfde9162faf7d3e0dda2099e1b7230460f1e761"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-unbudgeted-wait.svg",
+      "sha256": "5ec24f4b9d078d44a4c678af0f59e7b5609d914fce602cfea6f32ad27247090a"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "9f214e8b45a07f02c38722e3a0f35e881f74e552827b0215b31943ee26025672"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "1cca37d116173039a374b35520c4c3ad3d2ab3a7dd1a36f18d448076f428d292"
+    },
+    {
+      "path": "analyze_timer_decision.py",
+      "sha256": "f37cfd5ee9e8a9de91c20fe41c0c32a8e95cc2f9b7a2dffb66bda3033e9e6a3a"
+    },
+    {
+      "path": "data/boundary-vectors.json",
+      "sha256": "ff60f9a50cba3a6d71ac107a01030b973042c7833a9eec1dd0527ae08900f294"
+    },
+    {
+      "path": "data/candidate-contracts.json",
+      "sha256": "25ef1cce2476534f247b2b06f919928e23a5b5b84e512ea97a2f64bae246eb6c"
+    },
+    {
+      "path": "data/decision-summary.json",
+      "sha256": "174db39355aafa213154942edb8130a10ec9f877bb1fe895d165f0d0fec827d6"
+    },
+    {
+      "path": "data/integration-remediation.json",
+      "sha256": "bab6f6ceecde258a53f4259117de90551718284c9f5c269e8dee22578dd24860"
+    },
+    {
+      "path": "data/minimal-counterexamples.json",
+      "sha256": "abf5b5fe6784b81fed260ba8bf475e03c49b1355dcb9bc6849fb2a97414c05e5"
+    },
+    {
+      "path": "data/option-comparison.csv",
+      "sha256": "688e35208450a6fda3c05802d24f0a4a43848ae003285bfd03f8057f57ba2d2c"
+    },
+    {
+      "path": "generate_timer_decision.py",
+      "sha256": "6d6f2abc8d2fca75eadd202c1b561ad9264da8a3b1c4fa37d2945d2a2f7030d1"
+    },
+    {
+      "path": "loss-detection-contract.schema.json",
+      "sha256": "fd93e5ed40db569eeb28c761d3979502e0314de0e589e603272b506c9c9be277"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9a97eb697da7a2dc02badd28ed64a3a82bbe340082a075276e1333993a97d488"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "0b68f1aa64f12a57b4d17e1e7745618f4f481db91a63e8ec1d17fec96453373c"
+    },
+    {
+      "path": "Test-TimerSemanticsDecision.ps1",
+      "sha256": "a9c541d8c0796a321ba35239965f2625cf5bbd1a32b6a12fdb47c2e0f0dc1ead"
+    },
+    {
+      "path": "test_timer_decision.py",
+      "sha256": "a675519e8f0d91fcf4c7ba3c3ade1c04745859dd61d91ea4bcd14070903ab337"
+    },
+    {
+      "path": "timer-semantics-decision.md",
+      "sha256": "bf7477221cff5f57c8ec701c9bc24558146c623a705a34822b7d62b7724afe8f"
+    },
+    {
+      "path": "timer_semantics.py",
+      "sha256": "154ebd6e81c234aab0b7cdc1c825017bb4775ad1c8617d114e397f00a49c81c4"
+    }
+  ]
+}

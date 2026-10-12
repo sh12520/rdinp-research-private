@@ -1,0 +1,124 @@
+{
+  "study": "RDINP Day36 deterministic proof timing composition",
+  "profileCount": 6912,
+  "uniqueProfileIds": 6912,
+  "boundaryResults": {
+    "deadlineEqualityAccepted": 6912,
+    "deadlineMinusOneRejected": 6912,
+    "bPlusOneAssumptionRejected": 6912
+  },
+  "totalRecoveryBoundMs": {
+    "min": 26,
+    "median": 79.0,
+    "max": 382
+  },
+  "fixed100msAdmission": {
+    "accepted": 4671,
+    "rejected": 2241,
+    "ratePercent": 67.578125
+  },
+  "admissionByProofAndBurst": {
+    "829": {
+      "0": {
+        "profiles": 768,
+        "accepted": 768
+      },
+      "1": {
+        "profiles": 768,
+        "accepted": 710
+      },
+      "2": {
+        "profiles": 768,
+        "accepted": 587
+      }
+    },
+    "1669": {
+      "0": {
+        "profiles": 768,
+        "accepted": 736
+      },
+      "1": {
+        "profiles": 768,
+        "accepted": 531
+      },
+      "2": {
+        "profiles": 768,
+        "accepted": 347
+      }
+    },
+    "3511": {
+      "0": {
+        "profiles": 768,
+        "accepted": 608
+      },
+      "1": {
+        "profiles": 768,
+        "accepted": 275
+      },
+      "2": {
+        "profiles": 768,
+        "accepted": 109
+      }
+    }
+  },
+  "rangesByProofBytes": {
+    "829": {
+      "n": 2304,
+      "min": 26,
+      "median": 66.0,
+      "max": 152
+    },
+    "1669": {
+      "n": 2304,
+      "min": 28,
+      "median": 79.0,
+      "max": 221
+    },
+    "3511": {
+      "n": 2304,
+      "min": 32,
+      "median": 110.0,
+      "max": 382
+    }
+  },
+  "worstProfile": {
+    "profileId": "D36-P5376",
+    "proofWireBytes": 3511,
+    "fragmentPayloadBytes": 256,
+    "boundedConsecutiveFragmentLoss": 2,
+    "fragmentRetryIntervalMs": 8,
+    "maxSuccessfulFragmentRoundTripMs": 5,
+    "certifiedEncodeMs": 2,
+    "maxReassemblyMs": 3,
+    "certifiedVerifyMs": 2,
+    "certifiedPersistMs": 3,
+    "clockErrorMs": 1,
+    "otherRecoveryPhasesBoundMs": 50,
+    "proofFragments": 14,
+    "oneFragmentBoundMs": 23,
+    "proofDeliveryBoundMs": 332,
+    "totalRecoveryBoundMs": 382,
+    "equalityDeadlineMs": 382,
+    "equalityAdmitted": 1,
+    "minusOneRejected": 1,
+    "bPlusOneAssumptionRejected": 1,
+    "fixedDeadlineMs": 100,
+    "fixedDeadlineAdmitted": 0,
+    "fixedDeadlineSlackMs": -282
+  },
+  "worstCompositionMs": {
+    "otherRecovery": 50,
+    "encode": 2,
+    "fragmentTransport": 322,
+    "reassembly": 3,
+    "verify": 2,
+    "persist": 3
+  },
+  "formula": {
+    "fragments": "ceil(proofWireBytes/fragmentPayloadBytes)",
+    "oneFragment": "B*retryInterval+successfulRTT+2*clockError",
+    "proof": "encode+F*oneFragment+reassembly+verify+persist",
+    "recovery": "otherRecoveryPhases+proof"
+  },
+  "claimBoundary": "Complete finite-grid arithmetic validation under declared sequential stop-and-wait and certified primitive bounds; not a wireless WCET certification."
+}

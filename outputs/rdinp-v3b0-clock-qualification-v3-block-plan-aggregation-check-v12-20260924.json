@@ -1,0 +1,22 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "blockBuilderSha256": "9325aed708abbbedea1b997573bf727f5f095b8b27fc6709ca7cb9a46414c4c3",
+    "blockBuilderTestSha256": "c9b0db8b071042ef1d9201f7d88b654573f0b1248e76ed873038bfb3fbc58d51",
+    "claimRegistrySchemaSha256": "d63a14ea46f676dfcf9822520c26a9ec91eae3092d3569f2eba5905e64ea7419",
+    "implementationSha256": "b33f7b643cf1d6a1d8b632eeea1e9d37531110ec3cd2112ff8cfcf6fae23710e",
+    "schemaSha256": "5be2909eb8df2e2f93131c100841e906af809c9b9179f332c351dcc78c605468",
+    "snapshotGeneratorSha256": "17f3966c7acdbd9599de0aed79d6845f8476d6245e1dcdbd0efeaa530f851d68",
+    "testSha256": "0800e7f0b78d9a227587d0d3489ee868ceba10883b8d32f2e10cdb7ce8ef72e9"
+  },
+  "scope": "Synthetic frozen-registry content-binding, registered-claim builder integration, and exact key-set accounting only; no approved research freeze, statistical claim, or host qualification.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 planned operation/block key-set reconciliation candidate",
+  "testsRun": 33,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v12"
+}

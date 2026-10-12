@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-identity-chain-v3-local-test-v5",
+  "recordedAtLocal": "2026-09-27T23:53:41+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "tests": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "initialFailingEvidence": "The new Node parity test first failed all four initial rehashed source-shape mutations: the Node verifier returned identityCompatible=true and sourceScheduleSchemaValidated=false while Python rejected those schedules. Adjacent registry, plan and evaluation byte hashes had been repinned.",
+  "scope": "The Node verifier now checks the exact SHA-256-pinned source schedule Schema before seven-field identity projection. Its frozen-keyword validator rejects seven rehashed source-shape mutations, including unknown fields, invalid type, changed approval, blank runtime domain and duplicate evidence references. It is not a general Draft 2020-12 engine and does not validate the other candidate schemas.",
+  "artifactsSha256": {
+    "verify_identity_chain_v3_node.js": "2ef8e3ae3065ee0098a0fcfef72df44ac6d321cb3b7fdc2b1f849c0896d243a7",
+    "test_d7_identity_chain_v3.py": "df84ed13ccd7df8699cd83f6db706da9ca8f51a2c30e0cc84f15140736327c5d",
+    "README.md": "58775b2a0b37f21e61ac47891803f34e69fc5c52fce4055072ba61325d7757e3",
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d",
+    "registered-claim-registry-v3-candidate.schema.json": "2818d3e17d5b37eddb163a6574ad6387c6a6cafe95bbb13f273f9896a41857c6",
+    "fault-identity-plan-v3-candidate.schema.json": "c1da480d7c5f34b4201ebc1066b68989734e9f0b859216b7111ab852fe9d0597",
+    "fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002"
+  },
+  "qualification": {
+    "sourceSchemaGateVerifiedLocally": true,
+    "sourceProvenanceVerified": false,
+    "sourceInputBytesVerifiedByDefault": false,
+    "preregistrationBytesVerifiedByDefault": false,
+    "statisticalClaimQualified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

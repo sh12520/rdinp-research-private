@@ -1,0 +1,32 @@
+{
+  "recordVersion": "rdinp-v05-resource-lease-ns-range-local-test-v1",
+  "recordedAtLocal": "2026-09-28T00:09:12+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_resource_ledger",
+  "focusedTests": 34,
+  "fullTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 165,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "initialFailingEvidence": "The first new test used a structurally and arithmetically valid millisecond plan whose lease duration could not fit in the ledger's nanosecond/JCS representation. Before repair, handle_intent raised an unclassified OverflowError from datetime expiry calculation.",
+  "scope": "The candidate SQLite ledger now validates server monotonic nanoseconds and the derived lease deadline before reservation creation. It converts wall-clock expiry overflow to a structured ValueError and rolls back without resource effect. Local tests cover extreme valid millisecond plan, near-limit clock, out-of-range clock, wall-clock overflow and empty post-failure occupancy.",
+  "artifactsSha256": {
+    "resource_ledger.py": "ff0c3be39b73302b8172c702bc3b0e9315040e50ca86e173af1f7e4069170e6c",
+    "tests/test_resource_ledger.py": "44189d5ac88da2af2f21a29625f33fea459b2db74cef9d47e7d369f1a051bffc",
+    "RESOURCE-LEASE-NS-RANGE-CANDIDATE.md": "2b15cb1941ea55a98ee0ccb5481411e6d8814f07294e52c6fc39bf0fa865c89d",
+    "RDINP-PROTOCOL-SPEC-V0.5-CANDIDATE.md": "bf6df69935a54e53e024139515835b9ef55ed989339d1ff1f10cba556dc5f3dc",
+    "README.md": "c2c75a655bf97324b9e7ce511f9264fb15b6751486946bfe10e9f8723a57632a",
+    "negotiation-phase-plan.schema.json": "15b05275c93b1c7578aa0e1bfeee2cbac094914c2f2d8db78d7aa790b0effa67",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb"
+  },
+  "qualification": {
+    "serverClockQualified": false,
+    "targetStorageDurabilityVerified": false,
+    "externalResourceEffectsVerified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

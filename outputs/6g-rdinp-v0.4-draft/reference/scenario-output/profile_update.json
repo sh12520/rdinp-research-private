@@ -1,0 +1,58 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "PROFILE_UPDATE",
+  "messageId": "fca68b8f-694d-4391-a5f9-8dac2833cd46",
+  "profileId": "urn:rdinp:profile:edge-01",
+  "profileVersion": 2,
+  "controlSequence": 2,
+  "sender": {
+    "agentId": "did:example:profile-manager",
+    "role": "PROFILE_MANAGER"
+  },
+  "recipient": {
+    "agentId": "did:example:resource-01",
+    "role": "PROFILE_CONSUMER"
+  },
+  "createdAt": "2026-09-09T00:00:00.000Z",
+  "effectiveAt": "2026-09-09T00:00:00.000Z",
+  "expiresAt": "2026-09-09T00:10:00.000Z",
+  "idempotencyKey": "urn:rdinp:profile:edge-01:PROFILE_UPDATE:2",
+  "previousProfileDigest": "ruQkErdo5DiS0U1gPOWAdngtb5OF3byS04UiUuQRSCY",
+  "payloadDigest": "R-BkUO92EJG47KAMrVVMqzNUwoMuyDJsDxlrk7zwZD4",
+  "payload": {
+    "previousProfileVersion": 1,
+    "profileDigest": "Pv0n5wR9zsyp5HI5SKW9a_UrUtgEAB2OYmy8BcwMc34",
+    "activationPolicy": "NEW_NEGOTIATIONS_ONLY",
+    "guaranteeProfile": {
+      "maxConsecutiveLossesIR": 4,
+      "maxConsecutiveLossesRI": 4,
+      "maxOneWayDelayMsIR": 20,
+      "maxOneWayDelayMsRI": 25,
+      "retryIntervalMsIR": 25,
+      "retryIntervalMsRI": 30,
+      "maxReceiverProcessingTimeMsIR": 10,
+      "maxReceiverProcessingTimeMsRI": 12,
+      "maxClockSkewMs": 1,
+      "assuranceClass": "LOWER_LAYER_DETERMINISTIC",
+      "eligibleForDeterministicAdmission": true,
+      "validUntil": "2026-09-09T00:10:00.000Z"
+    },
+    "calibrationEvidence": {
+      "calibrationEvidenceId": "3aeacb21-908d-4fc4-bb00-2a83e8c51d9e",
+      "assuranceClass": "LOWER_LAYER_DETERMINISTIC",
+      "eligibleForDeterministicAdmission": true,
+      "validUntil": "2026-09-09T00:10:00.000Z",
+      "lowerLayerContractId": "slice-contract-001"
+    }
+  },
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:profile-manager#profile-manager-test-key",
+    "canonicalization": "JCS-RFC8785",
+    "format": "JWS-COMPACT-DETACHED",
+    "scope": "RDINP-PROFILE-CONTROL-V0.4-DRAFT",
+    "nonce": "nonce-fca68b8f-694d-4391-a5f9-8dac2833cd46",
+    "value": "YESAlpZ8VsUANb4wWMJu5D6CjzLjY_QEsTX1Bl7cJp5rimQJogw-Jv7DbWDbz9Bl1RUCP6yx1QvzeiLWdK3czg"
+  }
+}

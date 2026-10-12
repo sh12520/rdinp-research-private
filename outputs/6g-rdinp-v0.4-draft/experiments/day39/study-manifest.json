@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day39 multi-mechanism event execution",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "bdeaa370551fe8d9727b3b15e27fd5166d4b473b18cfecd72f0a8300dbaeb780"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "9f331a07f018d5914a196027555e23cf381cef0e2b66fc0f14f2715058ef06ae"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-feedback-gap.svg",
+      "sha256": "7c0d05db488d3162b5780066b63f8154e8da0366373d433753ba3d3e92e83005"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-terminal-outcomes.svg",
+      "sha256": "18fd5ea128e7ce551235bb661092b580589b9fe0f25d2fd16174beb6eaf39272"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-corrected-bound-ranges.svg",
+      "sha256": "0decb4af2d58efea3d7279f7522583b50cc43f3a7485247b9aaa43e3647c8095"
+    },
+    {
+      "path": "analysis-output/mode-summary.csv",
+      "sha256": "2a2279ab8ca7b2c8b495940990de264965b27b5895d1aeff8877945f473f0ff9"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "61eb891864713e02938b42861712dba409666534f405cb039899892c898f6fb1"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "cab8fb3827658c7abd7035f0c314dcf2ac81b2d1a0bf03cd8f3a643c0979b9c7"
+    },
+    {
+      "path": "analyze_execution_grid.py",
+      "sha256": "cad0d41db6fda4f14bd61ac6c876b3041d2b167013505e33b799d69f029d9d09"
+    },
+    {
+      "path": "data/execution-grid.csv",
+      "sha256": "15071a9c35a14934d46f078a57ccf511db63da7e16be7bcc062b30fd600d4f2b"
+    },
+    {
+      "path": "data/representative-profile.json",
+      "sha256": "565a0dabfea3db9c8c188103b91946bc4823db1251c55ffb70cbf6c20304e1b1"
+    },
+    {
+      "path": "data/representative-trace.json",
+      "sha256": "b593f67c355d2e3e2042df4497244d7065cde4e12ef55df706142591940bf2ff"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "cfd992d068455112cc8a67db1038b7dfc25a6786d14126a00a156b40708add65"
+    },
+    {
+      "path": "generate_execution_grid.py",
+      "sha256": "cb8120ce9e5f6a2f912af89407f6736f2b82c57eda8316c8fb50a9ed878708f2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "12de181db05e2b4e87ad837b3d9de84c9d631b4d8aaaf2a44cdba97421029ba3"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "a1b2b11b167e757af9d0d32156479f8152b6b6f84f8b526b0fe770d5cf86900c"
+    },
+    {
+      "path": "test_execution_grid.py",
+      "sha256": "a28d6b2e395fda4912cb66f41065b904b018c01b68aac6f72d7406c272cb85ca"
+    },
+    {
+      "path": "Test-MultiMechanismExecution.ps1",
+      "sha256": "2a3e8ce06998e0eaa49940671408b05ce4c8b46ee407cb7c4c0c4adabe332c01"
+    }
+  ]
+}

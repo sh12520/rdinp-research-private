@@ -1,0 +1,118 @@
+{
+  "claimBoundary": "Counts logical request/response families from the current wire-size ledger; no host timing samples or qualification claims.",
+  "clientInitiatedOperationFamilyCount": 11,
+  "inputs": {
+    "checkerSha256": "b57522d9df26ee8465a621401082efb925a1b40bdff473e30a5dcd3d004e239e",
+    "statisticalMath": "rdinp_v3b0_statistical_math.py",
+    "statisticalMathSha256": "fdae79e3a5b2cfb9efc18ffaa26c3bffc2634865f64cd2b2232d4b10e6ef023d",
+    "wireSizeLedger": "rdinp-v3b0-clock-qualification-v3-wire-size-estimates.json",
+    "wireSizeLedgerSha256": "faaa139dcaf32ab5dbbec5923179e273f086f054cac4d2a43cc9d619f95ebf3a"
+  },
+  "operationFamilies": [
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "certificate_start",
+      "requestType": "B0_CERT_START",
+      "responseType": "B0_CERT_START_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "probe",
+      "requestType": "B0_PROBE_REQUEST",
+      "responseType": "B0_PROBE_RESPONSE"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "lifecycle_observe",
+      "requestType": "B0_LIFECYCLE_OBSERVE",
+      "responseType": "B0_LIFECYCLE_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "trial_finish",
+      "requestType": "B0_TRIAL_FINISH",
+      "responseType": "B0_TRIAL_FINISH_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "matrix_finish",
+      "requestType": "B0_MATRIX_FINISH",
+      "responseType": "B0_MATRIX_FINISH_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "finalize_begin",
+      "requestType": "B0_FINALIZE_BEGIN",
+      "responseType": "B0_FINALIZE_BEGIN_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "finalize_sample",
+      "requestType": "B0_FINALIZE_SAMPLE",
+      "responseType": "B0_FINALIZE_SAMPLE_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "finalize_commit",
+      "requestType": "B0_FINALIZE_COMMIT",
+      "responseType": "B0_FINALIZE_RESULT"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "candidate_get",
+      "requestType": "B0_CANDIDATE_GET",
+      "responseType": "B0_CANDIDATE_GET_ACK"
+    },
+    {
+      "initiator": "server_to_client",
+      "operationClassId": "transfer_chunk",
+      "requestType": "B0_TRANSFER_CHUNK",
+      "responseType": "B0_TRANSFER_CHUNK_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "candidate_received",
+      "requestType": "B0_CANDIDATE_RECEIVED",
+      "responseType": "B0_CANDIDATE_RECEIVED_ACK"
+    },
+    {
+      "initiator": "client_to_server",
+      "operationClassId": "candidate_activate",
+      "requestType": "B0_CANDIDATE_ACTIVATE",
+      "responseType": "B0_CANDIDATE_ACTIVATE_ACK"
+    }
+  ],
+  "operationFamilyCount": 12,
+  "serverInitiatedOperationFamilyCount": 1,
+  "status": "INVENTORY_ONLY_NOT_QUALIFICATION",
+  "study": "RDINP V3-B0 timing-claim inventory",
+  "valid": true,
+  "version": "timing-claim-inventory-v2",
+  "wireMessageTypeCount": 24,
+  "zeroViolationSampleSizeExamples": {
+    "assumptions": {
+      "alpha": "0.05",
+      "familyWiseConfidence": "0.95",
+      "independentSamplingUnit": "Not selected; examples are planning arithmetic only",
+      "method": "Bonferroni across M claim units; exact integer inequality; fixed n; zero violations"
+    },
+    "cases": [
+      {
+        "meaning": "joint_D_Rmax",
+        "perClaimMinimumIndependentUnitsAt95PercentFamilyWiseConfidence": {
+          "targetPassProbability99Percent": 546,
+          "targetPassProbability99_9Percent": 5478
+        },
+        "simultaneousClaims": 12
+      },
+      {
+        "meaning": "separate_D_and_Rmax",
+        "perClaimMinimumIndependentUnitsAt95PercentFamilyWiseConfidence": {
+          "targetPassProbability99Percent": 615,
+          "targetPassProbability99_9Percent": 6171
+        },
+        "simultaneousClaims": 24
+      }
+    ]
+  }
+}

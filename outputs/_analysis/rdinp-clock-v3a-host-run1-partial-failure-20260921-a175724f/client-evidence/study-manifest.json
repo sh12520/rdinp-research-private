@@ -1,0 +1,150 @@
+{
+  "attemptTimeoutMs": 250,
+  "backendUdpPort": 46062,
+  "burstBound": 2,
+  "evidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_QUALIFICATION_NOT_KERNEL_LOSS",
+  "externalUdpPort": 46061,
+  "files": [
+    {
+      "bytes": 22820,
+      "path": "analyze_qualification.py",
+      "sha256": "37a622360ba9ed1d7638fc52214ccfcb5b4ea6b5e845638ba70edef1026de32f"
+    },
+    {
+      "bytes": 1739,
+      "path": "build_manifest.py",
+      "sha256": "7fbc2a51405676722bb4c68def4a96d4e1fcb45480e6fdd1c3aa5dd570b9d5bc"
+    },
+    {
+      "bytes": 861,
+      "path": "build_plan.py",
+      "sha256": "e2413a6bd492935297541e9f3a145f1b537ebfcdcfcb1a22b509b70d8494c8d5"
+    },
+    {
+      "bytes": 2693,
+      "path": "common/hash_ledger.py",
+      "sha256": "4ebc6299a76925d7dee82121870fb5cc7fd5eff84c9eae69e4f66a55fab438fe"
+    },
+    {
+      "bytes": 14188,
+      "path": "common/loss_relay.py",
+      "sha256": "76d6b9aa5ae7d334181d6dc0c40544094c8ac9eedb4ef22ef70422347ba0d18b"
+    },
+    {
+      "bytes": 7514,
+      "path": "common/plan.py",
+      "sha256": "2eb00c3ea17d6024f7ee2711f5eea982a0b7e5077ddd86412693ebbf5c8a7c26"
+    },
+    {
+      "bytes": 17884,
+      "path": "common/qualification_client.py",
+      "sha256": "d51ced454eee79ac55de40068a3fd75b6f22fd2307b7dd8cbe5a7e66d367c0cd"
+    },
+    {
+      "bytes": 18113,
+      "path": "common/qualification_server.py",
+      "sha256": "7074d3162966e64ebcc6f1a88e7e6c1436141a34f5756d4deaf1626ac8a7bf87"
+    },
+    {
+      "bytes": 2035,
+      "path": "FORMAL-PROOF.md",
+      "sha256": "544b4f359de080e47ace52ef1cfad8537b7b03e17c0dbadc7174476adfc976e3"
+    },
+    {
+      "bytes": 764,
+      "path": "linux/package-host-evidence-once.sh",
+      "sha256": "3cf0070dd03b9978783aa482bf9fe722f3076385dde55552b6637ce7f3c15e5d"
+    },
+    {
+      "bytes": 615,
+      "path": "linux/preflight.sh",
+      "sha256": "44e2917d2944a73cedf6a8567520be05a9765ea72799e2bcf608441abfe87f4b"
+    },
+    {
+      "bytes": 4890,
+      "path": "linux/run-host-matrix-once.sh",
+      "sha256": "e8ff094da0d392c6579f85ef90c140cce021b4978beb68c8d507cf81d1bfb6ab"
+    },
+    {
+      "bytes": 2989,
+      "path": "PREREGISTRATION.md",
+      "sha256": "76b9dd792ffc34b75753ee16dcf8df07de7ed27e1194bd424b176eaa2e53c186"
+    },
+    {
+      "bytes": 18424,
+      "path": "qualification-plan.json",
+      "sha256": "d99729b7d9ef127a7199c3ed575bcda840843fa5ad7d602ce2670df8588392d6"
+    },
+    {
+      "bytes": 1565,
+      "path": "README.md",
+      "sha256": "572aec49c46f1b41a99bfabcb432fc8047389bd4ece21108704589a4cfc96181"
+    },
+    {
+      "bytes": 1643,
+      "path": "RESEARCH-PROPOSAL.md",
+      "sha256": "3a492e89d687169543d7cb73fd188f3920e836928e0d34835bf12200a1e3a213"
+    },
+    {
+      "bytes": 2197,
+      "path": "RUNBOOK.md",
+      "sha256": "eb9dc97f198978164b0891246334addb47bfb719f5bec873e5dc321a4aa964c0"
+    },
+    {
+      "bytes": 728,
+      "path": "tests/compile_sources.py",
+      "sha256": "004df2d8931b99de9b4f1506526272c778bd0b2737255ee66d33a38c87720f15"
+    },
+    {
+      "bytes": 663,
+      "path": "tests/Parse-PowerShell.ps1",
+      "sha256": "68813e018437b1dc5e9e5e97ce7d4ff9f44c8399831a148959032ac3f0934331"
+    },
+    {
+      "bytes": 7009,
+      "path": "tests/run_loopback_smoke.py",
+      "sha256": "dec8f4c79735559f8f944440d72df8a09af48f3e2ddcc96f16a13718dac807a3"
+    },
+    {
+      "bytes": 7343,
+      "path": "tests/test_v3a.py",
+      "sha256": "1d904e0e6a9623dd8a58ef89a574340f22363997fac30099ea09c7a65dadd594"
+    },
+    {
+      "bytes": 1128,
+      "path": "THREAT-MODEL.md",
+      "sha256": "15a10edbccd444c3f2284197407b54882c1eb909f6b74bd395fcc0ed29faa17b"
+    },
+    {
+      "bytes": 1751,
+      "path": "verify_manifest.py",
+      "sha256": "90beb4ee8d8a70af5ee8f30cd55cf29a18afb116eae3a9988faa24d2005ab1cd"
+    },
+    {
+      "bytes": 5213,
+      "path": "windows/Combine-And-ValidateOnce.ps1",
+      "sha256": "60f3a4b0157f43b84cd3ad992205dcdac4a76bec15f702c61469c7501139e07c"
+    },
+    {
+      "bytes": 1041,
+      "path": "windows/Preflight.ps1",
+      "sha256": "79dcbab675a5422b2214f4d73e254bc19f0b03cb54a0e4ae8ae700ea091d54e5"
+    },
+    {
+      "bytes": 3105,
+      "path": "windows/Run-ClientMatrixOnce.ps1",
+      "sha256": "911808e383e546ed8740acaede1940979475d3ead9b3f55a5247f894a8d66201"
+    }
+  ],
+  "formalClockQualification": false,
+  "matrixDeadlineMs": 120000,
+  "maxAttempts": 9,
+  "planSha256": "6b8d9958b35553ce78512fb0ea931639daff45a01ccc8c05f15287b37c8bfdeb",
+  "privilegeRequired": false,
+  "protocol": "6G-RDINP",
+  "sampleTargetPerTrial": 25,
+  "study": "RDINP cross-host bounded-retry qualification",
+  "trialCount": 24,
+  "trialDeadlineMs": 5000,
+  "version": "retry-qualification-v3a"
+}

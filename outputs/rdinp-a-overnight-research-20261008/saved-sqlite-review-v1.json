@@ -1,0 +1,156 @@
+{
+  "checks": 165,
+  "distinctTimingWitnesses": 5,
+  "domainQualified": false,
+  "experimentsExecuted": 0,
+  "gitHead": null,
+  "issues": [],
+  "limits": [
+    "Private memory SQLite deserialize of saved bytes only, not original protocol execution or crash experiment.",
+    "Event and timing records are controlled saved inputs, not authenticated actual clock or persistence linearization.",
+    "Same unauthenticated DB consistency/digest arithmetic does not prove original signing, durable execution, or Byzantine resistance.",
+    "Restricted ASCII integer preimage review is not a general JCS/signature conformance result."
+  ],
+  "observationCount": 8,
+  "originalFilesModified": 0,
+  "originalProgramsExecuted": 0,
+  "originalTestsExecuted": 0,
+  "protocolComplete": false,
+  "recordVersion": "RDINP-A-SAVED-SQLITE-REVIEW-V1",
+  "recordedAtUtc": "2026-10-08T08:18:22.012378+00:00",
+  "results": [
+    {
+      "checkRelativeToExpiry": -10,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "bc13b20a5a8a647649d8f674f3ca9ea35e4f0c6cf4d2a09014a767865624e4bf",
+      "durableRelativeToExpiry": -10,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 0,
+      "observationSha256": "171e4660a68a4d2dbee7a3d347f32980f3d5870c12d2a2fb1f9c3fe022c5e772",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": false,
+      "writeRelativeToExpiry": -10
+    },
+    {
+      "checkRelativeToExpiry": -10,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "8405959959fd09b101c2f564d8814c65cc5aa4eaf42e2ad2bdd569e531d6b4b1",
+      "durableRelativeToExpiry": -10,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 1,
+      "observationSha256": "171e4660a68a4d2dbee7a3d347f32980f3d5870c12d2a2fb1f9c3fe022c5e772",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": false,
+      "writeRelativeToExpiry": -10
+    },
+    {
+      "checkRelativeToExpiry": -10,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "661098e0ef80619e43b4b6b7842a4cf89dd391612ca0288a68479bca3627f6ac",
+      "durableRelativeToExpiry": -10,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 2,
+      "observationSha256": "171e4660a68a4d2dbee7a3d347f32980f3d5870c12d2a2fb1f9c3fe022c5e772",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": false,
+      "writeRelativeToExpiry": -10
+    },
+    {
+      "checkRelativeToExpiry": -10,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "cc4fff6134f410c5e1b97ad75b8ab88f30591948fbf8b45f6799d5dce48a38ff",
+      "durableRelativeToExpiry": -10,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 3,
+      "observationSha256": "171e4660a68a4d2dbee7a3d347f32980f3d5870c12d2a2fb1f9c3fe022c5e772",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": false,
+      "writeRelativeToExpiry": -10
+    },
+    {
+      "checkRelativeToExpiry": -1,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "872de7d62ba40feb75d3800c47d517161562b5a0017061508de7cf3e064f040d",
+      "durableRelativeToExpiry": 0,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 4,
+      "observationSha256": "260a589b9f78be4246c935d1f2c72ee67feccf3a4ff92b19b6b4e68ecc497ed1",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": true,
+      "writeRelativeToExpiry": 0
+    },
+    {
+      "checkRelativeToExpiry": -1,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "c59aed190c858d56bb7fd2f624a04d5e12e73bdaee6b1c15619309e3a9285f8e",
+      "durableRelativeToExpiry": 1,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 5,
+      "observationSha256": "97f9ed5dc91fbe708893a312c27b924ea7a5fb32179deabe233e4b049ca8e317",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": true,
+      "writeRelativeToExpiry": 1
+    },
+    {
+      "checkRelativeToExpiry": -1,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "fc6ced7b25713ff8563d0c4bf4f6edc1576c371e831c306534ba626d1d06a6d3",
+      "durableRelativeToExpiry": 0,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 6,
+      "observationSha256": "263bc5a21e2be629cad5d2800facf50c60e4419d71a4dc5961e9f00e1a35c7f9",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": true,
+      "writeRelativeToExpiry": -1
+    },
+    {
+      "checkRelativeToExpiry": -1,
+      "commitEffectJournalCount": 1,
+      "databaseSnapshotSha256": "c9e48d9fbc761e75e295da45f2941fe12c49377a97832b67d36e8e771aa636fd",
+      "durableRelativeToExpiry": 1,
+      "handledPhases": [
+        "COMMIT_INITIAL",
+        "COMMIT_REPLAY",
+        "INTENT_INITIAL"
+      ],
+      "index": 7,
+      "observationSha256": "bc72245967174eccb64ce3aa6e309d0b5961e136303eb8df7246feb11be5c932",
+      "storedStatus": "CONFIRMED",
+      "strictDurableCounterexample": true,
+      "writeRelativeToExpiry": -1
+    }
+  ],
+  "sourceRunPath": "outputs/rdinp-v05-commit-lease-tail-audit-candidate-v1/local-run-v2-20261008.json",
+  "sourceRunSha256": "b9be4f01341556d78b36a8e9c220c27636becbd168e5aecb282797ebeacfeab0",
+  "status": "PASS_WITH_EXPLICIT_SCOPE_LIMITS",
+  "strictDurableCounterexamples": 4,
+  "validatorSourceSha256": "c25679a3c7068e66ac5534e9dfd8202873c22639fab9038e9bb33dfe7e0a64c9"
+}

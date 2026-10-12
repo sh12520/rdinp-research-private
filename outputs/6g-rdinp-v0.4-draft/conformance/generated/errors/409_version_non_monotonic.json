@@ -1,0 +1,9 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "error": {
+    "code": "PROFILE_VERSION_NON_MONOTONIC",
+    "detail": "profileVersion must increment by exactly one",
+    "requestMessageId": "00000000-0000-4000-8000-000000000107"
+  }
+}

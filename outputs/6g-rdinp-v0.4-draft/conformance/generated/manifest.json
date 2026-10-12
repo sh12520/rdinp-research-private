@@ -1,0 +1,34 @@
+{
+  "validControlVectors": 3,
+  "invalidControlVectors": 6,
+  "validErrorVectors": 5,
+  "validDistributedCommitVectors": 3,
+  "invalidDistributedCommitVectors": 1,
+  "apiErrorCases": [
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "code": "AUTHENTICATION_FAILED"
+    },
+    {
+      "name": "digest-mismatch",
+      "status": 400,
+      "code": "DIGEST_MISMATCH"
+    },
+    {
+      "name": "expired",
+      "status": 410,
+      "code": "PROFILE_CONTROL_EXPIRED"
+    },
+    {
+      "name": "contract-unavailable",
+      "status": 422,
+      "code": "LOWER_LAYER_CONTRACT_UNAVAILABLE"
+    },
+    {
+      "name": "version-conflict",
+      "status": 409,
+      "code": "PROFILE_VERSION_NON_MONOTONIC"
+    }
+  ]
+}

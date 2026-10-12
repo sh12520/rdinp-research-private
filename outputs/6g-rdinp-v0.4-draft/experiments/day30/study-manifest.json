@@ -1,0 +1,70 @@
+{
+  "study": "RDINP Day30 multiprocess fault injection",
+  "generatedOn": "2026-09-10",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "05768c72500033d2dc3af4e96e8ed64b19cb81c117e9c417d91598e3053b50ff"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "b827539929a6eee6de48db2cc06ed9129ca58ebd09719a6e784dd1dc56224b84"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-scenario-gates.svg",
+      "sha256": "712c8944202cede091d12a64f2a031b60691ffae9cfb18f5cd5a893aec4c2d2f"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-diagnostic-wall-time.svg",
+      "sha256": "02d589f328a048858f509d77e90c0fc92f9ed7a155d0561d208b7e6ed3d6a669"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "6a0073f8b541159dc5384faddbebcca4681c65326ac401b7ff9a62893a055a2b"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "83920855d858eddb7ecf1bb91edc3ca90bda24d94e9e3ab91dd1470c63eca39f"
+    },
+    {
+      "path": "data/multiprocess-fault-results.csv",
+      "sha256": "06eeed12facaa908be8856bb0e4c23735811d3bb4a48a58a6339876eb5ba7eec"
+    },
+    {
+      "path": "README.md",
+      "sha256": "34a0175c9753aa638630a4d29dece9bff5d8a343647482b03a69ba09be79fb9c"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "fc258b5af7f16467ce330f3e247b43a9b1a9d3c148f931a09c5db46dbdc05fcd"
+    },
+    {
+      "path": "rpc_coordinator_worker.py",
+      "sha256": "b2bdde789ba75a53aecd469c629d8c7661b32ac1932864b59c7a2715a0886836"
+    },
+    {
+      "path": "rpc_process_cluster.py",
+      "sha256": "f1f1c39f28536674e9b583d544cbf53faff235cf927665d5541d01fc8d3cdbda"
+    },
+    {
+      "path": "rpc_replica_server.py",
+      "sha256": "60a782f63a9dc477ea379005cadb5c19b0eb0e0c0d1b4fff31bf495e8d73cbc6"
+    },
+    {
+      "path": "run_multiprocess_fault_study.py",
+      "sha256": "4dc0aa5fa5b25ac7ebeef7081cef9785cb80b0442b93932e8635c3e221fce806"
+    },
+    {
+      "path": "scenario-matrix.md",
+      "sha256": "90d6bb2635f26ffb8890842433181c67ec9f8ab69f7ced72a4e27b73eb3bc33c"
+    },
+    {
+      "path": "Test-MultiprocessFaultStudy.ps1",
+      "sha256": "4b0b23737a9712c4013c4d9fe113015cc113c40c4aadb527df740187dadb62c5"
+    },
+    {
+      "path": "test_rpc_process_cluster.py",
+      "sha256": "55165f06005b2fd423fa05745727605a0a1987021e4f3a717fb2453c8342716c"
+    }
+  ]
+}

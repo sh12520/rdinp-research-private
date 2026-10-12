@@ -1,0 +1,14 @@
+{
+  "CLIENT-COMPLETE": "b03936290d303fffba153dd1dd347c1f7dbb31c1e564af84d2a72050d6e9ede7",
+  "client-certificate.json": "54c5b5da76c1040a6eb3631307933bfc2cf38a5bc66530000d4ac65b40a657f5",
+  "client-clock-context.txt": "6b12b117859a48a97920603a9903cb2a03bc739212227caeadb87949af6afe59",
+  "client-run.meta": "06345dcb6cc5975d8541c0def24e09f7f07fbf3796d88378108896a69821cf86",
+  "rdinp-clock-server-run1-evidence.tar.gz": "96369f9dd22a85286fe835fe05a94d1d9e9ee50dde308bb91bed287e27fb1093",
+  "rdinp-clock-server-run1-evidence.tar.gz.sha256": "772d3a05560f09ed99a783f68df5c6e79d39755b222a117c50b954e050339cd9",
+  "server-raw/common/clock_probe_server.py": "e8e7ad585e7cd700249832ed28db6f4c7e7c4975ae3879260e996b475be3597a",
+  "server-raw/data/server-clock-context.txt": "8b58a719e5363b59eff0b1659a234204333d09d48f310d24175356216e2a140d",
+  "server-raw/data/server-probes.jsonl": "18fd810fdefe6f9f1e2f02f42d18305c4c6226a0db31cecf73da63dcff1039ee",
+  "server-raw/linux/run-server-once.sh": "b7473a017687e839d9f2a3ff86e7f9106dd4f602063e26e415064b160d34f54d",
+  "server-raw/study-manifest.json": "64a190b4d13fd222369bcb3044a42f22b919b54a74ea00068f8cecf0b69b1f85",
+  "server-terminal.png": "03a764227854486e6de421d5f6fe37eaeb22dd1c6b5aab2b084f665a11d6af82"
+}

@@ -1,0 +1,100 @@
+{
+  "study": "RDINP Day39 multi-mechanism event execution",
+  "executions": 19008,
+  "baseProfiles": 864,
+  "outcomes": {
+    "LEARNED": 13824,
+    "DEADLINE_EXPIRED": 760,
+    "ASSUMPTION_BOUND_EXCEEDED": 2696,
+    "FEC_DECODE_FAILED": 1728
+  },
+  "inContract": {
+    "executions": 13824,
+    "learnedByCorrectedBound": 13824,
+    "singleLearnWrite": 13824
+  },
+  "ePlusOne": {
+    "executions": 3456,
+    "failClosedByDeadline": 3456,
+    "noDecisionInference": 3456
+  },
+  "fecDecodeFailure": {
+    "executions": 1728,
+    "failClosed": 1728
+  },
+  "feedbackGap": {
+    "positiveFeedbackExecutions": 2304,
+    "day38BaseBoundViolated": 2304,
+    "correctedEquality": 3456,
+    "byControlLossBound": {
+      "0": {
+        "executions": 1152,
+        "minGapMs": 0,
+        "medianGapMs": 0.0,
+        "maxGapMs": 0,
+        "exceedsBaseBound": 0
+      },
+      "1": {
+        "executions": 1152,
+        "minGapMs": 4,
+        "medianGapMs": 4.0,
+        "maxGapMs": 4,
+        "exceedsBaseBound": 1152
+      },
+      "2": {
+        "executions": 1152,
+        "minGapMs": 8,
+        "medianGapMs": 8.0,
+        "maxGapMs": 8,
+        "exceedsBaseBound": 1152
+      }
+    }
+  },
+  "byMode": {
+    "WHOLE_MESSAGE_ARQ": {
+      "executions": 4320,
+      "profiles": 864,
+      "correctedBoundMs": {
+        "min": 22,
+        "median": 54.0,
+        "max": 113
+      },
+      "learned": 3456,
+      "failClosed": 864
+    },
+    "SEQUENTIAL_FRAGMENT_ARQ": {
+      "executions": 4320,
+      "profiles": 864,
+      "correctedBoundMs": {
+        "min": 22,
+        "median": 70.5,
+        "max": 198
+      },
+      "learned": 3456,
+      "failClosed": 864
+    },
+    "BLOCK_FEC": {
+      "executions": 5184,
+      "profiles": 864,
+      "correctedBoundMs": {
+        "min": 10,
+        "median": 29.0,
+        "max": 65
+      },
+      "learned": 3456,
+      "failClosed": 1728
+    },
+    "HYBRID_FEC_ARQ": {
+      "executions": 5184,
+      "profiles": 864,
+      "correctedBoundMs": {
+        "min": 10,
+        "median": 29.0,
+        "max": 69
+      },
+      "learned": 3456,
+      "failClosed": 1728
+    }
+  },
+  "claimBoundary": "Deterministic event-model validation under declared erasure and feedback-loss bounds; not measured radio or FEC hardware WCET evidence."
+}

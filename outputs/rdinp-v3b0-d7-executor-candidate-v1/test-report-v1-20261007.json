@@ -1,0 +1,170 @@
+{
+  "recordVersion": "RDINP-D7-EXECUTOR-CANDIDATE-LOCAL-TEST-V1-20261007",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "status": "PASS_SCOPED_LOCAL_SYNTHETIC_ONLY",
+  "verification": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest test_d7_executor_v1 -q",
+    "cwd": "outputs/rdinp-v3b0-d7-executor-candidate-v1",
+    "sessionId": 59473,
+    "testsRun": 10,
+    "durationSeconds": 10.779,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "liveHandleTerminalObserved": true,
+    "terminalText": "Ran 10 tests in 10.779s\nOK",
+    "restartedWhileLive": false,
+    "sourceChangedDuringFinalRun": false,
+    "nodeIdentityProcesses": {
+      "positive": 1,
+      "negative": 2,
+      "positiveExitCode": 0,
+      "negativeExitCode": 1,
+      "negativeIdentityCompatible": false,
+      "identityAndSourceSchemaOnly": true,
+      "independentLedgerExecutionOrMetricsReplay": false
+    },
+    "scope": "Only new isolated executor candidate unit tests, local temporary fixture files and actual Node identity-auditor processes. Includes mocks for negative child contracts; not a formal/real-network experiment."
+  },
+  "developmentEvidence": [
+    {
+      "sessionId": 38534,
+      "testsRun": 9,
+      "durationSeconds": 9.252,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "terminalText": "Ran 9 tests in 9.252s\nOK",
+      "isFinalSnapshot": false,
+      "changesBeforeFinalRun": "Added pinned closed legacy-block shape validation and its rehashed unknown-field negatives; added independent Node evaluation-chain checks."
+    }
+  ],
+  "contract": {
+    "mandatoryParameters": {
+      "build_execution_row_bytes": 13,
+      "aggregate_execution_rows_bytes": 8
+    },
+    "directRuntimePins": 20,
+    "closedRowRequiredFields": 19,
+    "identityFields": [
+      "claimId",
+      "operationClassId",
+      "stratumId",
+      "runtimeStratumId",
+      "faultStratumId",
+      "claimMetric",
+      "independentBlockId"
+    ],
+    "fullClaimPassedWithoutStripping": true,
+    "fullClaimDigestCompared": true,
+    "externalRegistryPlanBytesPinsMandatory": true,
+    "preregistrationAndThreeSourceBytesMandatory": true,
+    "actualLegacyBuilderInvokedOnTempFixtures": true,
+    "legacyFrozenRegistryResolverUsed": false,
+    "omittedPlanRowsRemainMissingEvidence": true,
+    "syntheticMetricFailureAcceptedAsFailureResult": true,
+    "invalidRowsPublishNoPartialEvaluation": true,
+    "maxInputBytes": 16777216,
+    "maxPlanAndRowCount": 4096,
+    "privateSourceMapReusedByFinalAudit": true,
+    "identityInLegacyRawLedgerObserved": false,
+    "executionAuthenticated": false,
+    "rawLedgerSnapshotAtomic": false,
+    "statisticalConclusionComputed": false,
+    "hostEvidenceQualified": false,
+    "faultStratumSemanticsVerified": false,
+    "sourceStratumExecutionVerified": false,
+    "blockIndependenceVerified": false,
+    "statisticalClaimQualified": false,
+    "approvalVerified": false,
+    "productionMigrationComplete": false,
+    "d11LatchPolicyQualified": false
+  },
+  "testMethods": [
+    "test_actual_builder_receives_full_claim_and_distinct_source_strata_survive",
+    "test_empty_rows_keep_denominator_and_actual_metric_failure_remains_synthetic",
+    "test_each_seven_field_drift_rejected_without_builder_call",
+    "test_duplicates_extras_and_missing_identity_never_publish_partial_evaluation",
+    "test_all_dependency_pins_fail_before_builder_and_source_gate_is_mandatory",
+    "test_builder_diagnostics_missing_raised_stripped_and_wrong_identity_rejected",
+    "test_row_raw_diagnostic_hash_verdict_source_and_promotions_fail_closed",
+    "test_private_source_snapshot_used_for_final_chain_and_remote_root_rejected",
+    "test_external_registry_and_plan_pin_and_complete_schema_chain_required",
+    "test_actual_node_audits_generated_evaluation_and_rejects_identity_and_promotion"
+  ],
+  "sha256": {
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d",
+    "../verify_rdinp_v3b0_timing_evidence_manifest.py": "82726e048a43dca129f02cc6b81a01d611c9c8ad5997b8e86e2af25066fdcc13",
+    "../rdinp-v3b0-operation-timing-ledger-event-candidate.schema.json": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "../rdinp-v3b0-clock-qualification-v3-retry-timing-profile-candidate-v1-20260923.json": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "../rdinp-v3b0-operation-timing-block-evidence.schema.json": "2912d267dc81fd23931901fa2ce56e9f9bf46e5d575e47c1bd4961e11776d787",
+    "../rdinp-v3b0-d7-registry-v3-candidate/registered-claim-registry-v3-candidate.schema.json": "2818d3e17d5b37eddb163a6574ad6387c6a6cafe95bbb13f273f9896a41857c6",
+    "../rdinp-v3b0-clock-qualification-v3-timing-claim-inventory-v3-20260924.json": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "../join_rdinp_v3b0_endpoint_operation_ledgers.py": "59e6e64e3b563e6b943bd190c9a8b83ebb4132e19a18399737db1344b9697ae2",
+    "../rdinp-v3b0-d7-registry-v3-candidate/fault-identity-plan-v3-candidate.schema.json": "c1da480d7c5f34b4201ebc1066b68989734e9f0b859216b7111ab852fe9d0597",
+    "d7-execution-row-v1-candidate.schema.json": "05daf6ea65ccd367c95440c8022b314291458f7c06e9a6fee344e3f5808e417e",
+    "../rdinp-v3b0-timing-evidence-manifest.schema.json": "8344dee4529f2cac92638b48e7f72637140a574bd795a3ecfa4c9a692120ba9e",
+    "../rdinp-v3b0-clock-qualification-v3-preregistration-draft.md": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "../verify_rdinp_v3b0_timing_event_ledger.py": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "../rdinp-v3b0-clock-qualification-v3-retry-timing-profile.schema.json": "f7e3dbe618323a94b1672d6ea61f24118268b51311c492e852ee04aa8f72beef",
+    "../rdinp-v3b0-d7-registry-v3-candidate/fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002",
+    "../verify_rdinp_v3b0_operation_timing_block.py": "11caee4dd2f0f87dbe20d8bc91bae811c6b13f0c84e6bbfcfe3d44660280137f",
+    "../build_rdinp_v3b0_operation_timing_block.py": "9325aed708abbbedea1b997573bf727f5f095b8b27fc6709ca7cb9a46414c4c3",
+    "../aggregate_rdinp_v3b0_block_plan.py": "b33f7b643cf1d6a1d8b632eeea1e9d37531110ec3cd2112ff8cfcf6fae23710e",
+    "../rdinp-v3b0-d7-registry-v3-candidate/d7_identity_chain_v3.py": "a8ebb71d1540a9cf1f12ea9efec31a047beea653ca6e0fb0833bf7ea320fb2cd",
+    "../reduce_rdinp_v3b0_operation_timing_ledger.py": "b75c854a9c33dce3e5e64aa07d7c40987f7a8c775fc5086600e72dc3ec72d0ea",
+    "d7_executor_v1.py": "dfcf224d58d5070190809882473471a474e4a304a57157a10e773818f4f664d2",
+    "test_d7_executor_v1.py": "55ce57d3770916adae944937dd662c9f74285aaed2636af5c9aa3292c9f71d9f",
+    "../test_rdinp_v3b0_block_builder.py": "c9b0db8b071042ef1d9201f7d88b654573f0b1248e76ed873038bfb3fbc58d51",
+    "../rdinp-v3b0-d7-registry-v3-candidate/test_d7_identity_chain_v3.py": "be578a0aae9199d3f1250fe19c9508f9550131bf66e287f30e937bcbccce3691",
+    "../rdinp-v3b0-d7-registry-v3-candidate/verify_identity_chain_v3_node.js": "467547df580707ee394a109754e52c001e97d97603d4ca3389066fb751f2a172",
+    "../rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json": "e38424b3f8dd42e3f57ec1f520d046c1adc86517d3e4b96cfe12dcd4e9088dae",
+    "../rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "../rdinp-final-goal-v1-20260924.md": "d48658da21471ff21b6058105ca8d1cc774f1e06bc1750dd46cc39f7ca15200e",
+    "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md": "1e263d5e9a75702acefce249a1dbfa8d1eee03df00d5312de6810a2c42b835b2",
+    "../rdinp-v05-d7-executor-identity-compatibility-audit-v1-20261007.json": "f5de8c882c462fed456d8826e51948f053d414a476da9ca4f8a2ac27b25c7f9b",
+    "../rdinp-v05-d7-executor-identity-migration-candidate-v1-20261007.md": "d3a4397c526ba7b58e5a061ca3bdce15242c00bbcf6d933fb42851678742abc4",
+    "../6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json": "9365fc836fe832323877ff586aef43516d796d429b312d812ca0f4e096617797",
+    "../6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v15-20261007.md": "8b2e01d40499139822d47e4dc8f66d8e1fa04a0f45ab967e65ddf635b488813b",
+    "../6g-rdinp-v0.5-reliability-candidate/LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md": "5d33e1242dfd1f425fd63f2e17ab092eb4d8d1de241d36e86c25f20f01b332a1"
+  },
+  "preservationChecks": {
+    "full513": {
+      "pins": 132,
+      "unchanged": true,
+      "errors": []
+    },
+    "d7v3": {
+      "pins": 7,
+      "unchanged": true,
+      "errors": []
+    },
+    "owner": {
+      "approved": false,
+      "protocolDecisionFrozen": false,
+      "formalHostRunAllowed": false
+    },
+    "productionSchemaAndEnumsChanged": false,
+    "oldSnapshotsOverwritten": false,
+    "oldSuitesRerun": false,
+    "newSuitePartOfHistorical513": false,
+    "countsAreIndependentScientificSamples": false
+  },
+  "limits": [
+    "Encoded caller diagnostics can be made self-consistent; SHA/Schema/identity comparison is not authenticated execution.",
+    "Old raw ledgers omit source-stratum/fault-stratum IDs; new envelope IDs are declared registered context, not observed fault implementation.",
+    "Old successful-response metric ends at semantic decision, not a qualified D11 atomic latch.",
+    "No implicit V0.5 INTENT to V3-B0 PROBE mapping.",
+    "Full endpoint migration, scientific independence, actual bounds and owner approval remain absent."
+  ],
+  "remainingBlockers": [
+    "D1–D11 owner decisions including R2+L2 late-reply policy",
+    "D7 raw-ledger capture identity, fault semantics and statistical block design",
+    "Real D/Rmax, clock/trust/capture/resource bounds",
+    "Formal cross-host qualification"
+  ],
+  "nextAction": "Advance only isolated local raw-ledger identity or independent execution-row projection; keep production migration, scientific choices and remote/formal experiments gated.",
+  "sourcePinsRecheckedAtUtc": "2026-10-07T10:57:28Z"
+}

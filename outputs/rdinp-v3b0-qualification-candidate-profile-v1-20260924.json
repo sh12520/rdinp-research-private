@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "rdinp-v3b0-qualification-candidate-profile-v1",
+  "profileId": "RDINP-V3-B0-CROSS-HOST-CANDIDATE-20260924",
+  "status": "CANDIDATE_FOR_REVIEW",
+  "approved": false,
+  "scope": {
+    "networkModel": "PER_DIRECTION_AT_MOST_B_CONSECUTIVE_DATAGRAM_LOSSES",
+    "evidenceClass": "CROSS_HOST_IMPLEMENTATION_QUALIFICATION_CANDIDATE_NOT_NETWORK_WCET",
+    "deterministicGuaranteeScope": "ONLY_IF_REGISTERED_LOSS_AND_RUNTIME_D_RMAX_BOUNDS_HOLD"
+  },
+  "v2FailureRemediation": [
+    {
+      "failureId": "OVERSIZED_FINALIZATION_DATAGRAMS",
+      "candidateMitigation": "Split each finalized sample into its own bounded message and transfer candidate material in bounded chunks; enforce the canonical UTF-8 byte cap before every endpoint sendto."
+    },
+    {
+      "failureId": "PORT_ONLY_CAPTURE_MISSES_NONINITIAL_FRAGMENTS",
+      "candidateMitigation": "Use a capture filter that also retains non-initial IPv4 fragments, and invalidate the host attempt if any fragment, truncation, unexpected packet, or missing capture record is observed."
+    },
+    {
+      "failureId": "HOST_RUNNER_LIFECYCLE_OR_TERMINAL_MARKER_INCOMPLETE",
+      "candidateMitigation": "Record launcher and actual tcpdump PIDs separately, verify argv from /proc, stop and wait for the actual capture process after bounded drain, and emit HOST-SUCCESS only after all children and namespaces are verified gone."
+    },
+    {
+      "failureId": "FIXED_SEND_COUNT_CONFUSES_RETRY_WITH_FAULT_INJECTION",
+      "candidateMitigation": "Derive observed probe attempts from the client ledger; validate planned injected fault counters separately and preserve every observed legal retry in the denominator."
+    }
+  ],
+  "transport": {
+    "protocol": "UDP",
+    "ipFamily": "IPv4",
+    "maxApplicationUdpPayloadBytes": 1000,
+    "fragmentPolicy": "FORBID_AND_FAIL_HOST_ATTEMPT",
+    "runtimeSendGuard": "SERIALIZE_CANONICAL_UTF8_THEN_CHECK_LENGTH_BEFORE_EVERY_SENDTO"
+  },
+  "retry": {
+    "maxConsecutiveLossPerDirection": 2,
+    "maxAttempts": 9,
+    "rtoByClassMs": {
+      "ordinary": 250,
+      "freshnessCriticalLifecycle": 80
+    },
+    "attemptRetirement": "RETIRE_AT_RTO_CANDIDATE_B",
+    "deadlineAnchor": "FIRST_SUCCESSFUL_SENDTO_RETURN_ON_LOCAL_MONOTONIC_CLOCK",
+    "deadlineFormula": "operationStartMonoNs + maxAttempts * classRtoNs",
+    "deadlineImmutable": true,
+    "attemptQualificationCutoff": "min(matchedSendtoReturnMonoNs + classRtoNs, operationDeadlineMonoNs)",
+    "strictBoundary": "terminalLatchMonoNs < both matchedAttemptCutoffMonoNs and operationDeadlineMonoNs"
+  },
+  "retryAccounting": {
+    "maxAttemptsSource": "FROZEN_PROFILE_CAP",
+    "attemptSeries": "CONTIGUOUS_OBSERVED_SEND_LEDGER_PER_LOGICAL_OPERATION_FROM_1",
+    "plannedFaultEventIdentity": "TRIAL_ID_LOGICAL_OPERATION_ID_MESSAGE_TYPE_DIRECTION_ATTEMPT_REFERENCE",
+    "plannedFaultActivation": "EXACT_TRIAL_OPERATION_MESSAGE_TYPE_DIRECTION_ATTEMPT_MULTISET",
+    "attemptReferenceMapId": "RDINP-V3B0-MESSAGE-ATTEMPT-REFERENCE-MAP-V1-20260924",
+    "attemptReferenceNormalization": "ATTEMPT_REFERENCE_FROM_PINNED_MESSAGE_TYPE_SCHEMA_FIELD_PRESERVE_RAW_FIELD",
+    "actualRetryCount": "DERIVE_AS_OBSERVED_SENDS_MINUS_INITIAL_SEND",
+    "plannedAndUnplannedLosses": "DISTINCT_COUNTERS_WITH_REGISTERED_BURST_RECOMPUTATION",
+    "fixedTotalSendCountGate": false,
+    "denominatorPolicy": "RETAIN_EVERY_PREREGISTERED_LOGICAL_OPERATION_INCLUDING_FAIL_CLOSED",
+    "stopAfterTerminalSuccess": true
+  },
+  "terminalSemantics": {
+    "linearizationPoint": "ATOMIC_TERMINAL_LATCH_CANDIDATE_L2",
+    "rmaxEndpoint": "CLIENT_TERMINAL_LATCH",
+    "clockDomain": "PER_HOST_MONOTONIC_NO_CROSS_HOST_SUBTRACTION",
+    "sampleLatchTimeInsideCriticalSection": true,
+    "tieBreak": "UNIQUE_OPERATION_LOCAL_ORDINAL_ASSIGNED_UNDER_LATCH_LOCK",
+    "recordedTimepoints": [
+      "receiveMonoNs",
+      "semanticDecisionMonoNs",
+      "terminalLatchMonoNs"
+    ],
+    "winnerCount": "AT_MOST_ONE_PER_LOGICAL_OPERATION",
+    "lateResponse": "RETIRED_OR_DEADLINE_EXPIRED_ATTEMPT_CANNOT_WIN",
+    "terminalAbsorption": "POST_TERMINAL_PACKETS_CANNOT_MUTATE_STATE; CONFLICTING_EVIDENCE_INVALIDATES_QUALIFICATION"
+  },
+  "serverState": {
+    "replicationMode": "SINGLE_AUTHORITATIVE_STORE_CANDIDATE_V1",
+    "probeCommitBeforeSuccessResponse": true,
+    "finishReadConsistency": "LINEARIZABLE_READ_YOUR_WRITES",
+    "finishSnapshotAndTerminalLatch": "ONE_SERIALIZABLE_TRANSACTION_OR_EQUIVALENT_ATOMIC_STATE_TRANSITION",
+    "commitTimeoutBehavior": "FAIL_CLOSED_BEFORE_IMMUTABLE_OPERATION_DEADLINE",
+    "durableReplay": "COMMIT_TERMINAL_RESULT_BEFORE_ACK_AND_REPLAY_IDENTICAL_SEMANTICS"
+  },
+  "capture": {
+    "filterProfile": "IPV4_UDP_PORTS_PLUS_NONINITIAL_FRAGMENTS_V1",
+    "filter": "ip proto 17 and (udp port 46071 or udp port 46072 or (ip[6:2] & 0x1fff != 0))",
+    "includeNoninitialIpv4Fragments": true,
+    "rejectAnyFragment": true,
+    "immediateMode": true,
+    "captureDrainBounded": true,
+    "verifyActualTcpdumpPid": "READ_ARGV_FROM_PROC_PID_CMDLINE_AND_WAIT_FOR_THAT_PID",
+    "countersMustMatchPcapRecords": true,
+    "kernelDropsAllowed": 0,
+    "hostSuccessAfterCleanupOnly": true
+  },
+  "runtimeBounds": {
+    "status": "UNPROVEN",
+    "maxRetryDispatchLagNs": null,
+    "maxSuccessfulResponseLatencyNs": null,
+    "requiredStrictSlackFormula": "8 * D + Rmax < RTO",
+    "qualificationEligible": false
+  },
+  "qualificationGate": {
+    "formalHostRunAllowed": false,
+    "requiresResearchOwnerApproval": true,
+    "requiresWindowsAndServerCoordination": true,
+    "requiresTargetRuntimeAndEndpointProof": true
+  }
+}

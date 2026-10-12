@@ -1,0 +1,18 @@
+{
+  "artifact": "Post-save validation of V2 automatic evidence checkpoint and candidate index",
+  "version": "v1-20261007",
+  "status": "PASS_LOCAL_METADATA_ONLY",
+  "report": "cross-runtime-signed-trace-resource-test-report-v3-20261007.json",
+  "reportSha256": "533b9d7dc66d05307784922d963e9da9d7476b37b17ef22af6822b3e6409a82b",
+  "index": "PROTOCOL-CONFORMANCE-INDEX-v14-20261007.md",
+  "indexSha256": "fdb5697bfc1fc5ae50b14159e0d6f26d5107192dec583e9b519ef2206e1514ea",
+  "sourceAndHistoricalPinsVerified": 116,
+  "localMarkdownReferencesVerified": 15,
+  "errors": [],
+  "currentFullSuiteCompletionAttested": false,
+  "fullSuiteSessionId": 66259,
+  "fullSuiteOwnedProcessId": 95076,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "preservedPreviousSnapshots": true,
+  "noProductionSchemaOrEnumChanges": true
+}

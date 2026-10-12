@@ -1,0 +1,26 @@
+{
+  "study": "RDINP Day54 retry timer semantics decision",
+  "generatedOn": "2026-09-14",
+  "options": 3,
+  "selected": "ABSOLUTE_RETRY_SCHEDULE",
+  "selectedScore": 28,
+  "maximumScore": 30,
+  "boundaryVectors": 12,
+  "boundaryVectorsPassed": 12,
+  "counterexamples": 5,
+  "day53GapRangeMs": [
+    80,
+    160
+  ],
+  "candidateSchemaValidated": true,
+  "productionSchemaChanged": false,
+  "integrationRemediation": {
+    "failedGate": "candidate JSON Schema validation inside Python unit test",
+    "observedError": "ModuleNotFoundError: No module named 'jsonschema'",
+    "protocolArtifactsGeneratedBeforeFailure": true,
+    "rootCause": "UNDECLARED_PYTHON_TEST_DEPENDENCY",
+    "remediation": "Removed the third-party import, retained formula assertions in Python, and moved Draft 2020-12 validation to PowerShell Test-Json already used by the repository conformance suite.",
+    "claimBoundary": "The dependency failure did not test or falsify the timer semantics; the repaired pipeline must still validate all candidates and boundary vectors."
+  },
+  "decisionBoundary": "Candidate only until Day55 executable scheduling and Day56 formal refinement pass."
+}

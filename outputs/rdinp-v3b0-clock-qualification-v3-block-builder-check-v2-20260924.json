@@ -1,0 +1,32 @@
+{
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "blockSchemaSha256": "ebd178a1f11037f2514f2d1508fcf1a26fcd3e1d53724d511aeff658c4b3d40b",
+    "blockVerifierSha256": "11caee4dd2f0f87dbe20d8bc91bae811c6b13f0c84e6bbfcfe3d44660280137f",
+    "builderSha256": "e1f6b6207e63aa686ad611f5c6d9be071453dd1273d6df4a2a354a04fce11612",
+    "endpointJoinerSha256": "59e6e64e3b563e6b943bd190c9a8b83ebb4132e19a18399737db1344b9697ae2",
+    "eventParserSha256": "7bc3e84ab520e0aebb00ad8dd3158ea247b90dffd312facb9180e3580ed28f29",
+    "inventorySha256": "c28a64417c376521895f816d46bca8e3908ffa925989eda15161fa74722a495a",
+    "manifestVerifierSha256": "82726e048a43dca129f02cc6b81a01d611c9c8ad5997b8e86e2af25066fdcc13",
+    "operationReducerSha256": "de688a8d6dca6f91d238508aff746d95561c90bbff21a981552e5c346dc1e1b7",
+    "preregistrationSha256": "ff91ba7cb12b2ce4dde582375777da287f3db38838f96af4d61c32277b96fb44",
+    "profileSchemaSha256": "f7e3dbe618323a94b1672d6ea61f24118268b51311c492e852ee04aa8f72beef",
+    "profileSha256": "e33db0b4a39909300ac5e7fe64053bd19285029b69959585fe8f532e6f675af2",
+    "testSha256": "21a5bd2298dd228c0ab02ea479e8948f673b4edac43a56340cac1072aa01e602"
+  },
+  "rawEventContentCrossChecked": true,
+  "registeredClaimBoundToPreregistration": false,
+  "runtime": {
+    "pythonVersion": "3.13.9",
+    "schemaDraft": "2020-12"
+  },
+  "scope": "Synthetic evidence only; binds ledger bytes to manifest, derives one local block through parser/reducer/joiner, then recomputes block metrics. Does not bind claim body to preregistration or qualify host/network.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 manifest-bound raw-ledger-to-block builder candidate",
+  "testsRun": 6,
+  "valid": true,
+  "version": "block-builder-check-v1"
+}

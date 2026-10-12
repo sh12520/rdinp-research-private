@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "recordVersion": "rdinp-v05-lease-clock-rate-candidate-v1",
+  "recordStatus": "CANDIDATE",
+  "sourcePhasePlanSha256": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+  "clientClockSlowPpm": 0,
+  "serverClockFastPpm": 0,
+  "clockRateBoundsProven": false,
+  "approved": false,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+}

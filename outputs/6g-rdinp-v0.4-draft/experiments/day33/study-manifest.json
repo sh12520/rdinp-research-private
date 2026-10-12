@@ -1,0 +1,62 @@
+{
+  "study": "RDINP Day33 signed ACCEPT_RECEIPT",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "f801b5bcce8ca206bc8e16671a915f1920dfffe7a57fca6819c18c3b1f14f082"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "b2491a385c61d6c4b9cf74c4e7405306e571be94b5e1e617db149ae7fbc0b4c1"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-attack-coverage.svg",
+      "sha256": "339a4c9ae7ada5c27f29970731d72c0f2531a33f033e9df9d9ae6b9bbcaa2de4"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-receipt-wire-bytes.svg",
+      "sha256": "119ee208bd7bb8a7f276c5ace05e4d22c452335c07531a477ec54fca9b4ae854"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "7084ef99600405fbed09f6a8af54a788d0c9c6a0f22f775d7be97b96b069da54"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "a9cebd79c56fda5b1294e54301f0c6c3ec096c8105eb6298477a7ea122fd2952"
+    },
+    {
+      "path": "generate_accept_receipt_vector.js",
+      "sha256": "0ed8f431cf4376e765e5063b1793f5dec105af6cd55168fe9dbd9c48f440c8f8"
+    },
+    {
+      "path": "README.md",
+      "sha256": "efec105b6b2beefc13b3a9484b8621bf257ea3c7fd497c081013ba63c28292ea"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "3bce3712b4efeade2175701fd3f2b01b3cab501595c4579394fdd93f43cb5b70"
+    },
+    {
+      "path": "run_accept_receipt_study.py",
+      "sha256": "3954562d857097969754e4a367ad8cd2894efb93331f28a741f4bcd70fe87ac8"
+    },
+    {
+      "path": "test_accept_receipt.py",
+      "sha256": "4ecb2c1d8901f70c54129e7bfefa4c7f0a480c3058e40b8f61312657a0017c91"
+    },
+    {
+      "path": "Test-AcceptReceiptStudy.ps1",
+      "sha256": "6da83533d4c924fab8a6e52dddf5043b57ba6a1ca8febe473c7983711ff3d678"
+    },
+    {
+      "path": "vectors/accept-receipt-public.pem",
+      "sha256": "880887001a4dc86c3a42179a3638d222aef8fda240cbb9e140692d3449ccf5e5"
+    },
+    {
+      "path": "vectors/accept-receipt-vector.json",
+      "sha256": "1d5f982bdbef8389ff7745823b811684c0296545326957aa9fc95d93ea43648b"
+    }
+  ]
+}

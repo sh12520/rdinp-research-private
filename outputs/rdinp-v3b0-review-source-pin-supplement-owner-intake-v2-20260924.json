@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "rdinp-v3b0-review-source-pin-supplement-v1",
+  "supplementId": "RDINP-V3-B0-OWNER-DECISION-INTAKE-SUPPLEMENT-V2-20260924",
+  "status": "REVIEW_ONLY_BLOCKED",
+  "notAReleaseManifest": true,
+  "approved": false,
+  "protocolDecisionFrozen": false,
+  "qualificationEligible": false,
+  "formalHostRunAllowed": false,
+  "predecessor": {
+    "path": "outputs/rdinp-v3b0-review-source-pin-set-v1-20260924.json",
+    "sha256": "06c8ee72f872ea9ca8394f6bda13561dbb5ea4072581ce30502ed377b1dd48c5",
+    "sourcePinCount": 52
+  },
+  "scope": "Additive review-only pins for owner decision intake v2 and its schema check. V2 repairs metadata traceability gaps in the blank V1 form without changing the decision options or selecting any decision. It is not an approval or release manifest.",
+  "sourcePins": [
+    {
+      "role": "owner_decision_intake_v2_blank_unapproved",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "sha256": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a"
+    },
+    {
+      "role": "owner_decision_intake_v2_closed_schema_with_D7_D11_trace_fields",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.schema.json",
+      "sha256": "168178e4475361e253812405bf52e29ce2db2d173b181814e595e3ee1c4ac824"
+    },
+    {
+      "role": "owner_decision_intake_v2_guide",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-guide-v2-20260924.md",
+      "sha256": "d2c860d6eba1a6bcb07112605c898aa57812db8c799629f675e9026c31fe93fc"
+    },
+    {
+      "role": "draft202012_schema_and_negative_case_snapshot_not_approval",
+      "path": "outputs/rdinp-v3b0-owner-decision-intake-v2-schema-check-20260924.json",
+      "sha256": "310070a1000be5e3e1f63e7d97f088faa645328f9f83bb2b30afb932ecdcd3b5"
+    },
+    {
+      "role": "reproducible_owner_intake_v2_schema_tests",
+      "path": "outputs/test_rdinp_v3b0_owner_decision_intake_v2.py",
+      "sha256": "49eb8e17eb138e4ff49aca77a69d038768a566716b18193ad09792ccbab694cb"
+    },
+    {
+      "role": "authoritative_decision_register_unmodified",
+      "path": "outputs/rdinp-v3b0-freeze-decision-register-v1-20260924.md",
+      "sha256": "62f8a6d173fec67913e4a7f7eab50036bba96879a35e16abc84d6ef7f8a2b75e"
+    }
+  ],
+  "remainingBlockers": [
+    "The blank owner form must be completed by the research owner; no choice may be inferred from candidate recommendations",
+    "Selection records and evidence references still require identity and evidence verification",
+    "A completed intake does not freeze the interface, timing model, schemas, or preregistration and does not authorize a host run",
+    "Research-owner and information-security decisions, runtime timing bounds, endpoint evidence, and a final release/approval provenance mechanism remain outstanding"
+  ]
+}

@@ -1,0 +1,1869 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "freezeDate": "2026-09-14",
+  "scope": "Resource-aware deterministic intent negotiation with signed quorum decision and bounded single-process recovery",
+  "excluded": [
+    "DYNAMIC_AGENT_DISCOVERY",
+    "BYZANTINE_FAULT_TOLERANCE",
+    "MEMBERSHIP_RECONFIGURATION",
+    "UNBOUNDED_NETWORK_PARTITION"
+  ],
+  "counts": {
+    "messageTypes": 36,
+    "endpoints": 23,
+    "schemas": 35,
+    "errorCodes": 50,
+    "stateValues": 112,
+    "signatureScopes": 6,
+    "openapiDocuments": 12,
+    "compactBindings": 1
+  },
+  "messageTypes": [
+    {
+      "messageType": "ACCEPT_RECEIPT",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "accept-receipt.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "accept-receipt.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "APPLY_QUORUM_DECISION",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "replicated-resource.openapi.yaml",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource.openapi.yaml",
+          "location": "inline component",
+          "binding": "OPENAPI_INLINE"
+        }
+      ]
+    },
+    {
+      "messageType": "BUNDLE_DECISION_CERTIFICATE",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "replicated-resource-terminal-evidence.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-terminal-evidence.schema.json",
+          "location": "$/$defs/bundleDecisionCertificate",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "BUNDLE_RESERVED",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "resource-bundle-receipt.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "resource-bundle-receipt.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "COMMIT_SELECTED_TRANSPORT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "transport-commit-request.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "transport-commit-request.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "DECISION_CERTIFICATE",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "decision-certificate.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "decision-certificate.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "DECISION_QUERY",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "decision-query.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "decision-query.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "FEEDBACK_AWARE_TRANSPORT_SELECTION",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "feedback-aware-transport-selection.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "feedback-aware-transport-selection.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "FEEDBACK_AWARE_TRANSPORT_SELECTION_RESULT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "feedback-aware-transport-selection-result.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "feedback-aware-transport-selection-result.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "FRAGMENT_TRANSPORT_TRACE",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "fragment-transport-trace.schema.json",
+      "sourceCount": 1,
+      "httpBound": 0,
+      "sources": [
+        {
+          "artifact": "fragment-transport-trace.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "MULTI_RESOURCE_TERMINAL_EVIDENCE",
+      "category": "TERMINAL_EVIDENCE",
+      "canonicalArtifact": "multi-resource-terminal-evidence.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "multi-resource-terminal-evidence.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "NEGOTIATION_TERMINAL_TRACE",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "negotiation-terminal-trace.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "negotiation-terminal-trace.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "OFFER",
+      "category": "INTENT_NEGOTIATION",
+      "canonicalArtifact": "negotiation-offer.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "negotiation-offer.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PREPARE_VOTE",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "prepare-vote.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "prepare-vote.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PREPARE_VOTE_ACK",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "prepare-vote-receipt.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "prepare-vote-receipt.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROFILE_ACK",
+      "category": "PROFILE_CONTROL",
+      "canonicalArtifact": "profile-control.schema.json",
+      "sourceCount": 2,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        },
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$/allOf/2/if",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROFILE_REVOKE",
+      "category": "PROFILE_CONTROL",
+      "canonicalArtifact": "profile-control.schema.json",
+      "sourceCount": 2,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        },
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$/allOf/1/if",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROFILE_UPDATE",
+      "category": "PROFILE_CONTROL",
+      "canonicalArtifact": "profile-control.schema.json",
+      "sourceCount": 2,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        },
+        {
+          "artifact": "profile-control.schema.json",
+          "location": "$/allOf/0/if",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROOF_TIMING_ADMISSION",
+      "category": "DETERMINISTIC_TIMING",
+      "canonicalArtifact": "replica-proof-timing-result.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replica-proof-timing-result.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROOF_TRANSPORT_EXECUTION_PROFILE",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "proof-transport-execution-profile.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "proof-transport-execution-profile.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROOF_TRANSPORT_EXECUTION_TRACE",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "proof-transport-execution-trace.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "proof-transport-execution-trace.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROOF_TRANSPORT_SELECTION",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "proof-transport-selection.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "proof-transport-selection.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "PROOF_TRANSPORT_SELECTION_RESULT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "proof-transport-selection-result.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "proof-transport-selection-result.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_DECISION_RECORD",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "replicated-decision-record.schema.json",
+      "sourceCount": 1,
+      "httpBound": 0,
+      "sources": [
+        {
+          "artifact": "replicated-decision-record.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_RESOURCE_EVENT_TRACE",
+      "category": "DETERMINISTIC_TIMING",
+      "canonicalArtifact": "replicated-resource-event-trace.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-event-trace.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_RESOURCE_TERMINAL_EVIDENCE",
+      "category": "TERMINAL_EVIDENCE",
+      "canonicalArtifact": "replicated-resource-terminal-evidence.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-terminal-evidence.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_RESOURCE_TIMING_ADMISSION",
+      "category": "DETERMINISTIC_TIMING",
+      "canonicalArtifact": "replicated-resource-timing-admission.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-timing-admission.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_RESOURCE_TIMING_PROFILE",
+      "category": "DETERMINISTIC_TIMING",
+      "canonicalArtifact": "replicated-resource-timing-profile.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-timing-profile.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICATED_RESOURCE_TIMING_RESULT",
+      "category": "DETERMINISTIC_TIMING",
+      "canonicalArtifact": "replicated-resource-timing-result.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-timing-result.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICA_PROOF_BUDGET",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "replica-proof-budget.schema.json",
+      "sourceCount": 1,
+      "httpBound": 0,
+      "sources": [
+        {
+          "artifact": "replica-proof-budget.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICA_PROOF_TIMING",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "replica-proof-timing.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replica-proof-timing.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "REPLICA_QUORUM_PROOF",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "replicated-resource-terminal-evidence.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "replicated-resource-terminal-evidence.schema.json",
+          "location": "$/$defs/quorumProof",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "RESELECT_TRANSPORT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "transport-reservation-request.schema.json",
+      "sourceCount": 2,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "transport-reservation-request.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        },
+        {
+          "artifact": "transport-reservation-request.schema.json",
+          "location": "$/allOf/0/if",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "RESERVE_BUNDLE",
+      "category": "RESOURCE_AND_DECISION",
+      "canonicalArtifact": "resource-bundle-request.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "resource-bundle-request.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "RESERVE_SELECTED_TRANSPORT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "transport-reservation-request.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "transport-reservation-request.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    },
+    {
+      "messageType": "TRANSPORT_RESERVATION_RECEIPT",
+      "category": "PROOF_TRANSPORT",
+      "canonicalArtifact": "transport-reservation-receipt.schema.json",
+      "sourceCount": 1,
+      "httpBound": 1,
+      "sources": [
+        {
+          "artifact": "transport-reservation-receipt.schema.json",
+          "location": "$",
+          "binding": "JSON_SCHEMA"
+        }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "openapi": "agent-recovery.openapi.yaml",
+      "method": "GET",
+      "path": "/agents/{agentRole}/negotiations/{negotiationId}",
+      "operationId": "getPersistentAgentNegotiationState"
+    },
+    {
+      "openapi": "feedback-aware-transport-selection.openapi.yaml",
+      "method": "POST",
+      "path": "/proof-transport/select-feedback-aware",
+      "operationId": "selectFeedbackAwareProofTransport"
+    },
+    {
+      "openapi": "multi-resource-terminal.openapi.yaml",
+      "method": "GET",
+      "path": "/resource-transactions/{transactionId}/terminal-evidence",
+      "operationId": "getMultiResourceTerminalEvidence"
+    },
+    {
+      "openapi": "negotiation-timeline.openapi.yaml",
+      "method": "GET",
+      "path": "/negotiations/{negotiationId}/terminal-trace",
+      "operationId": "getNegotiationTerminalTrace"
+    },
+    {
+      "openapi": "openapi.yaml",
+      "method": "POST",
+      "path": "/rdinp/v0.4/distributed-bundles/{transactionId}/decision-queries",
+      "operationId": "queryOrRecoverDistributedDecision"
+    },
+    {
+      "openapi": "openapi.yaml",
+      "method": "POST",
+      "path": "/rdinp/v0.4/distributed-bundles/{transactionId}/votes",
+      "operationId": "submitDistributedPrepareVote"
+    },
+    {
+      "openapi": "openapi.yaml",
+      "method": "POST",
+      "path": "/rdinp/v0.4/negotiations/{negotiationId}/bundle-reservations",
+      "operationId": "reserveAtomicResourceBundle"
+    },
+    {
+      "openapi": "openapi.yaml",
+      "method": "POST",
+      "path": "/rdinp/v0.4/negotiations/{negotiationId}/offers",
+      "operationId": "acceptNegotiationOffer"
+    },
+    {
+      "openapi": "openapi.yaml",
+      "method": "POST",
+      "path": "/rdinp/v0.4/profiles/{profileId}/controls",
+      "operationId": "applyProfileControl"
+    },
+    {
+      "openapi": "proof-timing.openapi.yaml",
+      "method": "POST",
+      "path": "/proof-timing/admit",
+      "operationId": "admitReplicaProofTiming"
+    },
+    {
+      "openapi": "proof-transport-runtime.openapi.yaml",
+      "method": "POST",
+      "path": "/proof-transport/execute",
+      "operationId": "executeProofTransportProfile"
+    },
+    {
+      "openapi": "proof-transport-selection.openapi.yaml",
+      "method": "POST",
+      "path": "/proof-transport/select",
+      "operationId": "selectProofTransport"
+    },
+    {
+      "openapi": "replica-rpc.openapi.yaml",
+      "method": "POST",
+      "path": "/accept",
+      "operationId": "acceptDecisionValue"
+    },
+    {
+      "openapi": "replica-rpc.openapi.yaml",
+      "method": "POST",
+      "path": "/learn",
+      "operationId": "learnChosenValue"
+    },
+    {
+      "openapi": "replica-rpc.openapi.yaml",
+      "method": "POST",
+      "path": "/promise",
+      "operationId": "promiseBallot"
+    },
+    {
+      "openapi": "replicated-resource-timing.openapi.yaml",
+      "method": "POST",
+      "path": "/replicated-resource-timing/admit",
+      "operationId": "admitReplicatedResourceTiming"
+    },
+    {
+      "openapi": "replicated-resource-timing.openapi.yaml",
+      "method": "GET",
+      "path": "/resource-transactions/{transactionId}/event-trace",
+      "operationId": "getReplicatedResourceEventTrace"
+    },
+    {
+      "openapi": "replicated-resource-timing.openapi.yaml",
+      "method": "GET",
+      "path": "/resource-transactions/{transactionId}/timing-result",
+      "operationId": "getReplicatedResourceTimingResult"
+    },
+    {
+      "openapi": "replicated-resource.openapi.yaml",
+      "method": "POST",
+      "path": "/resource-participants/{participantId}/quorum-decisions",
+      "operationId": "applyReplicatedResourceDecision"
+    },
+    {
+      "openapi": "replicated-resource.openapi.yaml",
+      "method": "GET",
+      "path": "/resource-transactions/{transactionId}/replicated-terminal-evidence",
+      "operationId": "getReplicatedResourceTerminalEvidence"
+    },
+    {
+      "openapi": "transport-reservation.openapi.yaml",
+      "method": "POST",
+      "path": "/transport-reservations",
+      "operationId": "reserveSelectedTransport"
+    },
+    {
+      "openapi": "transport-reservation.openapi.yaml",
+      "method": "POST",
+      "path": "/transport-reservations/{reservationId}/commit",
+      "operationId": "commitSelectedTransport"
+    },
+    {
+      "openapi": "transport-reservation.openapi.yaml",
+      "method": "POST",
+      "path": "/transport-reservations/{reservationId}/reselect",
+      "operationId": "reselectTransportForProfileUpdate"
+    }
+  ],
+  "schemas": [
+    {
+      "schema": "accept-receipt.schema.json",
+      "schemaId": "urn:6g-rdinp:accept-receipt:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "93d1bdfa600110369e26004d20b44901ec067fa01a1480a8417e79cd2b360191"
+    },
+    {
+      "schema": "agent-persistent-state.schema.json",
+      "schemaId": "urn:6g-rdinp:agent-persistent-state:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "57ed585be900aee08a9068f65fe4eea206a68895c995830e24e0a6be96541348"
+    },
+    {
+      "schema": "decision-certificate.schema.json",
+      "schemaId": "urn:6g-rdinp:decision-certificate:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "97287231c2424038bebf089fbf6ed07beb4448339a9b340fff5182d2e73c680d"
+    },
+    {
+      "schema": "decision-query.schema.json",
+      "schemaId": "urn:6g-rdinp:decision-query:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "89f2a87e63b1ad0089872dcc80705a460a60fcb261e878bf3b11976008ee7416"
+    },
+    {
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "schemaId": "urn:6g-rdinp:feedback-aware-transport-selection-result:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 2,
+      "sha256": "dadb3b5fae3a97f41cf232fd7c9b7d9e410a07c801d06f2c0233e78a211b0111"
+    },
+    {
+      "schema": "feedback-aware-transport-selection.schema.json",
+      "schemaId": "urn:6g-rdinp:feedback-aware-transport-selection:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "92bc69b4a0851e96ef50f88e27c923ba3b3db68ff197c4090ae318951c0ab41d"
+    },
+    {
+      "schema": "fragment-transport-trace.schema.json",
+      "schemaId": "urn:6g-rdinp:fragment-transport-trace:0.4-draft",
+      "disposition": "RESEARCH_EXECUTION_EVIDENCE",
+      "openapiReferenceCount": 0,
+      "sha256": "291687a8606f117af72dcab913c9aebea644553465248cfce1fdb4d3fc05a7fd"
+    },
+    {
+      "schema": "multi-resource-terminal-evidence.schema.json",
+      "schemaId": "urn:6g-rdinp:multi-resource-terminal-evidence:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "d6677c0a328a9136e341af89195773b1ff94b7e9a124299fd33d81dbc633324d"
+    },
+    {
+      "schema": "negotiation-offer-receipt.schema.json",
+      "schemaId": "urn:6g-rdinp:negotiation-offer-receipt:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "a34eb5ee86c77e75cad95e47474383ca868439ce0652ab704233e04bf225fe03"
+    },
+    {
+      "schema": "negotiation-offer.schema.json",
+      "schemaId": "urn:6g-rdinp:negotiation-offer:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "8700eee5751aa6cd138e3dc14d3f38840c15a1d5ab6b03ec60a693f3f04125e2"
+    },
+    {
+      "schema": "negotiation-terminal-trace.schema.json",
+      "schemaId": "urn:6g-rdinp:negotiation-terminal-trace:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "f029995541781c1b788f47940ce077d31bed78cbe17991d23c16467792759ad3"
+    },
+    {
+      "schema": "prepare-vote-receipt.schema.json",
+      "schemaId": "urn:6g-rdinp:prepare-vote-receipt:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "82dacd06bc4c132bf4e3393e158eddcf034bdc2e5e31f4bedfd14b47855fe433"
+    },
+    {
+      "schema": "prepare-vote.schema.json",
+      "schemaId": "urn:6g-rdinp:prepare-vote:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "cbda9fb295c7ea9799ba0e908148de37b79bd842ffb5b2e2adff470075629d27"
+    },
+    {
+      "schema": "profile-control-error.schema.json",
+      "schemaId": "urn:6g-rdinp:profile-control-error:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 29,
+      "sha256": "d83f00c3aa83023dba3681d85b5ffcf4cbc464f999b9b24a6bdcbfa3d9ac349c"
+    },
+    {
+      "schema": "profile-control.schema.json",
+      "schemaId": "urn:6g-rdinp:profile-control:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 2,
+      "sha256": "ed20e4928dd6feceb1e6163d6b74bb33c01b10f34763878c41c4088e8b20f13c"
+    },
+    {
+      "schema": "proof-transport-execution-profile.schema.json",
+      "schemaId": "urn:6g-rdinp:proof-transport-execution-profile:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "b5b632074d9e0ec7e83c5b959c83b8b131b11cb29b2b2b693f275a98111f0dcb"
+    },
+    {
+      "schema": "proof-transport-execution-trace.schema.json",
+      "schemaId": "urn:6g-rdinp:proof-transport-execution-trace:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "8f6ea1531cf1c1019c383739bb89534c65f19ef4414c787b7dcba4c6928aca22"
+    },
+    {
+      "schema": "proof-transport-selection-result.schema.json",
+      "schemaId": "urn:6g-rdinp:proof-transport-selection-result:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 2,
+      "sha256": "5117954c3bfa2caf1af23c04dba7386f2a2b228a445bfa0218083f6a33db4480"
+    },
+    {
+      "schema": "proof-transport-selection.schema.json",
+      "schemaId": "urn:6g-rdinp:proof-transport-selection:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "05f1bfabaa00164dcbeb4d34d7efe3269c14e5c18ec14201fa8582af525840aa"
+    },
+    {
+      "schema": "protocol-registry.schema.json",
+      "schemaId": "urn:6g-rdinp:protocol-registry:0.4-draft",
+      "disposition": "REGISTRY_META_SCHEMA",
+      "openapiReferenceCount": 0,
+      "sha256": "264758ba5f3897b0803b21359ebd3a8ea351d558e1bdfdeb0983e7b8194f5af0"
+    },
+    {
+      "schema": "replica-proof-budget.schema.json",
+      "schemaId": "urn:6g-rdinp:replica-proof-budget:0.4-draft",
+      "disposition": "PROFILE_EMBEDDED_CONTRACT",
+      "openapiReferenceCount": 0,
+      "sha256": "a2f004bed48ab95705a0ed54c6daacc26629e29bff46ad1980eb9370d0ec2e63"
+    },
+    {
+      "schema": "replica-proof-timing-result.schema.json",
+      "schemaId": "urn:6g-rdinp:replica-proof-timing-result:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 2,
+      "sha256": "e2c60cad2234a09b8d183a600246d6d5257fc714aa77f1f84ececfe597f085c4"
+    },
+    {
+      "schema": "replica-proof-timing.schema.json",
+      "schemaId": "urn:6g-rdinp:replica-proof-timing:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "754e484612258bf839e495d6212a8b82e46945f143db7aa0b841c189ad0b7ca2"
+    },
+    {
+      "schema": "replicated-decision-record.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-decision-record:0.4-draft",
+      "disposition": "INTERNAL_PERSISTENT_RECORD",
+      "openapiReferenceCount": 0,
+      "sha256": "81cd80f372ddb703805886d77df38c845f5f3ecfbda123c65d8df9d70e21bae8"
+    },
+    {
+      "schema": "replicated-resource-event-trace.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-resource-event-trace:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "1cdce85327f3c0932d55c77ab54b47d2f2de078896c95d8769f4aa02e0e3ecaf"
+    },
+    {
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-resource-terminal-evidence:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 3,
+      "sha256": "e37e58d5c5f5d0b2493d3338d5d2d93abc54698105c1bcdf21c9a48ad4f41caa"
+    },
+    {
+      "schema": "replicated-resource-timing-admission.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-resource-timing-admission:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "93d54e52a171dbd734da0e1f01efb7a869fd0a532190750147cb5d021743e5db"
+    },
+    {
+      "schema": "replicated-resource-timing-profile.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-resource-timing-profile:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "6d1386c81997dec5643bcaffb085d219600031b8e9d68e09e6c3dfe68e15ed6e"
+    },
+    {
+      "schema": "replicated-resource-timing-result.schema.json",
+      "schemaId": "urn:6g-rdinp:replicated-resource-timing-result:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "b963309948c7ab13fc2ed553e7fdb0fcfd7a450d6987efc73b61ca94092915f5"
+    },
+    {
+      "schema": "resource-bundle-receipt.schema.json",
+      "schemaId": "urn:6g-rdinp:resource-bundle-receipt:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "058a504ac8e37b22fd4553e752696370a3e72dfadbacf861d563c4ae7b20bd53"
+    },
+    {
+      "schema": "resource-bundle-request.schema.json",
+      "schemaId": "urn:6g-rdinp:resource-bundle-request:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "c71393a21b4d255827b604a0714ff7b9f9e46d29010178df31010390e026b95d"
+    },
+    {
+      "schema": "resource-bundle.schema.json",
+      "schemaId": "urn:6g-rdinp:resource-bundle:0.4-draft",
+      "disposition": "LEGACY_AGGREGATE_SCHEMA",
+      "openapiReferenceCount": 0,
+      "sha256": "23920d080fb4b389f80548e049e4f2d17766f7ad519b31a0ce3606006c3b8306"
+    },
+    {
+      "schema": "transport-commit-request.schema.json",
+      "schemaId": "urn:6g-rdinp:transport-commit-request:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 1,
+      "sha256": "f3d7f9dc9703129f445e596e44f56a9944e4e09f7db16fbdef1cf9570de967ad"
+    },
+    {
+      "schema": "transport-reservation-receipt.schema.json",
+      "schemaId": "urn:6g-rdinp:transport-reservation-receipt:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 3,
+      "sha256": "9f8f47055ae6b500a76d5b564034de54bdfd2e6ec9686554aba1f97f64d8b191"
+    },
+    {
+      "schema": "transport-reservation-request.schema.json",
+      "schemaId": "urn:6g-rdinp:transport-reservation-request:0.4-draft",
+      "disposition": "OPENAPI_BOUND",
+      "openapiReferenceCount": 2,
+      "sha256": "4a49b8813d951ce568aa6d167e8b7750d626dbe85695a66e0e5d12d608907821"
+    }
+  ],
+  "errorCodes": [
+    "AUTHENTICATION_FAILED",
+    "DIGEST_MISMATCH",
+    "UNEXPECTED_MESSAGE",
+    "PATH_PROFILE_MISMATCH",
+    "SCHEMA_VALIDATION_FAILED",
+    "TEMPORAL_ORDER_INVALID",
+    "ASSURANCE_CLASS_CONFLICT",
+    "PROFILE_VERSION_NON_MONOTONIC",
+    "CONTROL_REPLAY",
+    "CAUSAL_REFERENCE_MISMATCH",
+    "PROFILE_UNKNOWN",
+    "TERMINAL_DECISION_CONFLICT",
+    "PROFILE_NOT_YET_EFFECTIVE",
+    "PROFILE_CONTROL_EXPIRED",
+    "PROFILE_VALIDITY_TOO_SHORT",
+    "LOWER_LAYER_CONTRACT_UNAVAILABLE",
+    "DETERMINISTIC_ASSURANCE_UNAVAILABLE",
+    "SIGNATURE_FORMAT_UNSUPPORTED",
+    "SIGNATURE_ALGORITHM_UNSUPPORTED",
+    "SIGNATURE_VERIFICATION_FAILED",
+    "KEY_NOT_FOUND_OR_INACTIVE",
+    "REPLAY_DETECTED",
+    "MESSAGE_SIZE_LIMIT_EXCEEDED",
+    "CRYPTO_PROFILE_UNAVAILABLE",
+    "RESOURCE_VECTOR_INVALID",
+    "RESOURCE_VERSION_CONFLICT",
+    "BUNDLE_RESOURCE_INFEASIBLE",
+    "BUNDLE_ATOMICITY_CONFLICT",
+    "PATH_TRANSACTION_MISMATCH",
+    "DISTRIBUTED_PROFILE_UNAVAILABLE",
+    "DISTRIBUTED_DECISION_CONFLICT",
+    "PARTICIPANT_SET_MISMATCH",
+    "PREPARE_WINDOW_CLOSED",
+    "DECISION_NOT_YET_AVAILABLE",
+    "DECISION_CERTIFICATE_INVALID",
+    "COORDINATOR_EPOCH_FENCED",
+    "DECISION_LOG_QUORUM_UNAVAILABLE",
+    "SECURITY_PROOF_TOO_LARGE",
+    "UNSUPPORTED_RECEIPT_BINDING",
+    "DEADLINE_BUDGET_INSUFFICIENT",
+    "PROOF_TIMING_PROFILE_INVALID",
+    "PROOF_FRAGMENT_COUNT_MISMATCH",
+    "ASSUMPTION_BOUND_EXCEEDED",
+    "DEADLINE_EXPIRED",
+    "TRANSPORT_SELECTION_PROFILE_INVALID",
+    "NO_TRANSPORT_MECHANISM_FEASIBLE",
+    "FEC_DECODE_FAILED",
+    "TRANSPORT_SELECTION_BINDING_MISMATCH",
+    "TRANSPORT_RESERVATION_FENCED",
+    "TERMINAL_TRANSPORT_MODE_CONFLICT"
+  ],
+  "outcomeErrorMappings": [
+    {
+      "outcome": "REJECTED_TIME_BUDGET",
+      "errorCode": "DEADLINE_BUDGET_INSUFFICIENT"
+    },
+    {
+      "outcome": "REJECTED_NO_QUORUM",
+      "errorCode": "DECISION_LOG_QUORUM_UNAVAILABLE"
+    },
+    {
+      "outcome": "PROOF_FRAGMENT_COUNT_MISMATCH",
+      "errorCode": "PROOF_FRAGMENT_COUNT_MISMATCH"
+    },
+    {
+      "outcome": "ASSUMPTION_BOUND_EXCEEDED",
+      "errorCode": "ASSUMPTION_BOUND_EXCEEDED"
+    },
+    {
+      "outcome": "DEADLINE_EXPIRED",
+      "errorCode": "DEADLINE_EXPIRED"
+    },
+    {
+      "outcome": "FEC_DECODE_FAILED",
+      "errorCode": "FEC_DECODE_FAILED"
+    },
+    {
+      "outcome": "NO_TRANSPORT_MECHANISM_FEASIBLE",
+      "errorCode": "NO_TRANSPORT_MECHANISM_FEASIBLE"
+    },
+    {
+      "outcome": "REJECTED_RESOURCE_INFEASIBLE",
+      "errorCode": "BUNDLE_RESOURCE_INFEASIBLE"
+    }
+  ],
+  "stateValues": [
+    {
+      "field": "decision",
+      "value": "ABORT",
+      "schema": "decision-certificate.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "ABORT",
+      "schema": "replicated-decision-record.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "ABORT",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/$defs/bundleDecisionCertificate/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "ABORT",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "ADMITTED",
+      "schema": "replicated-resource-timing-admission.schema.json",
+      "location": "$/allOf/0/then/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "ADMITTED",
+      "schema": "replicated-resource-timing-admission.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "decision-certificate.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "replicated-decision-record.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/$defs/bundleDecisionCertificate/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "COMMIT",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "NONE",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "NONE",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "REJECTED_TIME_BUDGET",
+      "schema": "replicated-resource-timing-admission.schema.json",
+      "location": "$/allOf/1/then/properties/decision"
+    },
+    {
+      "field": "decision",
+      "value": "REJECTED_TIME_BUDGET",
+      "schema": "replicated-resource-timing-admission.schema.json",
+      "location": "$/properties/decision"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "CERTIFICATE_VERIFIED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/allOf/0/then/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "CERTIFICATE_VERIFIED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "CERTIFICATE_VERIFIED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/0/then/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "CERTIFICATE_VERIFIED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "NO_DECISION_INFERRED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/allOf/1/then/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "NO_DECISION_INFERRED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "NO_DECISION_INFERRED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/1/then/properties/decisionSemantics"
+    },
+    {
+      "field": "decisionSemantics",
+      "value": "NO_DECISION_INFERRED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/decisionSemantics"
+    },
+    {
+      "field": "outcome",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "replicated-resource-timing-result.schema.json",
+      "location": "$/properties/outcome"
+    },
+    {
+      "field": "outcome",
+      "value": "COMMIT",
+      "schema": "replicated-resource-timing-result.schema.json",
+      "location": "$/properties/outcome"
+    },
+    {
+      "field": "outcome",
+      "value": "PROOF_FRAGMENT_COUNT_MISMATCH",
+      "schema": "replicated-resource-timing-result.schema.json",
+      "location": "$/properties/outcome"
+    },
+    {
+      "field": "outcome",
+      "value": "REJECTED_NO_QUORUM",
+      "schema": "replicated-resource-timing-result.schema.json",
+      "location": "$/properties/outcome"
+    },
+    {
+      "field": "outcome",
+      "value": "REJECTED_TIME_BUDGET",
+      "schema": "replicated-resource-timing-result.schema.json",
+      "location": "$/properties/outcome"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "proof-transport-execution-profile.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "BLOCK_FEC",
+      "schema": "transport-reservation-request.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "proof-transport-execution-profile.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "HYBRID_FEC_ARQ",
+      "schema": "transport-reservation-request.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "proof-transport-execution-profile.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "SEQUENTIAL_FRAGMENT_ARQ",
+      "schema": "transport-reservation-request.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "proof-transport-execution-profile.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "selectedMode",
+      "value": "WHOLE_MESSAGE_ARQ",
+      "schema": "transport-reservation-request.schema.json",
+      "location": "$/properties/selectedMode"
+    },
+    {
+      "field": "state",
+      "value": "ABORTED",
+      "schema": "multi-resource-terminal-evidence.schema.json",
+      "location": "$/properties/participants/items/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "ABORTED",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/properties/participants/items/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "COMMITTED",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "COMMITTED",
+      "schema": "multi-resource-terminal-evidence.schema.json",
+      "location": "$/properties/participants/items/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "COMMITTED",
+      "schema": "replicated-resource-terminal-evidence.schema.json",
+      "location": "$/properties/participants/items/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "COMMIT_SENT",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "CONFIRMED",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "OFFERED",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "PROPOSED",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "state",
+      "value": "TERMINATED",
+      "schema": "agent-persistent-state.schema.json",
+      "location": "$/properties/negotiation/properties/state"
+    },
+    {
+      "field": "status",
+      "value": "APPLIED",
+      "schema": "profile-control.schema.json",
+      "location": "$/$defs/ackPayload/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "replicated-resource-event-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "ASSUMPTION_BOUND_EXCEEDED",
+      "schema": "replicated-resource-event-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "CHOSEN",
+      "schema": "replicated-decision-record.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "COMMITTED",
+      "schema": "replicated-resource-event-trace.schema.json",
+      "location": "$/allOf/0/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "COMMITTED",
+      "schema": "replicated-resource-event-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "COMMITTED",
+      "schema": "resource-bundle-receipt.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "COMMITTED",
+      "schema": "resource-bundle.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "COMMITTED",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "DEADLINE_EXPIRED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "DEADLINE_EXPIRED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "DEADLINE_EXPIRED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "DEADLINE_EXPIRED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "EXPIRED",
+      "schema": "resource-bundle-receipt.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "EXPIRED",
+      "schema": "resource-bundle.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "FEC_DECODE_FAILED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "FEC_DECODE_FAILED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "LEARNED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/allOf/0/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "LEARNED",
+      "schema": "fragment-transport-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "LEARNED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/allOf/0/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "LEARNED",
+      "schema": "proof-transport-execution-trace.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED",
+      "schema": "profile-control.schema.json",
+      "location": "$/$defs/ackPayload/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/allOf/1/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "REJECTED_RESOURCE_INFEASIBLE",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "SELECTED",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/allOf/0/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "SELECTED",
+      "schema": "feedback-aware-transport-selection-result.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "SELECTED",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/allOf/0/if/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "SELECTED",
+      "schema": "proof-transport-selection-result.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "TENTATIVE",
+      "schema": "negotiation-offer.schema.json",
+      "location": "$/$defs/reservation/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "TENTATIVE",
+      "schema": "resource-bundle-receipt.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "TENTATIVE",
+      "schema": "resource-bundle.schema.json",
+      "location": "$/$defs/resourceBundle/properties/status"
+    },
+    {
+      "field": "status",
+      "value": "TENTATIVE",
+      "schema": "transport-reservation-receipt.schema.json",
+      "location": "$/properties/status"
+    },
+    {
+      "field": "terminalStatus",
+      "value": "CONFIRMED",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/terminalStatus"
+    },
+    {
+      "field": "terminalStatus",
+      "value": "REJECTED_RESOURCE_INFEASIBLE",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/terminalStatus"
+    },
+    {
+      "field": "terminalStatus",
+      "value": "REJECTED_TIME_BUDGET",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/terminalStatus"
+    },
+    {
+      "field": "terminalStatus",
+      "value": "TERMINATED_ASSUMPTION_BREACH",
+      "schema": "negotiation-terminal-trace.schema.json",
+      "location": "$/properties/terminalStatus"
+    },
+    {
+      "field": "vote",
+      "value": "NO",
+      "schema": "prepare-vote.schema.json",
+      "location": "$/properties/vote"
+    },
+    {
+      "field": "vote",
+      "value": "PREPARED",
+      "schema": "prepare-vote.schema.json",
+      "location": "$/properties/vote"
+    }
+  ],
+  "signatureScopes": [
+    {
+      "scope": "RDINP-DECISION-QUERY-V0.4-DRAFT",
+      "schema": "decision-query.schema.json",
+      "location": "$/properties/signature/properties/scope"
+    },
+    {
+      "scope": "RDINP-DISTRIBUTED-DECISION-V0.4-DRAFT",
+      "schema": "decision-certificate.schema.json",
+      "location": "$/properties/signature/properties/scope"
+    },
+    {
+      "scope": "RDINP-LOGICAL-MESSAGE-V0.4-DRAFT",
+      "schema": "negotiation-offer.schema.json",
+      "location": "$/$defs/signature/properties/scope"
+    },
+    {
+      "scope": "RDINP-PREPARE-VOTE-V0.4-DRAFT",
+      "schema": "prepare-vote.schema.json",
+      "location": "$/$defs/signature/properties/scope"
+    },
+    {
+      "scope": "RDINP-PROFILE-CONTROL-V0.4-DRAFT",
+      "schema": "profile-control.schema.json",
+      "location": "$/$defs/signature/properties/scope"
+    },
+    {
+      "scope": "RDINP-REPLICA-ACCEPT-V0.4-DRAFT",
+      "schema": "accept-receipt.schema.json",
+      "location": "$/properties/signature/properties/scope"
+    }
+  ],
+  "compactBindings": [
+    {
+      "artifact": "accept-receipt-compact.cddl",
+      "messageType": "ACCEPT_RECEIPT",
+      "sha256": "23c5de0471e34aabcae4dd93c34e3e5ce4542375059c5106875f282498818df6"
+    }
+  ],
+  "extensions": [
+    {
+      "extensionId": "urn:6g-rdinp:composition:0.4-draft",
+      "version": "0.4-draft",
+      "freezeDate": "2026-09-20",
+      "extensionStatus": "CORE_CANDIDATE",
+      "scope": "Deterministic intent and resource composition under bounded delay, bounded consecutive loss and dynamic resource epochs",
+      "artifactRoot": "composition-core",
+      "manifest": "composition-core/composition-core-manifest.json",
+      "counts": {
+        "messageTypes": 4,
+        "endpoints": 4,
+        "schemas": 5,
+        "errorCodes": 11,
+        "terminalStates": 4,
+        "signatureScopes": 1,
+        "a2aMappings": 4
+      },
+      "messageTypes": [
+        {
+          "messageType": "INTENT_REQUEST",
+          "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/intentRequest"
+        },
+        {
+          "messageType": "INTENT_DECISION",
+          "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/intentDecision"
+        },
+        {
+          "messageType": "COMMIT_REQUEST",
+          "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/commitRequest"
+        },
+        {
+          "messageType": "COMMIT_RECEIPT",
+          "schema": "composition-core/rdinp-composition-message.schema.json#/$defs/commitReceipt"
+        }
+      ],
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/rdinp/v0.4/profiles/{profileId}",
+          "operationId": "getCompositionProfile"
+        },
+        {
+          "method": "POST",
+          "path": "/rdinp/v0.4/negotiations/{negotiationId}/intents",
+          "operationId": "submitIntentRequest"
+        },
+        {
+          "method": "POST",
+          "path": "/rdinp/v0.4/negotiations/{negotiationId}/commits",
+          "operationId": "submitCommitRequest"
+        },
+        {
+          "method": "GET",
+          "path": "/rdinp/v0.4/negotiations/{negotiationId}/terminal",
+          "operationId": "getNegotiationTerminalRecord"
+        }
+      ],
+      "schemas": [
+        "composition-core/rdinp-composition-profile.schema.json",
+        "composition-core/rdinp-composition-message.schema.json",
+        "composition-core/rdinp-terminal-record.schema.json",
+        "composition-core/rdinp-composition-error.schema.json",
+        "composition-core/a2a-composition-extension.schema.json"
+      ],
+      "errorCodes": [
+        "SCHEMA_VALIDATION_FAILED",
+        "SECURITY_VALIDATION_FAILED",
+        "PROFILE_MISMATCH",
+        "IDEMPOTENCY_CONFLICT",
+        "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+        "RESERVATION_EXPIRED",
+        "COMMIT_BINDING_MISMATCH",
+        "LOCAL_SCHEDULER_OVERRUN",
+        "ASSUMPTION_BOUND_EXCEEDED",
+        "DEADLINE_EXPIRED",
+        "MESSAGE_SIZE_LIMIT_EXCEEDED"
+      ],
+      "terminalStates": [
+        "RESOURCE_COMMITTED",
+        "RESOURCE_REJECTED",
+        "ASSUMPTION_BOUND_EXCEEDED",
+        "RECOVERY_REQUIRED"
+      ],
+      "signatureScopes": [
+        "RDINP-COMPOSITION-V0.4-DRAFT"
+      ],
+      "a2aMappings": [
+        {
+          "rdinpTerminalState": "RESOURCE_COMMITTED",
+          "mappedA2aState": "COMPLETED"
+        },
+        {
+          "rdinpTerminalState": "RESOURCE_REJECTED",
+          "mappedA2aState": "REJECTED"
+        },
+        {
+          "rdinpTerminalState": "ASSUMPTION_BOUND_EXCEEDED",
+          "mappedA2aState": "FAILED"
+        },
+        {
+          "rdinpTerminalState": "RECOVERY_REQUIRED",
+          "mappedA2aState": "WORKING_OR_FAILED"
+        }
+      ],
+      "evidence": {
+        "study": "Day60 kernel composition matrix",
+        "validTrials": 72,
+        "aggregatePcapRecords": 648,
+        "aggregateFaultDrops": 108,
+        "evidenceTreeSha256": "101f1d506426db75645b1288617eb8917d179953cd8cdd2afcee89dd667b70ce"
+      },
+      "checks": {
+        "artifactsResolve": true,
+        "inventoryCountsMatch": true,
+        "operationIdsUnique": true,
+        "messageTypesUnique": true,
+        "errorsClosed": true,
+        "terminalStatesClosed": true,
+        "a2aUnknownIsNotRejection": true,
+        "dynamicDiscoveryStillExcluded": true
+      }
+    }
+  ],
+  "checks": {
+    "allExternalRefsResolve": true,
+    "operationIdsUnique": true,
+    "messageTypeDefinitionsUnique": true,
+    "allSchemasClassified": true,
+    "allMappedErrorsRegistered": true,
+    "versionsConsistent": true,
+    "acceptReceiptSingleSource": true,
+    "timingAdmissionHasDedicatedSchema": true,
+    "dynamicDiscoveryExcluded": true
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "status": "DRAFT_MODEL_OUTPUT_NOT_FROZEN_NOT_IMPLEMENTATION_VERIFIED",
+  "model": "one stop-and-wait logical message/ACK operation",
+  "assumptions": {
+    "burstBoundPerDirection": 2,
+    "maxConsecutiveDroppedDatagramsPerDirection": 2,
+    "attemptsAreSequentialStopAndWait": true,
+    "eachDeliveredRequestProducesOneResponse": true,
+    "responseLossWordRangesOverResponsesToDeliveredRequests": true,
+    "successfulRoundTripCompletesStrictlyBeforeConfiguredRto": true,
+    "responseExactlyAtRtoDeadlineCountsAsTimeout": true,
+    "processCrashOrUnboundedSchedulerPause": "out of model"
+  },
+  "attemptEnumeration": [
+    {"attempts": 1, "legalRequestWords": 2, "legalTracePairs": 3, "failedPairs": 2, "guaranteed": false},
+    {"attempts": 2, "legalRequestWords": 4, "legalTracePairs": 9, "failedPairs": 4, "guaranteed": false},
+    {"attempts": 3, "legalRequestWords": 7, "legalTracePairs": 25, "failedPairs": 6, "guaranteed": false},
+    {"attempts": 4, "legalRequestWords": 13, "legalTracePairs": 69, "failedPairs": 8, "guaranteed": false},
+    {"attempts": 5, "legalRequestWords": 24, "legalTracePairs": 189, "failedPairs": 8, "guaranteed": false},
+    {"attempts": 6, "legalRequestWords": 44, "legalTracePairs": 519, "failedPairs": 6, "guaranteed": false},
+    {"attempts": 7, "legalRequestWords": 81, "legalTracePairs": 1428, "failedPairs": 3, "guaranteed": false},
+    {"attempts": 8, "legalRequestWords": 149, "legalTracePairs": 3930, "failedPairs": 1, "guaranteed": false},
+    {"attempts": 9, "legalRequestWords": 274, "legalTracePairs": 10812, "failedPairs": 0, "guaranteed": true}
+  ],
+  "minimumSufficientAttemptsInEnumeratedRange": 9,
+  "eightAttemptCounterexample": {
+    "requestOutcomes": "LLDLLDLL",
+    "deliveredRequestAttempts": [3, 6],
+    "responseOutcomes": "LL",
+    "completes": false
+  },
+  "candidateTiming": {
+    "ordinaryRtoMs": 250,
+    "ordinaryOperationUpperBoundMs": 2250,
+    "freshnessCriticalRtoMs": 80,
+    "freshnessCriticalOperationUpperBoundMs": 720,
+    "freshnessGuardMs": 200,
+    "expiryConfirmationGuardMs": 200,
+    "maximumRelativeDriftPpb": 100000,
+    "certificateValidityMs": 10000,
+    "v3bMinimumRemainingMs": 8000,
+    "midObservationTargetAgeMs": 1000,
+    "maximumRtoDenominator": 9,
+    "maximumActivationAnchorLagMs": 720,
+    "maximumSafeIntegerRtoMsWithDrift": 88,
+    "firstFailingIntegerRtoMsWithDrift": 89,
+    "rtoSensitivity": [
+      {"rtoMs": 60, "midServerDecisionAgeUpperBoundNs": 1540154000, "midServerDecisionAgeUpperBoundMsRoundedUp": 1541, "remainingAfterGuardMs": 8259, "marginOverAdmissionFloorMs": 259, "meetsAdmissionFloor": true},
+      {"rtoMs": 70, "midServerDecisionAgeUpperBoundNs": 1630163000, "midServerDecisionAgeUpperBoundMsRoundedUp": 1631, "remainingAfterGuardMs": 8169, "marginOverAdmissionFloorMs": 169, "meetsAdmissionFloor": true},
+      {"rtoMs": 80, "midServerDecisionAgeUpperBoundNs": 1720172000, "midServerDecisionAgeUpperBoundMsRoundedUp": 1721, "remainingAfterGuardMs": 8079, "marginOverAdmissionFloorMs": 79, "meetsAdmissionFloor": true},
+      {"rtoMs": 85, "midServerDecisionAgeUpperBoundNs": 1765176500, "midServerDecisionAgeUpperBoundMsRoundedUp": 1766, "remainingAfterGuardMs": 8034, "marginOverAdmissionFloorMs": 34, "meetsAdmissionFloor": true},
+      {"rtoMs": 88, "midServerDecisionAgeUpperBoundNs": 1792179200, "midServerDecisionAgeUpperBoundMsRoundedUp": 1793, "remainingAfterGuardMs": 8007, "marginOverAdmissionFloorMs": 7, "meetsAdmissionFloor": true},
+      {"rtoMs": 89, "midServerDecisionAgeUpperBoundNs": 1801180100, "midServerDecisionAgeUpperBoundMsRoundedUp": 1802, "remainingAfterGuardMs": 7998, "marginOverAdmissionFloorMs": -2, "meetsAdmissionFloor": false},
+      {"rtoMs": 90, "midServerDecisionAgeUpperBoundNs": 1810181000, "midServerDecisionAgeUpperBoundMsRoundedUp": 1811, "remainingAfterGuardMs": 7989, "marginOverAdmissionFloorMs": -11, "meetsAdmissionFloor": false},
+      {"rtoMs": 250, "midServerDecisionAgeUpperBoundNs": 3250325000, "midServerDecisionAgeUpperBoundMsRoundedUp": 3251, "remainingAfterGuardMs": 6549, "marginOverAdmissionFloorMs": -1451, "meetsAdmissionFloor": false}
+    ],
+    "lifecycleObservations": [
+      {"targetAgeMs": 1000, "serverDecisionAgeLowerBoundNs": 279900000, "serverDecisionAgeUpperBoundNs": 1720172000, "serverDecisionAgeUpperBoundMsRoundedUp": 1721, "responseCompletionAgeUpperBoundMs": 1720, "remainingValidityAfterGuardMs": 8079, "atOrAboveV3BAdmissionThreshold": true, "serverMayBeExpiredAtDecision": false, "serverGuaranteedExpiredAtDecision": false, "serverGuaranteedExpiredWithGuard": false},
+      {"targetAgeMs": 7000, "serverDecisionAgeLowerBoundNs": 6279300000, "serverDecisionAgeUpperBoundNs": 7720772000, "serverDecisionAgeUpperBoundMsRoundedUp": 7721, "responseCompletionAgeUpperBoundMs": 7720, "remainingValidityAfterGuardMs": 2079, "atOrAboveV3BAdmissionThreshold": false, "serverMayBeExpiredAtDecision": false, "serverGuaranteedExpiredAtDecision": false, "serverGuaranteedExpiredWithGuard": false},
+      {"targetAgeMs": 11000, "serverDecisionAgeLowerBoundNs": 10278900000, "serverDecisionAgeUpperBoundNs": 11721172000, "serverDecisionAgeUpperBoundMsRoundedUp": 11722, "responseCompletionAgeUpperBoundMs": 11720, "remainingValidityAfterGuardMs": -1922, "atOrAboveV3BAdmissionThreshold": false, "serverMayBeExpiredAtDecision": true, "serverGuaranteedExpiredAtDecision": true, "serverGuaranteedExpiredWithGuard": true}
+    ]
+  },
+  "postExpiryCorrection": {
+    "oldTargetAgeMs": 10200,
+    "oldMinimumServerDecisionAgeNs": 9478980000,
+    "oldTargetGuaranteesExpiry": false,
+    "newTargetAgeMs": 11000,
+    "newMinimumServerDecisionAgeNs": 10278900000,
+    "requiredServerAgeIncludingExpiryGuardNs": 10200000000,
+    "marginBeyondExpiryGuardNs": 78900000,
+    "newTargetGuaranteesExpiryWithGuard": true
+  },
+  "candidateBudgets": {
+    "evidenceTransferLowerBoundMs": 60750,
+    "evidenceTtlWithGuardMs": 61750,
+    "evidenceTtlProposedMs": 62000,
+    "candidateDownloadLowerBoundMs": 40500,
+    "candidateDownloadTtlWithGuardMs": 41500,
+    "candidateDownloadTtlProposedMs": 42000,
+    "candidateStateRetentionFromCommitLowerBoundMs": 57722,
+    "candidateStateRetentionProposedMs": 60000,
+    "candidateStateRetentionMarginMs": 2278,
+    "preActivationStagesMs": 159870,
+    "lastLifecycleCompletionAgeMs": 11720,
+    "candidateTrialBoundMs": 174840,
+    "candidateTrialDeadlineMs": 190000,
+    "candidateTrialDeadlineMarginMs": 15160,
+    "candidateMatrixBoundMs": 602250,
+    "candidateMatrixDeadlineMs": 630000,
+    "candidateHostSessionTimeoutMs": 660000
+  },
+  "candidateWireBudget": {
+    "maximumCandidateBytes": 8192,
+    "rawChunkBytes": 512,
+    "chunkCount": 16,
+    "base64CharactersPerFullChunk": 684,
+    "maximumUdpPayloadBytes": 1000,
+    "worstCaseChunkEnvelopeBytes": 972,
+    "headroomBytes": 28,
+    "requiresRuntimeAssertion": true
+  },
+  "historicalV2Attempt3LatencyEvidence": {
+    "evidenceSource": "outputs/rdinp-v3b0-clock-qualification-v2-attempt3/data/client/client-events.jsonl and client-trials.jsonl",
+    "successfulLifecycleRttCount": 12,
+    "lifecycleRttMs": {"min": 3.6283, "median": 4.44225, "max": 6.8754},
+    "singleAttemptLifecycleResponses": 12,
+    "midClientAgeMsRange": [1000.2775, 1000.6073],
+    "midServerAgeMsRange": [986.929028, 988.107996],
+    "boundary": "one descriptive cross-host run; V2 attempt invalidated by PCAP fragmentation; no lifecycle loss injection; not an RTO guarantee"
+  },
+  "notModeled": [
+    "cross-operation state-machine transition races",
+    "late request arrival after local operation deadline",
+    "duplicate and conflicting message cache transitions",
+    "candidate verification and other non-network processing must fit the shared 1000 ms guard",
+    "process crash/restart and boot-id change",
+    "TTL cleanup scheduling and filesystem durability",
+    "concurrent transfers or pipelined selective repeat",
+    "relay/capture process shutdown and tcpdump PID supervision",
+    "cross-host terminal common knowledge under partition",
+    "actual wireless-network delay/loss distribution"
+  ]
+}

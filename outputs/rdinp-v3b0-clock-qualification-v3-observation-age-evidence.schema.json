@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-observation-age-evidence.schema.json",
+  "$comment": "DRAFT ONLY. Host-local summary evidence for lifecycle age qualification; not a UDP message and not covered by the datagram size limit. The client and server monotonic domains are separate and must never be subtracted from each other. Each host's local wall-age versus monotonic-age check uses its own issuance wall/monotonic anchors and the registered divergence cap. Each record binds a retry-timing profile hash; a synthetic profile hash is not host qualification.",
+  "title": "RDINP V3-B0 Observation Age Evidence",
+  "oneOf": [
+    {"$ref": "#/$defs/clientObservation"},
+    {"$ref": "#/$defs/serverObservation"}
+  ],
+  "$defs": {
+    "token64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bootId": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decimalNs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Unsigned base-10 nanoseconds; parse as an arbitrary-precision integer, never binary floating point."
+    },
+    "observationId": {
+      "type": "string",
+      "enum": ["MID", "PRE_EXPIRY", "POST_EXPIRY"],
+      "description": "ISSUE is local activation evidence, not a B0_LIFECYCLE_OBSERVE RPC, so it is recorded in activation evidence rather than this schema."
+    },
+    "decisionCode": {
+      "type": "string",
+      "enum": [
+        "ADMISSIBLE",
+        "INSUFFICIENT_REMAINING_VALIDITY",
+        "CERTIFICATE_EXPIRED",
+        "CERTIFICATE_NOT_YET_VALID",
+        "TEMPORAL_INVALID_OTHER"
+      ]
+    },
+    "commonIdentity": {
+      "type": "object",
+      "properties": {
+        "protocol": {"const": "6G-RDINP"},
+        "version": {"const": "v3b0q-qualification-v3"},
+        "studyRunId": {"$ref": "#/$defs/token64"},
+        "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 3},
+        "trialId": {"$ref": "#/$defs/token64"},
+        "probeId": {"$ref": "#/$defs/token64"},
+        "clientBootId": {"$ref": "#/$defs/bootId"},
+        "serverBootId": {"$ref": "#/$defs/bootId"},
+        "observationId": {"$ref": "#/$defs/observationId"},
+        "observationRequestId": {"$ref": "#/$defs/sha256"},
+        "candidateCertificateSha256": {"$ref": "#/$defs/sha256"},
+        "retryTimingProfileSha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the exact preregistered retry timing profile. The hash binds which D/Rmax caps were evaluated but does not prove the caps are qualified."
+        }
+      },
+      "required": [
+        "protocol", "version", "studyRunId", "attemptOrdinal", "trialId", "probeId",
+        "clientBootId", "serverBootId", "observationId", "observationRequestId",
+        "candidateCertificateSha256", "retryTimingProfileSha256"
+      ]
+    },
+    "clientSendAttempt": {
+      "type": "object",
+      "properties": {
+        "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "sendIntentMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "sendtoReturnMonoNs": {
+          "$ref": "#/$defs/decimalNs",
+          "description": "Local monotonic instant when sendto succeeded. For attempt j>1, the observed retry dispatch lag can be reconstructed as this value minus (the previous attempt's sendtoReturnMonoNs plus the registered RTO); this observed value is not itself a scheduler upper bound."
+        },
+        "wireClientNowWallNs": {"$ref": "#/$defs/decimalNs"},
+        "wireClientNowMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": [
+        "messageAttempt", "sendIntentMonoNs", "sendtoReturnMonoNs", "wireClientNowWallNs",
+        "wireClientNowMonotonicNs", "requestPayloadSha256"
+      ],
+      "additionalProperties": false
+    },
+    "serverResponseEvent": {
+      "type": "object",
+      "properties": {
+        "responseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "responseSendMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "decisionMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "decisionWallNs": {"$ref": "#/$defs/decimalNs"},
+        "decisionCode": {"$ref": "#/$defs/decisionCode"},
+        "temporalValid": {"type": "boolean"},
+        "profileAdmissibleIfQualified": {"type": "boolean"},
+        "responsePayloadSha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": [
+        "responseToAttempt", "responseSendMonoNs", "decisionMonoNs", "decisionWallNs", "decisionCode",
+        "temporalValid", "profileAdmissibleIfQualified", "responsePayloadSha256"
+      ],
+      "additionalProperties": false
+    },
+    "clientObservation": {
+      "allOf": [
+        {"$ref": "#/$defs/commonIdentity"},
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {"const": "CLIENT_OBSERVATION_AGE"},
+            "clientIssueAnchorMonoNs": {"$ref": "#/$defs/decimalNs"},
+            "clientIssueAnchorWallNs": {"$ref": "#/$defs/decimalNs", "description": "Client-local wall-clock issuance anchor returned by the accepted candidate activation operation."},
+            "targetAgeNs": {"$ref": "#/$defs/decimalNs"},
+            "firstSendIntentMonoNs": {"$ref": "#/$defs/decimalNs"},
+            "wireClientNowWallNs": {"$ref": "#/$defs/decimalNs"},
+            "wireClientNowMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+            "operationStartMonoNs": {"$ref": "#/$defs/decimalNs"},
+            "operationDeadlineMonoNs": {
+              "$ref": "#/$defs/decimalNs",
+              "description": "Immutable local-monotonic cutoff fixed at operationStartMonoNs + A*RTO. It takes precedence over a later per-attempt RTO deadline."
+            },
+            "completionMonoNs": {
+              "$ref": "#/$defs/decimalNs",
+              "description": "Local monotonic instant at which the matching response was received, identity/responseToAttempt-checked, and accepted. Subtract the matched attempt's sendtoReturnMonoNs to derive that run's observed successful-response latency; this observed value is not itself an upper bound."
+            },
+            "sendAttempts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 9,
+              "items": {"$ref": "#/$defs/clientSendAttempt"}
+            },
+            "matchedResponseToAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+            "ackServerNowWallNs": {"$ref": "#/$defs/decimalNs"},
+            "ackServerNowMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+            "ackAccepted": {"const": true},
+            "decisionCode": {"$ref": "#/$defs/decisionCode"},
+            "temporalValid": {"type": "boolean"},
+            "profileAdmissibleIfQualified": {"type": "boolean"},
+            "rawClientEventLedgerSha256": {"$ref": "#/$defs/sha256"}
+          },
+          "required": [
+            "recordType", "clientIssueAnchorMonoNs", "clientIssueAnchorWallNs", "targetAgeNs", "firstSendIntentMonoNs",
+            "wireClientNowWallNs", "wireClientNowMonotonicNs", "operationStartMonoNs",
+            "operationDeadlineMonoNs", "completionMonoNs", "sendAttempts", "matchedResponseToAttempt",
+            "ackServerNowWallNs", "ackServerNowMonotonicNs", "ackAccepted", "decisionCode",
+            "temporalValid", "profileAdmissibleIfQualified", "rawClientEventLedgerSha256"
+          ]
+        },
+        {
+          "if": {"properties": {"decisionCode": {"const": "ADMISSIBLE"}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": true}, "profileAdmissibleIfQualified": {"const": true}}}
+        },
+        {
+          "if": {"properties": {"decisionCode": {"const": "INSUFFICIENT_REMAINING_VALIDITY"}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": true}, "profileAdmissibleIfQualified": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"decisionCode": {"enum": ["CERTIFICATE_EXPIRED", "CERTIFICATE_NOT_YET_VALID", "TEMPORAL_INVALID_OTHER"]}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": false}, "profileAdmissibleIfQualified": {"const": false}}}
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "serverObservation": {
+      "allOf": [
+        {"$ref": "#/$defs/commonIdentity"},
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {"const": "SERVER_OBSERVATION_AGE"},
+            "serverIssueAnchorMonoNs": {"$ref": "#/$defs/decimalNs"},
+            "serverIssueAnchorWallNs": {"$ref": "#/$defs/decimalNs", "description": "Server-local wall-clock issuance anchor returned by the accepted candidate activation operation."},
+            "firstDecisionMonoNs": {"$ref": "#/$defs/decimalNs"},
+            "firstDecisionWallNs": {"$ref": "#/$defs/decimalNs"},
+            "firstRequestClientNowMonotonicNs": {"$ref": "#/$defs/decimalNs"},
+            "firstRequestClientNowWallNs": {"$ref": "#/$defs/decimalNs"},
+            "decisionCode": {"$ref": "#/$defs/decisionCode"},
+            "temporalValid": {"type": "boolean"},
+            "profileAdmissibleIfQualified": {"type": "boolean"},
+            "duplicateRequestCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63,
+              "description": "Bounded summary cap: one initial request plus at most 63 duplicate requests. Overflow invalidates this evidence record and must be a host-run failure; it is not a network duplication guarantee."
+            },
+            "observedMessageAttempts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 9,
+              "uniqueItems": true,
+              "description": "Sorted set of logical messageAttempt values observed by the server; exact receive order remains in the raw event ledger.",
+              "items": {"type": "integer", "minimum": 1, "maximum": 9}
+            },
+            "responseEvents": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "description": "Bounded response summary. More than 64 response events invalidates the evidence record and must be reported by the host runner; it is not a protocol retry limit.",
+              "items": {"$ref": "#/$defs/serverResponseEvent"}
+            },
+            "rawServerEventLedgerSha256": {"$ref": "#/$defs/sha256"}
+          },
+          "required": [
+            "recordType", "serverIssueAnchorMonoNs", "serverIssueAnchorWallNs", "firstDecisionMonoNs", "firstDecisionWallNs",
+            "firstRequestClientNowMonotonicNs", "firstRequestClientNowWallNs", "decisionCode",
+            "temporalValid", "profileAdmissibleIfQualified", "duplicateRequestCount",
+            "observedMessageAttempts", "responseEvents", "rawServerEventLedgerSha256"
+          ]
+        },
+        {
+          "if": {"properties": {"decisionCode": {"const": "ADMISSIBLE"}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": true}, "profileAdmissibleIfQualified": {"const": true}}}
+        },
+        {
+          "if": {"properties": {"decisionCode": {"const": "INSUFFICIENT_REMAINING_VALIDITY"}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": true}, "profileAdmissibleIfQualified": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"decisionCode": {"enum": ["CERTIFICATE_EXPIRED", "CERTIFICATE_NOT_YET_VALID", "TEMPORAL_INVALID_OTHER"]}}, "required": ["decisionCode"]},
+          "then": {"properties": {"temporalValid": {"const": false}, "profileAdmissibleIfQualified": {"const": false}}}
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

@@ -1,0 +1,25 @@
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+Push-Location $root
+try {
+    $env:PYTHONDONTWRITEBYTECODE = '1'
+    python --version
+    python .\verify_manifest.py .
+    if ($LASTEXITCODE -ne 0) { throw 'manifest verification failed' }
+    python -m unittest -v tests.test_v3a
+    if ($LASTEXITCODE -ne 0) { throw 'regression tests failed' }
+    python .\tests\compile_sources.py
+    if ($LASTEXITCODE -ne 0) { throw 'Python compatibility compile failed' }
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Parse-PowerShell.ps1
+    if ($LASTEXITCODE -ne 0) { throw 'PowerShell 5.1 syntax check failed' }
+    if (Test-Path .\data) { throw 'data already exists' }
+    if (Test-Path .\analysis) { throw 'analysis already exists' }
+    if (Test-Path .\rdinp-clock-crosshost-retry-qualification-v3a-result.tar.gz) {
+        throw 'result archive already exists'
+    }
+    Write-Output 'RDINP V3-A CROSS-HOST RETRY WINDOWS PREFLIGHT: PASS'
+}
+finally {
+    Pop-Location
+}

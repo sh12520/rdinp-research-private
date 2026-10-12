@@ -1,0 +1,29 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "messageType": "INTENT_DECISION",
+  "messageId": "00000000-0000-4000-8000-000000000012",
+  "negotiationId": "neg-example-003",
+  "intentId": "intent-example-003",
+  "requestId": "intent-neg-example-003",
+  "sender": {"agentId": "agent-responder", "role": "RESPONDER"},
+  "recipient": {"agentId": "agent-initiator", "role": "INITIATOR"},
+  "createdAt": "2026-09-20T10:01:00.020Z",
+  "profile": {
+    "profileId": "rdinp-composition-b2-5ms",
+    "profileVersion": 1,
+    "profileDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "body": {
+    "status": "RESOURCE_REJECTED",
+    "reason": "RESOURCE_EPOCH_CHANGED_INFEASIBLE",
+    "resourceEpoch": 2,
+    "decisionDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "signature": {
+    "alg": "ES256", "canonicalization": "JCS-RFC8785", "format": "COSE-SIGN1-DETACHED",
+    "kid": "responder-key-1", "nonce": "nonce-reject-003",
+    "scope": "RDINP-COMPOSITION-V0.4-DRAFT",
+    "value": "iiiiiiiiiiiiiiiijjjjjjjjjjjjjjjj"
+  }
+}

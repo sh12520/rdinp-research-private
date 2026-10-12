@@ -1,0 +1,195 @@
+{
+  "files": [
+    {
+      "bytes": 49396,
+      "path": "analyze_qualification.py",
+      "sha256": "d9a48c1a74211ba8437149a9d12c0c07311b57bf6ddf9acac765681d55942896"
+    },
+    {
+      "bytes": 2564,
+      "path": "build_manifest.py",
+      "sha256": "5c564410a8fe73269870cdae17625173f2148e95ac2b1ca43608b5c2bc4a040a"
+    },
+    {
+      "bytes": 970,
+      "path": "build_plan.py",
+      "sha256": "4a583072b278a6c157c215839f1e7cd1b38c469db247bdc4a9a29034d3bcb10a"
+    },
+    {
+      "bytes": 3250,
+      "path": "build_qualification_report.py",
+      "sha256": "951b3e8c0b1cf35f43b7bb9f4b0ab6a17720073905ec8b44a1ab2faf05ccac7f"
+    },
+    {
+      "bytes": 6173,
+      "path": "build_schemas.py",
+      "sha256": "7ce6d6a132cdfa5a44cacb2218abb54dcc7eca0d01d6c7b312eb219bd253535e"
+    },
+    {
+      "bytes": 1015,
+      "path": "CLAIM-BOUNDARY.md",
+      "sha256": "0dc3a7f1d4d731e8224e47d516ce7735e9a07bf0fcb85f5cd10acda06adcbb0d"
+    },
+    {
+      "bytes": 23303,
+      "path": "common/clock_client.py",
+      "sha256": "60b62e5d775b9d15282f3f5f9cc224f9bc3aded840688dbbdacb4a0f0c4195ee"
+    },
+    {
+      "bytes": 19718,
+      "path": "common/clock_math.py",
+      "sha256": "35d2c64a47268dcfdce86c6cd7c51c6a93b74d6a50e0dfb636ea41df2d29aae8"
+    },
+    {
+      "bytes": 35825,
+      "path": "common/clock_server.py",
+      "sha256": "c030ce6b316400ffc7c653f0dea68ed2b750abb644978624b171f032015bd3ae"
+    },
+    {
+      "bytes": 2997,
+      "path": "common/hash_ledger.py",
+      "sha256": "623ad62b89d88a690145016643d97dcf7ee482b406aa555224003bc8c37dada6"
+    },
+    {
+      "bytes": 7951,
+      "path": "common/lifecycle_model.py",
+      "sha256": "3ffa7b44e3226866645120abea105b342995cd9ef440ad3e7eb25c7c6bf157ee"
+    },
+    {
+      "bytes": 18602,
+      "path": "common/loss_relay.py",
+      "sha256": "876b35fe852c42b8b0d11ecab09573591a05f4ef875736c5fff023f405d95807"
+    },
+    {
+      "bytes": 9357,
+      "path": "common/pcap_evidence.py",
+      "sha256": "40b28c87da1f7e65f72975dc78fe45ca46f034841f656dfc78a30bdacfe8a9a2"
+    },
+    {
+      "bytes": 7902,
+      "path": "common/plan.py",
+      "sha256": "03eea394b8c97d5de295d1c189fe686d8d293f54e6595b1de37deb358358a3f9"
+    },
+    {
+      "bytes": 15267,
+      "path": "common/qualification_report.py",
+      "sha256": "9874e645686d78122affdcf4bb4168199c1a984fa6ce6ab0aca4c3863f1b561f"
+    },
+    {
+      "bytes": 761,
+      "path": "FORMAL-ACTIVATION.md",
+      "sha256": "8bc57577a3b8a9b94f3d8f518664b0437c5331f37bf2c22386fb40774eae6c26"
+    },
+    {
+      "bytes": 918,
+      "path": "linux/package-host-evidence-once.sh",
+      "sha256": "e1780ecb50046199196dbdd47be4128dfc977ef7fb4326851d79fecb522fc93c"
+    },
+    {
+      "bytes": 800,
+      "path": "linux/preflight.sh",
+      "sha256": "673e7fce3afd91bbc0fabe8ca49e7469db8c98daf27e0260ccbc6e2cb39c7f51"
+    },
+    {
+      "bytes": 7211,
+      "path": "linux/run-host-once.sh",
+      "sha256": "e04886514ad8ed0c85a60b1fce351e9b74d0920f44bb5fca26b9bce0ee14225d"
+    },
+    {
+      "bytes": 1777,
+      "path": "PREREGISTRATION.md",
+      "sha256": "41bf2fce24bcca8436d7f66b67bd13dfebf63a6a932bbf458b5ddeefef564caf"
+    },
+    {
+      "bytes": 2020,
+      "path": "PROTOCOL-SPEC.md",
+      "sha256": "cd9e4d331a568101024a365d66e21f8583cc9630b09efb5080870b8057f26823"
+    },
+    {
+      "bytes": 6445,
+      "path": "qualification-plan.json",
+      "sha256": "5e22314357e4cc5530efd1ce6ee7272a59e4dd238326293158125a175ebb1a3a"
+    },
+    {
+      "bytes": 1689,
+      "path": "README.md",
+      "sha256": "0fdeebb7345d56ca0e7b32a6b3d1212917bd730345c7fe014811e45e88272c2a"
+    },
+    {
+      "bytes": 649,
+      "path": "RESEARCH-QUESTION.md",
+      "sha256": "2ad7f3d9f21fb788aa454044c0c36b9867a4c073de93f2fa4c40574037340da7"
+    },
+    {
+      "bytes": 1653,
+      "path": "RUNBOOK.md",
+      "sha256": "f5b26a5c088452a611eb4c46974603bfc95e4cbd3cc168d28dd609d820bc1196"
+    },
+    {
+      "bytes": 5314,
+      "path": "schemas/formal-clock-certificate.schema.json",
+      "sha256": "b40ad2eca700dd8a06c51d3a8163b8acec89e50efee90215df9fcd3fc40da213"
+    },
+    {
+      "bytes": 3451,
+      "path": "schemas/implementation-qualification-report.schema.json",
+      "sha256": "ab52d3664a9fedd9c85518065e178edc9ad47ea84adc33a42b8c8003482547f8"
+    },
+    {
+      "bytes": 5332,
+      "path": "schemas/qualification-candidate-certificate.schema.json",
+      "sha256": "1de5b86fe92c41e955b3763cbaa13b519db8e0d2ea69dcb09eae6357ce9851c7"
+    },
+    {
+      "bytes": 653,
+      "path": "tests/compile_sources.py",
+      "sha256": "9096ef7087ed082f8eb6a417175aa55ba12ef0b91315c6d910256110d883868a"
+    },
+    {
+      "bytes": 641,
+      "path": "tests/Parse-PowerShell.ps1",
+      "sha256": "d216e4a771c60e0a61bd6a1aacdff000b0b7574c94a0248fc6838e21ee0b36a4"
+    },
+    {
+      "bytes": 13738,
+      "path": "tests/test_v3b0_qualification.py",
+      "sha256": "44e2887252392598d54bf0ca5811f22f43059183efab27c5fcc5e1362ef1871b"
+    },
+    {
+      "bytes": 3106,
+      "path": "verify_manifest.py",
+      "sha256": "4ae3bb6bc2a196814166f5c1f62dcffdb47e58df67d62b0792ac8aff9650888b"
+    },
+    {
+      "bytes": 5939,
+      "path": "windows/Combine-And-QualifyOnce.ps1",
+      "sha256": "c9103434908398678cbd59c24ca14c6f0d9ddc095c56e7cb627699af0bccea30"
+    },
+    {
+      "bytes": 1504,
+      "path": "windows/Package-ClientEvidenceOnce.ps1",
+      "sha256": "2996040f405bd32292f41d5146800717090a9fad8bd44ba9ba9f0e01e83e5d6f"
+    },
+    {
+      "bytes": 1292,
+      "path": "windows/Preflight.ps1",
+      "sha256": "a8bd6a3333bfa05d7dc215950fe15caf3f3fa7b69305699ee67bfcbe2ca6e651"
+    },
+    {
+      "bytes": 3651,
+      "path": "windows/Run-ClientOnce.ps1",
+      "sha256": "e696346daa15dbbbe8f3c70beec55792cf064f968885902119d0ae834a0a59d9"
+    }
+  ],
+  "formalNetworkQualificationRunAuthorized": true,
+  "instrumentBuildSha256": "3c5e3166b158809d9c522dd9ddc0028bd51892681f097ce6910f0691926ddb0c",
+  "issuerBuildSha256": "cec939f52aab3253df5b83e5792482dc2931a89b5419dc2debc7ade012fd742f",
+  "protocol": "6G-RDINP",
+  "qualificationCertificateEmission": "CANDIDATE_ONLY",
+  "qualificationPlanSha256": "0de36c78b6f00bee32310fbb2d8dcab8145f500d163942486ef6505ff1aeae1a",
+  "study": "RDINP V3-B0 cross-host composable clock implementation qualification",
+  "v3bCompositionPlanSha256": "a98dc75a06dd20082f6ea2d9ee3a4a583974878dff52c189f936e26953c09ae2",
+  "v3bCompositionRunAuthorized": false,
+  "verifierBuildSha256": "93774278aa38574b8b8c945417fa18d48cd97f00240ce2227e938e33eb562e33",
+  "version": "clock-implementation-qualification-v3b0"
+}

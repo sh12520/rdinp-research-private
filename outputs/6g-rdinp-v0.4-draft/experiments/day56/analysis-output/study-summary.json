@@ -1,0 +1,62 @@
+{
+  "study": "RDINP Day56 formal absolute-timer refinement",
+  "generatedOn": "2026-09-14",
+  "formula": "B*R + JSend + S + JRecv + JGuard",
+  "responseGuardFormula": "B*R + JSend + S + JRecv",
+  "modelCases": 7,
+  "modelCasesPassed": 7,
+  "positiveModels": 4,
+  "positiveGeneratedStates": 1192,
+  "positiveDistinctStates": 650,
+  "negativeControls": 3,
+  "negativeGeneratedStatesBeforeCounterexample": 58,
+  "negativeDistinctStatesBeforeCounterexample": 52,
+  "counterexamples": 3,
+  "counterexampleTraceLengths": [
+    6,
+    7,
+    7
+  ],
+  "formulaProfiles": 216,
+  "boundaryVectors": 432,
+  "boundaryVectorsPassed": 432,
+  "formulaAblations": [
+    {
+      "term": "JSend",
+      "profilesInvalidated": 144,
+      "profiles": 216
+    },
+    {
+      "term": "JRecv",
+      "profilesInvalidated": 144,
+      "profiles": 216
+    },
+    {
+      "term": "JGuard",
+      "profilesInvalidated": 108,
+      "profiles": 216
+    },
+    {
+      "term": "all-local-terms",
+      "profilesInvalidated": 204,
+      "profiles": 216
+    }
+  ],
+  "properties": [
+    "Agreement",
+    "NoFalseCompletion",
+    "AtMostBPlusOneAttempts",
+    "AtMostOneAcceptance",
+    "NoSendAfterCertifiedGuard",
+    "NoPrematureBreachReject",
+    "ClosedBoundaryAccepted",
+    "BoundedTermination",
+    "EventuallyStops"
+  ],
+  "candidateContract": "timer-execution-contract.schema.json",
+  "candidateVersion": "0.5-research",
+  "productionSchemaChanged": false,
+  "formalGate": "PASS_FINITE_MODEL",
+  "operationalDeterminismGate": "BLOCKED_WCET_AND_KERNEL_NETWORK_EVIDENCE",
+  "claimBoundary": "Exhaustive only for the configured finite constants and abstraction. TLC success is not a proof of Node/Windows WCET or a wireless network bound."
+}

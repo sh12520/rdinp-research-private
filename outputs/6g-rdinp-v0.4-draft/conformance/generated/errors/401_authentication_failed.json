@@ -1,0 +1,9 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "error": {
+    "code": "AUTHENTICATION_FAILED",
+    "detail": "control message rejected before state mutation",
+    "requestMessageId": "00000000-0000-4000-8000-000000000101"
+  }
+}

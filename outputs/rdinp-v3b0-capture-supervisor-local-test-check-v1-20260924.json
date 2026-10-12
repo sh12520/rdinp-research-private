@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "rdinp-v3b0-capture-supervisor-local-test-check-v1",
+  "checkId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-LOCAL-TESTS-20260924",
+  "status": "LOCAL_FAKE_BACKEND_TESTS_PASS_TARGET_LINUX_UNVERIFIED",
+  "formalHostRunAllowed": false,
+  "remoteHostAccessed": false,
+  "sudoUsed": false,
+  "experimentRun": false,
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest -v test_rdinp_v3b0_capture_supervisor.py",
+  "pythonVersion": "Python 3.13.9",
+  "testsPassed": 17,
+  "testsFailed": 0,
+  "inMemoryCompile": "PASS",
+  "coverageSummary": [
+    "bounded SIGINT/TERM/KILL sequence and supervisor timeout preservation",
+    "PID identity mismatch, unexpected exit code and spontaneous exit fail closed",
+    "PCAP header plus tcpdump listening-line readiness condition",
+    "fixed fragment-aware tcpdump argv profile and root-owned executable path checks"
+  ],
+  "limitations": [
+    "Fake backend only; no Linux /proc, sudo, tcpdump, libpcap or kernel behavior was exercised",
+    "No BPF compilation or packet capture was run",
+    "Not integrated into a versioned host runner and not installed at root-owned paths",
+    "This result does not qualify a clock profile or authorize a host run"
+  ],
+  "sourceSha256": {
+    "outputs/rdinp_v3b0_capture_supervisor.py": "dddd9fafe2931bf1b6241d75a43e845216e90632f26c6d449b3e3ed6472514da",
+    "outputs/test_rdinp_v3b0_capture_supervisor.py": "3f71b3629f1cc5de03141347f3e248e2042bf30a54bee8eba617d585c4e447bb",
+    "outputs/rdinp-v3b0-capture-supervisor-candidate-note-v1-20260924.md": "e6a32da0b0a640368724ef4dc2ba6369a108426722162bd1f37c9ad341210efe"
+  }
+}

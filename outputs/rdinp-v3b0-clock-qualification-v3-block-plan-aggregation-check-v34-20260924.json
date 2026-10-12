@@ -1,0 +1,55 @@
+{
+  "endpointAwareBlockSchema": {
+    "endpointChoices": [
+      "UNRESOLVED_D11",
+      "SEMANTIC_DECISION",
+      "TERMINAL_LATCH"
+    ],
+    "schemaOnly": true,
+    "terminalEventReferenceRequired": true,
+    "terminalStateSingleSource": true,
+    "version": "rdinp-v3b0-operation-timing-block-v3"
+  },
+  "errorCount": 0,
+  "failureCount": 0,
+  "failures": [],
+  "formalHostRunAllowed": false,
+  "hostEvidenceQualified": false,
+  "inputCount": 15,
+  "inputs": {
+    "blockEvidenceContractV2Sha256": "52f9713d9b1388bfe8c76278778902a410ae75e0a68dced0b426b6dbb3f2b1bd",
+    "blockEvidenceSchemaV2Sha256": "2912d267dc81fd23931901fa2ce56e9f9bf46e5d575e47c1bd4961e11776d787",
+    "blockEvidenceSchemaV3Sha256": "488b7bfa0c2c34858cf93a4693c7f7422ffa5dccdb3e7f26eb8572fc0d23f4ba",
+    "blockEvidenceV3DesignNoteSha256": "9c7bf6d40dfa63e92a1aa9076c36fc8242dac0f798e1b21406cd2d16e2346a28",
+    "blockEvidenceV3TestsSha256": "4bc6261f9407966560f3f42f61776887b6e7802289df46ce8d4fb2787aa99280",
+    "endpointTypedTimingProfileSchemaSha256": "5bfc83ffbcb46e91aec2b0bb6c51b987418944712b905a3779b610fb9d7f03b9",
+    "endpointTypedTimingProfileSha256": "7aafb0321acf32f327cc3797369665cc98d0c899148f5ef020b7bea6c7bcbe16",
+    "interfaceDraftSha256": "1c613d363252d4b0fc650c50fe1bd89cd40a8f961cd7d399e27acc4b191a707a",
+    "parentSnapshotV33Sha256": "e43459ec75e4d0d8d7864dd8f5c5c47f782ef76f4d7faf439b5b3387e1a1d411",
+    "preregistrationDraftSha256": "1d5700354dcd5090fd12ac94fda93492589f87815a35be87946320b7ec00af89",
+    "rawTimingEventContractSha256": "eb2c6530cc5b5d921d929518c0178a4c3497bcbd9358df4e3949689dce693c29",
+    "rawTimingEventSchemaSha256": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "snapshotGeneratorV33Sha256": "44c94befada7c4c07e7bbe4a1d8b76493b14c16434b6d3edcdcb427681273d8e",
+    "snapshotGeneratorV34Sha256": "ed60e6b77811fc87a91e55ae77e967a268780a2a42c17402e9c1b7711cdc621a",
+    "terminalEndpointAuditSha256": "b3a16f77efdb71dbddbe26f4099d0f48062c2cf28be3e495c5230c6b51da954e"
+  },
+  "parentSnapshot": {
+    "historicalSnapshotPreserved": true,
+    "inputCount": 13,
+    "parentInputHashesRevalidated": true,
+    "sha256": "e43459ec75e4d0d8d7864dd8f5c5c47f782ef76f4d7faf439b5b3387e1a1d411",
+    "testsRun": 96,
+    "version": "operation-block-plan-aggregation-check-v33"
+  },
+  "protocolDecisionFrozen": false,
+  "runtime": {
+    "pythonVersion": "3.13.9"
+  },
+  "scope": "The v33 parent preserves the independent integer deadline oracle and conditional A=9 envelope. This v34 delta adds a closed evidence-block shape capable of preserving semantic-decision and OPERATION_TERMINAL evidence with L1/L2/unresolved endpoint labels. D11 remains unresolved; no raw-byte semantic join, endpoint decision, protocol freeze, host measurement, or qualification is claimed.",
+  "statisticalQualificationComputed": false,
+  "status": "PASS",
+  "study": "RDINP V3-B0 endpoint-aware operation timing evidence block schema candidate",
+  "testsRun": 105,
+  "valid": true,
+  "version": "operation-block-plan-aggregation-check-v34"
+}

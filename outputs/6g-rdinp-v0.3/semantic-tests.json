@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {"caseId":"V00_VALID_TRACE","operation":"none","path":"","expectedSchemaValid":true,"expectedSemanticValid":true,"rule":"all"},
+    {"caseId":"S01_PROPOSE_MISSING_PROFILE_DIGEST","operation":"remove","path":"/propose/payload/timingProfileDigest","expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-required"},
+    {"caseId":"S02_WRONG_VERSION","operation":"replace","path":"/propose/version","value":"0.2","expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-version"},
+    {"caseId":"S03_OFFER_MISSING_PROFILE_DIGEST","operation":"remove","path":"/offer/payload/timingProfileDigest","expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-required"},
+    {"caseId":"S04_COMMIT_MISSING_SIGNED_AT","operation":"remove","path":"/commit/payload/signedAt","expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-required"},
+    {"caseId":"S05_SIGNATURE_MISSING_SCOPE","operation":"remove","path":"/commit/signature/scope","expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-signature-scope"},
+    {"caseId":"S06_UNKNOWN_COMMIT_FIELD","operation":"add","path":"/commit/payload/overrideLease","value":true,"expectedSchemaValid":false,"expectedSemanticValid":false,"rule":"schema-additional-properties"},
+    {"caseId":"T01_DEADLINE_BUDGET_SHORT","operation":"replace","path":"/propose/deadline","value":"2026-08-15T02:00:00.250Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG01"},
+    {"caseId":"T02_LOGICAL_BUDGET_SHORT","operation":"replace","path":"/propose/payload/guaranteeProfile/maxRounds","value":2,"expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG01-TG08"},
+    {"caseId":"T03_IR_TX_BUDGET_SHORT","operation":"replace","path":"/propose/payload/guaranteeProfile/maxTransmissionsIR","value":5,"expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG08"},
+    {"caseId":"T04_RI_TX_BUDGET_SHORT","operation":"replace","path":"/propose/payload/guaranteeProfile/maxTransmissionsRI","value":3,"expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG08"},
+    {"caseId":"T05_TOTAL_TX_BUDGET_SHORT","operation":"replace","path":"/propose/payload/guaranteeProfile/maxTotalTransmissions","value":9,"expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG08"},
+    {"caseId":"T06_COMMIT_BY_TOO_LATE","operation":"replace","path":"/offer/payload/commitBy","value":"2026-08-15T02:00:00.900Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG02"},
+    {"caseId":"T07_RESERVATION_WINDOW_TOO_SHORT","operation":"replace","path":"/offer/payload/reservation/validUntil","value":"2026-08-15T02:00:00.900Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG03"},
+    {"caseId":"T08_RESERVATION_RELEASE_TOO_LATE","operation":"replace","path":"/offer/payload/reservation/validUntil","value":"2026-08-15T02:00:00.950Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG06"},
+    {"caseId":"T09_OFFER_EXPIRY_NOT_COMMIT_BY","operation":"replace","path":"/offer/expiresAt","value":"2026-08-15T02:00:00.850Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG02"},
+    {"caseId":"T10_OFFER_PROFILE_DIGEST_MISMATCH","operation":"replace","path":"/offer/payload/timingProfileDigest","value":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG04"},
+    {"caseId":"T11_COMMIT_PROFILE_DIGEST_MISMATCH","operation":"replace","path":"/commit/payload/timingProfileDigest","value":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG04"},
+    {"caseId":"T12_COMMIT_SIGNED_AFTER_COMMIT_BY","operation":"replace","path":"/commit/payload/signedAt","value":"2026-08-15T02:00:00.900Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"TG03-TG04"},
+    {"caseId":"T13_COMMIT_CREATED_AT_MISMATCH","operation":"replace","path":"/commit/createdAt","value":"2026-08-15T02:00:00.801Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"signed-time-binding"},
+    {"caseId":"T14_RESERVATION_ID_MISMATCH","operation":"replace","path":"/commit/payload/reservationId","value":"88888888-8888-4888-8888-888888888888","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"causal-binding"},
+    {"caseId":"T15_OFFER_DIGEST_MISMATCH","operation":"replace","path":"/commit/payload/offerDigest","value":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"causal-binding"},
+    {"caseId":"T16_PREVIOUS_DIGEST_MISMATCH","operation":"replace","path":"/commit/previousMessageDigest","value":"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"causal-binding"},
+    {"caseId":"T17_DIRECTION_MISMATCH","operation":"replace","path":"/commit/sender/role","value":"RESPONDER","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"role-direction"},
+    {"caseId":"T18_DEADLINE_MISMATCH","operation":"replace","path":"/commit/deadline","value":"2026-08-15T02:00:00.999Z","expectedSchemaValid":true,"expectedSemanticValid":false,"rule":"negotiation-binding"}
+  ]
+}

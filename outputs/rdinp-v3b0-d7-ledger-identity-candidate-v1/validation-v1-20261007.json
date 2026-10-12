@@ -1,0 +1,125 @@
+{
+  "recordVersion": "D7-RAW-LEDGER-IDENTITY-POSTSAVE-VALIDATION-V1",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "artifactsSha256": {
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/d7-timing-event-v1-candidate.schema.json": "24a2485d2382fd917faa6af068d29a5f741e36a90b661d49a55f3911679909ff",
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/d7_ledger_identity_v1.py": "a9a5514448052e4accb60b377f4702461d63cc952f4a0e763d2605ac5c757629",
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/test_d7_ledger_identity_v1.py": "3c80a246ab8e0e18a59832ad8a721347af6b47f21d417106d743a75b76d02d49",
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/development-failure-v1-20261007.json": "dd8debf7f798d1954821326507e2f5f1a45380424f00532d059a8e33d9bf7870",
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md": "8191939dc72c3b0421a53728839578dc8628159dcf84a195afc7565b12cfc80d",
+    "rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json": "0e82225fafcac4f7278d8c659c8c3cfa16f3c5ea1f005f38193e9efd78b11e8e",
+    "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md": "226b3735a0f13bd803716a406bb838ad9a46599d912510f2c9498b6da1a31460"
+  },
+  "reportSourcePinsChecked": 12,
+  "documentationReferencesChecked": 21,
+  "references": [
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-v3b0-operation-timing-ledger-event-candidate.schema.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-v3b0-d7-executor-candidate-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-final-goal-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "d7-timing-event-v1-candidate.schema.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "d7_ledger_identity_v1.py",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "test_d7_ledger_identity_v1.py",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "test-report-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "development-failure-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-v3b0-d7-executor-candidate-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "exists": true
+    },
+    {
+      "document": "rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "reference": "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-final-goal-v1-20260924.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v3b0-d7-ledger-identity-candidate-v1/development-failure-v1-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v3b0-d7-executor-candidate-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "LATE-REPLY-RECEIPT-TIME-OWNER-DECISION-v2-20261007.md",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+      "exists": true
+    },
+    {
+      "document": "6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v17-20261007.md",
+      "reference": "../rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+      "exists": true
+    }
+  ],
+  "developmentSourceSnapshotHashVerified": true,
+  "errors": [],
+  "scope": "Only final saved source/report/docs integrity, not a second unit run or new qualification."
+}

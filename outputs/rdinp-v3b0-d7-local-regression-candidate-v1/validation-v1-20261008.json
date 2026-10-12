@@ -1,0 +1,118 @@
+{
+  "artifactsAndIndexSha256": {
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v21-20261008.md": "4b5967700ed3d4288b11afb1202ae61afcc33a358b7e50c1e21cd14ffb3b6376",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/PROOF-BRIDGE-v1-20261008.md": "9614b31a3c7cdbb87a2909eeb988c119a2396e7474852923d0641822008a40a9",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/README.md": "4eb5850bd938676bb4330ac5202c36fda81cda432495db086f9e4eea6cc7eae8",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/audit_proof_bridge_v1.py": "ad28dde67783118e9b5092ee94718100a21f66048da591b6ed5792783b46a447",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/development-failure-v1-20261008.json": "46723bf3d5b465d4e9c4f36ac9a08b038545bfae64fcf76ba19e399bf372560f",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/local-run-v1-20261008.json": "f7fb5983a39a6c05066ffabfaf768a58fdff72d3c68292c3d2f4bfafe06db07f",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/proof-bridge-audit-v1-20261008.json": "162f27dbbd3d9d26cc1cf4ab60e988bcbf0c712a738b1ff4aa8474f52f063047",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/run_regression_v1.py": "368215339977b174925327e12ae87b4939095bda42a972ac9da66e74d72e662f",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/source-manifest-v1-20261008.json": "6ca46ee795fbc4f1aeef20c72e5d8f8fe3a04240e180b5921b7e0f4e3aa6a7d1",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test-report-v1-20261008.json": "d01522d485fb13167c98711b5412809c2d09973cd8fde136393983311c9081c1",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_proof_bridge_v1.py": "840f03595899885d3e358a1e9db4107b9cf04f93ef3f522203e58a398cb378ef",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_regression_v1.py": "9045bf43f2450a4beafb906ccf6ab77a3975cdb5879f88c58b795c2224cd091a"
+  },
+  "bridgeAuditRecomputedFromPinnedBytes": true,
+  "childSummaryAndNodeJournalCountsRecomputed": true,
+  "controlsAstMethods": 14,
+  "countsNotCombined": true,
+  "developmentSourceSnapshotsVerified": 2,
+  "errors": [],
+  "exactSavedChildOutputsDigestsVerified": true,
+  "fullGoalComplete": false,
+  "historicalPreservationChecks": [
+    {
+      "path": "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/test-report-v1-20261007.json",
+      "pins": 12,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/test-report-v1-20261007.json",
+      "pins": 16,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/test-report-v1-20261007.json",
+      "pins": 42,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/6g-rdinp-v0.5-reliability-candidate/cross-runtime-signed-trace-resource-test-report-v4-20261007.json",
+      "pins": 132,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-registry-v3-candidate/test-report-v7-20260928.json",
+      "pins": 7,
+      "unchanged": true
+    },
+    {
+      "path": "outputs/rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json",
+      "pins": 34,
+      "unchanged": true
+    }
+  ],
+  "independentSuiteTestCounts": [
+    11,
+    13,
+    17,
+    21
+  ],
+  "markdownReferences": [
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/run_regression_v1.py",
+    "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-identity-node-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-identity-evaluation-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/local-run-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/source-manifest-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_regression_v1.py",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/development-failure-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/PROOF-BRIDGE-v1-20261008.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/audit_proof_bridge_v1.py",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/proof-bridge-audit-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/test_proof_bridge_v1.py",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/audit_proof_bridge_v1.py",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/proof-bridge-audit-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1/d7-timing-event-v1-candidate.schema.json",
+    "outputs/rdinp-v3b0-d7-identity-block-candidate-v1/d7-identity-block-v1-candidate.schema.json",
+    "outputs/rdinp-v05-four-stage-conditional-proof-v1-20260925.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/negotiation_phase_plan.py",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/terminal_publication_budget.py",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/NEGOTIATION-STATE-MACHINE.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/RESOURCE-LEDGER-CONTRACT.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/cross_runtime_signed_trace_resource_v2.py",
+    "outputs/rdinp-final-goal-v1-20260924.md",
+    "outputs/6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v20-20261007.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/README.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/local-run-v1-20261008.json",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/PROOF-BRIDGE-v1-20261008.md",
+    "outputs/rdinp-v3b0-d7-local-regression-candidate-v1/proof-bridge-audit-v1-20261008.json",
+    "outputs/rdinp-v3b0-owner-decision-intake-v2-20260924.json",
+    "outputs/rdinp-v04-bidirectional-retry-erratum-v1-20260924.md"
+  ],
+  "markdownReferencesVerified": 34,
+  "owner": {
+    "approved": false,
+    "formalHostRunAllowed": false,
+    "protocolDecisionFrozen": false
+  },
+  "passed": true,
+  "proofBridgeAstMethods": 5,
+  "proofBridgeSourcePins": 16,
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "recordVersion": "RDINP-D7-LOCAL-REGRESSION-POSTSAVE-VALIDATION-V1-20261008",
+  "remoteOrEndpointRun": false,
+  "reportPinsVerified": 11,
+  "runPinsVerified": 191,
+  "validatedAtUtc": "2026-10-08T01:27:25.980706+00:00"
+}

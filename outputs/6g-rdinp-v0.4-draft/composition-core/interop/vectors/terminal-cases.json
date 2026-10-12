@@ -1,0 +1,31 @@
+[
+  {
+    "caseId": "committed",
+    "terminalState": "RESOURCE_COMMITTED",
+    "expectedA2aState": "COMPLETED",
+    "expectedDisposition": "CONFIRMED",
+    "expectedRecoveryRequired": false
+  },
+  {
+    "caseId": "rejected",
+    "terminalState": "RESOURCE_REJECTED",
+    "expectedA2aState": "REJECTED",
+    "expectedDisposition": "REJECTED",
+    "expectedRecoveryRequired": false
+  },
+  {
+    "caseId": "assumption-bound",
+    "terminalState": "ASSUMPTION_BOUND_EXCEEDED",
+    "expectedA2aState": "FAILED",
+    "expectedDisposition": "UNKNOWN",
+    "expectedRecoveryRequired": false
+  },
+  {
+    "caseId": "recovery",
+    "terminalState": "RECOVERY_REQUIRED",
+    "expectedA2aState": "WORKING",
+    "expectedDisposition": "UNKNOWN",
+    "expectedRecoveryRequired": true
+  }
+]
+

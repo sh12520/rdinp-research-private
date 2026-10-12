@@ -1,0 +1,810 @@
+{
+  "analysisCodeSha256": "a2e9ef5796c18f74ad3c6e0bac94a1cb81d00194bc7aa40d7db6f2971b4c1619",
+  "candidateInvariantsForReview": [
+    "At most one response atomically latches a logical operation terminal; later valid responses are duplicate/late evidence only.",
+    "A successful operation must linearize strictly before the immutable operation deadline; equality fails closed.",
+    "If Policy B is selected, its RTO-retirement check must use the same registered linearization point and equality is retired.",
+    "Persist or atomically record a PROBE result before emitting its response, so a causally later FINISH cannot observe a missing sample.",
+    "FINISH and probe-state mutation require a serialized per-trial decision point or an equivalent transaction/unique constraint."
+  ],
+  "openQuestions": [
+    "Does the operation deadline govern semantic validation completion, atomic terminal latch, or both?",
+    "Does response Rmax end at semantic validation or at the externally observable terminal latch?",
+    "Are exact timestamp ties resolved by an explicit operation-local event ordinal under the latch lock?",
+    "What durable transaction/commit ordering protects PROBE response emission versus concurrent FINISH evaluation?"
+  ],
+  "protocolDecisionFrozen": false,
+  "qualificationClaim": false,
+  "responseRaceCaseCount": 6,
+  "responseRaceCases": [
+    {
+      "caseId": "old_attempt_response_after_retry_send",
+      "inputs": {
+        "caseId": "old_attempt_response_after_retry_send",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 11500000,
+            "requestDigestMatched": true,
+            "responseId": "old-a1",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 12000000,
+            "terminalLatchMonoNs": 12200000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 11000000
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "old-a1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 12000000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "old-a1"
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "old-a1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 12200000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "old-a1"
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "old-a1",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "old-a1",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      }
+    },
+    {
+      "caseId": "semantic_decision_before_deadline_latch_at_deadline",
+      "inputs": {
+        "caseId": "semantic_decision_before_deadline_latch_at_deadline",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 29000000,
+            "requestDigestMatched": true,
+            "responseId": "a2-at-deadline",
+            "responseToAttempt": 2,
+            "semanticDecisionMonoNs": 29500000,
+            "terminalLatchMonoNs": 30000000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 20000000
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 30000000,
+            "responseId": "a2-at-deadline",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 29500000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "VIOLATION",
+            "terminalVisibilityViolations": [
+              "TERMINAL_LATCH_AT_OR_AFTER_OPERATION_DEADLINE"
+            ]
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 2,
+        "winningResponseId": "a2-at-deadline"
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "a2-at-deadline",
+            "responseToAttempt": 2,
+            "status": "OPERATION_DEADLINE_EXCEEDED"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 30000000,
+            "responseId": "a2-at-deadline",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 29500000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "VIOLATION",
+            "terminalVisibilityViolations": [
+              "TERMINAL_LATCH_AT_OR_AFTER_OPERATION_DEADLINE"
+            ]
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 2,
+        "winningResponseId": "a2-at-deadline"
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "a2-at-deadline",
+            "responseToAttempt": 2,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      }
+    },
+    {
+      "caseId": "semantic-order_and_latch-order_choose_different_responses",
+      "inputs": {
+        "caseId": "semantic-order_and_latch-order_choose_different_responses",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 12000000,
+            "requestDigestMatched": true,
+            "responseId": "a2",
+            "responseToAttempt": 2,
+            "semanticDecisionMonoNs": 13000000,
+            "terminalLatchMonoNs": 16000000
+          },
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 2,
+            "receiveMonoNs": 12500000,
+            "requestDigestMatched": true,
+            "responseId": "a1-late",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 14000000,
+            "terminalLatchMonoNs": 15000000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          },
+          {
+            "attempt": 2,
+            "sendtoReturnMonoNs": 11000000
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 21000000,
+            "responseId": "a2",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 13000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "a1-late",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 14000000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 2,
+        "winningResponseId": "a2"
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 21000000,
+            "responseId": "a2",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 16000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "a1-late",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 15000000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "a1-late"
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 21000000,
+            "responseId": "a2",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 13000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "responseId": "a1-late",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 2,
+        "winningResponseId": "a2"
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 21000000,
+            "responseId": "a2",
+            "responseToAttempt": 2,
+            "selectedLinearizationMonoNs": 16000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "responseId": "a1-late",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 2,
+        "winningResponseId": "a2"
+      }
+    },
+    {
+      "caseId": "two_identical_deliveries_have_one_serialized_winner",
+      "inputs": {
+        "caseId": "two_identical_deliveries_have_one_serialized_winner",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 5000000,
+            "requestDigestMatched": true,
+            "responseId": "duplicate-1",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 6000000,
+            "terminalLatchMonoNs": 8000000
+          },
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 2,
+            "receiveMonoNs": 5000000,
+            "requestDigestMatched": true,
+            "responseId": "duplicate-2",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 6000000,
+            "terminalLatchMonoNs": 8000000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 6000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-2",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 6000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "duplicate-1"
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 8000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-2",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 8000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "duplicate-1"
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 6000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-2",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 6000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "duplicate-1"
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-1",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 8000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          },
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "duplicate-2",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 8000000,
+            "semanticTimingClaim": "PASS",
+            "semanticTimingViolations": [],
+            "status": "TERMINAL_ALREADY_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "duplicate-1"
+      }
+    },
+    {
+      "caseId": "receive_before_rto_but_semantic_decision_at_cutoff",
+      "inputs": {
+        "caseId": "receive_before_rto_but_semantic_decision_at_cutoff",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": true,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 9000000,
+            "requestDigestMatched": true,
+            "responseId": "decision-at-rto",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 10000000,
+            "terminalLatchMonoNs": 10100000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "decision-at-rto",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 10000000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "decision-at-rto"
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "ACCEPTED",
+        "responses": [
+          {
+            "matchedAttemptCutoffMonoNs": 10000000,
+            "responseId": "decision-at-rto",
+            "responseToAttempt": 1,
+            "selectedLinearizationMonoNs": 10100000,
+            "semanticTimingClaim": "VIOLATION",
+            "semanticTimingViolations": [
+              "SEMANTIC_DECISION_AT_OR_AFTER_ATTEMPT_CUTOFF"
+            ],
+            "status": "TERMINAL_LATCHED",
+            "terminalVisibilityClaim": "PASS",
+            "terminalVisibilityViolations": []
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": 1,
+        "winningResponseId": "decision-at-rto"
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "decision-at-rto",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "decision-at-rto",
+            "responseToAttempt": 1,
+            "status": "ATTEMPT_RETIRED_AT_RTO"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      }
+    },
+    {
+      "caseId": "identity_mismatch_never_wins_race",
+      "inputs": {
+        "caseId": "identity_mismatch_never_wins_race",
+        "maxAttempts": 3,
+        "maxSuccessfulResponseLatencyNs": 20000000,
+        "operationDeadlineMonoNs": 30000000,
+        "operationStartMonoNs": 0,
+        "responses": [
+          {
+            "identityMatched": false,
+            "linearizationOrdinal": 1,
+            "receiveMonoNs": 3000000,
+            "requestDigestMatched": true,
+            "responseId": "wrong-binding",
+            "responseToAttempt": 1,
+            "semanticDecisionMonoNs": 4000000,
+            "terminalLatchMonoNs": 5000000
+          }
+        ],
+        "rtoNs": 10000000,
+        "sentAttempts": [
+          {
+            "attempt": 1,
+            "sendtoReturnMonoNs": 0
+          }
+        ]
+      },
+      "policyA_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "wrong-binding",
+            "responseToAttempt": 1,
+            "status": "RESPONSE_BINDING_MISMATCH"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyA_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "A_NON_RETIRING",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "wrong-binding",
+            "responseToAttempt": 1,
+            "status": "RESPONSE_BINDING_MISMATCH"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyB_semanticDecision": {
+        "linearizationPoint": "SEMANTIC_DECISION",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "wrong-binding",
+            "responseToAttempt": 1,
+            "status": "RESPONSE_BINDING_MISMATCH"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      },
+      "policyB_terminalLatch": {
+        "linearizationPoint": "TERMINAL_LATCH",
+        "policy": "B_RETIRE_AT_RTO",
+        "protocolOutcome": "NO_RESPONSE_ACCEPTED",
+        "responses": [
+          {
+            "responseId": "wrong-binding",
+            "responseToAttempt": 1,
+            "status": "RESPONSE_BINDING_MISMATCH"
+          }
+        ],
+        "singleTerminalLatch": true,
+        "winningAttempt": null,
+        "winningResponseId": null
+      }
+    }
+  ],
+  "scopeBoundary": [
+    "Finite synthetic event schedules only; no sockets, concurrent threads, host scheduling, durable database, PCAP, or live network were tested.",
+    "The input linearizationOrdinal stands for a candidate per-operation total-order tie break, not observed endpoint behavior.",
+    "Policy A/B and semantic-decision/terminal-latch alternatives remain open and are not selected by this analysis."
+  ],
+  "serverFinishCausalCaseCount": 2,
+  "serverFinishCausalCases": [
+    {
+      "caseId": "durable_record_precedes_response_and_finish",
+      "result": {
+        "candidateInvariantPass": true,
+        "counterexample": false,
+        "finishAcceptedForOneExpectedSample": true,
+        "probeRecordCommittedBeforeResponseSend": true,
+        "probeRecordVisibleAtFinishDecision": true
+      },
+      "trace": {
+        "clientResponseReceiveMonoNs": 3,
+        "finishDecisionMonoNs": 6,
+        "finishReceiveMonoNs": 5,
+        "finishSendMonoNs": 4,
+        "probeRecordCommitMonoNs": 1,
+        "probeResponseSendMonoNs": 2
+      }
+    },
+    {
+      "caseId": "response_visible_before_record_commit_finish_race",
+      "result": {
+        "candidateInvariantPass": false,
+        "counterexample": true,
+        "finishAcceptedForOneExpectedSample": false,
+        "probeRecordCommittedBeforeResponseSend": false,
+        "probeRecordVisibleAtFinishDecision": false
+      },
+      "trace": {
+        "clientResponseReceiveMonoNs": 2,
+        "finishDecisionMonoNs": 5,
+        "finishReceiveMonoNs": 4,
+        "finishSendMonoNs": 3,
+        "probeRecordCommitMonoNs": 6,
+        "probeResponseSendMonoNs": 1
+      }
+    }
+  ],
+  "status": "SYNTHETIC_CANDIDATE_ONLY_NOT_FROZEN",
+  "study": "RDINP V3-B0 D11 response/terminal linearization race analysis",
+  "version": "d11-linearization-race-analysis-v1"
+}

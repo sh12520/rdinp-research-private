@@ -1,0 +1,31 @@
+{
+  "study": "RDINP Day46 replicated-resource deterministic deadline closure",
+  "generatedOn": "2026-09-12",
+  "executions": 5760,
+  "passed": 5760,
+  "contracts": 144,
+  "modeTransitions": 4,
+  "scenarios": 10,
+  "certifiedDeadlineMs": {
+    "min": 168,
+    "max": 1170
+  },
+  "outcomes": {
+    "COMMIT": 3456,
+    "REJECTED_NO_QUORUM": 576,
+    "REJECTED_TIME_BUDGET": 576,
+    "ASSUMPTION_BOUND_EXCEEDED": 576,
+    "PROOF_FRAGMENT_COUNT_MISMATCH": 576
+  },
+  "dominantBranches": {
+    "resource recovery": 144
+  },
+  "boundaryGates": {
+    "equality accepted": 576,
+    "minus-one pre-rejected": 576,
+    "no-quorum pre-rejected": 576,
+    "B+1 no false completion": 576,
+    "fragment mismatch rejected": 576
+  },
+  "claimBoundary": "Exact finite-grid analytical verification; no p-values, stochastic reliability or wall-clock WCET claim."
+}

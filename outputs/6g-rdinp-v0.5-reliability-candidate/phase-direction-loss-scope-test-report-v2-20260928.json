@@ -1,0 +1,28 @@
+{
+  "version": "v2-20260928",
+  "scope": "local synthetic V0.5 phase-direction loss stream diagnostic",
+  "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "supersedesForCurrentCode": "phase-direction-loss-scope-test-report-v1-20260928.json",
+  "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "focusedCommand": "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_loss_stream_scope",
+  "focusedTestsPassed": 10,
+  "fullCandidateTestsPassed": 171,
+  "testsFailed": 0,
+  "inputs": {
+    "loss_stream_scope.py": "a5d587d516c0d01e6e65e415c2a70ca0d3c7cc61e458416dbe8edf498aea40fc",
+    "tests/test_loss_stream_scope.py": "b6d68b96d0187abd7345652b22fc310b12430ea14af8e3912fc74920c5ac9ee5",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb",
+    "PHASE-DIRECTION-LOSS-SCOPE-CANDIDATE-V2.md": "21549f416b06822095d37ba266d0a9b80da35e05ebec0d768f8d1dad690313a5"
+  },
+  "boundToPlanRawBytes": true,
+  "negotiationAndOperationScoped": true,
+  "targetPlanDigestConflictsFailClosed": true,
+  "sameAttemptExtraSendsCountTowardBudget": true,
+  "planTrustVerified": false,
+  "captureProvenanceVerified": false,
+  "requestResponseCorrelationVerified": false,
+  "futureLossBoundQualified": false,
+  "hostQualified": false,
+  "productionSchemaOrEnumChanged": false,
+  "remoteExperimentRun": false
+}

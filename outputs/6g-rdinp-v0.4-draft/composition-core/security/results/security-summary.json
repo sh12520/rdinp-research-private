@@ -1,0 +1,24 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.4-draft",
+  "generatedAt": "2026-09-20T11:23:34.382Z",
+  "cases": 14,
+  "securityAssertions": 84,
+  "signatureLengthAssertions": 14,
+  "allVerified": true,
+  "coseAllSingleDatagram": true,
+  "jwsDatagramViolations": [
+    {
+      "caseClass": "INTENT_DECISION",
+      "signedWireBytes": 1494,
+      "excessBytes": 94
+    },
+    {
+      "caseClass": "COMMIT_RECEIPT",
+      "signedWireBytes": 1475,
+      "excessBytes": 75
+    }
+  ],
+  "maximumCoseSignedWireBytes": 1330,
+  "minimumCoseHeadroomBytes": 70
+}

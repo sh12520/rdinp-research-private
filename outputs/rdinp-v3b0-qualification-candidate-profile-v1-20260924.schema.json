@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/rdinp-v3b0-qualification-candidate-profile-v1.schema.json",
+  "title": "RDINP V3-B0 Cross-Host Qualification Candidate Profile v1",
+  "$comment": "Non-approved candidate. This profile selects a concrete review baseline but cannot be used to authorize a formal host run or claim qualification until approval, runtime bounds, implementation gates, and target-runtime checks pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "profileId", "status", "approved", "scope",
+    "v2FailureRemediation", "transport", "retry", "retryAccounting", "terminalSemantics",
+    "serverState", "capture", "runtimeBounds", "qualificationGate"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "rdinp-v3b0-qualification-candidate-profile-v1"},
+    "profileId": {"const": "RDINP-V3-B0-CROSS-HOST-CANDIDATE-20260924"},
+    "status": {"const": "CANDIDATE_FOR_REVIEW"},
+    "approved": {"const": false},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["networkModel", "evidenceClass", "deterministicGuaranteeScope"],
+      "properties": {
+        "networkModel": {"const": "PER_DIRECTION_AT_MOST_B_CONSECUTIVE_DATAGRAM_LOSSES"},
+        "evidenceClass": {"const": "CROSS_HOST_IMPLEMENTATION_QUALIFICATION_CANDIDATE_NOT_NETWORK_WCET"},
+        "deterministicGuaranteeScope": {"const": "ONLY_IF_REGISTERED_LOSS_AND_RUNTIME_D_RMAX_BOUNDS_HOLD"}
+      }
+    },
+    "v2FailureRemediation": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["failureId", "candidateMitigation"],
+        "properties": {
+          "failureId": {
+            "enum": [
+              "OVERSIZED_FINALIZATION_DATAGRAMS",
+              "PORT_ONLY_CAPTURE_MISSES_NONINITIAL_FRAGMENTS",
+              "HOST_RUNNER_LIFECYCLE_OR_TERMINAL_MARKER_INCOMPLETE",
+              "FIXED_SEND_COUNT_CONFUSES_RETRY_WITH_FAULT_INJECTION"
+            ]
+          },
+          "candidateMitigation": {"type": "string", "minLength": 12, "maxLength": 512}
+        }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol", "ipFamily", "maxApplicationUdpPayloadBytes", "fragmentPolicy", "runtimeSendGuard"],
+      "properties": {
+        "protocol": {"const": "UDP"},
+        "ipFamily": {"const": "IPv4"},
+        "maxApplicationUdpPayloadBytes": {"const": 1000},
+        "fragmentPolicy": {"const": "FORBID_AND_FAIL_HOST_ATTEMPT"},
+        "runtimeSendGuard": {"const": "SERIALIZE_CANONICAL_UTF8_THEN_CHECK_LENGTH_BEFORE_EVERY_SENDTO"}
+      }
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxConsecutiveLossPerDirection", "maxAttempts", "rtoByClassMs", "attemptRetirement", "deadlineAnchor", "deadlineFormula", "deadlineImmutable", "attemptQualificationCutoff", "strictBoundary"],
+      "properties": {
+        "maxConsecutiveLossPerDirection": {"const": 2},
+        "maxAttempts": {"const": 9},
+        "rtoByClassMs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ordinary", "freshnessCriticalLifecycle"],
+          "properties": {
+            "ordinary": {"const": 250},
+            "freshnessCriticalLifecycle": {"const": 80}
+          }
+        },
+        "attemptRetirement": {"const": "RETIRE_AT_RTO_CANDIDATE_B"},
+        "deadlineAnchor": {"const": "FIRST_SUCCESSFUL_SENDTO_RETURN_ON_LOCAL_MONOTONIC_CLOCK"},
+        "deadlineFormula": {"const": "operationStartMonoNs + maxAttempts * classRtoNs"},
+        "deadlineImmutable": {"const": true},
+        "attemptQualificationCutoff": {"const": "min(matchedSendtoReturnMonoNs + classRtoNs, operationDeadlineMonoNs)"},
+        "strictBoundary": {"const": "terminalLatchMonoNs < both matchedAttemptCutoffMonoNs and operationDeadlineMonoNs"}
+      }
+    },
+    "retryAccounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxAttemptsSource", "attemptSeries", "plannedFaultEventIdentity", "plannedFaultActivation", "attemptReferenceMapId", "attemptReferenceNormalization", "actualRetryCount", "plannedAndUnplannedLosses", "fixedTotalSendCountGate", "denominatorPolicy", "stopAfterTerminalSuccess"],
+      "properties": {
+        "maxAttemptsSource": {"const": "FROZEN_PROFILE_CAP"},
+        "attemptSeries": {"const": "CONTIGUOUS_OBSERVED_SEND_LEDGER_PER_LOGICAL_OPERATION_FROM_1"},
+        "plannedFaultEventIdentity": {"const": "TRIAL_ID_LOGICAL_OPERATION_ID_MESSAGE_TYPE_DIRECTION_ATTEMPT_REFERENCE"},
+        "plannedFaultActivation": {"const": "EXACT_TRIAL_OPERATION_MESSAGE_TYPE_DIRECTION_ATTEMPT_MULTISET"},
+        "attemptReferenceMapId": {"const": "RDINP-V3B0-MESSAGE-ATTEMPT-REFERENCE-MAP-V1-20260924"},
+        "attemptReferenceNormalization": {"const": "ATTEMPT_REFERENCE_FROM_PINNED_MESSAGE_TYPE_SCHEMA_FIELD_PRESERVE_RAW_FIELD"},
+        "actualRetryCount": {"const": "DERIVE_AS_OBSERVED_SENDS_MINUS_INITIAL_SEND"},
+        "plannedAndUnplannedLosses": {"const": "DISTINCT_COUNTERS_WITH_REGISTERED_BURST_RECOMPUTATION"},
+        "fixedTotalSendCountGate": {"const": false},
+        "denominatorPolicy": {"const": "RETAIN_EVERY_PREREGISTERED_LOGICAL_OPERATION_INCLUDING_FAIL_CLOSED"},
+        "stopAfterTerminalSuccess": {"const": true}
+      }
+    },
+    "terminalSemantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linearizationPoint", "rmaxEndpoint", "clockDomain", "sampleLatchTimeInsideCriticalSection", "tieBreak", "recordedTimepoints", "winnerCount", "lateResponse", "terminalAbsorption"],
+      "properties": {
+        "linearizationPoint": {"const": "ATOMIC_TERMINAL_LATCH_CANDIDATE_L2"},
+        "rmaxEndpoint": {"const": "CLIENT_TERMINAL_LATCH"},
+        "clockDomain": {"const": "PER_HOST_MONOTONIC_NO_CROSS_HOST_SUBTRACTION"},
+        "sampleLatchTimeInsideCriticalSection": {"const": true},
+        "tieBreak": {"const": "UNIQUE_OPERATION_LOCAL_ORDINAL_ASSIGNED_UNDER_LATCH_LOCK"},
+        "recordedTimepoints": {
+          "type": "array",
+          "prefixItems": [
+            {"const": "receiveMonoNs"},
+            {"const": "semanticDecisionMonoNs"},
+            {"const": "terminalLatchMonoNs"}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "winnerCount": {"const": "AT_MOST_ONE_PER_LOGICAL_OPERATION"},
+        "lateResponse": {"const": "RETIRED_OR_DEADLINE_EXPIRED_ATTEMPT_CANNOT_WIN"},
+        "terminalAbsorption": {"const": "POST_TERMINAL_PACKETS_CANNOT_MUTATE_STATE; CONFLICTING_EVIDENCE_INVALIDATES_QUALIFICATION"}
+      }
+    },
+    "serverState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replicationMode", "probeCommitBeforeSuccessResponse", "finishReadConsistency", "finishSnapshotAndTerminalLatch", "commitTimeoutBehavior", "durableReplay"],
+      "properties": {
+        "replicationMode": {"const": "SINGLE_AUTHORITATIVE_STORE_CANDIDATE_V1"},
+        "probeCommitBeforeSuccessResponse": {"const": true},
+        "finishReadConsistency": {"const": "LINEARIZABLE_READ_YOUR_WRITES"},
+        "finishSnapshotAndTerminalLatch": {"const": "ONE_SERIALIZABLE_TRANSACTION_OR_EQUIVALENT_ATOMIC_STATE_TRANSITION"},
+        "commitTimeoutBehavior": {"const": "FAIL_CLOSED_BEFORE_IMMUTABLE_OPERATION_DEADLINE"},
+        "durableReplay": {"const": "COMMIT_TERMINAL_RESULT_BEFORE_ACK_AND_REPLAY_IDENTICAL_SEMANTICS"}
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filterProfile", "filter", "includeNoninitialIpv4Fragments", "rejectAnyFragment", "immediateMode", "captureDrainBounded", "verifyActualTcpdumpPid", "countersMustMatchPcapRecords", "kernelDropsAllowed", "hostSuccessAfterCleanupOnly"],
+      "properties": {
+        "filterProfile": {"const": "IPV4_UDP_PORTS_PLUS_NONINITIAL_FRAGMENTS_V1"},
+        "filter": {"const": "ip proto 17 and (udp port 46071 or udp port 46072 or (ip[6:2] & 0x1fff != 0))"},
+        "includeNoninitialIpv4Fragments": {"const": true},
+        "rejectAnyFragment": {"const": true},
+        "immediateMode": {"const": true},
+        "captureDrainBounded": {"const": true},
+        "verifyActualTcpdumpPid": {"const": "READ_ARGV_FROM_PROC_PID_CMDLINE_AND_WAIT_FOR_THAT_PID"},
+        "countersMustMatchPcapRecords": {"const": true},
+        "kernelDropsAllowed": {"const": 0},
+        "hostSuccessAfterCleanupOnly": {"const": true}
+      }
+    },
+    "runtimeBounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "maxRetryDispatchLagNs", "maxSuccessfulResponseLatencyNs", "requiredStrictSlackFormula", "qualificationEligible"],
+      "properties": {
+        "status": {"const": "UNPROVEN"},
+        "maxRetryDispatchLagNs": {"type": ["integer", "null"], "minimum": 0},
+        "maxSuccessfulResponseLatencyNs": {"type": ["integer", "null"], "minimum": 0},
+        "requiredStrictSlackFormula": {"const": "8 * D + Rmax < RTO"},
+        "qualificationEligible": {"const": false}
+      }
+    },
+    "qualificationGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formalHostRunAllowed", "requiresResearchOwnerApproval", "requiresWindowsAndServerCoordination", "requiresTargetRuntimeAndEndpointProof"],
+      "properties": {
+        "formalHostRunAllowed": {"const": false},
+        "requiresResearchOwnerApproval": {"const": true},
+        "requiresWindowsAndServerCoordination": {"const": true},
+        "requiresTargetRuntimeAndEndpointProof": {"const": true}
+      }
+    }
+  }
+}

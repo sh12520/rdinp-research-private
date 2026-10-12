@@ -1,0 +1,80 @@
+{
+  "evidenceClass": "CALIBRATION_ONLY_NOT_FORMAL_QUALIFICATION",
+  "files": [
+    {
+      "bytes": 3092,
+      "path": "analyze_calibration.py",
+      "sha256": "cf12fc399812e198cba470a15ac7d48c7b73cedcda7e6ce864617f86a172f42f"
+    },
+    {
+      "bytes": 990,
+      "path": "build_manifest.py",
+      "sha256": "be8e193a68d99d3dab7b74446e0f9d33ecf928f83b0281e8f5777488b8aaccd2"
+    },
+    {
+      "bytes": 2815,
+      "path": "common/bounded-clock-certificate.schema.json",
+      "sha256": "106dda4873ec997c7af2725a4fccdd1bb72f0c0741de1cac89dd8a05388aa9e3"
+    },
+    {
+      "bytes": 3461,
+      "path": "common/clock_bound.py",
+      "sha256": "9499d48842d88edaaa9a628cf25680ae70b61b18a6606e41d4be989582a1b4d3"
+    },
+    {
+      "bytes": 3776,
+      "path": "common/clock_probe_client.py",
+      "sha256": "2fed29aa8c00affe20f5efa1c3fd0e0cf5d66572f580c3ef5ec0ead459c059db"
+    },
+    {
+      "bytes": 2117,
+      "path": "common/clock_probe_server.py",
+      "sha256": "e8e7ad585e7cd700249832ed28db6f4c7e7c4975ae3879260e996b475be3597a"
+    },
+    {
+      "bytes": 536,
+      "path": "linux/preflight.sh",
+      "sha256": "3745f350b65b939c7cd919baf936a55ad7aaf9ddd80d2bc2c5f31df5f3f78bb6"
+    },
+    {
+      "bytes": 674,
+      "path": "linux/run-server-once.sh",
+      "sha256": "b7473a017687e839d9f2a3ff86e7f9106dd4f602063e26e415064b160d34f54d"
+    },
+    {
+      "bytes": 339,
+      "path": "README.md",
+      "sha256": "fea97e1ede53932236d1077486ad2c441e35046f3779714b1d1fd31ad767a47c"
+    },
+    {
+      "bytes": 1023,
+      "path": "RUNBOOK.md",
+      "sha256": "f154046cb4f2b2fc4940508958ce16f7992c12b19275ce88bb3d34268265cf9b"
+    },
+    {
+      "bytes": 716,
+      "path": "SMOKE-TEST-REPORT.md",
+      "sha256": "09ec2c1b51c948b580117a0d7a25a368146a17a360eae78010c12d9b733319f6"
+    },
+    {
+      "bytes": 714,
+      "path": "verify_manifest.py",
+      "sha256": "98f6d7821056bc7575c5188c4741890d4849da60c15f9fc39cb7f1e2a1bf5261"
+    },
+    {
+      "bytes": 623,
+      "path": "windows/Preflight.ps1",
+      "sha256": "1bfb702a03a2c404a66b56e93b998420e62228ebc0d7af1329b17cc4962c6d76"
+    },
+    {
+      "bytes": 1717,
+      "path": "windows/Run-ClientOnce.ps1",
+      "sha256": "c9a3c6252b17d06556ef38c60ba50d4a1d046ed37d99398d6cadf50873ad499d"
+    }
+  ],
+  "privilegeRequired": false,
+  "samples": 25,
+  "study": "RDINP cross-host clock calibration",
+  "udpPort": 46060,
+  "version": "calibration-v1"
+}

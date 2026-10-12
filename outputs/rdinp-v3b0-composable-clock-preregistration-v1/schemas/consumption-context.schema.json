@@ -1,0 +1,25 @@
+{
+  "$id": "https://rdinp.example/schemas/clock-consumption-context-v3b0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approvedIssuerBuildSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "approvedQualificationReportSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "approvedVerifierBuildSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "challengeNonce": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "clientBootId": {"minLength": 1, "type": "string"},
+    "clientId": {"minLength": 1, "type": "string"},
+    "clientNowMonotonicNs": {"minimum": 0, "type": "integer"},
+    "clientNowWallNs": {"minimum": 0, "type": "integer"},
+    "evidenceSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "planSha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "serverBootId": {"minLength": 1, "type": "string"},
+    "serverId": {"minLength": 1, "type": "string"},
+    "serverNowMonotonicNs": {"minimum": 0, "type": "integer"},
+    "serverNowWallNs": {"minimum": 0, "type": "integer"},
+    "studyRunId": {"minLength": 1, "type": "string"},
+    "trialId": {"minLength": 1, "type": "string"}
+  },
+  "required": ["studyRunId", "trialId", "planSha256", "challengeNonce", "clientId", "serverId", "clientBootId", "serverBootId", "clientNowMonotonicNs", "serverNowMonotonicNs", "clientNowWallNs", "serverNowWallNs", "evidenceSha256", "approvedQualificationReportSha256", "approvedIssuerBuildSha256", "approvedVerifierBuildSha256"],
+  "type": "object"
+}

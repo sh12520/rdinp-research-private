@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:terminal-record:0.4-draft",
+  "title": "RDINP V0.4 deterministic negotiation terminal record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "recordType", "negotiationId", "intentId",
+    "profileId", "profileVersion", "terminalState", "reason",
+    "resourceDisposition", "remoteEffectKnown", "attempts", "elapsedMs",
+    "terminalDeadlineMs", "deadlineMet", "decisionDigest", "evidenceDigest", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "recordType": {"const": "NEGOTIATION_TERMINAL_RECORD"},
+    "negotiationId": {"type": "string", "minLength": 1},
+    "intentId": {"type": "string", "minLength": 1},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileVersion": {"type": "integer", "minimum": 1},
+    "terminalState": {
+      "enum": ["RESOURCE_COMMITTED", "RESOURCE_REJECTED", "ASSUMPTION_BOUND_EXCEEDED", "RECOVERY_REQUIRED"]
+    },
+    "reason": {
+      "enum": [
+        "COMMIT_APPLIED", "RESOURCE_EPOCH_CHANGED_INFEASIBLE", "RESOURCE_INFEASIBLE",
+        "NO_CONFIRMED_INTENT_RESPONSE", "LOCAL_SCHEDULER_OVERRUN",
+        "UNCONFIRMED_COMMIT_EFFECT", "SECURITY_VALIDATION_FAILED"
+      ]
+    },
+    "resourceDisposition": {"enum": ["CONFIRMED", "REJECTED", "AVAILABLE", "EXPIRED", "UNKNOWN"]},
+    "remoteEffectKnown": {"type": "boolean"},
+    "attempts": {"type": "integer", "minimum": 0},
+    "elapsedMs": {"type": "number", "minimum": 0},
+    "terminalDeadlineMs": {"type": "integer", "minimum": 1},
+    "deadlineMet": {"type": "boolean"},
+    "decisionDigest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "evidenceDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "signature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alg", "canonicalization", "format", "kid", "nonce", "scope", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "kid": {"type": "string", "minLength": 1},
+        "nonce": {"type": "string", "minLength": 1},
+        "scope": {"const": "RDINP-COMPOSITION-V0.4-DRAFT"},
+        "value": {"type": "string", "minLength": 16}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"format": {"const": "JWS-COMPACT-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}}}
+        },
+        {
+          "if": {"properties": {"format": {"const": "COSE-SIGN1-DETACHED"}}},
+          "then": {"properties": {"value": {"pattern": "^[A-Za-z0-9_-]+$"}}}
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"terminalState": {"const": "RESOURCE_COMMITTED"}}},
+      "then": {
+        "properties": {
+          "reason": {"const": "COMMIT_APPLIED"}, "resourceDisposition": {"const": "CONFIRMED"},
+          "remoteEffectKnown": {"const": true}, "decisionDigest": {"type": "string"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"terminalState": {"const": "RESOURCE_REJECTED"}}},
+      "then": {
+        "properties": {
+          "reason": {"enum": ["RESOURCE_EPOCH_CHANGED_INFEASIBLE", "RESOURCE_INFEASIBLE"]},
+          "resourceDisposition": {"const": "REJECTED"}, "remoteEffectKnown": {"const": true},
+          "decisionDigest": {"type": "string"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"terminalState": {"const": "ASSUMPTION_BOUND_EXCEEDED"}}},
+      "then": {
+        "properties": {
+          "reason": {"const": "NO_CONFIRMED_INTENT_RESPONSE"},
+          "resourceDisposition": {"enum": ["AVAILABLE", "EXPIRED", "UNKNOWN"]},
+          "decisionDigest": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"terminalState": {"const": "RECOVERY_REQUIRED"}}},
+      "then": {
+        "properties": {"resourceDisposition": {"const": "UNKNOWN"}, "remoteEffectKnown": {"const": false}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "rdinp-v3b0-capture-supervisor-local-test-check-v2",
+  "checkId": "RDINP-V3-B0-CAPTURE-SUPERVISOR-LOCAL-CHECK-V2-20260924",
+  "status": "LOCAL_TESTS_PASS_TARGET_LINUX_UNCHECKED",
+  "candidateOnly": true,
+  "formalHostRunAllowed": false,
+  "hostQualificationClaimed": false,
+  "environment": {
+    "os": "Windows local workspace",
+    "python": "Anaconda Python 3.13.9",
+    "command": "python -B -m unittest -v test_rdinp_v3b0_capture_supervisor_v2.py"
+  },
+  "results": {
+    "testsRun": 18,
+    "failures": 0,
+    "errors": 0,
+    "result": "PASS",
+    "sourceCompile": "PASS_IN_MEMORY",
+    "candidateProfileFilterConsistency": "PASS"
+  },
+  "checkedSourceSha256": {
+    "outputs/rdinp_v3b0_capture_supervisor_v2.py": "d050e7b774d54fd4533101f51cfe0c063c212ac6cfa1d0c3ad42fdf1630f8c9a",
+    "outputs/test_rdinp_v3b0_capture_supervisor_v2.py": "541f7153a8bde30f9f9c3bdbaf55d1a88fb3091b8a4704f451ee26d55ec5be4a",
+    "outputs/rdinp-v3b0-qualification-candidate-profile-v1-20260924.json": "9a15f0803a4f71194536d4ab2a406aca1c00ec85e05ca93b8c649cbb6b61c6ca"
+  },
+  "limitations": [
+    "No Linux target execution, /proc identity validation, sudo integration, tcpdump invocation, packet capture, socket, namespace, or endpoint test was performed.",
+    "The tests use a fake process backend and establish only local state-machine and fixed-profile consistency behavior.",
+    "The candidate remains unintegrated and is not authorization to run a canary or formal matrix."
+  ]
+}

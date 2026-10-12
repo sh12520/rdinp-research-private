@@ -1,0 +1,30 @@
+{
+  "recordVersion": "rdinp-v06-group-lease-reclamation-boundary-local-test-v1",
+  "recordedAtLocal": "2026-09-27T23:49:00+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "focusedTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_group_journal.py -q",
+  "focusedTests": 16,
+  "fullTestCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+  "fullTests": 102,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "initialFailingEvidence": "Before the candidate repair, the new test failed because finalize(other, 20) did not reject after expire_due(100) reclaimed a committed group with leaseDeadlineMs=100. The initial focused run reported 16 tests with 1 failure.",
+  "scope": "SQLite reference journal rejects finalize, expire_due and snapshot timestamps earlier than the greatest persistently reclaimed lease deadline; restart persistence and exact boundary behavior tested. This is not a general historical snapshot or monotonic-clock qualification.",
+  "artifactsSha256": {
+    "group_journal.py": "7110864f23a8ce04b65d16e13b34db763225934a5561315ffe42722ee34b510b",
+    "tests/test_group_journal.py": "14d3c1ed07837d25c7156ed2c8beb807223c8d1676b6c1ca8c621330a01873da",
+    "GROUP-LEASE-RECLAMATION-TIME-BOUNDARY-CANDIDATE.md": "5428028f3081fc037a579028c3640a6c3f49c6070f38c399943f47699c0a6202",
+    "README.md": "0896fa53ad138f803e390582a1f571beb1e3bd958f17223a881aa6b08792a3b5",
+    "group-plan.schema.json": "f0fc0dd4e7585557812c54dc15dad727a0d9f523c6e3e7f70675a8da7275a088",
+    "example-b2-three-member-plan.json": "cab10ff303e677ff95a3d1f351f73ea96127ba26f1a82f903393c8178135811a"
+  },
+  "qualification": {
+    "trustedClockVerified": false,
+    "targetStorageDurabilityVerified": false,
+    "realNetworkQualified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

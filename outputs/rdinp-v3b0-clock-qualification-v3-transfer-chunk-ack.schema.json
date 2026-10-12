@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "DRAFT ONLY: compact B0_TRANSFER_CHUNK_ACK. Full identity and boot binding are inherited from the accepted candidate transfer descriptor. accepted=true requires reason=NONE; accepted=false requires a concrete rejection code.",
+  "title": "RDINP V3-B0 Candidate Transfer Chunk Acknowledgement",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol": { "const": "6G-RDINP" },
+    "version": { "const": "v3b0q-qualification-v3" },
+    "type": { "const": "B0_TRANSFER_CHUNK_ACK" },
+    "transferId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,38}$"
+    },
+    "chunkIndex": { "type": "integer", "minimum": 0, "maximum": 15 },
+    "responseToAttempt": { "type": "integer", "minimum": 1, "maximum": 9 },
+    "chunkSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "accepted": { "type": "boolean" },
+    "reason": {
+      "$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/reasonCode"
+    }
+  },
+  "required": [
+    "protocol", "version", "type", "transferId", "chunkIndex",
+    "responseToAttempt", "chunkSha256", "accepted", "reason"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "accepted": { "const": true } },
+        "required": ["accepted"]
+      },
+      "then": {
+        "properties": { "reason": { "const": "NONE" } }
+      },
+      "else": {
+        "properties": {
+          "reason": {
+            "$ref": "rdinp-v3b0-clock-qualification-v3-control-messages.schema.json#/$defs/rejectionReason"
+          }
+        }
+      }
+    }
+  ]
+}

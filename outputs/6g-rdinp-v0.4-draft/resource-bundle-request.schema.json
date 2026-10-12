@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:resource-bundle-request:0.4-draft",
+  "title": "RDINP atomic bundle reservation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "messageId", "negotiationId",
+    "idempotencyKey", "deadline", "reservationUntil", "profileId", "profileVersion",
+    "timingProfileDigest", "resourceSnapshotDigest", "resources", "signature"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "RESERVE_BUNDLE"},
+    "messageId": {"type": "string", "format": "uuid"},
+    "negotiationId": {"type": "string", "minLength": 1},
+    "idempotencyKey": {"type": "string", "minLength": 1},
+    "deadline": {"type": "string", "format": "date-time"},
+    "reservationUntil": {"type": "string", "format": "date-time"},
+    "profileId": {"type": "string", "minLength": 1},
+    "profileVersion": {"type": "integer", "minimum": 1},
+    "timingProfileDigest": {"type": "string", "minLength": 16},
+    "resourceSnapshotDigest": {"type": "string", "minLength": 16},
+    "resources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/resourceRequest"}
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    }
+  },
+  "$defs": {
+    "resourceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resourceId", "resourceVersion", "amount", "unit"],
+      "properties": {
+        "resourceId": {"type": "string", "minLength": 1},
+        "resourceVersion": {"type": "integer", "minimum": 1},
+        "amount": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

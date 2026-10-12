@@ -1,0 +1,53 @@
+{
+  "manifestVersion": "4",
+  "study": "RDINP V3-B0 finalize-transfer v3b2 candidate v7",
+  "status": "LOCAL_CANDIDATE_UNFROZEN_NOT_DEPLOYED_NOT_HOST_QUALIFIED",
+  "planSha256": "b2019518ffef9bd02e04e954de32f7bce43aa38ad7e2bddb71fbf71b402b6088",
+  "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+  "wireVectorLedgerSha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b",
+  "maximumCertificateBytes": 65536,
+  "maximumCertificateChunks": 171,
+  "certificateGetPhaseDeadlineMs": 1000,
+  "maximumCertificateGetConditionalBoundNs": 906433600,
+  "artifacts": [
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2.schema.json", "bytes": 12694, "sha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f", "role": "closed schema; ACK acceptance/reason and abort terminal-state consistency" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-wire-vectors-v1-20260924.json", "bytes": 10405, "sha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b", "role": "schema-bound canonical size vectors for all 10 message types" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v7-20260924.json", "bytes": 38745, "sha256": "529712a66682cd85158f5a7cb7112478585d3dc3cb43637172f371c46a5b94f3", "role": "unfrozen 15-trial plan with certificate-count-bound packet/capture formulas" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-preregistration-candidate-v7-20260924.md", "bytes": 4215, "sha256": "c12e3366b3b818e3b1b0929390d38933e7ee62f600d9693f0aafd86dfc840a32", "role": "human-readable v7 preregistration candidate" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-model-result-v9-20260924.json", "bytes": 10937, "sha256": "a008cca49ba6c35fc656b677ff790fda8369b63f855675b5dc2ad0cc242b4f48", "role": "finite B=2 proof and 171-chunk conditional deadline/resource model" },
+    { "path": "rdinp-v3b0-finalize-transfer-v3b2-draft-v2-20260924.md", "bytes": 8089, "sha256": "5c342a3a1849b57c9559464d473fb3057071c8509512be9555dfb92c6c15a248", "role": "corrected candidate wire/state/deadline specification" },
+    { "path": "rdinp_v3b2_finalize_transfer_reference.py", "bytes": 23092, "sha256": "e78dc35ad27ccc9d10a566519e5c96a4dce2bb879cf37c3ca21ebc7af90fb7ac", "role": "reference ledger and wire response allowlist encoder" },
+    { "path": "analyze_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 19693, "sha256": "1cac745d686d7cef6e40e71f70491c9321ebab62edf9a7d53347f80e1e53072e", "role": "reproducible B=2, dynamic certificate-size and deadline model" },
+    { "path": "build_rdinp_v3b2_wire_vectors.py", "bytes": 7187, "sha256": "cba8e0c79724c8b07096569243288688e7ececb0cff8003a2de5b5c5a9e7ca73", "role": "canonical wire-vector ledger generator" },
+    { "path": "build_rdinp_v3b2_preregistration_candidate.py", "bytes": 27204, "sha256": "c9c70fca372846b184e905ed8a7c208ddb2263d9ddba0f030f1d15daf01e7ebe", "role": "v7 plan generator with dynamic exact counters and upper bounds" },
+    { "path": "verify_rdinp_v3b2_canonical_runtime.py", "bytes": 3512, "sha256": "3321d15282110cc00a39bed621d51527b16dca764ac03f028e08fdd2587bb195", "role": "cross-runtime canonical vector, plan, chunk-count and deadline verifier" },
+    { "path": "test_rdinp_v3b2_wire_vectors.py", "bytes": 3105, "sha256": "5a6e8e9110567077999d04e94bbb493e229b5c9cedb99631dab856f06aefa274", "role": "wire payload and identity-boundary tests" },
+    { "path": "test_rdinp_v3b0_finalize_transfer_v3b2_schema.py", "bytes": 6985, "sha256": "c9f51389923451f65f525a4ba7146fb6c42c4255dc611db7513c6424ba8cf250", "role": "schema shape and status consistency tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_reference.py", "bytes": 17170, "sha256": "8ea18140ce06146fdf3684cab200682369fc82f6b32d38382fe0f741fc40a794", "role": "state machine and response encoder integration tests" },
+    { "path": "test_rdinp_v3b2_finalize_transfer_burst_deadline_model.py", "bytes": 5531, "sha256": "b1b3c00c9988a0bbc661d5ca8c8a4b8532ebae86dc24f40c531c56cdf1cc97c5", "role": "171-chunk burst-loss, pipeline, timing and resource-model tests" },
+    { "path": "test_rdinp_v3b2_preregistration_candidate.py", "bytes": 7810, "sha256": "7fbef636ff6be96c0c294949fbfd7ab82cc6f06bbf728e2125772d4a94ec6a0d", "role": "plan formula, aggregate bound and identity tests" }
+  ],
+  "reviewGuide": {
+    "path": "rdinp-v3b0-finalize-transfer-v3b2-cross-runtime-review-only-v2-20260924.md",
+    "bytes": 2562,
+    "sha256": "88e49d2ea36f566b15a9bec7951cbe5a41975ad42a165a8784bccc68b3f87ae5"
+  },
+  "localVerification": {
+    "date": "2026-09-24",
+    "unitTests": { "passed": 47, "failed": 0, "runtime": "Python 3.13.9" },
+    "canonicalRuntimeChecks": ["Python 3.11.0", "Python 3.13.9", "Python 3.14.4"],
+    "canonicalRuntimeResult": "All 10 vector lengths/digests, schema-ledger binding, plan digest, certificate chunk count and 1,000 ms maximum GET deadline matched on all three local runtimes."
+  },
+  "notVerified": [
+    "Linux server Python 3.12.4 runtime integration",
+    "actual Windows client and Linux server runner integration",
+    "target path delay, endpoint WCET, throughput and PMTU assumptions",
+    "relay fault injection placement and global per-direction B=2 scope",
+    "formal cross-host matrix or PCAP/counter acceptance"
+  ],
+  "authorization": {
+    "remoteCommandsIssued": false,
+    "formalMatrixRun": false,
+    "deploymentAuthorized": false
+  }
+}

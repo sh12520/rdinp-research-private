@@ -1,0 +1,444 @@
+{
+  "suiteVersion": "0.2",
+  "description": "Reproducible mutations over valid examples. Structural cases must fail JSON Schema. Semantic cases intentionally pass JSON Schema and must be rejected by the semantic validator or state machine.",
+  "cases": [
+    {
+      "caseId": "invalid-propose-missing-message-id",
+      "baseCaseId": "valid-propose",
+      "operation": "remove",
+      "path": "/messageId",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-propose-wrong-sender-role",
+      "baseCaseId": "valid-propose",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "RESPONDER",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DIRECTION"
+    },
+    {
+      "caseId": "invalid-propose-missing-recovery-budget",
+      "baseCaseId": "valid-propose",
+      "operation": "remove",
+      "path": "/payload/maxRecoveryExchanges",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-propose-underbudget-logical",
+      "baseCaseId": "valid-propose",
+      "operation": "replace",
+      "path": "/payload/maxLogicalMessages",
+      "value": 4,
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-BUDGET-LOGICAL"
+    },
+    {
+      "caseId": "invalid-propose-underbudget-physical",
+      "baseCaseId": "valid-propose",
+      "operation": "replace",
+      "path": "/payload/maxTotalTransmissions",
+      "value": 4,
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-BUDGET-PHYSICAL"
+    },
+    {
+      "caseId": "invalid-counter-wrong-direction",
+      "baseCaseId": "valid-counter",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "INITIATOR",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DIRECTION"
+    },
+    {
+      "caseId": "invalid-counter-missing-supersedes",
+      "baseCaseId": "valid-counter",
+      "operation": "remove",
+      "path": "/payload/supersedesProposalId",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-counter-smuggles-proposal-id",
+      "baseCaseId": "valid-counter",
+      "operation": "add",
+      "path": "/payload/suggestedProposal/proposalId",
+      "value": "proposal-not-authorized-by-I",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ADDITIONAL-PROPERTY"
+    },
+    {
+      "caseId": "invalid-counter-at-last-round",
+      "baseCaseId": "valid-counter",
+      "operation": "replace",
+      "path": "/roundNumber",
+      "value": 2,
+      "context": { "maxRounds": 2 },
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-LAST-ROUND-NO-COUNTER"
+    },
+    {
+      "caseId": "invalid-offer-reservation-already-committed",
+      "baseCaseId": "valid-offer",
+      "operation": "replace",
+      "path": "/payload/reservation/status",
+      "value": "COMMITTED",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-OFFER-TENTATIVE"
+    },
+    {
+      "caseId": "invalid-offer-missing-commit-by",
+      "baseCaseId": "valid-offer",
+      "operation": "remove",
+      "path": "/payload/commitBy",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-offer-wrong-sender-role",
+      "baseCaseId": "valid-offer",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "INITIATOR",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DIRECTION"
+    },
+    {
+      "caseId": "invalid-offer-actionable-after-deadline",
+      "baseCaseId": "valid-offer",
+      "operation": "replace",
+      "path": "/actionableUntil",
+      "value": "2026-09-08T02:00:01.100Z",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-TIME-ORDER"
+    },
+    {
+      "caseId": "invalid-commit-missing-offer-digest",
+      "baseCaseId": "valid-commit",
+      "operation": "remove",
+      "path": "/payload/offerDigest",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-commit-wrong-recipient-role",
+      "baseCaseId": "valid-commit",
+      "operation": "replace",
+      "path": "/recipient/role",
+      "value": "INITIATOR",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DIRECTION"
+    },
+    {
+      "caseId": "invalid-commit-round-zero",
+      "baseCaseId": "valid-commit",
+      "operation": "replace",
+      "path": "/roundNumber",
+      "value": 0,
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ROUND-MINIMUM"
+    },
+    {
+      "caseId": "invalid-commit-after-commit-by",
+      "baseCaseId": "valid-commit",
+      "operation": "replace",
+      "path": "/sentAt",
+      "value": "2026-09-08T02:00:00.900Z",
+      "context": { "offerCommitBy": "2026-09-08T02:00:00.849Z" },
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-COMMIT-BY"
+    },
+    {
+      "caseId": "invalid-commit-in-wait-response-state",
+      "baseCaseId": "valid-commit",
+      "operation": "none",
+      "path": "",
+      "context": { "receiverState": "WAIT_REPROPOSE" },
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-UNEXPECTED-STATE"
+    },
+    {
+      "caseId": "invalid-ack-missing-ack-for",
+      "baseCaseId": "valid-commit-ack",
+      "operation": "remove",
+      "path": "/ackFor",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ACK-REQUIRED"
+    },
+    {
+      "caseId": "invalid-ack-tentative-reservation",
+      "baseCaseId": "valid-commit-ack",
+      "operation": "replace",
+      "path": "/payload/reservation/status",
+      "value": "TENTATIVE",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ACK-COMMITTED"
+    },
+    {
+      "caseId": "invalid-ack-missing-evidence-lifetime",
+      "baseCaseId": "valid-commit-ack",
+      "operation": "remove",
+      "path": "/evidenceValidUntil",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-EVIDENCE-REQUIRED"
+    },
+    {
+      "caseId": "invalid-ack-duplicate-participant-role",
+      "baseCaseId": "valid-commit-ack",
+      "operation": "replace",
+      "path": "/payload/certificate/participantSignatures/0/role",
+      "value": "RESPONDER",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-CERT-ROLE-SET"
+    },
+    {
+      "caseId": "invalid-reject-from-initiator",
+      "baseCaseId": "valid-reject",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "INITIATOR",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REJECT-AUTHORITY"
+    },
+    {
+      "caseId": "invalid-reject-wrong-outcome",
+      "baseCaseId": "valid-reject",
+      "operation": "replace",
+      "path": "/payload/decision/outcome",
+      "value": "ABORTED",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DECISION-OUTCOME"
+    },
+    {
+      "caseId": "invalid-reject-missing-evidence-lifetime",
+      "baseCaseId": "valid-reject",
+      "operation": "remove",
+      "path": "/evidenceValidUntil",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-EVIDENCE-REQUIRED"
+    },
+    {
+      "caseId": "invalid-reject-decided-by-initiator-id",
+      "baseCaseId": "valid-reject",
+      "operation": "replace",
+      "path": "/payload/decision/decidedBy",
+      "value": "agent-I",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-DECISION-AUTHORITY-ID"
+    },
+    {
+      "caseId": "invalid-abort-request-with-decision",
+      "baseCaseId": "valid-abort-request",
+      "operation": "add",
+      "path": "/payload/decision",
+      "value": {},
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUEST-DECISION-SEPARATION"
+    },
+    {
+      "caseId": "invalid-abort-request-from-responder",
+      "baseCaseId": "valid-abort-request",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "RESPONDER",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ABORT-MODE-DIRECTION"
+    },
+    {
+      "caseId": "invalid-abort-decision-from-initiator",
+      "baseCaseId": "valid-abort-decision",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "INITIATOR",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ABORT-MODE-DIRECTION"
+    },
+    {
+      "caseId": "invalid-abort-decision-wrong-outcome",
+      "baseCaseId": "valid-abort-decision",
+      "operation": "replace",
+      "path": "/payload/decision/outcome",
+      "value": "EXPIRED",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DECISION-OUTCOME"
+    },
+    {
+      "caseId": "invalid-expire-request-missing-state",
+      "baseCaseId": "valid-expire-request",
+      "operation": "remove",
+      "path": "/payload/lastKnownState",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-expire-request-from-responder",
+      "baseCaseId": "valid-expire-request",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "RESPONDER",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-EXPIRE-MODE-DIRECTION"
+    },
+    {
+      "caseId": "invalid-expire-decision-wrong-outcome",
+      "baseCaseId": "valid-expire-decision",
+      "operation": "replace",
+      "path": "/payload/decision/outcome",
+      "value": "REJECTED",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-DECISION-OUTCOME"
+    },
+    {
+      "caseId": "invalid-expire-trigger-after-deadline",
+      "baseCaseId": "valid-expire-request",
+      "operation": "replace",
+      "path": "/payload/triggeredAt",
+      "value": "2026-09-08T02:00:01.100Z",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-TIME-ORDER"
+    },
+    {
+      "caseId": "invalid-status-query-from-responder",
+      "baseCaseId": "valid-status-query",
+      "operation": "replace",
+      "path": "/sender/role",
+      "value": "RESPONDER",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-STATUS-DIRECTION"
+    },
+    {
+      "caseId": "invalid-status-query-missing-sequence",
+      "baseCaseId": "valid-status-query",
+      "operation": "remove",
+      "path": "/payload/lastAcceptedResponderSequenceNumber",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUIRED"
+    },
+    {
+      "caseId": "invalid-status-query-after-budget",
+      "baseCaseId": "valid-status-query",
+      "operation": "none",
+      "path": "",
+      "context": { "usedRecoveryExchanges": 1, "maxRecoveryExchanges": 1 },
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-RECOVERY-BUDGET"
+    },
+    {
+      "caseId": "invalid-status-reply-missing-ack-for",
+      "baseCaseId": "valid-status-reply",
+      "operation": "remove",
+      "path": "/ackFor",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-ACK-REQUIRED"
+    },
+    {
+      "caseId": "invalid-status-reply-confirmed-without-certificate",
+      "baseCaseId": "valid-status-reply",
+      "operation": "remove",
+      "path": "/payload/certificate",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-CONFIRMED-EVIDENCE"
+    },
+    {
+      "caseId": "invalid-status-reply-decreasing-sequence",
+      "baseCaseId": "valid-status-reply",
+      "operation": "replace",
+      "path": "/payload/latestResponderSequenceNumber",
+      "value": 1,
+      "context": { "previouslyAcceptedResponderSequenceNumber": 3 },
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-SEQUENCE-MONOTONIC"
+    },
+    {
+      "caseId": "invalid-payload-digest-content",
+      "baseCaseId": "valid-propose",
+      "operation": "replace",
+      "path": "/payloadDigest",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-PAYLOAD-DIGEST"
+    },
+    {
+      "caseId": "invalid-causal-reference-content",
+      "baseCaseId": "valid-counter",
+      "operation": "replace",
+      "path": "/causedByMessageDigest",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "rule": "SEM-CAUSAL-REFERENCE"
+    },
+    {
+      "caseId": "invalid-abort-decision-request-without-ack-for",
+      "baseCaseId": "valid-abort-decision",
+      "operation": "remove",
+      "path": "/ackFor",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUEST-ACK-BINDING"
+    },
+    {
+      "caseId": "invalid-expire-decision-request-without-ack-for",
+      "baseCaseId": "valid-expire-decision",
+      "operation": "remove",
+      "path": "/ackFor",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-REQUEST-ACK-BINDING"
+    },
+    {
+      "caseId": "invalid-status-reply-terminal-without-evidence-lifetime",
+      "baseCaseId": "valid-status-reply",
+      "operation": "remove",
+      "path": "/evidenceValidUntil",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "rule": "STRUCT-EVIDENCE-REQUIRED"
+    }
+  ]
+}

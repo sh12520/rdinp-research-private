@@ -1,0 +1,23 @@
+{
+  "calibrationId": "2e3f1333-d648-48b3-aeb1-bc02f6b92171",
+  "direction": "INITIATOR_TO_RESPONDER",
+  "estimator": "TRAIN_MAX_PLUS_GUARD",
+  "trainingWindowPackets": 4000,
+  "observedMaxConsecutiveLosses": 9,
+  "selectedLossBound": 11,
+  "guardMargin": 2,
+  "sourceModel": "GILBERT_ELLIOTT",
+  "sourceModelParameters": {
+    "pGoodToBad": 0.03,
+    "pBadToGood": 0.18,
+    "lossGood": 0.01,
+    "lossBad": 0.75
+  },
+  "telemetryDigest": "sha256-uIh9jY6B1M0d2kN4pQ7sT8vW3xZ5aC6eF0gH2jL9mRk",
+  "targetViolationProbability": 0.001,
+  "measuredViolationRate": 0.0005,
+  "validFrom": "2026-09-09T00:00:00Z",
+  "validUntil": "2026-09-09T00:10:00Z",
+  "assuranceClass": "EMPIRICAL_PROBABILISTIC",
+  "eligibleForDeterministicAdmission": false
+}

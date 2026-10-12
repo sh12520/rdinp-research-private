@@ -1,0 +1,30 @@
+{
+  "checkerSha256": "d52f47cef57b615a3c1eb903253cf84000c058e98c831bbc656250fe6cf2536e",
+  "result": {
+    "negativeCaseIds": [
+      "success_before_namespace_cleanup",
+      "capture_counter_mismatch",
+      "kernel_drop_nonzero",
+      "fragment_record_present_in_host_success",
+      "port_only_filter_omits_noninitial_fragments",
+      "observed_argv_does_not_match_filter_contract",
+      "observed_argv_pid_mismatch",
+      "capture_filter_profile_mismatch",
+      "tcpdump_pid_changed",
+      "success_marker_with_failure_terminal",
+      "tampered_event_hash",
+      "unregistered_host_failure_code"
+    ],
+    "negativeCasesRejected": 12,
+    "scope": "synthetic semantic contract tests only; no host processes or network were run",
+    "structuredTimingFailureCodesAccepted": [
+      "LOCAL_SCHEDULER_OVERRUN",
+      "OBSERVATION_WINDOW_MISSED"
+    ],
+    "successEventCount": 12,
+    "syntheticFailureAccepted": true,
+    "syntheticSuccessAccepted": true
+  },
+  "schemaSha256": "1178e457954c37c386dc416e10c64a085f1952f42ba2d177816e3d8857ae5759",
+  "status": "PASS_SYNTHETIC_HOST_EVIDENCE_SEMANTIC_TESTS"
+}

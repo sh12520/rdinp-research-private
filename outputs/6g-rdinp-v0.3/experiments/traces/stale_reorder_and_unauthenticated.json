@@ -1,0 +1,151 @@
+{
+  "metrics": {
+    "scenario": "stale_reorder_and_unauthenticated",
+    "expectedOutcome": "CONFIRMED",
+    "actualOutcome": "CONFIRMED",
+    "passed": true,
+    "deadlineMet": true,
+    "elapsedMs": 110,
+    "iState": "CONFIRMED",
+    "rState": "CONFIRMED",
+    "ledgerState": "COMMITTED",
+    "logicalMessages": 4,
+    "physicalTxIR": 2,
+    "physicalTxRI": 2,
+    "physicalTxTotal": 4,
+    "wireBytesIR": 3579,
+    "wireBytesRI": 5292,
+    "wireBytesTotal": 8871,
+    "lostPackets": 0,
+    "duplicateDeliveries": 0,
+    "authenticationDrops": 1,
+    "staleReplays": 1,
+    "assumptionViolated": false,
+    "oversold": false,
+    "errorCode": null
+  },
+  "trace": [
+    {
+      "event": "AUTHENTICATION_DROP",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "e236c5aa-c5d0-4d39-8492-6725c900a12b",
+      "reason": "signature verification failed before protocol dispatch"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.000Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "e236c5aa-c5d0-4d39-8492-6725c900a12b",
+      "payloadDigest": "AvYymeUv2XqdVVWA2ebxkorHGa9ZY6_DXqHVo9axmjY",
+      "logicalDigest": "UjJvjP-UXbltLeSPigt-3fVy05GZQObN0WyjE6sLb7g",
+      "attempt": 1,
+      "bytes": 2123,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.015Z",
+      "direction": "IR",
+      "messageType": "PROPOSE",
+      "messageId": "e236c5aa-c5d0-4d39-8492-6725c900a12b"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.015Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "eb5cdb47-6898-454e-981d-cd19d8eca1df",
+      "payloadDigest": "yyGweelGSu6iUrbyZ1OO7Kl-Nlq8TWWCAU9aJ1ak6YQ",
+      "logicalDigest": "EuMAEHSJJlwArm-GZBKlqwAHLZoGxKTaHK-vNIj5dv8",
+      "attempt": 1,
+      "bytes": 2181,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.048Z",
+      "direction": "RI",
+      "messageType": "OFFER",
+      "messageId": "eb5cdb47-6898-454e-981d-cd19d8eca1df"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.048Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "8d51eeb2-3c5c-41e3-ae33-ec86fbd6c5b4",
+      "payloadDigest": "aZDua26BggU19sFK1AJzwVuJhEHqUsMS_uh6iw5j5X0",
+      "logicalDigest": "OgihUof6K0t6fE8ZvmUQG_3Jru-6YbWLWPJsdx7pf5s",
+      "attempt": 1,
+      "bytes": 1456,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.080Z",
+      "direction": "IR",
+      "messageType": "COMMIT",
+      "messageId": "8d51eeb2-3c5c-41e3-ae33-ec86fbd6c5b4"
+    },
+    {
+      "event": "TRANSMIT_ATTEMPT",
+      "time": "2026-01-01T00:00:00.080Z",
+      "direction": "RI",
+      "messageType": "COMMIT_ACK",
+      "messageId": "991c1f6a-6ce8-4301-8f78-d111f2d4b0cb",
+      "payloadDigest": "Cm4N20A_fwdPdoDVCANogR1PkP60pkT6VQ77cAI4NOw",
+      "logicalDigest": "8LVMS1ZaeCwbMU97Q2LMV_bL4bGRGqob4Ih5ruzuD0c",
+      "attempt": 1,
+      "bytes": 3111,
+      "result": "DELIVERED"
+    },
+    {
+      "event": "RECEIVER_COMPLETED",
+      "time": "2026-01-01T00:00:00.110Z",
+      "direction": "RI",
+      "messageType": "COMMIT_ACK",
+      "messageId": "991c1f6a-6ce8-4301-8f78-d111f2d4b0cb"
+    },
+    {
+      "event": "STALE_REPLAY_DROPPED",
+      "time": "2026-01-01T00:00:00.111Z",
+      "messageType": "OFFER",
+      "messageId": "eb5cdb47-6898-454e-981d-cd19d8eca1df",
+      "terminalState": "CONFIRMED",
+      "reason": "terminal state is absorbing"
+    }
+  ],
+  "snapshot": {
+    "resources": [
+      {
+        "resource_id": "edge-gpu-01",
+        "resource_type": "COMPUTE",
+        "metric": "COMPUTE_CAPACITY",
+        "unit": "TOPS",
+        "capacity": 100.0,
+        "tentative": 0.0,
+        "committed": 10.0
+      }
+    ],
+    "negotiations": [
+      {
+        "negotiation_id": "fa602c2d-dfc6-4c51-b890-f1bf401aa8cc",
+        "r_state": "CONFIRMED",
+        "ledger_state": "COMMITTED",
+        "terminal_kind": "COMMIT_ACK"
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": "38b14ffe-2457-404a-8e13-20f9c4014a7f",
+        "negotiation_id": "fa602c2d-dfc6-4c51-b890-f1bf401aa8cc",
+        "resource_id": "edge-gpu-01",
+        "amount": 10.0,
+        "status": "COMMITTED"
+      }
+    ]
+  }
+}

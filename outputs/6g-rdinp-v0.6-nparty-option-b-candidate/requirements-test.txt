@@ -1,0 +1,3 @@
+# Candidate-only test dependency. Draft202012Validator is used by the wire and
+# service tests to validate the closed Draft 2020-12 message schemas.
+jsonschema>=4.17,<5

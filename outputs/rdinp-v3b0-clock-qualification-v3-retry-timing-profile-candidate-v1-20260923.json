@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/profiles/v3b0-retry-timing-synthetic-interior-v1.json",
+  "profileId": "V3B0Q-SYNTHETIC-INTERIOR-80MS-100US-70MS",
+  "profileClass": "SYNTHETIC_ONLY",
+  "qualificationStatus": "NOT_HOST_QUALIFIED",
+  "protocolVersion": "v3b0q-qualification-v3",
+  "burstBoundPerDirection": 2,
+  "maxAttempts": 9,
+  "rtoNs": "80000000",
+  "maxRetryDispatchLagNs": "100000",
+  "maxSuccessfulResponseLatencyNs": "70000000",
+  "operationDeadlineRule": "operationStartMonoNs + maxAttempts * rtoNs; immutable",
+  "responseAcceptanceRule": "semanticDecisionMonoNs < min(matchedAttemptSendtoReturnMonoNs + rtoNs, operationDeadlineMonoNs)",
+  "strictA9Condition": "8 * maxRetryDispatchLagNs + maxSuccessfulResponseLatencyNs < rtoNs",
+  "derivedA9WorstCaseCompletionNs": "710800000",
+  "derivedA9OperationDeadlineNs": "720000000",
+  "derivedA9DeadlineMarginNs": "9200000",
+  "qualificationSource": "SYNTHETIC_ARITHMETIC_ONLY; no host measurement, endpoint test, or platform timing contract",
+  "permittedUse": "local schema/semantic fixtures only; not a preregistered deployment profile or a deterministic host guarantee"
+}

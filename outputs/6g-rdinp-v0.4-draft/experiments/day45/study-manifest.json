@@ -1,0 +1,98 @@
+{
+  "study": "RDINP Day45 replicated decision proof to two resources",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "3274af5b97e18b51fac64b696e6d9da88c9d98463c6e50cb8874faf0a081bc1a"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "e621a7865f255ca798b08cdc48b815c4e585d3618e84cd457051ffcf69486ef7"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-terminal-gates.svg",
+      "sha256": "cafff59fd01644a046ed458b56d7c47f38a0f5775fc06738f811141401380bff"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-quorum-proof-evidence.svg",
+      "sha256": "bf084270c69da4073df16002e7e2aeb868cbf2a8bc6d1258e24e6ce802a6c6d0"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-wall-clock-diagnostic.svg",
+      "sha256": "ed04a5ba2ee1f9891c1cfc51a664bc954410eb7f52df5f51c629b992e99635b5"
+    },
+    {
+      "path": "analysis-output/scenario-summary.csv",
+      "sha256": "a8203d51498addffd9b82c88b37e4ab16c17e85821ab3defee136cfd33b856ed"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "af44f1d76fdc80a2e0a42692afc25e54795d00eef1b7bbb112dd378ab31722d4"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "2b2c15951589dc531a1d10a4fac6ef417e1b3b774b9d7aece01620c6401cd3ea"
+    },
+    {
+      "path": "analyze_replicated_resource_study.py",
+      "sha256": "38d1de75873f73c42b359a8f88c0a7265947e41ca4fb42a5b4b8a8e726d29572"
+    },
+    {
+      "path": "data/replicated-resource-results.csv",
+      "sha256": "63231e97e1a78b788d68432cd3e7dde51fde1d51d0ec06e74861a9febed03fcf"
+    },
+    {
+      "path": "data/representative-scenarios.json",
+      "sha256": "0d5b6334e8acfcd09ed92d2d0d23e7dc109af6278486af7759652753cc3e9bed"
+    },
+    {
+      "path": "data/representative-terminal-evidence.json",
+      "sha256": "0df9c1697114d924e2a12959b350df8cfa5f71eb2a87495f185d5683caa3b828"
+    },
+    {
+      "path": "data/study-definition.json",
+      "sha256": "34822ca1fe680607764f15c1ad3c4d4ec5af1be1e8ac58bc54a4efa74cc25515"
+    },
+    {
+      "path": "fault-injection-note.md",
+      "sha256": "71dcccfa078ab96cbc30ab3b1a2655b88717c4745c61448834cfd70ba28f4391"
+    },
+    {
+      "path": "quorum_resource_agent_server.py",
+      "sha256": "0c58841c7647866b260f7f556fc582e4b64ba2d072844d23540cdc3675f5cc27"
+    },
+    {
+      "path": "quorum_resource_process_harness.py",
+      "sha256": "09340715be3abadc635a6a1016798c5ca9aab4b122ff471fd90e7fda88e4ab21"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6c1bc59e2b20325cf203fb15bbd6cf7b531629017df60b0f689237dac8b5e67f"
+    },
+    {
+      "path": "receipt_bundle_verifier.js",
+      "sha256": "ea782c9ced023fac4ed55fc2326f1e877e7e21896165379b5609ad1a53456591"
+    },
+    {
+      "path": "replicated_resource_coordinator_worker.py",
+      "sha256": "b2047b80c8750d84dd6d6900a53fc4a308bc84ec99434c121a246dbc17e06c34"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "ca4e199dab4275b19230d692df1974b53a22c637885be6f99fe6c5bed62f1c0e"
+    },
+    {
+      "path": "run_replicated_resource_study.py",
+      "sha256": "b7f87f6a3ea7e887dd4b82352f267982ed0ac7f0a8de2dc81a265ad37432d803"
+    },
+    {
+      "path": "test_replicated_resource_study.py",
+      "sha256": "80bb8dafc0e556252d8ebaeb8bd357373b3ddf76068cd35b5831134543562261"
+    },
+    {
+      "path": "Test-ReplicatedResourceStudy.ps1",
+      "sha256": "f3c507627bbdcb651e234df690e9472e4c00bbadf766b3d0b5dc484a6bbf61bf"
+    }
+  ]
+}

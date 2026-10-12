@@ -1,0 +1,9 @@
+openapi: 3.1.0
+info: {title: RDINP negotiation-to-resource terminal evidence, version: 0.4-draft}
+paths:
+  /resource-transactions/{transactionId}/terminal-evidence:
+    get:
+      operationId: getMultiResourceTerminalEvidence
+      parameters: [{name: transactionId, in: path, required: true, schema: {type: string, minLength: 1}}]
+      responses:
+        '200': {description: coordinator decision and two participant terminal states, content: {application/json: {schema: {$ref: './multi-resource-terminal-evidence.schema.json'}}}}

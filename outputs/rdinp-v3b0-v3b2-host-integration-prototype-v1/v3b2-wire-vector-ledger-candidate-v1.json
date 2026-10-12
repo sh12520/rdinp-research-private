@@ -1,0 +1,71 @@
+{
+  "allAtOrBelowLimit": true,
+  "generator": "build_v3b2_wire_vector_candidate.py",
+  "maximumObservedPayloadBytes": 997,
+  "maximumUdpPayloadBytes": 1000,
+  "messages": {
+    "B0_CERTIFICATE_CHUNK": {
+      "maximumCanonicalUtf8Bytes": 997,
+      "payloadSha256": "38f5082db36bbccf0ee7fd94d621df715d7f3d4aeac63873aea24b896dab4c0f",
+      "variantCountChecked": 4,
+      "withinPayloadCap": true
+    },
+    "B0_CERTIFICATE_GET": {
+      "maximumCanonicalUtf8Bytes": 458,
+      "payloadSha256": "4d8f333ab470fad88733eef6857776a7fbddd9881113f755f48ca4c00f9a52fb",
+      "variantCountChecked": 1,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_ABORT": {
+      "maximumCanonicalUtf8Bytes": 516,
+      "payloadSha256": "f26a7acba7da4fb33a62e2510bce9d15a89f5a72078ea4fbae3379dfa79c86b8",
+      "variantCountChecked": 1,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_ABORT_ACK": {
+      "maximumCanonicalUtf8Bytes": 548,
+      "payloadSha256": "7b20433c7c069d73e118746f053b4c4cc8611b6f93eb396a44d948f6086d2900",
+      "variantCountChecked": 7,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_BEGIN": {
+      "maximumCanonicalUtf8Bytes": 729,
+      "payloadSha256": "8655ad0ced31c9c835c26b9a9f547a95ee36404e583813d92221e148b770fac2",
+      "variantCountChecked": 1,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_BEGIN_ACK": {
+      "maximumCanonicalUtf8Bytes": 471,
+      "payloadSha256": "eb15251d91e48979f4d2ccab71e0ff6092ef523e860a2dfdce2c647926cc745e",
+      "variantCountChecked": 6,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_COMMIT": {
+      "maximumCanonicalUtf8Bytes": 471,
+      "payloadSha256": "0645bb1e356148f5b876f203c34ece1cd3348a296b47985953628c2e6062ee33",
+      "variantCountChecked": 1,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_COMMIT_ACK": {
+      "maximumCanonicalUtf8Bytes": 727,
+      "payloadSha256": "c7dba542baf8c6d479bbb14358fce4adda96cddf1b9cd063564b9fc1b83c029d",
+      "variantCountChecked": 8,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_SAMPLE": {
+      "maximumCanonicalUtf8Bytes": 957,
+      "payloadSha256": "1b95ca7124aa6a1fcc10e5e3be6f53a1f4ce19c82f724f4a29afb38019f3a25c",
+      "variantCountChecked": 1,
+      "withinPayloadCap": true
+    },
+    "B0_FINALIZE_SAMPLE_ACK": {
+      "maximumCanonicalUtf8Bytes": 463,
+      "payloadSha256": "b9ccd670eadf8a650b09d05045391d05477e479773f1e99611a3ff4b34c74293",
+      "variantCountChecked": 6,
+      "withinPayloadCap": true
+    }
+  },
+  "schemaFile": "rdinp-v3b0-finalize-transfer-v3b2.schema.json",
+  "schemaSha256": "3c296cf51f52642edd076f23883e254d212d99fa2ec416691257093504eeea72",
+  "status": "UNFROZEN_LOCAL_SCHEMA_VECTOR_CANDIDATE"
+}

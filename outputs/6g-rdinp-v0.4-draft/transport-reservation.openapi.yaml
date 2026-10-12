@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info: {title: RDINP transport selection reservation, version: 0.4-draft}
+paths:
+  /transport-reservations:
+    post:
+      operationId: reserveSelectedTransport
+      requestBody: {required: true, content: {application/json: {schema: {$ref: './transport-reservation-request.schema.json'}}}}
+      responses: {'201': {description: tentative reservation, content: {application/json: {schema: {$ref: './transport-reservation-receipt.schema.json'}}}}}
+  /transport-reservations/{reservationId}/reselect:
+    post:
+      operationId: reselectTransportForProfileUpdate
+      parameters: [{name: reservationId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: './transport-reservation-request.schema.json'}}}}
+      responses:
+        '200': {description: replacement reservation or resource rejection, content: {application/json: {schema: {$ref: './transport-reservation-receipt.schema.json'}}}}
+        '409': {description: stale Profile, fencing conflict, or committed-mode conflict}
+  /transport-reservations/{reservationId}/commit:
+    post:
+      operationId: commitSelectedTransport
+      parameters: [{name: reservationId, in: path, required: true, schema: {type: string, format: uuid}}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: './transport-commit-request.schema.json'}}}}
+      responses: {'200': {description: committed immutable transport reservation, content: {application/json: {schema: {$ref: './transport-reservation-receipt.schema.json'}}}}}

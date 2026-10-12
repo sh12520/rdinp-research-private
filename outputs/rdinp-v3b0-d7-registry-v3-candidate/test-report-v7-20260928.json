@@ -1,0 +1,31 @@
+{
+  "recordVersion": "rdinp-v3b0-d7-identity-chain-v3-local-test-v7",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest discover -s . -q",
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "preFixFailure": "A new test appended one JSON whitespace byte to each of the four candidate Schema read results. The pre-fix Python auditor accepted all four altered-byte Schemas, yielding four failing subcases that expected SHA-256 rejection. Node already rejected byte drift by pinned SHA-256.",
+  "changeScope": "Python now checks exact raw-byte SHA-256 of source schedule, registry, plan, and evaluation candidate Schemas before jsonschema Draft 2020-12 validation; values match the existing independent Node verifier. No production Schema or D7 identity semantics changed.",
+  "artifactsSha256": {
+    "d7_identity_chain_v3.py": "a8ebb71d1540a9cf1f12ea9efec31a047beea653ca6e0fb0833bf7ea320fb2cd",
+    "test_d7_identity_chain_v3.py": "be578a0aae9199d3f1250fe19c9508f9550131bf66e287f30e937bcbccce3691",
+    "verify_identity_chain_v3_node.js": "467547df580707ee394a109754e52c001e97d97603d4ca3389066fb751f2a172",
+    "../rdinp-v3b0-statistical-claim-schedule-v1-20260924.schema.json": "19207ac3ebc720d972d96b7df6a8565844263336965c363960a500d627c9746d",
+    "registered-claim-registry-v3-candidate.schema.json": "2818d3e17d5b37eddb163a6574ad6387c6a6cafe95bbb13f273f9896a41857c6",
+    "fault-identity-plan-v3-candidate.schema.json": "c1da480d7c5f34b4201ebc1066b68989734e9f0b859216b7111ab852fe9d0597",
+    "fault-identity-evaluation-v3-candidate.schema.json": "c5ac06fb92250514b7df0972a84ee5ced1bc30c286cc545aefdbaa0e55762002"
+  },
+  "qualification": {
+    "sevenFieldIdentityCheckedLocally": true,
+    "allPinnedSchemasValidatedInPythonAndNode": true,
+    "sourceProvenanceVerified": false,
+    "statisticalClaimQualified": false,
+    "ownerApproved": false,
+    "realNetworkQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

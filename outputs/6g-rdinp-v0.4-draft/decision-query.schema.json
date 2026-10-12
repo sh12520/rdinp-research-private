@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:decision-query:0.4-draft",
+  "title": "RDINP distributed decision query",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "messageId", "transactionId", "requesterId", "bundleDigest", "participantSetDigest", "coordinatorEpoch", "signature"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "DECISION_QUERY"},
+    "messageId": {"type": "string", "format": "uuid"},
+    "transactionId": {"type": "string", "minLength": 1},
+    "requesterId": {"type": "string", "minLength": 1},
+    "bundleDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "participantSetDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "coordinatorEpoch": {"type": "integer", "minimum": 1},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "kid", "canonicalization", "format", "scope", "nonce", "value"],
+      "properties": {
+        "alg": {"enum": ["ES256", "Ed25519"]},
+        "kid": {"type": "string", "minLength": 1},
+        "canonicalization": {"const": "JCS-RFC8785"},
+        "format": {"enum": ["JWS-COMPACT-DETACHED", "COSE-SIGN1-DETACHED"]},
+        "scope": {"const": "RDINP-DECISION-QUERY-V0.4-DRAFT"},
+        "nonce": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 16}
+      }
+    }
+  }
+}

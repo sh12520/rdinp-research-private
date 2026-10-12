@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:replicated-resource-event-trace:0.4-draft",
+  "title": "RDINP replicated-resource primitive event trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "traceId", "profileId",
+    "sourceProfileId", "scenario", "path", "inContract", "status",
+    "terminalAtMs", "pathBoundMs", "certifiedDeadlineMs",
+    "slackToPathBoundMs", "slackToCertifiedDeadlineMs", "messageLegs",
+    "proofDeliveries", "proofFragmentsPerDelivery", "dataLosses",
+    "ackLosses", "eventCount", "resourceStates", "invariants", "events"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "REPLICATED_RESOURCE_EVENT_TRACE"},
+    "traceId": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "profileId": {"type": "string", "minLength": 1},
+    "sourceProfileId": {"type": "string", "minLength": 1},
+    "scenario": {"type": "string", "minLength": 1},
+    "path": {"enum": ["NORMAL", "COORDINATOR_RECOVERY", "RESOURCE_RECOVERY"]},
+    "inContract": {"type": "boolean"},
+    "status": {"enum": ["COMMITTED", "ASSUMPTION_BOUND_EXCEEDED"]},
+    "terminalAtMs": {"type": "integer", "minimum": 0},
+    "pathBoundMs": {"type": "integer", "minimum": 0},
+    "certifiedDeadlineMs": {"type": "integer", "minimum": 0},
+    "slackToPathBoundMs": {"type": "integer"},
+    "slackToCertifiedDeadlineMs": {"type": "integer"},
+    "messageLegs": {"type": "integer", "minimum": 0},
+    "proofDeliveries": {"type": "integer", "minimum": 1, "maximum": 2},
+    "proofFragmentsPerDelivery": {"type": "integer", "minimum": 1},
+    "dataLosses": {"type": "integer", "minimum": 0},
+    "ackLosses": {"type": "integer", "minimum": 0},
+    "eventCount": {"type": "integer", "minimum": 1},
+    "resourceStates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["radio.tx", "agent.buffer"],
+      "properties": {
+        "radio.tx": {"enum": ["PREPARED", "COMMITTED"]},
+        "agent.buffer": {"enum": ["PREPARED", "COMMITTED"]}
+      }
+    },
+    "invariants": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eventOrderMonotone", "componentAccountingExact", "withinAnalyticalPathBound", "withinCertifiedDeadline", "closedBoundaryHonored", "noFalseCompletion"],
+      "properties": {
+        "eventOrderMonotone": {"const": true},
+        "componentAccountingExact": {"const": true},
+        "withinAnalyticalPathBound": {"type": "boolean"},
+        "withinCertifiedDeadline": {"const": true},
+        "closedBoundaryHonored": {"const": true},
+        "noFalseCompletion": {"const": true}
+      }
+    },
+    "events": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sequence", "phase", "eventType", "startAtMs", "durationMs", "atMs", "detail"],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "phase": {"type": "string", "minLength": 1},
+          "eventType": {"type": "string", "minLength": 1},
+          "startAtMs": {"type": "integer", "minimum": 0},
+          "durationMs": {"type": "integer", "minimum": 0},
+          "atMs": {"type": "integer", "minimum": 0},
+          "detail": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "COMMITTED"}}},
+      "then": {
+        "properties": {
+          "inContract": {"const": true},
+          "resourceStates": {
+            "properties": {"radio.tx": {"const": "COMMITTED"}, "agent.buffer": {"const": "COMMITTED"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "ASSUMPTION_BOUND_EXCEEDED"}}},
+      "then": {
+        "properties": {
+          "inContract": {"const": false},
+          "resourceStates": {
+            "properties": {"radio.tx": {"const": "PREPARED"}, "agent.buffer": {"const": "PREPARED"}}
+          },
+          "invariants": {"properties": {"withinAnalyticalPathBound": {"const": false}}}
+        }
+      }
+    }
+  ]
+}

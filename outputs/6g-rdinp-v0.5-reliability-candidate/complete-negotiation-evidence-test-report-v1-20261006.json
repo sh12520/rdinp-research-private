@@ -1,0 +1,89 @@
+{
+  "artifact": "RDINP V0.5 complete known-terminal local evidence join candidate v1",
+  "dateLocal": "2026-10-06",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+  "reproducedPriorAuditGaps": [
+    {
+      "test": "test_individual_auditors_accept_missing_nonselected_attempt_but_join_rejects",
+      "separateLedgerV3Audit": "PASS",
+      "separateBidirectionalHistoryAudit": "PASS",
+      "combinedAudit": "REJECT_EXPECTED",
+      "finding": "A valid arrived nonselected retry and generated response could be supplied without a durable request-attempt row."
+    },
+    {
+      "tests": [
+        "test_alternate_nonselected_business_result_is_detected",
+        "test_nonselected_commit_receipt_must_match_durable_receipt"
+      ],
+      "separateBidirectionalHistoryAudit": "PASS",
+      "combinedAudit": "REJECT_EXPECTED",
+      "finding": "Self-consistent nonselected decision/receipt digests did not by themselves imply equality with the durable business result."
+    }
+  ],
+  "developmentVerification": {
+    "initialFocusedTestsRun": 12,
+    "initialFailures": 1,
+    "initialErrors": 4,
+    "cause": "Synthetic next_attempt helper reused an existing cross-phase messageId in this fixture.",
+    "resolution": "New fixture requests use a distinct synthetic messageId and nonce; no existing protocol module was changed."
+  },
+  "verification": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_complete_negotiation_evidence_v1 -q",
+      "testsRun": 14,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 2.036
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "testsRun": 248,
+      "exitCode": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "durationSeconds": 15.379
+    }
+  ],
+  "sha256": {
+    "complete_negotiation_evidence_v1.py": "a80b7876f91ce36541c1b6c16035756e3e460973a837bc12c2d800ebc514c32a",
+    "tests/test_complete_negotiation_evidence_v1.py": "d97138f8f4bc50bb8c3da54835d221a507afe46f5d85f293a02058a302ec0766",
+    "COMPLETE-NEGOTIATION-EVIDENCE-CANDIDATE-v1-20261006.md": "041260255e198a6538c7f5e02d400ad49e17a87f901a99569be82e04d835e64f",
+    "bidirectional_exchange_loss_binding.py": "29ffa3181daf90d5fb75250802e480b366968e21678be78f995dff95b7e1fbd2",
+    "known_terminal_ledger_binding.py": "f1cc0eced4f447769cf7a2c8eda89aaa373bae472342411dbbe199cc29ed9d0f",
+    "known_terminal_ledger_binding_v2.py": "50e87d5f051e126333387bc966e9e788fc642e10e5c6fe235b0ed125f47e0031",
+    "known_terminal_ledger_binding_v3.py": "77e449a10d331ece76c695249506d84f42cbafdb4c46d142784e565c18d6fa08"
+  },
+  "scope": {
+    "knownCommittedAndRejectedTerminals": true,
+    "allSuppliedArrivedAttemptsMatchedToSameSnapshot": true,
+    "allGeneratedBusinessResponsesMatchedToSameSnapshot": true,
+    "exactWireInputManifestDigests": true,
+    "interleavedWriterCovered": true,
+    "sourceRowsPreserved": true,
+    "productionSchemaChanged": false,
+    "historicalArtifactsChanged": false,
+    "remoteExperimentRun": false,
+    "formalExperimentRun": false
+  },
+  "qualification": {
+    "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "snapshotSourceAuthenticated": false,
+    "signatureVerified": false,
+    "serverClockQualified": false,
+    "deadlineIndependentlyVerified": false,
+    "traceToServerTimeBridgeVerified": false,
+    "eventTimestampIsEffectLinearization": false,
+    "futureLossBoundQualified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "hostEvidenceQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  },
+  "limitations": "Supplied finite histories and an offline local committed snapshot only. Manifest is not a self-contained export or an authenticated capture. Global neighboring negotiation rows, raw wire messages, independent timestamps and resource observations are not exported. D1-D11 approval and real D/Rmax qualifications remain unresolved.",
+  "nextLocalStep": "Versioned closed self-contained evidence export and independent replay, preserving the current candidates."
+}

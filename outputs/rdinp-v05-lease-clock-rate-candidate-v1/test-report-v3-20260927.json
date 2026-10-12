@@ -1,0 +1,29 @@
+{
+  "recordVersion": "rdinp-v05-lease-clock-rate-candidate-local-test-v3",
+  "recordedAtLocal": "2026-09-27T23:28:10+08:00",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "testCommand": "D:\\Anaconda3\\python.exe -B -m unittest -q test_lease_clock_rate",
+  "testCount": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newFinding": "An independent exact-rational physical-time model agrees with the strict integer overlap gate across 25 synthetic client/server clock-rate pairs, including extreme allowed ppm values. The proof note states causal anchor and rate-bound premises explicitly.",
+  "artifactsSha256": {
+    "lease-clock-rate-candidate.schema.json": "2c1e8966a1834271b15ab7402468e472666dbb7b445cee0c5cd3204ba141fdf8",
+    "lease_clock_rate.py": "11d4e29903f2c21771666996e2142016721baf40d5efafd5ba58dd5810097e19",
+    "verify_lease_clock_rate_node.js": "1056c9358bacab0835a03f1a75948e3bf23327e37c8ce249f3427ed873c739dd",
+    "example-synthetic-zero-rate-error.json": "744a830ad5bfd6607bc4cb9cfbb014a8b42c0eccc238fd002982416760eaf17d",
+    "test_lease_clock_rate.py": "d143233396aaf0d9709c40ed2867378730ca97c34881710c1fc85e54f487fe28",
+    "CROSS-HOST-LEASE-OVERLAP-PROOF-v1.md": "e5abc62e0c6b90a9c8b09d6e546c12729cca3278bf26fe28944808894d4b486e",
+    "README.md": "e45a3a0cd648f16b33d20c80d307a98ccc0b9454550276019ba8cc4da677fc23"
+  },
+  "qualification": {
+    "causalAnchorVerified": false,
+    "clockRateBoundsProven": false,
+    "crossHostTimingDomainQualified": false,
+    "leaseEffectTimingVerified": false,
+    "hostQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

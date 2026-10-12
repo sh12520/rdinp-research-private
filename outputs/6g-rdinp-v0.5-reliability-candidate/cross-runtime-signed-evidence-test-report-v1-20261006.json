@@ -1,0 +1,123 @@
+{
+  "artifact": "RDINP V0.5 joint Python/Node signed known-terminal evidence entry point v1 candidate",
+  "artifactVersionDate": "2026-10-06",
+  "testRunDateLocal": "2026-10-06",
+  "reportSavedDateLocal": "2026-10-07",
+  "sourcePinsRecheckedAtUtc": "2026-10-07T06:23:00Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+  "verification": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_cross_runtime_signed_evidence_v1 -q",
+      "testsRun": 11, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 22.311
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "testsRun": 375, "exitCode": 0, "failures": 0, "errors": 0,
+      "skipped": 0, "durationSeconds": 114.047
+    },
+    {
+      "method": "In-memory wrapper around the unchanged joint function and subprocess.run while running the same final 11 TestCase tests; no source edit.",
+      "testsRun": 11, "failures": 0, "errors": 0, "skipped": 0,
+      "durationSeconds": 22.723, "jointEntryPointCalls": 80,
+      "realLocalNodeRunnerProcesses": 23, "realJointAuditNodeProcesses": 17,
+      "realRunnerInputNegativeProcesses": 6,
+      "mockedNodeOutputOrProcessCasesAreRealHostEvidence": false
+    },
+    {
+      "method": "Parse current OpenAPI with yaml.safe_load; compare all operationIds, both POST request/response constants and route phase enums to the ordered four-phase example plan; check v3 Markdown links against local files.",
+      "openApiOperationIdsChecked": 4, "orderedPhasesChecked": 4,
+      "postRoutePhaseEnumsAndDirectionsChecked": 2, "markdownReferencesChecked": 9,
+      "onlyInitiallyPendingReference": "cross-runtime-signed-evidence-test-report-v1-20261006.json",
+      "pendingReferenceResolvedBySavingThisReport": true,
+      "isLiveHttpEndpointInteropTest": false
+    }
+  ],
+  "developmentTestFailures": [],
+  "readOnlyDiscoveryErrors": [
+    {
+      "error": "rg tests/test* was passed as a literal Windows path and failed with invalid path syntax; a guessed test_negotiation_wire_interface.py file did not exist.",
+      "resolution": "Use rg with tests directory and -g '*.py'; inspect existing test_negotiation_message_pair.py and actual authoritative interfaces. No files edited by these failed reads."
+    }
+  ],
+  "sha256": {
+    "cross_runtime_signed_evidence_v1.py": "58db58e26fdfbf4829f91864e20dec4b3a17f125be029ef1c9cb6e6202f7482b",
+    "signed_evidence_node_runner_v1.js": "5486031384cd2734ee05df430dd9475c5814aff291554f3f609b4d199f168646",
+    "tests/test_cross_runtime_signed_evidence_v1.py": "d9d379b7b7c6fbbdc83812556aa4542a6fbed869de9919db6e9b3bf47db632e1",
+    "UNIFIED-LOCAL-CONFORMANCE-ENTRYPOINT-v1-20261006.md": "31fb43fc8a746b07bb3b08e17ef4e4d3ec8a20a6f1dd91f0d01fddff126a3046",
+    "PROTOCOL-CONFORMANCE-INDEX-v3-20261006.md": "83128c70f1f95e6aad41cda7c539de95ab2d3524a76be6756b13fb9956c1db5d",
+    "signed_local_evidence_bundle_v2.py": "48dd440aef62c81878709cbab385863506ea49ad6326563c6c48a779bd90b07a",
+    "signed_local_evidence_bundle_node_v1.js": "26cc6589eead8b5dc9b9bbadd33f6903ab92635a4b2999f6ba5acb1feba251b4",
+    "jcs_integer_profile.py": "c05fe9f150734213216743e096566fa0ac114034978be52b51d79bc8dce2841f",
+    "security/verify_jws_es256.py": "2668a632d9c049771516974d57b8545c3b24366ade478a4b7d14367d62d26546",
+    "negotiation-message.schema.json": "bbc14702237b51c5bf88c515944266bf6b4b1d3e453808f52b335473b71e3abd",
+    "RDINP-PROTOCOL-SPEC-V0.5-CANDIDATE.md": "bf6df69935a54e53e024139515835b9ef55ed989339d1ff1f10cba556dc5f3dc",
+    "NEGOTIATION-WIRE-INTERFACE.md": "1d6d430dfe4475ef5a22704971bf066e7ac7ea4095143f47d8ac8621fbaea3ba",
+    "negotiation.openapi.yaml": "2aa5af68fb5f1002e98f6416925439578a71172c9274a61753e12607669b43bb",
+    "NEGOTIATION-OPERATION-ERROR-MATRIX.md": "a05e5a14ba7800cce10aaa443fe52a514837f12fa722756bd80c89716d4b80ad"
+  },
+  "verifiedLocalScope": {
+    "sameByteInputsRequiredByPythonReplayAndNodeAudit": true,
+    "pythonOnlyOrNodeOnlySuccessFallbackExists": false,
+    "bothFormatAndMixedFormatKnownTerminalArchivesCovered": true,
+    "allReferencedMessagesIncludingNonselectedAndDroppedMustVerify": true,
+    "completePerMessageWireIdentityKeyTupleAndSpkiSummaryCompared": true,
+    "manifestAndFiniteGivenTraceLossConclusionsCompared": true,
+    "formatCountsRecomputedFromAgreedPerMessageChecks": true,
+    "nodeLocalSchemaResourceTimingLayersRequired": true,
+    "missingRaisedAndNestedRaisedQualificationFlagsFailClosed": true,
+    "nodeRuntimeUnavailableTimeoutExitAndOutputControlsFailClosed": true,
+    "runnerClosedInputStrictByteProfileAndBase64WrapperChecked": true,
+    "fiveDirectCompositionDependencyPinsChecked": true,
+    "sourcePinIsRuntimeAttestation": false,
+    "localProcessTimeoutIsProtocolRuntimeBound": false,
+    "postCaptureStdoutLimitIsAdversarialProcessMemoryIsolation": false,
+    "localToolCapsAreMtuOrPartyCountQualification": false,
+    "nodePerformsPythonFreshSqliteReplay": false,
+    "fullInputFormalEquivalenceProof": false,
+    "acceptanceScope": "PYTHON_NODE_SIGNED_KNOWN_TERMINAL_INTERSECTION_V1_CANDIDATE",
+    "unknownCommitRecoveryArchiveOrNPartyProtocolImplementedByThisEntry": false,
+    "indexDoesNotMistakeCoseArchiveSupportForCoseHttpIngress": true
+  },
+  "historicalPinVerification": {
+    "nodeV4ReportPinEntriesChecked": 8, "nodeV4Mismatches": 0,
+    "pythonSignedV1ReportPinEntriesChecked": 8, "pythonSignedV1Mismatches": 0,
+    "unicodeV2ReportPinEntriesChecked": 9, "unicodeV2Mismatches": 0,
+    "nodeSignedV1ReportPinEntriesChecked": 12, "nodeSignedV1Mismatches": 0,
+    "d7V7ReportPinEntriesChecked": 7, "d7V7Mismatches": 0,
+    "d7TestsRerunThisTurn": false, "d7ApprovedOrFrozen": false,
+    "oldProtocolSpecWireContractOpenApiAndErrorMatrixEdited": false,
+    "oldConformanceIndexVersionsOverwritten": false
+  },
+  "qualification": {
+    "successfulJointCrossRuntimeAgreementVerified": true,
+    "successfulJointPythonOfflineReplayVerified": true,
+    "successfulJointNodeLocalAuditVerified": true,
+    "successfulJointMessageSignaturesVerified": true,
+    "successfulJointCallerKeyBindingsMatched": true,
+    "signatureScope": "ALL_REFERENCED_UNIQUE_MESSAGE_WIRES_ONLY",
+    "trustRootQualified": false, "senderKeyOwnershipAuthenticated": false,
+    "keyValidityAndRevocationVerified": false, "noncePersistenceVerified": false,
+    "planTraceLedgerCryptographicallyAuthenticated": false,
+    "archiveSourceAuthenticated": false, "captureProvenanceVerified": false,
+    "lossObservationProvenanceVerified": false,
+    "resourceEffectsIndependentlyVerified": false, "deadlineIndependentlyVerified": false,
+    "futureLossBoundQualified": false, "safeToApplyResourceEffect": false,
+    "hostEvidenceQualified": false, "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  },
+  "ownerDecisionVerification": {
+    "approved": false, "protocolDecisionFrozen": false, "formalHostRunAllowed": false,
+    "D1ThroughD11StillPending": true, "newScientificOrOnlinePolicyDecisionMade": false
+  },
+  "changeScope": {
+    "productionSchemaChanged": false, "productionEnumsChanged": false,
+    "historicalSnapshotsOrOriginalEvidenceOverwritten": false,
+    "ownerSelectionsFilled": false, "remoteExperimentRun": false,
+    "formalExperimentRun": false, "deploymentRun": false,
+    "sudoUsed": false, "networkNamespaceUsed": false,
+    "ephemeralPrivateKeysWrittenOrEmitted": false
+  },
+  "nextLocalStep": "Close versioned both-format request-only Python ingress and independent Node decoded-route checks, preserving false trust/nonce/effect gates. Do not substitute this local task for the full final objective or owner/real-evidence branches."
+}

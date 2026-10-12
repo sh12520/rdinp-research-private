@@ -1,0 +1,192 @@
+{
+  "checks": {
+    "every_phase_bound_strictly_before_800ms": true,
+    "preregistered_15_trial_hard_deadline_projection_below_300s": true,
+    "protocol_cap_requires_no_ip_fragmentation": true,
+    "server_session_exceeds_matrix_deadline": true,
+    "three_copy_per_direction_delivery_under_registered_burst_bound": true
+  },
+  "frozenCandidateTimingParameters": {
+    "abortTerminalizationReserveNs": 800000000,
+    "clientDispatchValidationAndLedgerWcetNs": 100000000,
+    "datagramApplicationPayloadCapBytes": 1000,
+    "downlinkServiceFloorBps": 10000000,
+    "effectivePmtuMinimumBytes": 1048,
+    "hardPerCertificateTerminalDeadlineNs": 19000000000,
+    "matrixDeadlineNs": 300000000000,
+    "normalTransferPhaseDeadlineBudgetNs": 3200000000,
+    "oneWayDelayBoundEachDirectionNs": 100000000,
+    "phaseCount": 4,
+    "phaseDeadlineNs": 800000000,
+    "probeMaxAttempts": 9,
+    "probeRtoNs": 250000000,
+    "probeTimingProfileIsUnchanged": true,
+    "qualificationTrialCount": 15,
+    "serverBatchValidationAndResponseWcetNs": 100000000,
+    "serverSessionTimeoutNs": 360000000000,
+    "transferCopiesPerLogicalMessage": 3,
+    "udpIpv6BaseHeaderOverheadBytes": 48,
+    "uplinkServiceFloorBps": 25000000,
+    "workDeadlineNs": 18200000000
+  },
+  "model": {
+    "copies": 3,
+    "copyOrdering": "three same-semantics datagrams contiguous per logical message; server emits exactly one contiguous three-copy ACK group on first acceptance",
+    "duplicateHandling": "copyOrdinal is excluded from semantic digest; first accepted request copy commits semantic state once; the server emits one contiguous three-copy ACK group and does not re-evaluate request duplicates",
+    "failureBehavior": "on any invalid response or deadline, enter ABORTING; send one bounded triplicate abort group inside the reserved terminalization window; if its ACK is not received, record terminal state as unconfirmed and fail the trial",
+    "limitations": [
+      "The burst guarantee is conditional on B=2 applying to the registered study-flow datagram stream and on copy groups remaining contiguous at the fault/capture point.",
+      "B=2 does not bound packet delay; the separate one-way delay and endpoint-work caps must also hold.",
+      "A process crash/restart is not recoverable within a transfer; boot identity changes invalidate the attempt and the server has a finite local lease.",
+      "The mode is not host-qualified and does not establish any clock assumption or production WCET."
+    ],
+    "lossEnumeration": {
+      "burstBoundPerDirection": 2,
+      "compositionalForContiguousGroups": true,
+      "copiesPerLogicalMessage": 3,
+      "everyLogicalRequestHasAtLeastOneDeliveredCopy": true,
+      "everyLogicalResponseHasAtLeastOneDeliveredCopy": true,
+      "legalLength3LossWords": [
+        "DDD",
+        "DDL",
+        "DLD",
+        "DLL",
+        "LDD",
+        "LDL",
+        "LLD"
+      ],
+      "requestAndResponseLossWordPairsChecked": 49,
+      "requiredOrdering": "each logical operation's three copies are contiguous in that direction's study-flow datagram stream"
+    },
+    "perDirectionLossLemma": "no length-3 consecutive-copy group can be all lost when the maximum consecutive loss run is 2",
+    "requestAndResponseLossModel": "global per-direction study-flow datagram loss runs of at most B=2"
+  },
+  "observedAttempt3TimingProjection": {
+    "candidateFailureWorstPlusAbortReserveNs": 16523457500,
+    "candidateNormalWorstPlusFourPhaseDeadlinesNs": 15723457500,
+    "isWorstCaseExecutionProof": false,
+    "matrixDeadlineSlackNs": 15000000000,
+    "normalPhaseBoundProjectionMs": 1674.98656,
+    "observedThreeTrialSumNs": 33967549900,
+    "observedWorstTrialNs": 12523457500,
+    "preregisteredMatrixHardDeadlineProjectionNs": 285000000000,
+    "source": "C:\\Users\\16043\\Documents\\Codex\\2026-08-07\\a2a-acp-adp-json-schema-6g\\outputs\\rdinp-v3b0-clock-qualification-v2-attempt3\\data\\client\\client-trials.jsonl",
+    "trials": [
+      {
+        "trialElapsedNs": 10463458100,
+        "trialId": "V3B0Q-NO_LOSS-C1"
+      },
+      {
+        "trialElapsedNs": 10980634300,
+        "trialId": "V3B0Q-RESPONSE_DROP_2-C2"
+      },
+      {
+        "trialElapsedNs": 12523457500,
+        "trialId": "V3B0Q-B2_COMPOSED_WORST-C3"
+      }
+    ],
+    "workDeadlineSlackNs": 1676542500
+  },
+  "phaseBounds": [
+    {
+      "conditionalCompletionBoundNs": 401824480,
+      "endpointWorkTotalNs": 200000000,
+      "logicalPairs": 1,
+      "oneWayPathDelayTotalNs": 200000000,
+      "phase": "BEGIN",
+      "phaseDeadlineNs": 800000000,
+      "remainingPhaseMarginNs": 398175520,
+      "requestApplicationBytes": 2130,
+      "requestCopies": 3,
+      "requestIpBytesAt48ByteOverhead": 2274,
+      "requestSerializationNsAt25Mbps": 727680,
+      "responseApplicationBytes": 1227,
+      "responseCopies": 3,
+      "responseIpBytesAt48ByteOverhead": 1371,
+      "responseSerializationNsAt10Mbps": 1096800,
+      "strictlyBeforePhaseDeadline": true
+    },
+    {
+      "conditionalCompletionBoundNs": 450220000,
+      "endpointWorkTotalNs": 200000000,
+      "logicalPairs": 25,
+      "oneWayPathDelayTotalNs": 200000000,
+      "phase": "SAMPLE_BATCH",
+      "phaseDeadlineNs": 800000000,
+      "remainingPhaseMarginNs": 349780000,
+      "requestApplicationBytes": 69150,
+      "requestCopies": 75,
+      "requestIpBytesAt48ByteOverhead": 72750,
+      "requestSerializationNsAt25Mbps": 23280000,
+      "responseApplicationBytes": 30075,
+      "responseCopies": 75,
+      "responseIpBytesAt48ByteOverhead": 33675,
+      "responseSerializationNsAt10Mbps": 26940000,
+      "strictlyBeforePhaseDeadline": true
+    },
+    {
+      "conditionalCompletionBoundNs": 402153760,
+      "endpointWorkTotalNs": 200000000,
+      "logicalPairs": 1,
+      "oneWayPathDelayTotalNs": 200000000,
+      "phase": "COMMIT",
+      "phaseDeadlineNs": 800000000,
+      "remainingPhaseMarginNs": 397846240,
+      "requestApplicationBytes": 1374,
+      "requestCopies": 3,
+      "requestIpBytesAt48ByteOverhead": 1518,
+      "requestSerializationNsAt25Mbps": 485760,
+      "responseApplicationBytes": 1941,
+      "responseCopies": 3,
+      "responseIpBytesAt48ByteOverhead": 2085,
+      "responseSerializationNsAt10Mbps": 1668000,
+      "strictlyBeforePhaseDeadline": true
+    },
+    {
+      "conditionalCompletionBoundNs": 420788320,
+      "endpointWorkTotalNs": 200000000,
+      "logicalPairs": 7,
+      "oneWayPathDelayTotalNs": 200000000,
+      "phase": "CERTIFICATE_GET",
+      "phaseDeadlineNs": 800000000,
+      "remainingPhaseMarginNs": 379211680,
+      "requestApplicationBytes": 9303,
+      "requestCopies": 21,
+      "requestIpBytesAt48ByteOverhead": 10311,
+      "requestSerializationNsAt25Mbps": 3299520,
+      "responseApplicationBytes": 20853,
+      "responseCopies": 21,
+      "responseIpBytesAt48ByteOverhead": 21861,
+      "responseSerializationNsAt10Mbps": 17488800,
+      "strictlyBeforePhaseDeadline": true
+    }
+  ],
+  "status": "PASS_FINITE_BURST_COMPOSITION_AND_CONDITIONAL_BUDGET_NOT_RUNTIME_QUALIFICATION",
+  "study": "RDINP V3-B0 finalize transfer v3b2 global burst-loss/deadline model",
+  "transferDatagramCountPerTrial": 204,
+  "transferMessageCountPerTrial": {
+    "beginAckCopies": 3,
+    "beginRequestCopies": 3,
+    "certificateChunkResponseCopies": 21,
+    "certificateGetRequestCopies": 21,
+    "commitAckCopies": 3,
+    "commitRequestCopies": 3,
+    "sampleAckCopies": 75,
+    "sampleRequestCopies": 75
+  },
+  "wireByteUpperBoundPerTrial": {
+    "applicationBytes": {
+      "requestBytes": 81957,
+      "responseBytes": 54096,
+      "totalBytes": 136053
+    },
+    "failedTrialAbortApplicationBytesUpperBound": 6000,
+    "failedTrialAbortDatagramsAtMost": 6,
+    "ipBytesAt48ByteHeadersOnly": {
+      "requestBytesAt48ByteHeader": 86853,
+      "responseBytesAt48ByteHeader": 58992,
+      "totalBytes": 145845
+    },
+    "l2TunnelAndQueueOverheadIncluded": false
+  }
+}

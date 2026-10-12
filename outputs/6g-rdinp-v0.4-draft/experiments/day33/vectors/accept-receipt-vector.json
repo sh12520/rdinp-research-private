@@ -1,0 +1,25 @@
+{
+  "generatedOn": "2026-09-11",
+  "scope": "RDINP-REPLICA-ACCEPT-V0.4-DRAFT",
+  "publicKeyFile": "accept-receipt-public.pem",
+  "receipt": {
+    "protocol": "6G-RDINP",
+    "version": "0.4-draft",
+    "messageType": "ACCEPT_RECEIPT",
+    "transactionId": "day33-public-vector",
+    "ballot": 65537,
+    "certificateDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "replicaId": "r1",
+    "replicaSetDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "acceptedAt": "2026-09-11T00:00:00.000Z",
+    "signature": {
+      "alg": "ES256",
+      "canonicalization": "JCS-RFC8785",
+      "format": "JWS-COMPACT-DETACHED",
+      "kid": "did:example:r1#day33-accept-es256",
+      "nonce": "accept:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:r1:day33-public-vector:65537:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "RDINP-REPLICA-ACCEPT-V0.4-DRAFT",
+      "value": "eyJhbGciOiJFUzI1NiIsImNyaXQiOlsicmRpbnBfY2Fub24iLCJyZGlucF9ub25jZSIsInJkaW5wX3Njb3BlIl0sImtpZCI6ImRpZDpleGFtcGxlOnIxI2RheTMzLWFjY2VwdC1lczI1NiIsInJkaW5wX2Nhbm9uIjoiSkNTLVJGQzg3ODUiLCJyZGlucF9ub25jZSI6ImFjY2VwdDpiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiOnIxOmRheTMzLXB1YmxpYy12ZWN0b3I6NjU1Mzc6YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsInJkaW5wX3Njb3BlIjoiUkRJTlAtUkVQTElDQS1BQ0NFUFQtVjAuNC1EUkFGVCIsInR5cCI6ImFwcGxpY2F0aW9uL3JkaW5wK2p3cyJ9..0l598lzqwoLmQDFHg1r4JWzbuZFeoqjCASscSocPgIk6-Ra7OcrG3rDcU5_mSHXg89cjzYUYogGJq0tVecMO2g"
+    }
+  }
+}

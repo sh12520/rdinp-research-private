@@ -1,0 +1,41 @@
+{
+  "recordVersion": "rdinp-v06-member-authority-composition-test-report-v1",
+  "recordedAtUtc": "2026-09-26T14:50:45Z",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -p test_member_authority_roundtrip.py -v",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedCompositionTests": 2,
+    "focusedFailures": 0,
+    "fullCandidateTests": 74,
+    "fullCandidateFailures": 0,
+    "fullCandidateErrors": 0,
+    "fullCandidateSkipped": 0
+  },
+  "compositionPaths": [
+    "three separate local member SQLite outboxes issue GROUP_VOTE messages accepted by the authority schema adapter and journal; all ACCEPT votes yield one durable COMMIT and all three correlated ACKs",
+    "a reopened member outbox replays an identical attempt byte-for-byte and produces a new-ordinal vote with unchanged semantics, both accepted idempotently by the authority",
+    "all members ACCEPT but admission capacity is insufficient, yielding a durable RESOURCE_INFEASIBLE ABORT, three ACKs and zero resource occupancy"
+  ],
+  "limitations": {
+    "candidateOnly": true,
+    "productionSchemaModified": false,
+    "wireEnumChanged": false,
+    "externalAuthenticationMockedByCallerAssertions": true,
+    "independentEndpointImplementationsTested": false,
+    "transportOrCrossHostTested": false,
+    "targetFilesystemPowerLossPersistenceProved": false,
+    "bidirectionalLossAndLatencyBoundsProvedOnRealNetwork": false,
+    "formalCrossHostQualification": false
+  },
+  "artifacts": {
+    "tests/test_member_authority_roundtrip.py": "d154ce29d79bee04b353eb6a892e84515a6e597b45a1fe7dff3f9d44b67d398c",
+    "member_reply_journal.py": "121ea0327bea655b385e11beb3584da9e8aa386fbdf8df398ca2b84ba87afb4e",
+    "group_service.py": "20977976f79793232a3043f9a7499def6edacfe365305166ffe42b12ecba8f88",
+    "group_journal.py": "197669e31cadd348c15403f3ef13ebb8b03b190f1583cf2bc8f278373dad1929",
+    "group-message.schema.json": "7eacfc87ed19c5081c82a3499e0b38e39480087454e2b59f125399ff0d53db9c",
+    "README.md": "387169ca80de5c944a950a16d2e01295f97dceac010ffa58ca4a916542e29942"
+  }
+}

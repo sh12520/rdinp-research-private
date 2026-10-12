@@ -1,0 +1,154 @@
+{
+  "caseCount": 12,
+  "cases": [
+    {
+      "case": "synthetic-success-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "synthetic-failure-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "counter-mismatch-schema-valid-semantically-rejected",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "HOST_SUCCESS receivedByFilter disagrees with CAPTURE_EXITED"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "port-only-filter-rejected-by-schema-and-semantics",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "capture filter does not include noninitial IPv4 UDP fragments"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "capture-filter-profile-mismatch-rejected-by-schema-and-semantics",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": [
+        "capture filter profile is not the registered fragment-inclusive profile"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "structured-local_scheduler_overrun-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "structured-observation_window_missed-schema-and-semantics",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": true,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [],
+      "semanticValid": true
+    },
+    {
+      "case": "client-invalid-timing-cannot-be-host-success",
+      "expectedSchemaValid": true,
+      "expectedSemanticValid": false,
+      "pass": true,
+      "schemaErrorKeyword": null,
+      "schemaValid": true,
+      "semanticErrors": [
+        "client matrix did not complete successfully"
+      ],
+      "semanticValid": false
+    },
+    {
+      "case": "unknown-top-level-property-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "additionalProperties",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "malformed-decimal-nanoseconds-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "pattern",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unknown-event-type-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    },
+    {
+      "case": "unregistered-host-failure-code-rejected-by-schema",
+      "expectedSchemaValid": false,
+      "expectedSemanticValid": null,
+      "pass": true,
+      "schemaErrorKeyword": "oneOf",
+      "schemaValid": false,
+      "semanticErrors": null,
+      "semanticValid": null
+    }
+  ],
+  "checkerSha256": "85dcb557180f40d3749421fdb60503bac91d03461fa88c0657c25596d065b217",
+  "draft202012SchemaValid": true,
+  "failures": [],
+  "inputSha256": {
+    "schema": "eb17594dfd3cee7804b4a1351c261fee7a8e33612f406ff85c396476b6bd031a",
+    "semanticChecker": "bc3e0c201355bf4a90e4b5e9a01aea4c7aa6cfea1169ec27c28abc8e287ee77f"
+  },
+  "limitations": [
+    "Fixtures are synthetic; they do not demonstrate real PID liveness, tcpdump behavior, cleanup, or fragment capture.",
+    "A schema-valid but semantically inconsistent counter record is rejected, but no production runner record is checked.",
+    "The validator is supplied by the selected Python runtime; the checker does not install or modify dependencies."
+  ],
+  "passed": 12,
+  "schemaNegativeCount": 6,
+  "schemaPositiveCount": 6,
+  "scope": "synthetic host-run evidence only; no process, namespace, socket, PCAP or remote runner",
+  "status": "PASS_SCHEMA_SEMANTIC_CROSSCHECK",
+  "validator": {
+    "engine": "jsonschema Draft 2020-12",
+    "modulePath": "D:\\Anaconda3\\Lib\\site-packages\\jsonschema\\__init__.py"
+  }
+}

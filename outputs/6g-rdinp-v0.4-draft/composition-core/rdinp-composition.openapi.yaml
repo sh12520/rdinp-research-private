@@ -1,0 +1,114 @@
+openapi: 3.1.0
+info:
+  title: RDINP V0.4 Deterministic Composition API
+  version: 0.4.0-draft
+  description: >-
+    HTTP binding for the Day60-validated intent/resource composition core.
+    A conforming transport preserves the signed logical message unchanged.
+servers:
+  - url: https://agent.example.invalid
+paths:
+  /rdinp/v0.4/profiles/{profileId}:
+    get:
+      operationId: getCompositionProfile
+      summary: Retrieve the immutable negotiation Profile
+      parameters:
+        - $ref: '#/components/parameters/ProfileId'
+      responses:
+        '200':
+          description: Composition Profile
+          content:
+            application/json:
+              schema:
+                $ref: './rdinp-composition-profile.schema.json'
+        '404':
+          $ref: '#/components/responses/CompositionError'
+  /rdinp/v0.4/negotiations/{negotiationId}/intents:
+    post:
+      operationId: submitIntentRequest
+      summary: Submit an intent and obtain a resource offer or deterministic rejection
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './rdinp-composition-message.schema.json#/$defs/intentRequest'
+      responses:
+        '200':
+          description: Resource decision
+          content:
+            application/json:
+              schema:
+                $ref: './rdinp-composition-message.schema.json#/$defs/intentDecision'
+        '400':
+          $ref: '#/components/responses/CompositionError'
+        '409':
+          $ref: '#/components/responses/CompositionError'
+        '422':
+          $ref: '#/components/responses/CompositionError'
+  /rdinp/v0.4/negotiations/{negotiationId}/commits:
+    post:
+      operationId: submitCommitRequest
+      summary: Commit the exact reservation and decision binding returned by the responder
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './rdinp-composition-message.schema.json#/$defs/commitRequest'
+      responses:
+        '200':
+          description: Durable commit receipt
+          content:
+            application/json:
+              schema:
+                $ref: './rdinp-composition-message.schema.json#/$defs/commitReceipt'
+        '400':
+          $ref: '#/components/responses/CompositionError'
+        '409':
+          $ref: '#/components/responses/CompositionError'
+        '410':
+          $ref: '#/components/responses/CompositionError'
+  /rdinp/v0.4/negotiations/{negotiationId}/terminal:
+    get:
+      operationId: getNegotiationTerminalRecord
+      summary: Retrieve the local terminal record without collapsing unknown remote effects
+      parameters:
+        - $ref: '#/components/parameters/NegotiationId'
+      responses:
+        '200':
+          description: Terminal evidence
+          content:
+            application/json:
+              schema:
+                $ref: './rdinp-terminal-record.schema.json'
+        '404':
+          $ref: '#/components/responses/CompositionError'
+components:
+  parameters:
+    ProfileId:
+      name: profileId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    NegotiationId:
+      name: negotiationId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+  responses:
+    CompositionError:
+      description: Fail-closed protocol error
+      content:
+        application/problem+json:
+          schema:
+            $ref: './rdinp-composition-error.schema.json'
+

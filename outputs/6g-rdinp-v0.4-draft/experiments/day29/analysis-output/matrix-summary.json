@@ -1,0 +1,11 @@
+{
+  "quorumEligibleScenarioCount": 40,
+  "noQuorumScenarioCount": 3,
+  "totalScenarioCount": 43,
+  "expectedOutcomeFailureCount": 0,
+  "singleDecisionInvariantFailureCount": 0,
+  "staleEpochFenceFailureCount": 0,
+  "noQuorumFailClosedFailureCount": 0,
+  "allThreeReplicasLearnedAfterRepairCount": 40,
+  "claimBoundary": "Exact finite fault matrix for a serialized three-SQLite promise/accept/learn model; not production consensus or WCET evidence."
+}

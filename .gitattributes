@@ -1,0 +1,3 @@
+# Preserve evidence/source byte identity; no automatic CRLF/LF normalization.
+# This is prospective backup policy, not a rewrite of historical archives.
+* -text

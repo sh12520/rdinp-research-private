@@ -1,0 +1,31 @@
+{
+  "recordVersion": "rdinp-v05-retry-send-slot-causality-local-test-v1",
+  "dateLocal": "2026-09-28",
+  "status": "PASS_LOCAL_SYNTHETIC_ONLY",
+  "preFixFailure": "A new completed COMMIT_REPLAY regression failed before the fix: with startMs=1437, requestAttemptsSent=9, retryIntervalMs=50 and completedAtMs=1836, the auditor returned errors=[] even though the ninth planned send slot is 1837.",
+  "changeScope": "Only the isolated V0.5 terminal trace auditor and its unit/cross-artifact tests changed. No production Schema, enum, endpoint, owner decision or archived experimental evidence changed.",
+  "commands": [
+    "D:\\Anaconda3\\python.exe -B -m unittest -q tests.test_negotiation_terminal_trace tests.test_negotiation_trace_transcript",
+    "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q"
+  ],
+  "results": {
+    "focusedPython": {"tests": 35, "failures": 0, "errors": 0},
+    "v05Python": {"tests": 194, "failures": 0, "errors": 0}
+  },
+  "runtime": {"python": "3.13.9"},
+  "artifactsSha256": {
+    "negotiation_terminal_trace.py": "4d4283ac797ab0a33cf7b89f8a77b7daf8dc3834585bd0a5e2b90f71ebc9d2b3",
+    "tests/test_negotiation_terminal_trace.py": "5dc6d7fa668c1e11507883565252258df90328b71b4cc90faa0c83943208c7b8",
+    "tests/test_negotiation_trace_transcript.py": "0405b381489a2b2af9af28f9351ecf433f89c2d0e7468fc29649cbc342b1661b"
+  },
+  "qualification": {
+    "sendScheduleObservedOnHost": false,
+    "captureProvenanceVerified": false,
+    "deadlineIndependentlyVerified": false,
+    "signatureVerified": false,
+    "resourceEffectsIndependentlyVerified": false,
+    "ownerApproved": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

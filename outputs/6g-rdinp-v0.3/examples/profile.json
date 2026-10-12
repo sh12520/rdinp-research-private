@@ -1,0 +1,36 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.3",
+  "extensionUri": "urn:6g-rdinp:extension:0.3",
+  "mediaType": "application/vnd.6g-rdinp+json;version=0.3",
+  "bindings": ["HTTP_JSON", "A2A_PART", "ACP_MESSAGE_PART", "ADP_NEGOTIATE"],
+  "messageTypes": [
+    "PROPOSE",
+    "COUNTER",
+    "OFFER",
+    "COMMIT",
+    "COMMIT_ACK",
+    "ABORT_REQUEST",
+    "TERMINATE",
+    "TERMINATE_ACK",
+    "STATUS_QUERY",
+    "STATUS_RESPONSE"
+  ],
+  "resourceTypes": [
+    "RADIO_SPECTRUM",
+    "NETWORK_SLICE",
+    "COMPUTE",
+    "MEMORY",
+    "STORAGE",
+    "ENERGY",
+    "SENSING"
+  ],
+  "securityProfiles": ["JCS-JWS-AUTHENTICATED-V1"],
+  "limits": {
+    "maxRounds": 8,
+    "maxRecoveryExchanges": 2,
+    "maxMessageBytes": 65536,
+    "maxConsecutiveLossesIR": 3,
+    "maxConsecutiveLossesRI": 3
+  }
+}

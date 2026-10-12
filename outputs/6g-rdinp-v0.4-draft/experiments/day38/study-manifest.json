@@ -1,0 +1,82 @@
+{
+  "study": "RDINP Day38 proof transport mechanism Pareto comparison",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "ea0648d9788f806480accbb792bc1299f872c0d5f755f688baf97538ecea9442"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "2d391a7e84f4ff799ca49f43a2782c72e5a8d7f5e4aaf3600a79f06b26328dd9"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-pareto-membership.svg",
+      "sha256": "ba4df2715f11bc62dd192e4661847cd12162ea6c5ad02ec3346d7b17ff18ce5a"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-selection-by-deadline.svg",
+      "sha256": "d88c192f18920465f43bd38d547f80f1605724dca4d2d64f80038480958a2b0b"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-representative-pareto.svg",
+      "sha256": "2ed32f9d31a9adbbbcb5eff8792d572038a0a37d3c08d449fe6b7a711ee6642a"
+    },
+    {
+      "path": "analysis-output/mechanism-summary.csv",
+      "sha256": "c73b9a92a64f8bdde1d9b29d64a0ae41ebd2cabd0aa72c9ca54604254a7a92b6"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "711d24c8f482c3bdfddecb28281a0fc7d7b5249c8a20c742fa2ed20cf4429e90"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "b383c9235c7be8b074f9e14181c34361de1ae520697108fd31978326453222c5"
+    },
+    {
+      "path": "analyze_mechanism_grid.py",
+      "sha256": "9a1de4ad8eea3db43922bd4722a18ec48f0f6c5dd8966b961b6280b266390b7f"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "aeb074216aa116172254af1a8786708721f7be7ccab5c56295d86fefe600f420"
+    },
+    {
+      "path": "data/mechanism-grid.csv",
+      "sha256": "33d2399f7a261c8cc9dbbfc9fff968fa876a8d41f80e42cd68733a5f7706358f"
+    },
+    {
+      "path": "data/representative-request.json",
+      "sha256": "0ff403edca721e3879795d586a169b5ce48c49d5b2d5b1079c36c4372fb7e7fa"
+    },
+    {
+      "path": "data/representative-result.json",
+      "sha256": "68aab5fc91ceff9fe6bfba0d0a57e89ac586e0dbca8af0f1e098e6de1a8711d0"
+    },
+    {
+      "path": "data/selection-results.csv",
+      "sha256": "869cf0000388be1389758dccbe69f103c470ec250fb1d6a047665455925273db"
+    },
+    {
+      "path": "generate_mechanism_grid.py",
+      "sha256": "15dfc9c9c5fb54efcafed82e4abe10f81454738ed367b897a33254cc57baab78"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8af7063876862d5310befec7fdbb2c6364bde82beff4446168db68cca6a2843d"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "3c03b8a7af4bb9a7782a49d6fb4b755b560b7d2264926c44b92c7e5d602d2e36"
+    },
+    {
+      "path": "test_mechanism_grid.py",
+      "sha256": "8e6e067d1e4016a8a5b993ad1851c5f55ab07015133724db8861c8fed63ea3b8"
+    },
+    {
+      "path": "Test-TransportMechanismStudy.ps1",
+      "sha256": "a20aaf43bb49c78fc1524427a607b9b808f5739a1656a8cab80e468c47d38376"
+    }
+  ]
+}

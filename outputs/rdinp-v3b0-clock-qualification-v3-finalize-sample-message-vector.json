@@ -1,0 +1,48 @@
+{
+  "format": "RDINP-V3B0-FINALIZE-SAMPLE-CJSON-V1",
+  "status": "DRAFT_LOCAL_PYTHON_3_14_AND_WINDOWS_POWERSHELL_5_1_MATCH_SERVER_RUNTIME_NOT_TESTED_NOT_FROZEN",
+  "canonicalizationId": "RDINP-CJSON-1",
+  "sample": {
+    "attempt": 1,
+    "clientReceiveMonotonicNs": "100",
+    "clientReceiveWallNs": "1700000000000000100",
+    "clientSendMonotonicNs": "50",
+    "clientSendWallNs": "1700000000000000050",
+    "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "responsePayloadSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 1,
+    "serverReceiveMonotonicNs": "200",
+    "serverReceiveWallNs": "1700000000000000200",
+    "serverSendMonotonicNs": "210",
+    "serverSendWallNs": "1700000000000000210"
+  },
+  "sampleCanonicalUtf8": "{\"attempt\":1,\"clientReceiveMonotonicNs\":\"100\",\"clientReceiveWallNs\":\"1700000000000000100\",\"clientSendMonotonicNs\":\"50\",\"clientSendWallNs\":\"1700000000000000050\",\"requestPayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"responsePayloadSha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sequence\":1,\"serverReceiveMonotonicNs\":\"200\",\"serverReceiveWallNs\":\"1700000000000000200\",\"serverSendMonotonicNs\":\"210\",\"serverSendWallNs\":\"1700000000000000210\"}",
+  "sampleByteLength": 502,
+  "sampleSha256": "d70cedc9a1864365af859a0584355561f15436163b7a2fe31c11e5916cafc428",
+  "message": {
+    "protocol": "6G-RDINP",
+    "version": "v3b0q-qualification-v3",
+    "type": "B0_FINALIZE_SAMPLE",
+    "transferId": "xfer-00000000000000000000000000000000",
+    "sequence": 1,
+    "messageAttempt": 1,
+    "sampleSha256": "d70cedc9a1864365af859a0584355561f15436163b7a2fe31c11e5916cafc428",
+    "sample": {
+      "attempt": 1,
+      "clientReceiveMonotonicNs": "100",
+      "clientReceiveWallNs": "1700000000000000100",
+      "clientSendMonotonicNs": "50",
+      "clientSendWallNs": "1700000000000000050",
+      "requestPayloadSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "responsePayloadSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sequence": 1,
+      "serverReceiveMonotonicNs": "200",
+      "serverReceiveWallNs": "1700000000000000200",
+      "serverSendMonotonicNs": "210",
+      "serverSendWallNs": "1700000000000000210"
+    }
+  },
+  "messageCanonicalUtf8": "{\"messageAttempt\":1,\"protocol\":\"6G-RDINP\",\"sample\":{\"attempt\":1,\"clientReceiveMonotonicNs\":\"100\",\"clientReceiveWallNs\":\"1700000000000000100\",\"clientSendMonotonicNs\":\"50\",\"clientSendWallNs\":\"1700000000000000050\",\"requestPayloadSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"responsePayloadSha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"sequence\":1,\"serverReceiveMonotonicNs\":\"200\",\"serverReceiveWallNs\":\"1700000000000000200\",\"serverSendMonotonicNs\":\"210\",\"serverSendWallNs\":\"1700000000000000210\"},\"sampleSha256\":\"d70cedc9a1864365af859a0584355561f15436163b7a2fe31c11e5916cafc428\",\"sequence\":1,\"transferId\":\"xfer-00000000000000000000000000000000\",\"type\":\"B0_FINALIZE_SAMPLE\",\"version\":\"v3b0q-qualification-v3\"}",
+  "messageByteLength": 765,
+  "messageSha256": "6e87d30b154da697bd03e0c94ae01b5650dba0af4307b0e388d73f59f5a9f87e"
+}

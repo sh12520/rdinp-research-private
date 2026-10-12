@@ -1,0 +1,94 @@
+{
+  "study": "RDINP Day49 first-stage protocol interface freeze",
+  "generatedOn": "2026-09-14",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "bf70568bcf87f4afb03ad22e324b7a20b732a49d5340a8e1180f83352ddc4407"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "167de24ee2d832300a2e45d2b08f1c75bf5d2fddfff0cddbcb6f1bf4c4593f3e"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-message-types-by-category.svg",
+      "sha256": "4d1e179269c03372e352dd2699e3e7a32b554ddc8741932d106f9dc02c618cde"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-schema-disposition.svg",
+      "sha256": "26a5f5d1684931f00c7e09b1c67ac7fb87262456a2a50f7f7c1e2b9abdab17bc"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-prefreeze-remediation.svg",
+      "sha256": "74da1cdd7128aab89ebc62e0ca704c5493c3427a9ada1013797b00cf800ee0a7"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "a94a319b211dcd36e789170ae76f084dacc59b20b5d0cedde6062b1050f89505"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "604e47c4f3d45a6ab1df0fd5910f2896d92783e71388267b18f9612d35379ca0"
+    },
+    {
+      "path": "analyze_protocol_registry.py",
+      "sha256": "ecc4c8fd1a100b359713023ddefc753a4821622dcca3fdf6a3adf0eea1cd0bd7"
+    },
+    {
+      "path": "data/endpoint-registry.csv",
+      "sha256": "61cde50cb5193a7c10d7d264755184be0f7335b503efd026dce59a3546774b73"
+    },
+    {
+      "path": "data/error-code-registry.csv",
+      "sha256": "9c74029bf363102c087c58a4158a885099ac15edb3c9a58d7b0696d464904648"
+    },
+    {
+      "path": "data/freeze-diagnostics.json",
+      "sha256": "a8ca486fa3c8b4303981132de6218f3789aa3788505b75c375da11b85c4925a8"
+    },
+    {
+      "path": "data/message-type-registry.csv",
+      "sha256": "1f211e4fe80e2c62b629c323fffb1cde924b84700700ba0815b56a65daceedad"
+    },
+    {
+      "path": "data/outcome-error-mapping.csv",
+      "sha256": "a0d8b510ecdf6f8dfffdabb672e8433549b5e387300f77c9510ca64d34ffa66d"
+    },
+    {
+      "path": "data/remediation-log.csv",
+      "sha256": "27e265d826074c5b43f8031fa1304949bb7c1d5e5c2294786aedc306439e1b35"
+    },
+    {
+      "path": "data/schema-binding-registry.csv",
+      "sha256": "6d3c0df71a9c85239fbdbd7314f6246625972d69ee02f9fa76eeebd5d8278edd"
+    },
+    {
+      "path": "data/signature-scope-registry.csv",
+      "sha256": "59722e53f0ad0a4f47423b654303ccdc941340a7e3a8141d3492742716d75d9d"
+    },
+    {
+      "path": "data/state-value-registry.csv",
+      "sha256": "99154a0b7f61c4fbc01c9f52bbcc1bc3e0f49d51e790685b6acf3e90a3992b7e"
+    },
+    {
+      "path": "generate_protocol_registry.py",
+      "sha256": "d3bca94c2216cf22079586b3a71bb0a12a2e85c65150223b134bff30c3d435b3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "10878b0214c0b9bd429068e72728cef0c940ff1283f3c866446e4b082055a4e4"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "cde8b38010c403e04f20af51b57776fd96bccc50cdf6c3ae5665583c356faddd"
+    },
+    {
+      "path": "Test-ProtocolRegistry.ps1",
+      "sha256": "cd7f8c578da1b478c1c68cad3273ce68f4315495b2ed4a847f46d2885f1abb8b"
+    },
+    {
+      "path": "test_protocol_registry.py",
+      "sha256": "70bfc49836b58493595ce14ec6580d346b4c25aa1710984c4565ecfdc12f3079"
+    }
+  ]
+}

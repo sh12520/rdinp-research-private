@@ -1,0 +1,74 @@
+{
+  "study": "RDINP Day36 deterministic proof timing composition",
+  "generatedOn": "2026-09-11",
+  "files": [
+    {
+      "path": "analysis-output/100ms-admission-matrix.csv",
+      "sha256": "fa5291d32dfa0a11d9baaaac8802d78612a7b1c22379e43d730e538a7530fadd"
+    },
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "7a9bfd94e37c0b3589b745c4dc5d7bdb7d469b71aa8f268fc1978d12bcbda444"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "224a75184dfcc867634f1f81d08d26b498c73724530d5c4987386f944eada670"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-100ms-admission.svg",
+      "sha256": "058a20b31e2c4a00b2cc95a93f7766915aa882443f3b41ed6df4374080e487fe"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-recovery-bound-ranges.svg",
+      "sha256": "5325f0ea9099f8be578976913f16b536f5434c3077bb08010097751b804e2421"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-worst-case-composition.svg",
+      "sha256": "21b446ebaaacb95a58170f640e221554561006a1f1056f160ad2a618a10af6d3"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "747b5ec0120f536db0fc1d3e86ec86620df470557ffaea7f91a76c25cdb0fbb5"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "33b660bda685f7f5d07ce01ab316abaea51088d394f17b0d83f111d93314a1f2"
+    },
+    {
+      "path": "analyze_timing_grid.py",
+      "sha256": "a2d86a88d3e2fe0eedc5c558236b4026d09af57e8564085376b29fa934cdb3e1"
+    },
+    {
+      "path": "data/grid-definition.json",
+      "sha256": "6341ef05009e8291b69a58d017bf1b86f002fa474845638261cd0b37eac497f9"
+    },
+    {
+      "path": "data/timing-contract-vector.json",
+      "sha256": "054ae3ba0be05cf122b665969cf6e054ba3be562af94edc474aa3196ce2b82d8"
+    },
+    {
+      "path": "data/timing-grid.csv",
+      "sha256": "171ad6b214bd83b8c2174f835a978ac966fca20079d431fb9a4b2bc702c587f5"
+    },
+    {
+      "path": "data/timing-result-vector.json",
+      "sha256": "658a3674b8b287f001d416464cea7409806110922b08cbbf084c927cffb7875b"
+    },
+    {
+      "path": "generate_timing_grid.py",
+      "sha256": "83401fde046d61eb1cbfad4eb029db40055233ceb1f0a14e44b2897a83097003"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "4254a372fd1243df7c6ddbd590cd89d83e44a9b3bfd3c58aeb66ca9a33b41b3f"
+    },
+    {
+      "path": "test_timing_grid.py",
+      "sha256": "2707350f2b3b65146574369d78d035f9c433c62d3852363980d91b8a9370c9b7"
+    },
+    {
+      "path": "Test-ProofTimingStudy.ps1",
+      "sha256": "d609ace48a8ed25b0b8de890b54ae64197bb45c3e7fc32ebbfee5c98ab031d5f"
+    }
+  ]
+}

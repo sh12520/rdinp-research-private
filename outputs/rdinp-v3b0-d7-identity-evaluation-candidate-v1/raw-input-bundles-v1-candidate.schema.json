@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdinp:d7:raw-input-bundle-collection:v1-candidate",
+  "$comment": "ISOLATED SYNTHETIC INPUT BUNDLE. Recorded blocks are optional declared bytes, never trusted without exact raw-ledger recomputation. Missing observations do not establish loss attribution, sampling, independence or qualification.",
+  "type": "array",
+  "maxItems": 4096,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "plannedKey",
+      "logicalOperationId",
+      "clientLedgerBase64",
+      "serverLedgerBase64",
+      "expectedClientSha256",
+      "expectedServerSha256",
+      "recordedBlockBase64",
+      "recordedBlockSha256"
+    ],
+    "properties": {
+      "plannedKey": {
+        "$ref": "#/$defs/identity"
+      },
+      "logicalOperationId": {
+        "$ref": "#/$defs/id"
+      },
+      "clientLedgerBase64": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 22369624,
+        "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+      },
+      "serverLedgerBase64": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 22369624,
+        "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+      },
+      "expectedClientSha256": {
+        "$ref": "#/$defs/sha256"
+      },
+      "expectedServerSha256": {
+        "$ref": "#/$defs/sha256"
+      },
+      "recordedBlockBase64": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 22369624,
+            "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "recordedBlockSha256": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/sha256"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "recordedBlockBase64": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "recordedBlockBase64"
+          ]
+        },
+        "then": {
+          "properties": {
+            "recordedBlockSha256": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "recordedBlockSha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "operationClassId",
+        "stratumId",
+        "runtimeStratumId",
+        "faultStratumId",
+        "claimMetric",
+        "independentBlockId"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "operationClassId": {
+          "$ref": "#/$defs/id"
+        },
+        "stratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "runtimeStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "faultStratumId": {
+          "$ref": "#/$defs/id"
+        },
+        "claimMetric": {
+          "enum": [
+            "JOINT_D_AND_RMAX",
+            "RETRY_DISPATCH_LAG",
+            "SUCCESSFUL_RESPONSE_LATENCY"
+          ]
+        },
+        "independentBlockId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}

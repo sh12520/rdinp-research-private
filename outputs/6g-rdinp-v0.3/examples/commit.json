@@ -1,0 +1,42 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.3",
+  "messageType": "COMMIT",
+  "messageId": "77777777-7777-4777-8777-777777777777",
+  "negotiationId": "22222222-2222-4222-8222-222222222222",
+  "intentId": "33333333-3333-4333-8333-333333333333",
+  "sender": {
+    "agentId": "did:example:initiator-01",
+    "role": "INITIATOR"
+  },
+  "recipient": {
+    "agentId": "did:example:resource-01",
+    "role": "RESPONDER"
+  },
+  "senderSequence": 1,
+  "roundNumber": 1,
+  "createdAt": "2026-08-15T02:00:00.800Z",
+  "expiresAt": "2026-08-15T02:00:00.931Z",
+  "deadline": "2026-08-15T02:00:01.000Z",
+  "idempotencyKey": "neg-2222-commit-0001",
+  "previousMessageDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "payloadDigest": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:initiator-01#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+    "nonce": "nonce-20260815-00000003",
+    "value": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  },
+  "payload": {
+    "offerMessageId": "55555555-5555-4555-8555-555555555555",
+    "offerDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "proposalId": "44444444-4444-4444-8444-444444444444",
+    "reservationId": "66666666-6666-4666-8666-666666666666",
+    "fencingToken": "fence-100-1",
+    "intentDigest": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "signedAt": "2026-08-15T02:00:00.800Z"
+  }
+}

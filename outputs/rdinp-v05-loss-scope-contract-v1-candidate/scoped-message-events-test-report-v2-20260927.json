@@ -1,0 +1,27 @@
+{
+  "reportVersion": "rdinp-v05-scoped-message-events-local-test-v2",
+  "recordStatus": "CANDIDATE_SYNTHETIC_ONLY",
+  "testedAtLocal": "2026-09-27T01:18:48+08:00",
+  "command": "D:\\Anaconda3\\python.exe -B -m unittest -q test_loss_scope_contract test_scoped_message_events",
+  "result": {"run": 15, "passed": 15, "errors": 0, "failures": 0},
+  "newChecks": [
+    "reject more linked response egress events than caller-marked delivered request egress events for the same phase and attempt",
+    "an absent response stream remains unobserved rather than being counted as network loss"
+  ],
+  "filesSha256": {
+    "scoped_message_events.py": "5e843a60a9f7a1ed2fc8043209a6c8bb0ca4660065128c5309a339c40c1cfe5a",
+    "test_scoped_message_events.py": "c3f6866a3c2b4a996919fb0ae8cd1b3b51d6daece9a1452f3461e461543d926e",
+    "README.md": "3091abf39457c12e22d403cdc0de5d7c94372f7d1e1dc1ef688a5bdfc3b860b0"
+  },
+  "qualification": {
+    "syntheticPositiveFixtureClassified": true,
+    "responseGenerationCoverageVerified": false,
+    "captureProvenanceVerified": false,
+    "deliveryVerified": false,
+    "signatureVerified": false,
+    "eligibleEgressVerified": false,
+    "hardBoundQualified": false,
+    "fullProtocolQualified": false,
+    "status": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED"
+  }
+}

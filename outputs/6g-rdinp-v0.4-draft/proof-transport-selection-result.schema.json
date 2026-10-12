@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:proof-transport-selection-result:0.4-draft",
+  "title": "RDINP proof transport mechanism selection result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "version", "messageType", "selectionDigest", "status", "selectedMode", "proofWireBytes", "maxProofBlockErasures", "deadlineMs", "alternatives"],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PROOF_TRANSPORT_SELECTION_RESULT"},
+    "selectionDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "status": {"enum": ["SELECTED", "REJECTED"]},
+    "selectedMode": {"type": ["string", "null"], "enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ", null]},
+    "proofWireBytes": {"type": "integer", "minimum": 1},
+    "maxProofBlockErasures": {"type": "integer", "minimum": 0},
+    "deadlineMs": {"type": "integer", "minimum": 1},
+    "errorCode": {"const": "NO_TRANSPORT_MECHANISM_FEASIBLE"},
+    "alternatives": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["mode", "dataFragments", "parityFragments", "worstTransmissions", "nominalWireBytes", "worstWireBytes", "worstLatencyMs", "deadlineFeasible", "nominalOverheadBytes", "paretoOptimal"],
+        "properties": {
+          "mode": {"enum": ["WHOLE_MESSAGE_ARQ", "SEQUENTIAL_FRAGMENT_ARQ", "BLOCK_FEC", "HYBRID_FEC_ARQ"]},
+          "dataFragments": {"type": "integer", "minimum": 1},
+          "parityFragments": {"type": "integer", "minimum": 0},
+          "worstTransmissions": {"type": "integer", "minimum": 1},
+          "nominalWireBytes": {"type": "integer", "minimum": 1},
+          "worstWireBytes": {"type": "integer", "minimum": 1},
+          "worstLatencyMs": {"type": "integer", "minimum": 1},
+          "deadlineFeasible": {"type": "boolean"},
+          "nominalOverheadBytes": {"type": "integer", "minimum": 0},
+          "paretoOptimal": {"type": "boolean"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "SELECTED"}}}, "then": {"properties": {"selectedMode": {"type": "string"}}, "not": {"required": ["errorCode"]}}},
+    {"if": {"properties": {"status": {"const": "REJECTED"}}}, "then": {"properties": {"selectedMode": {"const": null}}, "required": ["errorCode"]}}
+  ]
+}

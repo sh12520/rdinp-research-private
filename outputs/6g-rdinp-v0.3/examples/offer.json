@@ -1,0 +1,88 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.3",
+  "messageType": "OFFER",
+  "messageId": "55555555-5555-4555-8555-555555555555",
+  "negotiationId": "22222222-2222-4222-8222-222222222222",
+  "intentId": "33333333-3333-4333-8333-333333333333",
+  "sender": {
+    "agentId": "did:example:resource-01",
+    "role": "RESPONDER"
+  },
+  "recipient": {
+    "agentId": "did:example:initiator-01",
+    "role": "INITIATOR"
+  },
+  "senderSequence": 0,
+  "roundNumber": 1,
+  "createdAt": "2026-08-15T02:00:00.200Z",
+  "expiresAt": "2026-08-15T02:00:00.849Z",
+  "deadline": "2026-08-15T02:00:01.000Z",
+  "idempotencyKey": "neg-2222-offer-0001",
+  "previousMessageDigest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "payloadDigest": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:resource-01#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+    "nonce": "nonce-20260815-00000002",
+    "value": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+  },
+  "payload": {
+    "acceptedProposalId": "44444444-4444-4444-8444-444444444444",
+    "intentDigest": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "resourceSnapshot": {
+      "resourceVersion": "rv-100",
+      "observedAt": "2026-08-15T02:00:00.180Z",
+      "validUntil": "2026-08-15T02:00:00.300Z",
+      "guaranteedUntil": "2026-08-15T02:00:00.931Z",
+      "entries": [
+        {
+          "resourceId": "edge-pool-01",
+          "resourceType": "COMPUTE",
+          "metric": "COMPUTE_CAPACITY",
+          "capacity": {
+            "value": 100,
+            "unit": "TOPS"
+          },
+          "committed": {
+            "value": 50,
+            "unit": "TOPS"
+          },
+          "tentative": {
+            "value": 10,
+            "unit": "TOPS"
+          },
+          "guaranteedAvailable": {
+            "value": 40,
+            "unit": "TOPS"
+          }
+        }
+      ]
+    },
+    "reservation": {
+      "reservationId": "66666666-6666-4666-8666-666666666666",
+      "proposalId": "44444444-4444-4444-8444-444444444444",
+      "resourceVersion": "rv-100",
+      "fencingToken": "fence-100-1",
+      "status": "TENTATIVE",
+      "createdAt": "2026-08-15T02:00:00.200Z",
+      "validUntil": "2026-08-15T02:00:00.931Z",
+      "leaseValidUntil": "2026-08-15T02:00:20.000Z",
+      "allocations": [
+        {
+          "resourceId": "edge-pool-01",
+          "resourceType": "COMPUTE",
+          "metric": "COMPUTE_CAPACITY",
+          "amount": {
+            "value": 10,
+            "unit": "TOPS"
+          }
+        }
+      ]
+    },
+    "commitBy": "2026-08-15T02:00:00.849Z",
+    "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  }
+}

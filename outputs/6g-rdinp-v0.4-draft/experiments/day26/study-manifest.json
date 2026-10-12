@@ -1,0 +1,62 @@
+{
+  "study": "RDINP Day26 security-inclusive deterministic bound",
+  "generatedOn": "2026-09-09",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "1edb26ed7322519dc328bb479c3c68fb29b7fb6bb0e374a1fde4efdcc6eda539"
+    },
+    {
+      "path": "analysis-output/class-summary.csv",
+      "sha256": "894b5d8af072fa5a5bc8ee26684a5b09b35a36f52c22731cac6bb5f7ff70d0cc"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "816bbe0b893694a34a4dc0f612be3fe873794ca6524ba2405200dc4e138ee7b3"
+    },
+    {
+      "path": "analysis-output/figures/boundary-verdicts.svg",
+      "sha256": "c64810610247aecf8195b2388818306fb4f65597498f2e1ef024a55236931bcb"
+    },
+    {
+      "path": "analysis-output/figures/legacy-bound-false-admissions.svg",
+      "sha256": "b6f6d5544d3acb4fa5ce795441a26599647fb108cff5a9332ec1b8b5d8e1076e"
+    },
+    {
+      "path": "analysis-output/figures/secure-bound-agreement.svg",
+      "sha256": "a6ccc22a9925cb2955933f9d588248ca5e49a34b207156a1c1434f7a7527c359"
+    },
+    {
+      "path": "analysis-output/profile-summary.csv",
+      "sha256": "64f592812397b58a16d4ae7484f8a85fea062e146036909fbc72c2df52406c06"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "8a49cbe8417af7a2726bf87f778d871b2dc860306e08415534cda38be8853c40"
+    },
+    {
+      "path": "data/secure-bound-cases.csv",
+      "sha256": "1e99338355349808a20ecbad92aeb1ba169dfc7552cd4fd2920a7107ddd966c6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e9c376a48ca1d29e14cad0d9c2839e53aa256705b896846561290ec249b18ec9"
+    },
+    {
+      "path": "run_secure_bound_study.py",
+      "sha256": "d4b6ee0a08f5b5cb412f0de0899f90ff0255cb24b7231adab912725c875cf5c2"
+    },
+    {
+      "path": "secure_bound_simulator.py",
+      "sha256": "ea9d25f85059ce49df86e420d59fae76ae088fa7c615b057ba02ae400ddae8e4"
+    },
+    {
+      "path": "Test-SecureBoundStudy.ps1",
+      "sha256": "cb837b8951fceaf174772fbe37136f04098ae938bb8bfe4ccdd2b375c44cd2e8"
+    },
+    {
+      "path": "test_secure_bound_simulator.py",
+      "sha256": "3b44e5dc5450643e4bd842c733efb7862b17e0a05ced044b7ce099d7f9e67141"
+    }
+  ]
+}

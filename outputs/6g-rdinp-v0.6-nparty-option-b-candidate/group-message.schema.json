@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:nparty-message:0.6-option-b-candidate",
+  "title": "Unapproved fixed-membership N-party group message candidate",
+  "oneOf": [
+    {"$ref": "#/$defs/prepare"},
+    {"$ref": "#/$defs/vote"},
+    {"$ref": "#/$defs/decision"},
+    {"$ref": "#/$defs/ack"}
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "safePositive": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cpuMilli", "bandwidthKbps"],
+      "properties": {
+        "cpuMilli": {"$ref": "#/$defs/safePositive"},
+        "bandwidthKbps": {"$ref": "#/$defs/safePositive"}
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["protocol", "version", "canonicalization", "messageType", "groupId", "intentId", "memberSetDigest", "planSha256", "senderId", "recipientId", "attemptOrdinal", "body", "messageDigest"],
+      "properties": {
+        "protocol": {"const": "6G-RDINP"},
+        "version": {"const": "0.6-option-b-candidate"},
+        "canonicalization": {"const": "JCS-RFC8785-INT-V1"},
+        "messageType": {"enum": ["GROUP_PREPARE", "GROUP_VOTE", "GROUP_DECISION", "GROUP_ACK"]},
+        "groupId": {"$ref": "#/$defs/id"},
+        "intentId": {"$ref": "#/$defs/id"},
+        "memberSetDigest": {"$ref": "#/$defs/sha256"},
+        "planSha256": {"$ref": "#/$defs/sha256"},
+        "senderId": {"$ref": "#/$defs/id"},
+        "recipientId": {"$ref": "#/$defs/id"},
+        "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 289},
+        "body": {"type": "object"},
+        "decisionDigest": {"$ref": "#/$defs/sha256"},
+        "messageDigest": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "prepareBody": {
+      "type": "object", "additionalProperties": false,
+      "required": ["resourceEpoch", "requestedResources"],
+      "properties": {
+        "resourceEpoch": {"$ref": "#/$defs/safePositive"},
+        "requestedResources": {"$ref": "#/$defs/resources"}
+      }
+    },
+    "voteBody": {
+      "type": "object", "additionalProperties": false,
+      "required": ["vote", "resourceEpoch", "requestedResourcesDigest"],
+      "properties": {
+        "vote": {"enum": ["ACCEPT", "REJECT"]},
+        "resourceEpoch": {"$ref": "#/$defs/safePositive"},
+        "requestedResourcesDigest": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "decisionBody": {
+      "type": "object", "additionalProperties": false,
+      "required": ["groupId", "intentId", "memberSetDigest", "planSha256", "resourceEpoch", "requestedResources", "outcome", "reason"],
+      "properties": {
+        "groupId": {"$ref": "#/$defs/id"},
+        "intentId": {"$ref": "#/$defs/id"},
+        "memberSetDigest": {"$ref": "#/$defs/sha256"},
+        "planSha256": {"$ref": "#/$defs/sha256"},
+        "resourceEpoch": {"$ref": "#/$defs/safePositive"},
+        "requestedResources": {"$ref": "#/$defs/resources"},
+        "outcome": {"enum": ["COMMIT", "ABORT"]},
+        "reason": {"enum": ["ALL_ACCEPTED_AND_FEASIBLE", "VOTE_CONFLICT", "MEMBER_REJECTED", "INCOMPLETE_VOTES", "RESOURCE_EPOCH_CHANGED", "RESERVATION_EXPIRED", "RESOURCE_INFEASIBLE"]}
+      }
+    },
+    "ackBody": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decisionDigest"],
+      "properties": {"decisionDigest": {"$ref": "#/$defs/sha256"}}
+    },
+    "prepare": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"type": "object", "properties": {"messageType": {"const": "GROUP_PREPARE"}, "body": {"$ref": "#/$defs/prepareBody"}}, "not": {"required": ["decisionDigest"]}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "vote": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"type": "object", "properties": {"messageType": {"const": "GROUP_VOTE"}, "body": {"$ref": "#/$defs/voteBody"}}, "not": {"required": ["decisionDigest"]}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "decision": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"type": "object", "properties": {"messageType": {"const": "GROUP_DECISION"}, "body": {"$ref": "#/$defs/decisionBody"}, "decisionDigest": {"$ref": "#/$defs/sha256"}}, "required": ["decisionDigest"]}
+      ],
+      "unevaluatedProperties": false
+    },
+    "ack": {
+      "allOf": [
+        {"$ref": "#/$defs/envelope"},
+        {"type": "object", "properties": {"messageType": {"const": "GROUP_ACK"}, "body": {"$ref": "#/$defs/ackBody"}}, "not": {"required": ["decisionDigest"]}}
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

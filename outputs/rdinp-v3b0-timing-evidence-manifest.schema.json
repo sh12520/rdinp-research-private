@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-timing-evidence-manifest-v1.schema.json",
+  "$comment": "CANDIDATE BYTE-IDENTITY MANIFEST ONLY. evidence-manifest.json is excluded from its own files array; its exact bytes must be bound externally by the qualification report. Passing this schema or the byte verifier does not qualify a host, clock, or network.",
+  "title": "RDINP V3-B0 Timing Raw Evidence Manifest Candidate",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+    "manifestVersion": {"const": "rdinp-v3b0-timing-evidence-manifest-v1"},
+    "study": {"const": "RDINP V3-B0 cross-host composable clock implementation qualification"},
+    "protocolVersion": {"const": "v3b0q-qualification-v3"},
+    "studyRunId": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"},
+    "attemptOrdinal": {"type": "integer", "minimum": 1},
+    "createdAtUtc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"},
+    "sourceBindings": {"$ref": "#/$defs/sourceBindings"},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/file"}
+    }
+  },
+  "required": ["$schema", "manifestVersion", "study", "protocolVersion", "studyRunId", "attemptOrdinal", "createdAtUtc", "sourceBindings", "files"],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceBindings": {
+      "type": "object",
+      "properties": {
+        "sourcePackageSha256": {"$ref": "#/$defs/sha256"},
+        "preregistrationSha256": {"$ref": "#/$defs/sha256"},
+        "timingProfileSha256": {"$ref": "#/$defs/sha256"},
+        "timingProfileSchemaSha256": {"$ref": "#/$defs/sha256"},
+        "operationInventorySha256": {"$ref": "#/$defs/sha256"}
+      },
+      "required": ["sourcePackageSha256", "preregistrationSha256", "timingProfileSha256", "timingProfileSchemaSha256", "operationInventorySha256"],
+      "additionalProperties": false
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "role": {"enum": ["client_event_log", "server_event_log", "relay_event_log", "packet_capture", "capture_summary", "host_clock_metadata", "host_environment", "run_summary", "certificate", "protocol_trace", "other_raw_evidence"]},
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "trialId": {"type": "string", "minLength": 1, "maxLength": 160}
+      },
+      "required": ["path", "role", "bytes", "sha256"],
+      "additionalProperties": false
+    }
+  }
+}

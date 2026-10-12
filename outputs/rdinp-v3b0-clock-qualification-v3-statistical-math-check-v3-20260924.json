@@ -1,0 +1,162 @@
+{
+  "caseCount": 12,
+  "cases": [
+    {
+      "case": "minimum-zero-failure-n-M12-p990000",
+      "details": {
+        "M": 12,
+        "computedN": 546,
+        "expectedN": 546,
+        "targetFailureProbability": 0.010000000000000009,
+        "targetPassPpm": 990000,
+        "upperAtN": 0.00998758965089005,
+        "upperAtNMinusOne": 0.010005823513792856
+      },
+      "passed": true
+    },
+    {
+      "case": "minimum-zero-failure-n-M12-p999000",
+      "details": {
+        "M": 12,
+        "computedN": 5478,
+        "expectedN": 5478,
+        "targetFailureProbability": 0.0010000000000000009,
+        "targetPassPpm": 999000,
+        "upperAtN": 0.0009999814161873815,
+        "upperAtNMinusOne": 0.0010001639031650598
+      },
+      "passed": true
+    },
+    {
+      "case": "minimum-zero-failure-n-M24-p990000",
+      "details": {
+        "M": 24,
+        "computedN": 615,
+        "expectedN": 615,
+        "targetFailureProbability": 0.010000000000000009,
+        "targetPassPpm": 990000,
+        "upperAtN": 0.009988457263537172,
+        "upperAtNMinusOne": 0.010004643459718566
+      },
+      "passed": true
+    },
+    {
+      "case": "minimum-zero-failure-n-M24-p999000",
+      "details": {
+        "M": 24,
+        "computedN": 6171,
+        "expectedN": 6171,
+        "targetFailureProbability": 0.0010000000000000009,
+        "targetPassPpm": 999000,
+        "upperAtN": 0.000999951198639643,
+        "upperAtNMinusOne": 0.0010001131842149566
+      },
+      "passed": true
+    },
+    {
+      "case": "independent-scipy-reference-k0-n299-M1",
+      "details": {
+        "M": 1,
+        "absoluteDifference": 3.469446951953614e-18,
+        "confidencePpm": 950000,
+        "failures": 0,
+        "implementationUpper": 0.00996914679289927,
+        "scipyBetaQuantile": 0.009969146792899267,
+        "trials": 299
+      },
+      "passed": true
+    },
+    {
+      "case": "independent-scipy-reference-k1-n9-M1",
+      "details": {
+        "M": 1,
+        "absoluteDifference": 1.1102230246251565e-16,
+        "confidencePpm": 950000,
+        "failures": 1,
+        "implementationUpper": 0.4291355470314346,
+        "scipyBetaQuantile": 0.42913554703143447,
+        "trials": 9
+      },
+      "passed": true
+    },
+    {
+      "case": "independent-scipy-reference-k3-n36-M12",
+      "details": {
+        "M": 12,
+        "absoluteDifference": 1.1102230246251565e-16,
+        "confidencePpm": 950000,
+        "failures": 3,
+        "implementationUpper": 0.2780047607673731,
+        "scipyBetaQuantile": 0.27800476076737324,
+        "trials": 36
+      },
+      "passed": true
+    },
+    {
+      "case": "independent-scipy-reference-k13-n36-M24",
+      "details": {
+        "M": 24,
+        "absoluteDifference": 1.1102230246251565e-16,
+        "confidencePpm": 900000,
+        "failures": 13,
+        "implementationUpper": 0.593140536510614,
+        "scipyBetaQuantile": 0.5931405365106139,
+        "trials": 36
+      },
+      "passed": true
+    },
+    {
+      "case": "independent-scipy-reference-k99-n1000-M12",
+      "details": {
+        "M": 12,
+        "absoluteDifference": 2.7755575615628914e-17,
+        "confidencePpm": 950000,
+        "failures": 99,
+        "implementationUpper": 0.1264533710807488,
+        "scipyBetaQuantile": 0.12645337108074883,
+        "trials": 1000
+      },
+      "passed": true
+    },
+    {
+      "case": "upper-bound-monotonicity",
+      "details": {
+        "base": 0.0915010448643915,
+        "moreClaims": 0.09924242144565978,
+        "moreFailures": 0.10767059339303128,
+        "moreUnits": 0.04661411174189677
+      },
+      "passed": true
+    },
+    {
+      "case": "ppm-rounding-is-conservative",
+      "details": {
+        "unroundedPpm": 267967.5053255561,
+        "upperPpm": 267968
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid-arguments-fail-closed",
+      "details": {
+        "cases": 5,
+        "rejected": 5
+      },
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "hostEvidenceQualified": false,
+  "inputs": {
+    "checkerSha256": "e874ae5aaa21b12fa27eff684a4095942b0c449f44ce3cb229dc18bb6abdfcef",
+    "implementation": "rdinp_v3b0_statistical_math.py",
+    "implementationSha256": "fdae79e3a5b2cfb9efc18ffaa26c3bffc2634865f64cd2b2232d4b10e6ef023d",
+    "scipyVersion": "1.16.3"
+  },
+  "passedCases": 12,
+  "scope": "Mathematical helper verification only; no host data, profile, or qualification report is evaluated.",
+  "status": "PASS",
+  "study": "RDINP V3-B0 statistical timing math",
+  "valid": true,
+  "version": "statistical-math-check-v1"
+}

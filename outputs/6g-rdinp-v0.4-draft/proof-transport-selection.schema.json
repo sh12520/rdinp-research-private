@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:6g-rdinp:proof-transport-selection:0.4-draft",
+  "title": "RDINP proof transport mechanism selection request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol", "version", "messageType", "proofWireBytes", "fragmentPayloadBytes",
+    "maxProofBlockErasures", "retryIntervalMs", "successfulBaseRoundTripMs",
+    "clockErrorMs", "linkRateBytesPerMs", "fecEncodeMsPerParity",
+    "fecDecodeMsPerErasure", "deadlineMs"
+  ],
+  "properties": {
+    "protocol": {"const": "6G-RDINP"},
+    "version": {"const": "0.4-draft"},
+    "messageType": {"const": "PROOF_TRANSPORT_SELECTION"},
+    "proofWireBytes": {"type": "integer", "minimum": 1},
+    "fragmentPayloadBytes": {"type": "integer", "minimum": 1},
+    "maxProofBlockErasures": {"type": "integer", "minimum": 0},
+    "retryIntervalMs": {"type": "integer", "minimum": 1},
+    "successfulBaseRoundTripMs": {"type": "integer", "minimum": 1},
+    "clockErrorMs": {"type": "integer", "minimum": 0},
+    "linkRateBytesPerMs": {"type": "integer", "minimum": 1},
+    "fecEncodeMsPerParity": {"type": "integer", "minimum": 0},
+    "fecDecodeMsPerErasure": {"type": "integer", "minimum": 0},
+    "deadlineMs": {"type": "integer", "minimum": 1}
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "recordVersion": "RDINP-D7-RAW-LEDGER-IDENTITY-TEST-V1-20261007",
+  "status": "PASS_SCOPED_LOCAL_SYNTHETIC_ONLY",
+  "qualificationStatus": "SYNTHETIC_ONLY/BLOCKED_NOT_QUALIFIED",
+  "verification": {
+    "command": "D:\\Anaconda3\\python.exe -B -m unittest test_d7_ledger_identity_v1 -q",
+    "cwd": "outputs/rdinp-v3b0-d7-ledger-identity-candidate-v1",
+    "sessionId": 8669,
+    "testsRun": 11,
+    "durationSeconds": 11.945,
+    "exitCode": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "liveHandleTerminalObserved": true,
+    "terminalText": "Ran 11 tests in 11.945s\nOK",
+    "sourceChangedDuringRun": false,
+    "restartedWhileLive": false,
+    "scope": "Byte-only new synthetic raw JSONL identity and source-chain audit; negative dependency controls include mocks. Old fixture setup writes temporary local test files; no endpoints or formal/real-network experiment.",
+    "nodeRawVerifierUsed": false,
+    "countsAreIndependentScientificSamples": false
+  },
+  "contract": {
+    "mandatoryParameters": {
+      "audit_identity_endpoint_ledgers_bytes": 12
+    },
+    "closedRowRequiredFields": 42,
+    "directDependencyPins": 3,
+    "executorGateTransitivePinsChecked": 20,
+    "identityFields": [
+      "claimId",
+      "operationClassId",
+      "stratumId",
+      "runtimeStratumId",
+      "faultStratumId",
+      "claimMetric",
+      "independentBlockId"
+    ],
+    "everyOriginalRowContainsIdentityAndSourcePins": true,
+    "hashPreimageCoversIdentityAndAllSourcePins": true,
+    "externalExactRegistryPlanAndLedgerDigestsMandatory": true,
+    "missingIdentityHasNoFallback": true,
+    "oldAndNewRawSchemasAreMutuallyIncompatible": true,
+    "legacyProjectionUsed": false,
+    "legacyBuilderInvoked": false,
+    "rawRowsIntegratedIntoBlockBuilder": false,
+    "partialRowsPublishedOnError": false,
+    "syntheticClientRows": 5,
+    "syntheticServerRows": 4,
+    "maxLedgerBytes": 16777216,
+    "maxRowsPerLedger": 4096,
+    "endpointLocalTimeOrderCompared": true,
+    "crossEndpointClockDifferenceInferred": false,
+    "declaredContextMatched": true,
+    "identityBindingKind": "REGISTERED_DECLARATION_NOT_ATTESTATION",
+    "hostEvidenceQualified": false,
+    "faultStratumSemanticsVerified": false,
+    "sourceStratumExecutionVerified": false,
+    "blockIndependenceVerified": false,
+    "statisticalClaimQualified": false,
+    "approvalVerified": false,
+    "productionMigrationComplete": false,
+    "d11LatchPolicyQualified": false,
+    "executionAuthenticated": false,
+    "rawLedgerSnapshotAtomic": false,
+    "timestampSamplingPlacementVerified": false,
+    "endpointPayloadJoinVerified": false,
+    "statisticalConclusionComputed": false
+  },
+  "developmentEvidence": {
+    "path": "development-failure-v1-20261007.json",
+    "sessionId": 52837,
+    "testsRun": 11,
+    "durationSeconds": 11.951,
+    "exitCode": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "sourceSnapshotBase64Preserved": true,
+    "sourceSnapshotDigestRechecked": true,
+    "runtimeChangedByRepair": false,
+    "repair": "A private object sentinel replaces None only in the test helper. Explicit None now reaches the real API and its strict digest-type gate. Original assertion remains.",
+    "isPassingEvidence": false
+  },
+  "testMethods": [
+    "test_actual_raw_bytes_carry_full_identity_without_legacy_projection",
+    "test_old_rows_missing_full_identity_and_new_rows_rejected_by_old_parser",
+    "test_each_seven_field_rehashed_drift_and_distinct_source_stratum_rejected",
+    "test_exact_raw_hash_chain_and_contiguous_index_required",
+    "test_source_pin_or_claim_digest_drift_even_after_rehash_fails",
+    "test_endpoint_and_cross_endpoint_context_drift_rejected",
+    "test_local_timestamp_checks_do_not_require_cross_clock_comparison",
+    "test_closed_schema_and_qualification_promotions_rejected",
+    "test_raw_jsonl_encoding_bounds_duplicates_and_numeric_errors",
+    "test_all_direct_dependency_pin_drifts_fail_before_context",
+    "test_selected_key_extra_missing_unknown_and_external_digest_types_rejected"
+  ],
+  "sha256": {
+    "../rdinp-v3b0-d7-executor-candidate-v1/d7_executor_v1.py": "dfcf224d58d5070190809882473471a474e4a304a57157a10e773818f4f664d2",
+    "../rdinp-v3b0-operation-timing-ledger-event-candidate.schema.json": "84eb367f3fb2bb6c0f16bb8d481de28a8e5d7367d87517c4470110f57dd5a429",
+    "d7-timing-event-v1-candidate.schema.json": "24a2485d2382fd917faa6af068d29a5f741e36a90b661d49a55f3911679909ff",
+    "d7_ledger_identity_v1.py": "a9a5514448052e4accb60b377f4702461d63cc952f4a0e763d2605ac5c757629",
+    "test_d7_ledger_identity_v1.py": "3c80a246ab8e0e18a59832ad8a721347af6b47f21d417106d743a75b76d02d49",
+    "development-failure-v1-20261007.json": "dd8debf7f798d1954821326507e2f5f1a45380424f00532d059a8e33d9bf7870",
+    "../rdinp-v3b0-d7-executor-candidate-v1/test_d7_executor_v1.py": "55ce57d3770916adae944937dd662c9f74285aaed2636af5c9aa3292c9f71d9f",
+    "../rdinp-v3b0-d7-executor-candidate-v1/test-report-v1-20261007.json": "d37ac0c452796fee950e101ce8038d656738b625135e63c9a83ff45cdb5ed078",
+    "../rdinp-v3b0-d7-executor-candidate-v1/README.md": "3626b4a65679cb5ac82db4b35d2f5dbb835a462a83fa820400e4565cce09d270",
+    "../rdinp-v3b0-owner-decision-intake-v2-20260924.json": "4e436c2f30b20d173a2641dcaf159675e226136fcef1640bb57ff7fcccb4043a",
+    "../rdinp-final-goal-v1-20260924.md": "d48658da21471ff21b6058105ca8d1cc774f1e06bc1750dd46cc39f7ca15200e",
+    "../6g-rdinp-v0.5-reliability-candidate/PROTOCOL-CONFORMANCE-INDEX-v16-20261007.md": "adfbc0ddba937046c5936eded19f80da6fb0fde327b0aedefe2a011d10faf9e2"
+  },
+  "preservationChecks": {
+    "full513": {
+      "pins": 132,
+      "errors": [],
+      "unchanged": true
+    },
+    "d7v3": {
+      "pins": 7,
+      "errors": [],
+      "unchanged": true
+    },
+    "executor10": {
+      "pins": 34,
+      "errors": [],
+      "unchanged": true
+    },
+    "owner": {
+      "approved": false,
+      "protocolDecisionFrozen": false,
+      "formalHostRunAllowed": false
+    },
+    "productionSchemasOrEnumsChanged": false,
+    "oldEvidenceOverwritten": false,
+    "oldSuitesRerun": false,
+    "newTestsPartOfHistorical513": false
+  },
+  "limitations": [
+    "The raw-row identity declaration and its hash chain do not attest sampling placement, fault execution or scientific independence.",
+    "No endpoint payload join, complete operation reduction or block construction consumes this new raw format yet.",
+    "No independent Node raw identity parser was tested.",
+    "D11 atomic latch policy remains pending; no semantic-decision to latch upgrade.",
+    "Real D/Rmax, clock/trust/capture/resource, owner approval and formal-host qualification remain absent."
+  ],
+  "nextAction": "Implement an isolated versioned raw-ledger-to-block candidate that consumes these exact bytes and retains seven-field identity and source hashes, then compare an independent runtime; do not strip to an old projection or alter production/owner choices.",
+  "sourcePinsRecheckedAtUtc": "2026-10-07T11:04:41Z"
+}

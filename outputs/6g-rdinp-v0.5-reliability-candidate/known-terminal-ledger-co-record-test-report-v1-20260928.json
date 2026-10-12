@@ -1,0 +1,50 @@
+{
+  "artifact": "RDINP V0.5 known-terminal ledger/trace co-record candidate v1",
+  "date": "2026-09-28",
+  "status": "SYNTHETIC_ONLY",
+  "environment": {
+    "os": "Windows",
+    "python": "D:\\Anaconda3\\python.exe -B"
+  },
+  "commands": [
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest tests.test_known_terminal_ledger_binding -q",
+      "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+      "exitCode": 0,
+      "testsRun": 8
+    },
+    {
+      "command": "D:\\Anaconda3\\python.exe -B -m unittest discover -s tests -q",
+      "workingDirectory": "outputs/6g-rdinp-v0.5-reliability-candidate",
+      "exitCode": 0,
+      "testsRun": 202
+    }
+  ],
+  "sha256": {
+    "known_terminal_ledger_binding.py": "f1cc0eced4f447769cf7a2c8eda89aaa373bae472342411dbbe199cc29ed9d0f",
+    "tests/test_known_terminal_ledger_binding.py": "e0c0377000c0294009e9b62fb06b8123e9385b6fea2c3823fdc29b500ba04692",
+    "KNOWN-TERMINAL-LEDGER-CO-RECORD-CANDIDATE-v1.md": "faea0c6c38cfed6552669a4e6f1c087c80360c6071e20fce4e97f0bcd0f0ae5f",
+    "examples/b2-four-phase-shared-clock-candidate.json": "c233570ab567d957255e8d4df0445393853386fa4def836f17940ed146db81eb"
+  },
+  "positiveScope": [
+    "RESOURCE_COMMITTED co-record consistency",
+    "RESOURCE_REJECTED co-record consistency"
+  ],
+  "negativeScope": [
+    "missing COMMIT_APPLIED audit event",
+    "missing selected request attempt",
+    "changed durable decision body",
+    "malformed durable decision body",
+    "wrong-type durable decision body",
+    "different durable intent identity",
+    "RECOVERY_REQUIRED cannot be upgraded by later ledger state"
+  ],
+  "qualification": {
+    "ledgerTraceCoRecordConsistentForPositiveFixtures": true,
+    "resourceEffectsIndependentlyVerified": false,
+    "signatureVerified": false,
+    "hostEvidenceQualified": false,
+    "fullProtocolQualified": false
+  },
+  "limitations": "One mutable local SQLite ledger and synthetic messages/fake time. No production schema change, independent effect witness, remote host or formal experiment."
+}

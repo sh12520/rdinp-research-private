@@ -1,0 +1,86 @@
+{
+  "protocol": "6G-RDINP",
+  "version": "0.3",
+  "messageType": "PROPOSE",
+  "messageId": "11111111-1111-4111-8111-111111111111",
+  "negotiationId": "22222222-2222-4222-8222-222222222222",
+  "intentId": "33333333-3333-4333-8333-333333333333",
+  "sender": {
+    "agentId": "did:example:initiator-01",
+    "role": "INITIATOR"
+  },
+  "recipient": {
+    "agentId": "did:example:resource-01",
+    "role": "RESPONDER"
+  },
+  "senderSequence": 0,
+  "roundNumber": 1,
+  "createdAt": "2026-08-15T02:00:00.000Z",
+  "expiresAt": "2026-08-15T02:00:00.302Z",
+  "deadline": "2026-08-15T02:00:01.000Z",
+  "idempotencyKey": "neg-2222-propose-0001",
+  "previousMessageDigest": null,
+  "payloadDigest": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "signature": {
+    "alg": "ES256",
+    "kid": "did:example:initiator-01#key-1",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "RDINP-LOGICAL-MESSAGE-V0.3",
+    "nonce": "nonce-20260815-00000001",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "payload": {
+    "proposal": {
+      "proposalId": "44444444-4444-4444-8444-444444444444",
+      "intentVersion": 1,
+      "intent": {
+        "objective": "Complete cooperative perception inference within the execution window.",
+        "executionWindow": {
+          "notBefore": "2026-08-15T02:00:10.000Z",
+          "notAfter": "2026-08-15T02:00:20.000Z"
+        },
+        "hardConstraints": [
+          {
+            "constraintId": "edge-compute",
+            "resourceType": "COMPUTE",
+            "resourceId": "edge-pool-01",
+            "metric": "COMPUTE_CAPACITY",
+            "operator": "GTE",
+            "lowerBound": {
+              "value": 10,
+              "unit": "TOPS"
+            },
+            "hard": true
+          }
+        ]
+      },
+      "validUntil": "2026-08-15T02:00:00.849Z"
+    },
+    "guaranteeProfile": {
+      "timingProfileId": "profile-urllc-01",
+      "initiatorToResponder": {
+        "maxOneWayDelayMs": 20,
+        "maxConsecutiveLosses": 2,
+        "retryIntervalMs": 25,
+        "maxReceiverProcessingTimeMs": 10
+      },
+      "responderToInitiator": {
+        "maxOneWayDelayMs": 25,
+        "maxConsecutiveLosses": 1,
+        "retryIntervalMs": 30,
+        "maxReceiverProcessingTimeMs": 12
+      },
+      "maxClockSkewMs": 1,
+      "maxRounds": 1,
+      "maxRecoveryExchanges": 0,
+      "maxLogicalMessages": 4,
+      "maxTransmissionsIR": 6,
+      "maxTransmissionsRI": 4,
+      "maxTotalTransmissions": 10,
+      "maxMessageBytes": 8192,
+      "securityProfile": "JCS-JWS-AUTHENTICATED-V1",
+      "resourceGuaranteeModel": "LOWER_BOUND_WITH_RESERVATION"
+    },
+    "timingProfileDigest": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  }
+}

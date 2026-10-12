@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rdinp.example/schemas/v3b0-operation-timing-ledger-event-candidate-v2.schema.json",
+  "$comment": "NON-PRODUCTION EVIDENCE EVENT CANDIDATE. One object is one hash-chained endpoint ledger row, not a UDP message. The event schema defines payload/timestamp fields but does not establish that the process sampled them at the declared syscall/acceptance boundary. A semantic verifier and runtime instrumentation review are required; schema validity never qualifies a host.",
+  "title": "RDINP V3-B0 Operation Timing Ledger Event Candidate",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {"const": "rdinp-v3b0-operation-timing-ledger-event-v2"},
+    "canonicalizationId": {"const": "RDINP-CJSON-1"},
+    "recordIndex": {"type": "integer", "minimum": 0},
+    "previousRecordSha256": {"$ref": "#/$defs/sha256"},
+    "recordSha256": {"$ref": "#/$defs/sha256"},
+    "eventType": {"enum": ["DATAGRAM_SEND_SUCCEEDED", "DATAGRAM_SEND_FAILED", "DATAGRAM_RECEIVE_PROCESSED", "RTO_EXPIRED", "OPERATION_TERMINAL"]},
+    "eventMonoNs": {"$ref": "#/$defs/decimalNs"},
+    "studyRunId": {"$ref": "#/$defs/token96"},
+    "attemptOrdinal": {"type": "integer", "minimum": 1, "maximum": 3},
+    "independentBlockId": {"$ref": "#/$defs/token128"},
+    "runtimeStratumId": {"$ref": "#/$defs/token96"},
+    "operationClassId": {
+      "enum": ["certificate_start", "probe", "lifecycle_observe", "trial_finish", "matrix_finish", "finalize_begin", "finalize_sample", "finalize_commit", "candidate_get", "transfer_chunk", "candidate_received", "candidate_activate"]
+    },
+    "initiator": {"enum": ["CLIENT", "SERVER"]},
+    "endpointRole": {"enum": ["CLIENT", "SERVER"]},
+    "logicalOperationId": {"$ref": "#/$defs/token160"},
+    "localClockDomainId": {"$ref": "#/$defs/token160"},
+    "messageType": {"type": ["string", "null"], "maxLength": 96},
+    "messageAttempt": {"type": ["integer", "null"], "minimum": 1, "maximum": 9},
+    "responseToAttempt": {"type": ["integer", "null"], "minimum": 1, "maximum": 9},
+    "payloadBytes": {"type": ["integer", "null"], "minimum": 1, "maximum": 65507},
+    "payloadSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "requestPayloadSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "sendtoCallStartMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "sendtoReturnMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "sendErrorCode": {"type": ["string", "null"], "maxLength": 96},
+    "timeoutDeadlineMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "timeoutCallbackMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "recvfromReturnMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "semanticDecisionMonoNs": {"oneOf": [{"$ref": "#/$defs/decimalNs"}, {"type": "null"}]},
+    "accepted": {"type": ["boolean", "null"]},
+    "terminalState": {"type": ["string", "null"], "enum": ["COMPLETED", "FAILED", null]},
+    "terminalSemantic": {"type": ["string", "null"], "maxLength": 96}
+  },
+  "required": [
+    "schemaVersion", "canonicalizationId", "recordIndex", "previousRecordSha256", "recordSha256",
+    "eventType", "eventMonoNs", "studyRunId", "attemptOrdinal", "independentBlockId", "runtimeStratumId",
+    "operationClassId", "initiator", "endpointRole", "logicalOperationId", "localClockDomainId", "messageType",
+    "messageAttempt", "responseToAttempt", "payloadBytes", "payloadSha256", "requestPayloadSha256",
+    "sendtoCallStartMonoNs", "sendtoReturnMonoNs", "sendErrorCode", "timeoutDeadlineMonoNs", "timeoutCallbackMonoNs",
+    "recvfromReturnMonoNs", "semanticDecisionMonoNs",
+    "accepted", "terminalState", "terminalSemantic"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"eventType": {"const": "DATAGRAM_SEND_SUCCEEDED"}}, "required": ["eventType"]},
+      "then": {"properties": {
+        "messageType": {"type": "string", "minLength": 1}, "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "payloadBytes": {"type": "integer", "minimum": 1}, "payloadSha256": {"$ref": "#/$defs/sha256"},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "sendtoCallStartMonoNs": {"$ref": "#/$defs/decimalNs"}, "sendtoReturnMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "sendErrorCode": {"type": "null"}, "timeoutDeadlineMonoNs": {"type": "null"}, "timeoutCallbackMonoNs": {"type": "null"},
+        "recvfromReturnMonoNs": {"type": "null"}, "semanticDecisionMonoNs": {"type": "null"}, "accepted": {"type": "null"},
+        "terminalState": {"type": "null"}, "terminalSemantic": {"type": "null"}
+      }}
+    },
+    {
+      "if": {"properties": {"eventType": {"const": "DATAGRAM_SEND_FAILED"}}, "required": ["eventType"]},
+      "then": {"properties": {
+        "messageType": {"type": "string", "minLength": 1}, "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "payloadBytes": {"type": "integer", "minimum": 1}, "payloadSha256": {"$ref": "#/$defs/sha256"},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "sendtoCallStartMonoNs": {"$ref": "#/$defs/decimalNs"}, "sendtoReturnMonoNs": {"type": "null"},
+        "sendErrorCode": {"type": "string", "minLength": 1}, "timeoutDeadlineMonoNs": {"type": "null"}, "timeoutCallbackMonoNs": {"type": "null"},
+        "recvfromReturnMonoNs": {"type": "null"}, "semanticDecisionMonoNs": {"type": "null"}, "accepted": {"type": "null"},
+        "terminalState": {"type": "null"}, "terminalSemantic": {"type": "null"}
+      }}
+    },
+    {
+      "if": {"properties": {"eventType": {"const": "DATAGRAM_RECEIVE_PROCESSED"}}, "required": ["eventType"]},
+      "then": {"properties": {
+        "messageType": {"type": "string", "minLength": 1}, "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "payloadBytes": {"type": "integer", "minimum": 1}, "payloadSha256": {"$ref": "#/$defs/sha256"},
+        "requestPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "sendtoCallStartMonoNs": {"type": "null"}, "sendtoReturnMonoNs": {"type": "null"},
+        "sendErrorCode": {"type": "null"}, "timeoutDeadlineMonoNs": {"type": "null"}, "timeoutCallbackMonoNs": {"type": "null"},
+        "recvfromReturnMonoNs": {"$ref": "#/$defs/decimalNs"}, "semanticDecisionMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "accepted": {"type": "boolean"}, "terminalState": {"type": "null"}, "terminalSemantic": {"type": "null"}
+      }}
+    },
+    {
+      "if": {"properties": {"eventType": {"const": "RTO_EXPIRED"}}, "required": ["eventType"]},
+      "then": {"properties": {
+        "messageType": {"type": "string", "minLength": 1}, "messageAttempt": {"type": "integer", "minimum": 1, "maximum": 9},
+        "responseToAttempt": {"type": "null"}, "payloadBytes": {"type": "null"}, "payloadSha256": {"type": "null"},
+        "requestPayloadSha256": {"type": "null"}, "sendtoCallStartMonoNs": {"type": "null"},
+        "sendtoReturnMonoNs": {"type": "null"}, "sendErrorCode": {"type": "null"},
+        "timeoutDeadlineMonoNs": {"$ref": "#/$defs/decimalNs"}, "timeoutCallbackMonoNs": {"$ref": "#/$defs/decimalNs"},
+        "recvfromReturnMonoNs": {"type": "null"}, "semanticDecisionMonoNs": {"type": "null"}, "accepted": {"type": "null"},
+        "terminalState": {"type": "null"}, "terminalSemantic": {"type": "null"}
+      }}
+    },
+    {
+      "if": {"properties": {"eventType": {"const": "OPERATION_TERMINAL"}}, "required": ["eventType"]},
+      "then": {"properties": {
+        "messageType": {"type": "null"}, "messageAttempt": {"type": "null"}, "responseToAttempt": {"type": "null"},
+        "payloadBytes": {"type": "null"}, "payloadSha256": {"type": "null"}, "requestPayloadSha256": {"type": "null"},
+        "sendtoCallStartMonoNs": {"type": "null"}, "sendtoReturnMonoNs": {"type": "null"},
+        "sendErrorCode": {"type": "null"}, "timeoutDeadlineMonoNs": {"type": "null"}, "timeoutCallbackMonoNs": {"type": "null"},
+        "recvfromReturnMonoNs": {"type": "null"}, "semanticDecisionMonoNs": {"type": "null"}, "accepted": {"type": "null"},
+        "terminalState": {"type": "string", "enum": ["COMPLETED", "FAILED"]},
+        "terminalSemantic": {"type": "string", "minLength": 1}
+      }}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "decimalNs": {"type": "string", "minLength": 1, "maxLength": 20, "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "token96": {"type": "string", "minLength": 1, "maxLength": 96, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"},
+    "token128": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "token160": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$"}
+  }
+}

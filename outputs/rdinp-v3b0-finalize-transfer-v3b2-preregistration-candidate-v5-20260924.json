@@ -1,0 +1,629 @@
+{
+  "attemptPolicy": {
+    "automaticRetryAfterFailure": false,
+    "failureDisposition": "stop, preserve all evidence, archive as failed; any fix requires a new version and preregistration",
+    "maximumFreshRunAttempts": 1,
+    "runAttemptOrdinal": 1,
+    "successSelectionRule": "all exact-count, semantic, terminal, deadline, capture and instrument-fidelity gates pass in this single attempt"
+  },
+  "captureContract": {
+    "filter": "udp port 46071 or (ip[6:2] & 0x1fff != 0)",
+    "interface": "any",
+    "parserPolicy": "fail on any IPv4 fragment, truncation, malformed UDP record, non-target port, or exact multiset mismatch",
+    "reason": "capture non-initial IPv4 fragments as well as target-port UDP, so fragmentation cannot disappear behind a port-only BPF filter",
+    "requiredCaptureOptions": [
+      "--immediate-mode",
+      "-U",
+      "-s 0",
+      "-nn"
+    ]
+  },
+  "claimBoundary": [
+    "Tests application-level clock-probe retry plus bounded finalize-transfer and terminalization behavior.",
+    "Does not establish UTC accuracy, production WCET, wireless/6G bearer guarantees, or generic UDP reliability.",
+    "Conditional B=2 claim applies only to the registered study-flow datagram sequence and contiguous three-copy groups."
+  ],
+  "evidenceClass": "CROSS_HOST_APPLICATION_GATEWAY_CLOCK_IMPLEMENTATION_QUALIFICATION_NOT_HARD_REAL_TIME_OR_KERNEL_LOSS",
+  "expectedAggregate": {
+    "finalizeApplicationBytesAttempted": 1662660,
+    "finalizeLogicalOperations": 414,
+    "finalizeRequestApplicationBytesAttempted": 980199,
+    "finalizeRequestDatagramsDropped": 414,
+    "finalizeRequestDatagramsForwarded": 828,
+    "finalizeRequestDatagramsIngress": 1242,
+    "finalizeResponseApplicationBytesAttempted": 682461,
+    "finalizeResponseDatagramsDropped": 414,
+    "finalizeResponseDatagramsForwarded": 828,
+    "finalizeResponseDatagramsIngress": 1242,
+    "finalizeTransferDatagramsAttempted": 2484,
+    "lifecycleObservations": 48,
+    "pcapRecordsAtExternalPortCapture": {
+      "clientRequestIngress": 1629,
+      "expectedAggregateRecords": 2832,
+      "expectedIpv4Fragments": 0,
+      "forwardedServerResponseEgress": 1203,
+      "tcpdumpCaptured": 2832,
+      "tcpdumpDroppedByKernel": 0,
+      "tcpdumpReceivedByFilter": 2832
+    },
+    "probeRequestDatagramsDropped": 0,
+    "probeRequestDatagramsForwarded": 387,
+    "probeRequestDatagramsIngress": 387,
+    "probeResponseDatagramsDropped": 12,
+    "probeResponseDatagramsForwarded": 375,
+    "probeResponseDatagramsIngress": 387,
+    "probeSequences": 375,
+    "relayDatagramsDroppedTotal": 840,
+    "relayDatagramsForwardedTotal": 2418,
+    "relayDatagramsIngressTotal": 3258,
+    "terminalDistribution": {
+      "ABORTED": 3,
+      "COMMITTED": 12
+    }
+  },
+  "gates": [
+    "fresh empty output directory; exact package/plan/build hashes recorded on both hosts",
+    "all cross-host time/path/service assumptions measured or explicitly rejected before formal run",
+    "15/15 exact trial identities, 375/375 probe sequences, exact probe attempt multisets",
+    "12/12 committed certificate trials and 3/3 confirmed ABORTED trials; zero ABORT_UNCONFIRMED",
+    "each committed trial has 25 unique samples, matching canonical transcript digest and expected certificate chunks",
+    "all four transfer phase deadlines <=800ms; each trial shared terminal before 19s; full matrix before 300s",
+    "exact relay directional counters equal this plan; exact PCAP record count and relay/capture identity multiset match",
+    "zero IPv4 fragments, zero truncated packets, tcpdump captured=received=2832 and dropped=0",
+    "48/48 certificate lifecycle observations and the existing 66-case offline clock oracle pass",
+    "no candidate is labelled formal-clock-qualified unless its separate activation gate and claim boundary pass"
+  ],
+  "matrix": {
+    "expectedTrials": 15,
+    "repetitionsPerScenario": 3,
+    "scenarioCount": 5,
+    "sharedAbortTerminalsExpected": 3,
+    "successCertificatesExpected": 12,
+    "trials": [
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 1,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 1,
+        "scenario": "NO_LOSS",
+        "trialId": "V3B2Q-NO_LOSS-R1"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 2,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 2,
+        "scenario": "NO_LOSS",
+        "trialId": "V3B2Q-NO_LOSS-R2"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 3,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 3,
+        "scenario": "NO_LOSS",
+        "trialId": "V3B2Q-NO_LOSS-R3"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 4,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 27,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 3,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [
+            1,
+            2
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 1,
+        "scenario": "PROBE_RESPONSE_B2",
+        "trialId": "V3B2Q-PROBE_RESPONSE_B2-R1"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 5,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 27,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 3,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [
+            1,
+            2
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 2,
+        "scenario": "PROBE_RESPONSE_B2",
+        "trialId": "V3B2Q-PROBE_RESPONSE_B2-R2"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "NONE"
+        },
+        "order": 6,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 27,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 3,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [
+            1,
+            2
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 3,
+        "scenario": "PROBE_RESPONSE_B2",
+        "trialId": "V3B2Q-PROBE_RESPONSE_B2-R3"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 7,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 1,
+        "scenario": "FINALIZE_GLOBAL_B2",
+        "trialId": "V3B2Q-FINALIZE_GLOBAL_B2-R1"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 8,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 2,
+        "scenario": "FINALIZE_GLOBAL_B2",
+        "trialId": "V3B2Q-FINALIZE_GLOBAL_B2-R2"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 9,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 3,
+        "scenario": "FINALIZE_GLOBAL_B2",
+        "trialId": "V3B2Q-FINALIZE_GLOBAL_B2-R3"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 10,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 33,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 9,
+          "requestDropAttempts": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "responseDropAttempts": [
+            3,
+            6
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 1,
+        "scenario": "COMPOSED_B2",
+        "trialId": "V3B2Q-COMPOSED_B2-R1"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 11,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 33,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 9,
+          "requestDropAttempts": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "responseDropAttempts": [
+            3,
+            6
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 2,
+        "scenario": "COMPOSED_B2",
+        "trialId": "V3B2Q-COMPOSED_B2-R2"
+      },
+      {
+        "expectedTerminal": "COMMITTED",
+        "expectsCandidateCertificate": true,
+        "finalizeTransfer": {
+          "abortTrigger": null,
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 102,
+          "expectedLogicalOperations": 34,
+          "expectedServerAckDatagrams": 102,
+          "expectedTransferDatagrams": 204,
+          "faultScope": "ALL_FINALIZE_LOGICAL_MESSAGES"
+        },
+        "order": 12,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 33,
+          "expectedServerReceives": 27,
+          "expectedServerResponses": 27,
+          "expectedSuccessfulTargetAttempt": 9,
+          "requestDropAttempts": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "responseDropAttempts": [
+            3,
+            6
+          ],
+          "targetSequence": 13
+        },
+        "repetition": 3,
+        "scenario": "COMPOSED_B2",
+        "trialId": "V3B2Q-COMPOSED_B2-R3"
+      },
+      {
+        "expectedTerminal": "ABORTED",
+        "expectsCandidateCertificate": false,
+        "finalizeTransfer": {
+          "abortTrigger": "after accepted BEGIN, before first SAMPLE; LOCAL_RESOURCE_ADMISSION_FAILED",
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 6,
+          "expectedLogicalOperations": 2,
+          "expectedServerAckDatagrams": 6,
+          "expectedTransferDatagrams": 12,
+          "faultScope": "B0_FINALIZE_ABORT_ONLY"
+        },
+        "order": 13,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 1,
+        "scenario": "ABORT_B2",
+        "trialId": "V3B2Q-ABORT_B2-R1"
+      },
+      {
+        "expectedTerminal": "ABORTED",
+        "expectsCandidateCertificate": false,
+        "finalizeTransfer": {
+          "abortTrigger": "after accepted BEGIN, before first SAMPLE; LOCAL_RESOURCE_ADMISSION_FAILED",
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 6,
+          "expectedLogicalOperations": 2,
+          "expectedServerAckDatagrams": 6,
+          "expectedTransferDatagrams": 12,
+          "faultScope": "B0_FINALIZE_ABORT_ONLY"
+        },
+        "order": 14,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 2,
+        "scenario": "ABORT_B2",
+        "trialId": "V3B2Q-ABORT_B2-R2"
+      },
+      {
+        "expectedTerminal": "ABORTED",
+        "expectsCandidateCertificate": false,
+        "finalizeTransfer": {
+          "abortTrigger": "after accepted BEGIN, before first SAMPLE; LOCAL_RESOURCE_ADMISSION_FAILED",
+          "droppedCopyOrdinals": [
+            1,
+            2
+          ],
+          "expectedClientRequestDatagrams": 6,
+          "expectedLogicalOperations": 2,
+          "expectedServerAckDatagrams": 6,
+          "expectedTransferDatagrams": 12,
+          "faultScope": "B0_FINALIZE_ABORT_ONLY"
+        },
+        "order": 15,
+        "probe": {
+          "expectedClientResponses": 25,
+          "expectedClientSends": 25,
+          "expectedServerReceives": 25,
+          "expectedServerResponses": 25,
+          "expectedSuccessfulTargetAttempt": 1,
+          "requestDropAttempts": [],
+          "responseDropAttempts": [],
+          "targetSequence": 13
+        },
+        "repetition": 3,
+        "scenario": "ABORT_B2",
+        "trialId": "V3B2Q-ABORT_B2-R3"
+      }
+    ]
+  },
+  "notes": [
+    "All values here are a candidate plan. Package implementation, host resource checks and cross-runtime tests remain prerequisites to freezing.",
+    "Wire sizes are canonical UTF-8 maxima over locally schema-valid v3b2 vectors bound by the schema and ledger hashes; they are not yet verified on the server or Windows runtimes.",
+    "The largest legal vector is a certificate chunk at exactly 1000 bytes. Any future schema or envelope change must regenerate the vectors and pass the pre-send 1000-byte gate.",
+    "No server or Windows command is authorized by this artifact; both hosts must be coordinated by the user after a separately reviewed frozen package is produced."
+  ],
+  "planSha256": "0805a5d7fac201e070ddda9f91db85222444f6729659db38f6616d8769118ea1",
+  "planStatus": "UNFROZEN_LOCAL_PREREGISTRATION_CANDIDATE",
+  "protocol": "6G-RDINP",
+  "resourceAssumptionsToVerifyBeforeRun": {
+    "clientDispatchValidationLedgerWcetMs": 100,
+    "clientToServerServiceFloorBps": 25000000,
+    "note": "These are model assumptions, not established by this preregistration or the prior three observed trials.",
+    "oneWayDelayEachDirectionMaximumMs": 100,
+    "serverBatchWorkWcetMs": 100,
+    "serverToClientServiceFloorBps": 10000000
+  },
+  "runtimeProfile": {
+    "applicationPayloadCapBytes": 1000,
+    "backendUdpPort": 46072,
+    "burstBoundPerDirection": 2,
+    "certificateChunkRawBytes": 384,
+    "copyOrder": "ordinals 1,2,3 are contiguous within each logical request and ACK group; operations are not interleaved within a copy group",
+    "externalUdpPort": 46071,
+    "finalizeCopiesPerLogicalMessage": 3,
+    "ipFamily": "IPv4 only for the registered capture parser",
+    "matrixDeadlineMs": 300000,
+    "maximumCertificateBytes": 65536,
+    "maximumConcurrentTransfers": 1,
+    "maximumRetainedTransfers": 15,
+    "minimumEffectivePmtuBytes": 1048,
+    "perTrialTerminalDeadlineMs": 19000,
+    "perTrialWorkDeadlineMs": 18200,
+    "probeMaxAttempts": 9,
+    "probeRtoMs": 250,
+    "probeTargetSequence": 13,
+    "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+    "serverSessionTimeoutMs": 360000,
+    "transferLeaseFromFirstBeginMs": 5000,
+    "transferPhaseDeadlineMs": 800,
+    "wireVectorLedgerSha256": "6ca3fde1e6ab190e939f43164682d11816ebe7b9f9e23dbe37d3a5f7a426471b"
+  },
+  "study": "RDINP V3-B0 cross-host bounded finalize-transfer qualification",
+  "version": "clock-implementation-qualification-v3b2",
+  "wireSizeContract": {
+    "abortScenarioApplicationBytesUpperBound": {
+      "request": 3489,
+      "response": 2811,
+      "total": 6300
+    },
+    "canonicalization": "UTF-8 JSON, sorted keys, compact separators, ensure_ascii=false, no NaN",
+    "failureAbortOnlyApplicationBytesUpperBound": 2946,
+    "maximumCanonicalUtf8BytesByMessageType": {
+      "abortAck": 507,
+      "abortRequest": 475,
+      "beginAck": 430,
+      "beginRequest": 688,
+      "certificateChunk": 1000,
+      "certificateGet": 417,
+      "commitAck": 743,
+      "commitRequest": 430,
+      "sampleAck": 422,
+      "sampleRequest": 916
+    },
+    "maximumUdpPayloadBytes": 1000,
+    "schemaSha256": "54610ea17d0d82ec97ebd8b497e247a8c8cba51289a856d0acc6723022be513f",
+    "status": "LOCAL_SCHEMA_VALID_MAX_VECTORS_NOT_CROSS_RUNTIME_VERIFIED",
+    "successfulTransferApplicationBytesUpperBound": {
+      "request": 80811,
+      "response": 56169,
+      "total": 136980
+    }
+  }
+}

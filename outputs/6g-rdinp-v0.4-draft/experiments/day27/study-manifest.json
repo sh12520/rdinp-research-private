@@ -1,0 +1,78 @@
+{
+  "study": "RDINP Day27 multi-resource atomic bundle",
+  "generatedOn": "2026-09-10",
+  "files": [
+    {
+      "path": "analysis-output/analysis-report.md",
+      "sha256": "e06d918d0d18d3ca534ab533e776d6aad9a087c5b09c1b8c222f43c66aa357fd"
+    },
+    {
+      "path": "analysis-output/figure-catalog.md",
+      "sha256": "33a8d66e6fa72a24fcb291586e5db5a7816cfbe61612321de8496686e7d54df2"
+    },
+    {
+      "path": "analysis-output/figures/figure-01-bundle-atomicity-vs-concurrency.svg",
+      "sha256": "d9b73a608122aec4b064881482206ceee84dbc4e8f755f960db67f46dbdfe9ba"
+    },
+    {
+      "path": "analysis-output/figures/figure-02-deadlock-vs-concurrency.svg",
+      "sha256": "5e6311aeec37eac9a62d0c4d3b27aa91d498bca5f97a18c8bf17da6559b68caa"
+    },
+    {
+      "path": "analysis-output/figures/figure-03-completed-bundles-vs-concurrency.svg",
+      "sha256": "e88e4ff42b7a9724cd9845dd25ee5361666258376eadecc44fdd6039b3705cba"
+    },
+    {
+      "path": "analysis-output/figures/figure-04-partial-hold-cost-vs-concurrency.svg",
+      "sha256": "7e20263f16794929f23b3ace2c69268611f745875a6e0c5fea5d0ac57b9d49d2"
+    },
+    {
+      "path": "analysis-output/stats-appendix.md",
+      "sha256": "2b24b36971867c77a69c8abb949a1becd7a679355bc6eab1cdcc8e767cad509b"
+    },
+    {
+      "path": "analysis-output/study-summary.json",
+      "sha256": "834979da8d9fc873aca97e275bffda0634efed3701797acda9ff508265fec632"
+    },
+    {
+      "path": "data/condition-summary.csv",
+      "sha256": "5b1edb5acae2be5d18ae0ec192845b1650dc798438d223166bf9297a60ea3430"
+    },
+    {
+      "path": "data/forced-cycle-example.json",
+      "sha256": "fbe803188b8e1774fb03f39997599e8da8c364d938a826af61d7feb3b6b257b9"
+    },
+    {
+      "path": "data/paired-contrasts.csv",
+      "sha256": "35679035e2ed3c07640e3466334e4d3e99eb929dcec0a18755eb3268f1909fbc"
+    },
+    {
+      "path": "data/seed-level-results.csv",
+      "sha256": "8a8b0b4b93f97c1614bd1ce13ea2c43f29a2cf32f2f4ca46fa24850e6030cfd4"
+    },
+    {
+      "path": "multi_resource_simulator.py",
+      "sha256": "52d1808578db7688b539a49e8f6308b8415d843a87abfbdc8e1316a3b268b907"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4dc27e34cb9313ad6863fe2b043602ec7796b7430fdb3f9618009ccf59e37f7b"
+    },
+    {
+      "path": "research-question.md",
+      "sha256": "3108d3d693f443e5601e795b0e532b5d050dab5fbccac6086372a01f872530ae"
+    },
+    {
+      "path": "run_multi_resource_study.py",
+      "sha256": "2b1d662455bdad4bf8c650ab794e7a4cdd5c30739bc6235444801bb1c89b36f7"
+    },
+    {
+      "path": "Test-MultiResourceStudy.ps1",
+      "sha256": "2db2f816cb667eba2ccb91c2535f7df64f4915c7690da53d53bf16eae803d013"
+    },
+    {
+      "path": "test_multi_resource_simulator.py",
+      "sha256": "c6c571f6b33c19f6517578d6ab85204c6445d603c8071c2196cec522edc670cb"
+    }
+  ]
+}
